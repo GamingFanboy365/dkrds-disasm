@@ -3865,26 +3865,26 @@ func_0208b924: @ 0x0208b924
 	movs r2, #0x14
 	bl __construct_array
 	ldr r0, data_0208b9d8 @ =0x020d0cdc
-	bl func_02041078
+	bl PlayTimer_Init
 	ldr r5, data_0208b9dc @ =0x020d107c
 	ldr r4, data_0208b9e0 @ =0x020d111c
 .L0208b970:
 	adds r0, r5, #0
-	bl func_02041284
+	bl VehicleLook_Ctor
 	adds r5, #0x14
 	cmp r5, r4
 	blo .L0208b970
 	ldr r5, data_0208b9e4 @ =0x020d11bc
 .L0208b97e:
 	adds r0, r4, #0
-	bl func_02041284
+	bl VehicleLook_Ctor
 	adds r4, #0x14
 	cmp r4, r5
 	blo .L0208b97e
 	ldr r4, data_0208b9e8 @ =0x020d125c
 .L0208b98c:
 	adds r0, r5, #0
-	bl func_02041284
+	bl VehicleLook_Ctor
 	adds r5, #0x14
 	cmp r5, r4
 	blo .L0208b98c
@@ -3912,7 +3912,7 @@ data_0208b9c4: @ 0x0208b9c4
 data_0208b9c8: @ 0x0208b9c8
 	.word 0x020d0d00
 data_0208b9cc: @ 0x0208b9cc
-	.word func_02041284
+	.word VehicleLook_Ctor
 data_0208b9d0: @ 0x0208b9d0
 	.word 0x020d0da0
 data_0208b9d4: @ 0x0208b9d4
@@ -3957,7 +3957,7 @@ data_0208ba18: @ 0x0208ba18
 data_0208ba1c: @ 0x0208ba1c
 	.word 0x020d2464
 data_0208ba20: @ 0x0208ba20
-	.word func_020418d4
+	.word List_Dtor
 data_0208ba24: @ 0x0208ba24
 	.word 0x020d2470
 
@@ -4124,13 +4124,13 @@ data_0208bb74: @ 0x0208bb74
 data_0208bb78: @ 0x0208bb78
 	.word data_02099e90
 data_0208bb7c: @ 0x0208bb7c
-	.word func_0204e8d0
+	.word NameTag_Ctor
 data_0208bb80: @ 0x0208bb80
-	.word func_0204e8e4
+	.word NameTag_Dtor
 data_0208bb84: @ 0x0208bb84
 	.word 0x020d25f0
 data_0208bb88: @ 0x0208bb88
-	.word func_0204f0bc
+	.word NameTagList_StaticDtor
 data_0208bb8c: @ 0x0208bb8c
 	.word 0x020d25bc
 
@@ -4548,7 +4548,7 @@ data_0208bf5c: @ 0x0208bf5c
 data_0208bf60: @ 0x0208bf60
 	.word 0x020d299c
 data_0208bf64: @ 0x0208bf64
-	.word func_02053b0c
+	.word RaceScene_DescriptorDtor
 data_0208bf68: @ 0x0208bf68
 	.word data_0209a3e8
 data_0208bf6c: @ 0x0208bf6c
@@ -5062,7 +5062,7 @@ data_0208c3ac: @ 0x0208c3ac
 data_0208c3b0: @ 0x0208c3b0
 	.word 0x020d28b8
 data_0208c3b4: @ 0x0208c3b4
-	.word func_02053b0c
+	.word RaceScene_DescriptorDtor
 data_0208c3b8: @ 0x0208c3b8
 	.word 0x020d2ce0
 data_0208c3bc: @ 0x0208c3bc
@@ -7621,12 +7621,12 @@ data_02096054: @ 0x02096054
 	.byte 0, 0
 	.word 0x00000000, 0x00000000
 data_0209606c: @ 0x0209606c
-	.word 0x00000000, MeshObject_Update, MeshObject_Dtor, MeshObject_DeletingDtor
+	.word 0x00000000, ParticleSystem_Update, ParticleSystem_Dtor, ParticleSystem_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02096098: @ 0x02096098
-	.word thunk_MeshObject_Vfunc44, thunk_Object_GetSegments, func_02020690, func_020206cc
-	.word MeshObject_Vfunc3C, MeshObject_Vfunc40, MeshObject_Vfunc44, 0x00000000
+	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, ParticleSystem_InitParticle, ParticleSystem_UpdateParticle
+	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw, 0x00000000
 	.word 0x00000000
 data_020960bc: @ 0x020960bc
 	.word Obj0A6_Init, Obj0A6_Update, Obj0A6_Dtor, Obj0A6_DeletingDtor
@@ -7661,8 +7661,8 @@ data_02096190: @ 0x02096190
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020961bc: @ 0x020961bc
-	.word thunk_Obj117_Draw, thunk_Object_GetSegments, func_02021f58, func_0202209c
-	.word MeshObject_Vfunc3C, MeshObject_Vfunc40, Obj117_Draw, 0x00000000
+	.word thunk_Obj117_Draw, thunk_Object_GetSegments, Obj117_InitParticle, Obj117_UpdateParticle
+	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, Obj117_Draw, 0x00000000
 data_020961dc: @ 0x020961dc
 	.word 0x00000000
 data_020961e0: @ 0x020961e0
@@ -7672,8 +7672,8 @@ data_020962c0: @ 0x020962c0
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020962ec: @ 0x020962ec
-	.word thunk_MeshObject_Vfunc44, thunk_Object_GetSegments, func_0202243c, func_02022514
-	.word MeshObject_Vfunc3C, MeshObject_Vfunc40, MeshObject_Vfunc44
+	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, Obj114_InitParticle, Obj114_UpdateParticle
+	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw
 data_02096308: @ 0x02096308
 	.word Obj113_State1, 0x00000000
 data_02096310: @ 0x02096310
@@ -7687,16 +7687,16 @@ data_02096330: @ 0x02096330
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_0209635c: @ 0x0209635c
-	.word thunk_MeshObject_Vfunc44, thunk_Object_GetSegments, func_02022958, func_02022a04
-	.word MeshObject_Vfunc3C, MeshObject_Vfunc40, MeshObject_Vfunc44, 0x00000000
+	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, Obj113_InitParticle, Obj113_UpdateParticle
+	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw, 0x00000000
 	.word 0x00000000
 data_02096380: @ 0x02096380
 	.word Obj11A_Init, Obj11A_Update, Obj11A_Dtor, Obj11A_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020963ac: @ 0x020963ac
-	.word thunk_Obj11A_Draw, thunk_Object_GetSegments, func_02022dcc, func_02022e30
-	.word MeshObject_Vfunc3C, MeshObject_Vfunc40, Obj11A_Draw
+	.word thunk_Obj11A_Draw, thunk_Object_GetSegments, Obj11A_InitParticle, Obj11A_UpdateParticle
+	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, Obj11A_Draw
 data_020963c8: @ 0x020963c8
 	.word Obj0BA_State1, 0x00000000
 data_020963d0: @ 0x020963d0
@@ -7722,15 +7722,15 @@ data_02096448: @ 0x02096448
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02096474: @ 0x02096474
-	.word func_02023744, thunk_Object_GetSegments, func_02023484, 0x00000000
+	.word thunk_Obj0BA_Draw, thunk_Object_GetSegments, Obj0BA_Draw, 0x00000000
 	.word 0x00000000
 data_02096488: @ 0x02096488
 	.word Obj118_Init, Obj118_Update, Obj118_Dtor, Obj118_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020964b4: @ 0x020964b4
-	.word thunk_MeshObject_Vfunc44, thunk_Object_GetSegments, func_02023a48, func_02023bf0
-	.word MeshObject_Vfunc3C, MeshObject_Vfunc40, MeshObject_Vfunc44, 0x00000000
+	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, Obj118_InitParticle, Obj118_UpdateParticle
+	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw, 0x00000000
 	.word 0x00000000
 data_020964d8: @ 0x020964d8
 	.word Obj002_Init, Obj002_Update, Obj002_Dtor, Obj002_DeletingDtor
@@ -7747,11 +7747,11 @@ data_02096524: @ 0x02096524
 data_0209652c: @ 0x0209652c
 	.word Obj044_State2, 0x00000000, 0x00000000, 0x00000000
 data_0209653c: @ 0x0209653c
-	.word func_02019380, func_02019394, func_02019300, func_02024274
-	.word func_02024280, 0x00000000, 0x00000000
+	.word func_02019380, func_02019394, func_02019300, ObjectCollider_CallOwnerVfunc14
+	.word ObjectCollider_CallOwnerVfunc10, 0x00000000, 0x00000000
 data_02096558: @ 0x02096558
-	.word func_02019380, func_02019394, func_02019300, func_02024274
-	.word func_02024280, 0x00000000, 0x00000000
+	.word func_02019380, func_02019394, func_02019300, ObjectCollider_CallOwnerVfunc14
+	.word ObjectCollider_CallOwnerVfunc10, 0x00000000, 0x00000000
 data_02096574: @ 0x02096574
 	.word Obj044_Init, Obj044_Update, Obj044_Dtor, Obj044_DeletingDtor
 	.word func_0200e66c, Obj044_Vfunc14, func_0200e6ac, func_0200e6b0
@@ -7783,23 +7783,23 @@ data_02096650: @ 0x02096650
 data_02096658: @ 0x02096658
 	.word 0x00000038, 0x00000001, 0x00000000, 0x00000000
 data_02096668: @ 0x02096668
-	.word func_020251c4, func_0203dac0, Obj14F_Callback2, func_020251e0
-	.word func_020251ec, func_0202524c, Obj14F_Callback1, 0x00000000
+	.word Obj14FEffect_Start, RacerEffect_Update, Obj14FEffect_ClearActive, RacerEffect_SetActive
+	.word Obj14FEffect_StateBegin, Obj14FEffect_StateWaitTouch, Obj14FEffect_StateEnd, 0x00000000
 	.word 0x00000000
 data_0209668c: @ 0x0209668c
 	.word Obj11E_Init, Obj11E_Update, Obj11E_Dtor, Obj11E_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020966b8: @ 0x020966b8
-	.word thunk_MeshObject_Vfunc44, thunk_Object_GetSegments, func_020253d4, func_02025458
-	.word MeshObject_Vfunc3C, MeshObject_Vfunc40, MeshObject_Vfunc44, 0x00000000
+	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, Obj11E_InitParticle, Obj11E_UpdateParticle
+	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw, 0x00000000
 	.word 0x00000000
 data_020966dc: @ 0x020966dc
 	.word Obj14F_Init, Obj14F_Update, Obj14F_Dtor, Obj14F_DeletingDtor
 	.word func_0200e66c, Missile_Vfunc14, func_0200e6ac, Obj14F_Vfunc1C
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02096708: @ 0x02096708
-	.word thunk_Missile_Vfunc40, thunk_Object_GetSegments, func_02024a78, func_02024d0c
+	.word thunk_Missile_Vfunc40, thunk_Object_GetSegments, Obj14F_StateFly, Obj14F_Explode
 	.word SeekerMissile_Advance, Missile_Vfunc40, Obj14F_Vfunc44, Obj14F_Vfunc48
 	.word Obj14F_Vfunc4C
 data_0209672c: @ 0x0209672c
@@ -7815,7 +7815,7 @@ data_0209676c: @ 0x0209676c
 	.word func_0200e66c, Missile_Vfunc14, func_0200e6ac, Obj143_Vfunc1C
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02096798: @ 0x02096798
-	.word thunk_Missile_Vfunc40, thunk_Object_GetSegments, Obj143_StateSeekTarget, func_020256d8
+	.word thunk_Missile_Vfunc40, thunk_Object_GetSegments, Obj143_StateSeekTarget, Obj14B_Explode
 	.word SeekerMissile_Advance, Missile_Vfunc40, Missile_Launch, Obj14B_Vfunc48
 	.word Obj14B_Vfunc4C, 0x00000000, 0x00000000
 data_020967c4: @ 0x020967c4
@@ -7830,8 +7830,8 @@ data_02096804: @ 0x02096804
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02096830: @ 0x02096830
-	.word thunk_MeshObject_Vfunc44, thunk_Object_GetSegments, func_020262a8, func_020262cc
-	.word MeshObject_Vfunc3C, MeshObject_Vfunc40, MeshObject_Vfunc44, 0x00000000
+	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, Obj041_InitParticle, Obj041_UpdateParticle
+	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw, 0x00000000
 	.word 0x00000000
 data_02096854: @ 0x02096854
 	.word Obj059_Init, Obj059_Update, Obj059_Dtor, Obj059_DeletingDtor
@@ -7853,83 +7853,83 @@ data_020968ac: @ 0x020968ac
 	.word func_0200e66c, func_0200e668, Obj057_Vfunc18, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020968d8: @ 0x020968d8
-	.word func_02026a5c, thunk_Object_GetSegments, func_020269b0, 0x00000000
+	.word thunk_Obj057_Draw, thunk_Object_GetSegments, Obj057_Draw, 0x00000000
 	.word 0x00000000
 data_020968ec: @ 0x020968ec
 	.word Obj038_Init, Obj038_Update, Obj038_Dtor, Obj038_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02096918: @ 0x02096918
-	.word thunk_MeshObject_Vfunc44, thunk_Object_GetSegments, func_02026b34, func_02026b58
-	.word MeshObject_Vfunc3C, MeshObject_Vfunc40, MeshObject_Vfunc44, 0x00000000
+	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, Obj038_InitParticle, Obj038_UpdateParticle
+	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw, 0x00000000
 	.word 0x00000000
 data_0209693c: @ 0x0209693c
 	.word Obj116_Init, Obj116_Update, Obj116_Dtor, Obj116_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02096968: @ 0x02096968
-	.word thunk_Obj116_Draw, thunk_Object_GetSegments, func_02026d38, func_02026e44
-	.word MeshObject_Vfunc3C, MeshObject_Vfunc40, Obj116_Draw, 0x00000000
+	.word thunk_Obj116_Draw, thunk_Object_GetSegments, Obj116_InitParticle, Obj116_UpdateParticle
+	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, Obj116_Draw, 0x00000000
 	.word 0x00000000
 data_0209698c: @ 0x0209698c
 	.word Obj102_Init, Obj102_Update, Obj102_Dtor, Obj102_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word func_02027504, func_02027630, func_02027a30, 0x00000000
+	.word Obj101Base_UpdatePrompt, Obj101Base_UpdateMeter, Obj102_RemoveSprites, 0x00000000
 	.word 0x00000000
 data_020969c0: @ 0x020969c0
 	.word Obj103_Init, Obj103_Update, Obj103_Dtor, Obj103_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word func_02027504, func_02027eb8, func_02027d4c, 0x00000000
+	.word Obj101Base_UpdatePrompt, Obj103_UpdateMeter, Obj103_RemoveSprites, 0x00000000
 	.word 0x00000000
 data_020969f4: @ 0x020969f4
 	.word Obj101Base_Init, 0x00000000, Obj101Base_Dtor, Obj101Base_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word func_02027504, func_02027630, func_020273f0, 0x00000000
+	.word Obj101Base_UpdatePrompt, Obj101Base_UpdateMeter, Obj101Base_RemoveSprites, 0x00000000
 	.word 0x00000000
 data_02096a28: @ 0x02096a28
 	.word Obj101_Init, Obj101_Update, Obj101_Dtor, Obj101_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word func_020279d8, func_02027630, func_0202779c, 0x00000000
+	.word Obj101_UpdatePrompt, Obj101Base_UpdateMeter, Obj101_RemoveSprites, 0x00000000
 	.word 0x00000000
 data_02096a5c: @ 0x02096a5c
 	.word Obj03E_Init, Obj03B_Update, Obj03E_Dtor, Obj03E_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02096a88: @ 0x02096a88
-	.word thunk_MeshObject_Vfunc44, thunk_Object_GetSegments, func_02027ff4, func_020280c4
-	.word MeshObject_Vfunc3C, MeshObject_Vfunc40, MeshObject_Vfunc44, 0x00000000
+	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, Obj03BBase_InitParticle, Obj03E_UpdateParticle
+	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw, 0x00000000
 	.word 0x00000000
 data_02096aac: @ 0x02096aac
 	.word Obj03B_Init, Obj03B_Update, Obj03B_Dtor, Obj03B_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02096ad8: @ 0x02096ad8
-	.word thunk_MeshObject_Vfunc44, thunk_Object_GetSegments, func_020281fc, func_02028294
-	.word MeshObject_Vfunc3C, MeshObject_Vfunc40, MeshObject_Vfunc44, 0x00000000
+	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, Obj03B_InitParticle, Obj03B_UpdateParticle
+	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw, 0x00000000
 	.word 0x00000000
 data_02096afc: @ 0x02096afc
 	.word Obj03C_Init, Obj03B_Update, Obj03C_Dtor, Obj03C_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02096b28: @ 0x02096b28
-	.word thunk_MeshObject_Vfunc44, thunk_Object_GetSegments, func_02028390, func_0202846c
-	.word MeshObject_Vfunc3C, MeshObject_Vfunc40, MeshObject_Vfunc44, 0x00000000
+	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, Obj03C_InitParticle, Obj03C_UpdateParticle
+	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw, 0x00000000
 	.word 0x00000000
 data_02096b4c: @ 0x02096b4c
 	.word Obj03D_Init, Obj03B_Update, Obj03D_Dtor, Obj03D_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02096b78: @ 0x02096b78
-	.word thunk_MeshObject_Vfunc44, thunk_Object_GetSegments, func_02027ff4, func_020284bc
-	.word MeshObject_Vfunc3C, MeshObject_Vfunc40, MeshObject_Vfunc44, 0x00000000
+	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, Obj03BBase_InitParticle, Obj03D_UpdateParticle
+	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw, 0x00000000
 	.word 0x00000000
 data_02096b9c: @ 0x02096b9c
 	.word 0x00000000, Obj03B_Update, Obj03BBase_Dtor, Obj03BBase_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02096bc8: @ 0x02096bc8
-	.word thunk_MeshObject_Vfunc44, thunk_Object_GetSegments, func_02027ff4, 0x00000000
-	.word MeshObject_Vfunc3C, MeshObject_Vfunc40, MeshObject_Vfunc44, 0x00000000
+	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, Obj03BBase_InitParticle, 0x00000000
+	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw, 0x00000000
 	.word 0x00000000
 data_02096bec: @ 0x02096bec
 	.word Obj02B_Init, Obj02B_Update, Obj02B_Dtor, Obj02B_DeletingDtor
@@ -7954,8 +7954,8 @@ data_02096c60: @ 0x02096c60
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02096c8c: @ 0x02096c8c
-	.word thunk_MeshObject_Vfunc44, thunk_Object_GetSegments, func_02026b34, func_02026b58
-	.word MeshObject_Vfunc3C, MeshObject_Vfunc40, MeshObject_Vfunc44, 0x00000000
+	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, Obj038_InitParticle, Obj038_UpdateParticle
+	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw, 0x00000000
 	.word 0x00000000
 data_02096cb0: @ 0x02096cb0
 	.word BubbleTrap_Init, BubbleTrap_Update, BubbleTrap_Dtor, BubbleTrap_DeletingDtor
@@ -8028,9 +8028,9 @@ data_02096f28: @ 0x02096f28
 	.word thunk_Obj068_Vfunc14, 0x00000000, 0x00000000
 data_02096f44: @ 0x02096f44
 	.word RibbonTrail_BuildSegment, 0x00000000, 0x00000000, func_02019380
-	.word func_02019394, func_02019300, func_02024274, func_02024280
+	.word func_02019394, func_02019300, ObjectCollider_CallOwnerVfunc14, ObjectCollider_CallOwnerVfunc10
 	.word 0x00000000, 0x00000000, func_02019380, func_02019394
-	.word func_02019300, func_02024274, func_02024280, 0x00000000
+	.word func_02019300, ObjectCollider_CallOwnerVfunc14, ObjectCollider_CallOwnerVfunc10, 0x00000000
 	.word 0x00000000
 data_02096f88: @ 0x02096f88
 	.word Obj094_Init, Obj094_Update, Trap_Dtor, Trap_DeletingDtor
@@ -8137,9 +8137,9 @@ data_02097348: @ 0x02097348
 	.word 0x00000038, 0x00000001
 data_02097350: @ 0x02097350
 	.word 0x00000038, 0x00000001, 0x00000000, 0x00000000
-	.word func_02019380, func_02019394, func_02019300, func_02024274
-	.word func_02024280, 0x00000000, 0x00000000, func_02019380
-	.word func_02019394, func_02019300, func_02024274, func_02024280
+	.word func_02019380, func_02019394, func_02019300, ObjectCollider_CallOwnerVfunc14
+	.word ObjectCollider_CallOwnerVfunc10, 0x00000000, 0x00000000, func_02019380
+	.word func_02019394, func_02019300, ObjectCollider_CallOwnerVfunc14, ObjectCollider_CallOwnerVfunc10
 	.word 0x00000000, 0x00000000
 data_02097398: @ 0x02097398
 	.word Missile_Init, Missile_Update, Missile_Dtor, Missile_DeletingDtor
@@ -8154,8 +8154,8 @@ data_020973e8: @ 0x020973e8
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02097414: @ 0x02097414
-	.word thunk_MeshObject_Vfunc44, thunk_Object_GetSegments, Obj11B_InitParticle, Obj11B_UpdateParticle
-	.word MeshObject_Vfunc3C, MeshObject_Vfunc40, MeshObject_Vfunc44
+	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, Obj11B_InitParticle, Obj11B_UpdateParticle
+	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw
 data_02097430: @ 0x02097430
 	.word OilSlick_State1, 0x00000000
 data_02097438: @ 0x02097438
@@ -8300,9 +8300,9 @@ data_020978ee: @ 0x020978ee
 	.byte 0x00, 0x04
 	.word 0x01000800, 0x00010200, 0x01000400, 0x2000ffff
 	.word 0x00000000, 0x00000000, func_02019380, func_02019394
-	.word func_02019300, func_02024274, func_02024280, 0x00000000
+	.word func_02019300, ObjectCollider_CallOwnerVfunc14, ObjectCollider_CallOwnerVfunc10, 0x00000000
 	.word 0x00000000, func_02019380, func_02019394, func_02019300
-	.word func_02024274, func_02024280, 0x00000000
+	.word ObjectCollider_CallOwnerVfunc14, ObjectCollider_CallOwnerVfunc10, 0x00000000
 data_0209793c: @ 0x0209793c
 	.word 0x00000000, 0x00000001, data_020978ee, 0x00000002
 	.word data_020978b8, 0x00000003, data_020978dc, 0x00000004
@@ -8476,7 +8476,7 @@ data_02098134: @ 0x02098134
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word 0x00000000, 0x00000000
 data_0209815c: @ 0x0209815c
-	.word 0x00000000, func_0203dac0, RacerEffect_ClearActive, func_020251e0
+	.word 0x00000000, RacerEffect_Update, RacerEffect_ClearActive, RacerEffect_SetActive
 	.word 0x00000000, 0x00000000
 data_02098174: @ 0x02098174
 	.word Obj088_Init, Obj088_Update, Obj088_Dtor, Obj088_DeletingDtor
@@ -8602,7 +8602,7 @@ data_020986a4: @ 0x020986a4
 data_020986b0: @ 0x020986b0
 	.word 0x00000000
 data_020986b4: @ 0x020986b4
-	.word func_0204fc80, 0x00000000
+	.word Obj0EC_State8, 0x00000000
 data_020986bc: @ 0x020986bc
 	.asciz "The Game Card has been"
 	.byte 0
@@ -8709,8 +8709,8 @@ data_02098bf4: @ 0x02098bf4
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098c20: @ 0x02098c20
-	.word thunk_MeshObject_Vfunc44, thunk_Object_GetSegments, func_0204298c, func_02042a40
-	.word MeshObject_Vfunc3C, MeshObject_Vfunc40, MeshObject_Vfunc44, 0x00000000
+	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, Obj11D_InitParticle, Obj11D_UpdateParticle
+	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw, 0x00000000
 	.word 0x00000000
 data_02098c44: @ 0x02098c44
 	.word Obj111_Init, Obj111_Update, Obj111_Dtor, Obj111_DeletingDtor
@@ -9114,7 +9114,7 @@ data_02099c18: @ 0x02099c18
 data_02099c38: @ 0x02099c38
 	.word Obj0ED_State2, 0x00000000
 data_02099c40: @ 0x02099c40
-	.word func_0204e63c, 0x00000000
+	.word Obj0ED_State3, 0x00000000
 data_02099c48: @ 0x02099c48
 	.word Obj0ED_State1, 0x00000000
 data_02099c50: @ 0x02099c50
@@ -9153,16 +9153,16 @@ data_02099c9c: @ 0x02099c9c
 	.word 0x0000008c, 0x00000093, 0x0000004e, 0x000000a0
 	.word 0x00000093, 0x0000004d, 0x000000b4, 0x00000093
 data_02099e4c: @ 0x02099e4c
-	.word func_0204e8a0, 0x00000000
+	.word Obj0F1_State2, 0x00000000
 data_02099e54: @ 0x02099e54
-	.word func_0204e860, 0x00000000, 0x00000000, 0x00000000
+	.word Obj0F1_State1, 0x00000000, 0x00000000, 0x00000000
 data_02099e64: @ 0x02099e64
 	.word Obj0F1_Init, Obj0F1_Update, Obj0F1_Dtor, Obj0F1_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 data_02099e84: @ 0x02099e84
 	.word 0x00000001, 0x00000000, 0x00000000
 data_02099e90: @ 0x02099e90
-	.word func_0204efc4, func_0204f0b8, 0x00000000, 0x00000000
+	.word NameTagList_Draw, NameTagList_Vfunc04, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000
 data_02099ea8: @ 0x02099ea8
 	.word 0x00000000
@@ -9188,9 +9188,9 @@ data_02099f10: @ 0x02099f10
 data_02099f18: @ 0x02099f18
 	.word Obj0EC_State3, 0x00000000
 data_02099f20: @ 0x02099f20
-	.word func_0204fc80, 0x00000000
+	.word Obj0EC_State8, 0x00000000
 data_02099f28: @ 0x02099f28
-	.word func_0204fc80, 0x00000000
+	.word Obj0EC_State8, 0x00000000
 data_02099f30: @ 0x02099f30
 	.word Obj0EC_State4, 0x00000000
 data_02099f38: @ 0x02099f38
@@ -9208,7 +9208,7 @@ data_02099f60: @ 0x02099f60
 data_02099f68: @ 0x02099f68
 	.word Obj0EC_State4, 0x00000000
 data_02099f70: @ 0x02099f70
-	.word func_0204fc80, 0x00000000
+	.word Obj0EC_State8, 0x00000000
 data_02099f78: @ 0x02099f78
 	.word Obj0EC_State1, 0x00000000
 data_02099f80: @ 0x02099f80
@@ -9281,7 +9281,7 @@ data_0209a0c0: @ 0x0209a0c0
 data_0209a0d0: @ 0x0209a0d0
 	.word Obj0F3_Init, Obj0F3_Update, Obj0F3_Dtor, Obj0F3_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word func_020509b4
+	.word Obj0F3_Vfunc20
 data_0209a0f4: @ 0x0209a0f4
 	.word 0x0b7c0b7d, 0x000000a6, 0x00000072, 0x0b7c0b7f
 	.word 0x0000005a, 0x00000072, 0x0b3c0b3f, 0x000000bb
@@ -9289,7 +9289,7 @@ data_0209a0f4: @ 0x0209a0f4
 data_0209a124: @ 0x0209a124
 	.word Obj0EE_State1, 0x00000000
 data_0209a12c: @ 0x0209a12c
-	.word func_02052288, 0x00000000
+	.word Obj0EE_State4, 0x00000000
 data_0209a134: @ 0x0209a134
 	.word Obj0EE_State2, 0x00000000
 data_0209a13c: @ 0x0209a13c
@@ -9299,7 +9299,7 @@ data_0209a144: @ 0x0209a144
 data_0209a14c: @ 0x0209a14c
 	.word Obj0EE_State1, 0x00000000
 data_0209a154: @ 0x0209a154
-	.word func_02052288, 0x00000000
+	.word Obj0EE_State4, 0x00000000
 data_0209a15c: @ 0x0209a15c
 	.word Obj0EE_State2, 0x00000000
 data_0209a164: @ 0x0209a164
@@ -9307,9 +9307,9 @@ data_0209a164: @ 0x0209a164
 data_0209a16c: @ 0x0209a16c
 	.word Obj0EE_State1, 0x00000000
 data_0209a174: @ 0x0209a174
-	.word func_02052288, 0x00000000
+	.word Obj0EE_State4, 0x00000000
 data_0209a17c: @ 0x0209a17c
-	.word func_0205226c, 0x00000000, 0x00000000, 0x00000000
+	.word Obj0EE_State3, 0x00000000, 0x00000000, 0x00000000
 data_0209a18c: @ 0x0209a18c
 	.word Obj0EE_Init, Obj0EE_Update, Obj0EEB_Dtor, Obj0EEB_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
@@ -9322,17 +9322,17 @@ data_0209a1dc: @ 0x0209a1dc
 	.word Obj047_Init, Obj047_Update, Obj047_Dtor, Obj047_DeletingDtor
 	.word func_0200e66c, Obj047_Vfunc14, func_0200e6ac, Obj047_Vfunc1C
 data_0209a1fc: @ 0x0209a1fc
-	.word func_02053250, 0x00000000
+	.word Obj0F4_State3, 0x00000000
 data_0209a204: @ 0x0209a204
 	.word Obj0F4_State2, 0x00000000
 data_0209a20c: @ 0x0209a20c
-	.word func_02053250, 0x00000000
+	.word Obj0F4_State3, 0x00000000
 data_0209a214: @ 0x0209a214
 	.word Obj0F4_State2, 0x00000000
 data_0209a21c: @ 0x0209a21c
 	.word Obj0F4_State1, 0x00000000
 data_0209a224: @ 0x0209a224
-	.word func_020535c4, 0x00000000
+	.word Obj0F4_State4, 0x00000000
 data_0209a22c: @ 0x0209a22c
 	.word Obj0F4_State2, 0x00000000
 data_0209a234: @ 0x0209a234
@@ -9480,13 +9480,13 @@ data_0209a78c: @ 0x0209a78c
 	.byte 0, 0, 0
 	.word 0x00000000, 0x00000000
 data_0209a7b8: @ 0x0209a7b8
-	.word func_02053cc0, func_02053e20, func_02054444
+	.word RaceSync_RegisterHandlers, RaceSync_NetUpdate, RaceSync_RemoveSprites
 data_0209a7c4: @ 0x0209a7c4
 	.word 0x00000020, 0x00000000, 0x00000000
 data_0209a7d0: @ 0x0209a7d0
-	.word 0x00000000, 0x00000000, HudElement_Callback1, 0x00000000
-	.word func_020554c4, func_020554c8, 0x00000000, func_020555ec
-	.word func_020554e8, func_02055504
+	.word 0x00000000, 0x00000000, HudElement_HandleMessage, 0x00000000
+	.word HudElement_Vfunc10, func_020554c8, 0x00000000, HudElement_Update
+	.word HudElement_SetDef, HudElement_SetAnchor
 data_0209a7f8: @ 0x0209a7f8
 	.word 0x00000001, 0x00000002, 0x00000000, 0x00000000
 	.word 0xffffffdd, 0xfffffffe, 0x00000000, 0x00000002
@@ -9768,34 +9768,34 @@ data_0209b6d8: @ 0x0209b6d8
 	.word 0x00000022, 0x00000000, data_0209b438, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 data_0209b848: @ 0x0209b848
-	.word HudManager_Callback11, 0x00000000, 0x00000000
+	.word HudManager_CreateType0, 0x00000000, 0x00000000
 data_0209b854: @ 0x0209b854
-	.word HudManager_Callback6, 0x00000000, 0x00000000
+	.word HudManager_CreateIcon, 0x00000000, 0x00000000
 data_0209b860: @ 0x0209b860
-	.word HudManager_Callback9, 0x00000000, 0x00000000
+	.word HudManager_CreateText, 0x00000000, 0x00000000
 data_0209b86c: @ 0x0209b86c
-	.word HudManager_Callback8, 0x00000000, 0x00000000
+	.word HudManager_CreateSplitBanner, 0x00000000, 0x00000000
 data_0209b878: @ 0x0209b878
-	.word HudManager_Callback7, 0x00000000, 0x00000000
+	.word HudManager_CreateType1, 0x00000000, 0x00000000
 data_0209b884: @ 0x0209b884
-	.word HudManager_Callback10, 0x00000000, 0x00000000
+	.word HudManager_CreateTimer, 0x00000000, 0x00000000
 data_0209b890: @ 0x0209b890
-	.word HudManager_Callback5, 0x00000000, 0x00000000
+	.word HudManager_CreatePosition, 0x00000000, 0x00000000
 data_0209b89c: @ 0x0209b89c
-	.word HudManager_Callback4, 0x00000000, 0x00000000
+	.word HudManager_CreateType7, 0x00000000, 0x00000000
 data_0209b8a8: @ 0x0209b8a8
-	.word HudManager_Callback3, 0x00000000, 0x00000000
+	.word HudManager_CreateRacerRow, 0x00000000, 0x00000000
 data_0209b8b4: @ 0x0209b8b4
-	.word HudManager_Callback2, 0x00000000, 0x00000000
+	.word HudManager_CreateCoinStack, 0x00000000, 0x00000000
 data_0209b8c0: @ 0x0209b8c0
-	.word HudManager_Callback1, 0x00000000, 0x00000000
+	.word HudManager_CreateType9, 0x00000000, 0x00000000
 data_0209b8cc: @ 0x0209b8cc
 	.word 0x00000000, 0x00000000, 0x00000000, func_0200f24c
 	.word 0x00000000, 0x00000000
 data_0209b8e4: @ 0x0209b8e4
 	.word func_02056488, func_020562ec, func_02056348, func_0205628c
-	.word func_0205624c, func_02056268, func_020562bc, func_020555ec
-	.word func_020554e8, func_02055504
+	.word func_0205624c, func_02056268, func_020562bc, HudElement_Update
+	.word HudElement_SetDef, HudElement_SetAnchor
 data_0209b90c: @ 0x0209b90c
 	.byte 0x00, 0x00
 data_0209b90e: @ 0x0209b90e
@@ -9815,28 +9815,28 @@ data_0209b914: @ 0x0209b914
 	.word 0x14cc14ce, 0x14cf14cd, 0x000014d4, 0x00000000
 	.word 0x00000000
 data_0209b998: @ 0x0209b998
-	.word func_0205664c, func_020566f4, func_02056a00, func_02056550
-	.word func_020564a0, func_020564bc, func_020564fc, func_020555ec
-	.word func_02056588, func_02055504, HudManager_Callback12, 0x00000000
+	.word func_0205664c, func_020566f4, func_02056a00, HudPosition_Callback1
+	.word func_020564a0, func_020564bc, func_020564fc, HudElement_Update
+	.word func_02056588, HudElement_SetAnchor, HudElement_Vfunc28, 0x00000000
 	.word 0x00000000
 data_0209b9cc: @ 0x0209b9cc
 	.word func_02056af4, func_02056ba0, func_02056a00, func_02056a90
-	.word func_02056a50, func_02056a6c, func_02056adc, func_020555ec
-	.word func_02056588, func_02055504, HudManager_Callback12
+	.word func_02056a50, func_02056a6c, func_02056adc, HudElement_Update
+	.word func_02056588, HudElement_SetAnchor, HudElement_Vfunc28
 data_0209b9f8: @ 0x0209b9f8
 	.word 0x0000002f, 0x00000000, 0x00000000
 data_0209ba04: @ 0x0209ba04
-	.word func_02057070, func_02056f2c, HudElement_Callback1, func_02056ea8
-	.word func_02056e68, func_02056e84, func_02056ee0, func_020555ec
-	.word func_02056efc, func_02055504, 0x00000000, 0x00000000
+	.word HudSplitBanner_UpdateSize, HudSplitBanner_Refresh, HudElement_HandleMessage, func_02056ea8
+	.word func_02056e68, func_02056e84, func_02056ee0, HudElement_Update
+	.word HudSplitBanner_SetDef, HudElement_SetAnchor, 0x00000000, 0x00000000
 data_0209ba34: @ 0x0209ba34
-	.word func_02057418, func_020572d0, HudElement_Callback1, func_02057218
-	.word func_020571d8, func_020571f4, func_02057238, func_020555ec
-	.word func_02057254, func_02055504, 0x00000000, 0x00000000
+	.word HudIcon_UpdateSize, HudIcon_Refresh, HudElement_HandleMessage, HudIcon_DestroySprites
+	.word HudIcon_Dtor, HudIcon_DeletingDtor, HudIcon_Reset, HudElement_Update
+	.word HudIcon_SetDef, HudElement_SetAnchor, 0x00000000, 0x00000000
 data_0209ba64: @ 0x0209ba64
-	.word func_020575d8, func_020574e8, HudElement_Callback1, func_02057480
-	.word func_02057440, func_0205745c, func_020574a0, func_020555ec
-	.word func_020574b8, func_02055504
+	.word HudText_UpdateSize, HudText_Refresh, HudElement_HandleMessage, HudText_DestroySprites
+	.word HudText_Dtor, HudText_DeletingDtor, HudText_Reset, HudElement_Update
+	.word HudText_SetDef, HudElement_SetAnchor
 data_0209ba8c: @ 0x0209ba8c
 	.word 0x0000000c, 0xffffffff, 0xffffffff
 data_0209ba98: @ 0x0209ba98
@@ -9847,30 +9847,30 @@ data_0209ba9c: @ 0x0209ba9c
 	.word 0x00000b9c, 0x00000753, 0x00000b9c, 0x00000000
 	.word 0x00000000
 data_0209bad0: @ 0x0209bad0
-	.word func_020578a8, func_020578c0, func_02057c00, func_02057778
-	.word func_02057628, func_020576cc, func_020577a4, func_0205781c
-	.word func_020578b8, func_02055504
+	.word HudRacerRow_UpdateSize, HudRacerRow_Refresh, HudRacerRow_HandleMessage, HudRacerRow_DestroySprites
+	.word HudRacerRow_Dtor, HudRacerRow_DeletingDtor, HudRacerRow_Reset, HudRacerRow_Update
+	.word HudRacerRow_SetDef, HudElement_SetAnchor
 data_0209baf8: @ 0x0209baf8
 	.word 0x00000002, 0xfffffffa, 0xfffffffa, 0xfffffffe
 	.word 0xfffffffd, 0x00000000, 0xfffffffe, 0xfffffffa
 	.word 0x00000000, 0x00000000
 data_0209bb20: @ 0x0209bb20
-	.word func_02058028, func_02058038, func_02056a00, func_02057fe4
-	.word func_02057fc4, func_02057fd0, func_02057fec, func_020555ec
-	.word func_02058030, func_02055504, HudManager_Callback12, 0x00000000
+	.word HudPosition_UpdateSize, HudPosition_Refresh, func_02056a00, HudPosition_DestroySprites
+	.word HudPosition_Dtor, HudPosition_DeletingDtor, HudPosition_Reset, HudElement_Update
+	.word HudPosition_SetDef, HudElement_SetAnchor, HudElement_Vfunc28, 0x00000000
 	.word 0x00000000
 data_0209bb54: @ 0x0209bb54
-	.word func_02058224, func_02058244, func_0205822c, func_020581cc
-	.word func_02058188, func_020581a4, func_020581c8, func_020555ec
-	.word func_020554e8, func_02055504, 0x00000000, 0x00000000
+	.word HudCoinStack_UpdateSize, HudCoinStack_Refresh, HudCoinStack_HandleMessage, HudCoinStack_DestroySprites
+	.word HudCoinStack_Dtor, HudCoinStack_DeletingDtor, HudCoinStack_Reset, HudElement_Update
+	.word HudElement_SetDef, HudElement_SetAnchor, 0x00000000, 0x00000000
 data_0209bb84: @ 0x0209bb84
-	.word func_02058564, func_020584a4, func_0205853c, func_0205841c
-	.word func_020583dc, func_020583f8, func_0205843c, func_020555ec
-	.word func_02058464, func_02055504, 0x00000000, 0x00000000
+	.word HudTimer_UpdateSize, HudTimer_Refresh, HudTimer_HandleMessage, HudTimer_DestroySprites
+	.word HudTimer_Dtor, HudTimer_DeletingDtor, HudTimer_Reset, HudElement_Update
+	.word HudTimer_SetDef, HudElement_SetAnchor, 0x00000000, 0x00000000
 data_0209bbb4: @ 0x0209bbb4
-	.word func_020587b4, func_02058684, func_02058788, func_02058610
-	.word func_020585d0, func_020585ec, func_02058630, func_020555ec
-	.word func_0205865c, func_02058674
+	.word HudWeaponIcon_UpdateSize, HudWeaponIcon_Refresh, HudWeaponIcon_HandleMessage, HudWeaponIcon_DestroySprites
+	.word HudWeaponIcon_Dtor, HudWeaponIcon_DeletingDtor, HudWeaponIcon_Reset, HudElement_Update
+	.word HudWeaponIcon_SetDef, HudWeaponIcon_Vfunc24
 data_0209bbdc: @ 0x0209bbdc
 	.byte 0x00, 0x00
 data_0209bbde: @ 0x0209bbde
@@ -10284,15 +10284,15 @@ data_0209d4d0: @ 0x0209d4d0
 	.word Obj0E0_Callback1, 0x00000000, 0x00000000
 data_0209d4dc: @ 0x0209d4dc
 	.word func_0201910c, func_02019120, func_02019040, func_0205d710
-	.word func_0205d71c, 0x00000000, 0x00000000, func_02052644
-	.word func_02052658, func_020525e8, func_0205d6f0, Obj047_Callback1
+	.word func_0205d71c, 0x00000000, 0x00000000, Obj047Collider_GetSize
+	.word Obj047Collider_Dispatch, Obj047Collider_TestXZ, func_0205d6f0, Obj047_Callback1
 	.word 0x00000000, 0x00000000
 data_0209d514: @ 0x0209d514
-	.word func_02052644, func_02052658, func_020525e8, func_0205d6f0
+	.word Obj047Collider_GetSize, Obj047Collider_Dispatch, Obj047Collider_TestXZ, func_0205d6f0
 	.word Obj047_Callback1, 0x00000000, 0x00000000, func_02019380
-	.word func_02019394, func_02019300, func_02024274, func_02024280
+	.word func_02019394, func_02019300, ObjectCollider_CallOwnerVfunc14, ObjectCollider_CallOwnerVfunc10
 	.word 0x00000000, 0x00000000, func_02019380, func_02019394
-	.word func_02019300, func_02024274, func_02024280, 0x00000000
+	.word func_02019300, ObjectCollider_CallOwnerVfunc14, ObjectCollider_CallOwnerVfunc10, 0x00000000
 	.word 0x00000000
 data_0209d568: @ 0x0209d568
 	.word func_0201910c, func_02019120, func_02019040, func_0205d710
@@ -10300,7 +10300,7 @@ data_0209d568: @ 0x0209d568
 data_0209d584: @ 0x0209d584
 	.word Object_Init, Object_Update, Obj152Base_Dtor, Obj152Base_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word 0x00000000, func_0205d6ec, 0x00000000, Obj152Base_Vfunc2C
+	.word 0x00000000, Obj152Base_Vfunc24, 0x00000000, Obj152Base_Vfunc2C
 	.word 0x00000000, 0x00000000, 0x00000000, Obj152Base_Vfunc3C
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word Obj152Base_Vfunc50
@@ -10344,8 +10344,8 @@ data_0209d700: @ 0x0209d700
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_0209d72c: @ 0x0209d72c
-	.word thunk_MeshObject_Vfunc44, thunk_Object_GetSegments, func_0205e334, func_0205e418
-	.word MeshObject_Vfunc3C, MeshObject_Vfunc40, MeshObject_Vfunc44
+	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, func_0205e334, func_0205e418
+	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw
 data_0209d748: @ 0x0209d748
 	.asciz "0123456789abcdefghijklmnopqrstuv"
 	.byte 0, 0, 0

@@ -176,8 +176,8 @@
 	.thumb_set func_0200e9a4, 0x0200e9a5
 	.thumb_set Object_Spawn, 0x0200eee1
 	.thumb_set ObjectManager_DeleteAll, 0x0200ef4d
-	.thumb_set ObjectManager_FindByHandle, 0x0200ef8d
-	.thumb_set ObjectManager_FindByType, 0x0200efad
+	.thumb_set ObjectManager_FindByType, 0x0200ef8d
+	.thumb_set ObjectManager_FindByHandle, 0x0200efad
 	.thumb_set ObjectManager_FindNext, 0x0200efd9
 	.thumb_set AnimObject_Ctor, 0x0200f2b9
 	.thumb_set AnimObject_DrawTransformed, 0x0200f2ed
@@ -337,7 +337,7 @@
 	.thumb_set operator_new_array_tagged, 0x02020141
 	.thumb_set operator_delete, 0x02020151
 	.thumb_set operator_delete_array, 0x02020159
-	.thumb_set func_02022b10, 0x02022b11
+	.thumb_set Obj113_SetMode, 0x02022b11
 	.thumb_set Racer_GetCharacterAssetsForVehicle, 0x0203d291
 	.thumb_set func_0203de74, 0x0203de75
 	.set func_0203df2c, 0x0203df2c
@@ -399,21 +399,21 @@
 	.thumb_set Track_FromScene, 0x02041301
 	.thumb_set func_02041494, 0x02041495
 	.thumb_set func_020414fc, 0x020414fd
-	.thumb_set func_02041548, 0x02041549
-	.thumb_set func_0204155c, 0x0204155d
-	.thumb_set func_020415fc, 0x020415fd
-	.thumb_set func_020416dc, 0x020416dd
-	.thumb_set func_020416f8, 0x020416f9
-	.thumb_set func_02041704, 0x02041705
-	.thumb_set func_0204173c, 0x0204173d
+	.thumb_set PlayTimer_Start, 0x02041549
+	.thumb_set PlayTimer_Stop, 0x0204155d
+	.thumb_set PlayTimer_Flush, 0x020415fd
+	.thumb_set Track_IsVehicleAllowed, 0x020416dd
+	.thumb_set Track_GetDefaultVehicle, 0x020416f9
+	.thumb_set Vehicle_GetBodyPartIndex, 0x02041705
+	.thumb_set VehicleLook_Ctor, 0x0204173d
 	.set SceneBase_OnVCount, 0x020417d8
 	.type SceneBase_OnVCount, %function
-	.set func_020417dc, 0x020417dc
-	.type func_020417dc, %function
-	.set func_02041848, 0x02041848
-	.type func_02041848, %function
-	.set func_020418b0, 0x020418b0
-	.type func_020418b0, %function
+	.set SceneBase_StartWipe, 0x020417dc
+	.type SceneBase_StartWipe, %function
+	.set SceneBase_UpdateWipe, 0x02041848
+	.type SceneBase_UpdateWipe, %function
+	.set SceneBase_IsWipeActive, 0x020418b0
+	.type SceneBase_IsWipeActive, %function
 	.set Fader_SetTarget, 0x02041900
 	.type Fader_SetTarget, %function
 	.set Fader_IsFading, 0x0204194c
@@ -436,7 +436,7 @@
 	.type Fader_FadeOutMain, %function
 	.thumb_set Scene_Ctor, 0x02041c8d
 	.thumb_set Scene_Dtor, 0x02041ca9
-	.thumb_set func_02043840, 0x02043841
+	.thumb_set Character_GetInfo, 0x02043841
 	.thumb_set Sound_PlayPress, 0x02044889
 	.thumb_set Sound_PlaySelect1, 0x020448a1
 	.thumb_set Sound_PlayButton3, 0x020448b9
@@ -511,41 +511,41 @@
 	.thumb_set DataBrowser_Update, 0x0204bf95
 	.thumb_set DataBrowser_IsBusy, 0x0204c445
 	.thumb_set DataBrowser_SetMode, 0x0204c835
-	.thumb_set func_0204f3dc, 0x0204f3dd
-	.thumb_set func_0204f3e4, 0x0204f3e5
-	.thumb_set func_0205296c, 0x0205296d
-	.thumb_set func_02052998, 0x02052999
-	.thumb_set func_020529a8, 0x020529a9
-	.thumb_set func_02052b64, 0x02052b65
-	.thumb_set func_02052b9c, 0x02052b9d
-	.thumb_set func_02052bac, 0x02052bad
-	.thumb_set func_02052bc0, 0x02052bc1
-	.thumb_set func_020558c8, 0x020558c9
+	.thumb_set Obj0ED_GetName, 0x0204f3dd
+	.thumb_set Obj0ED_SetLayout, 0x0204f3e5
+	.thumb_set Obj0EE_Close, 0x0205296d
+	.thumb_set Obj0EE_SetText, 0x02052999
+	.thumb_set Obj0EE_ShowText, 0x020529a9
+	.thumb_set Obj0EE_SetRect, 0x02052b65
+	.thumb_set Obj0EE_ReleaseInput, 0x02052b9d
+	.thumb_set Obj0EE_CaptureInput, 0x02052bad
+	.thumb_set Obj0EE_IsTypingDone, 0x02052bc1
+	.thumb_set RaceSync_CachePlayerNames, 0x020558c9
 	.thumb_set func_0205920c, 0x0205920d
 	.thumb_set func_020593d4, 0x020593d5
 	.thumb_set func_02059420, 0x02059421
-	.thumb_set func_0205add4, 0x0205add5
-	.thumb_set func_0205ae20, 0x0205ae21
-	.thumb_set func_0205aeb0, 0x0205aeb1
-	.thumb_set func_0205b03c, 0x0205b03d
-	.thumb_set func_0205b188, 0x0205b189
-	.thumb_set func_0205b210, 0x0205b211
-	.thumb_set func_0205b284, 0x0205b285
-	.thumb_set func_0205b2e4, 0x0205b2e5
-	.thumb_set func_0205b314, 0x0205b315
-	.thumb_set func_0205b344, 0x0205b345
-	.set func_0205b3b8, 0x0205b3b8
-	.type func_0205b3b8, %function
-	.set func_0205b544, 0x0205b544
-	.type func_0205b544, %function
-	.thumb_set func_0205b63c, 0x0205b63d
-	.thumb_set func_0205b71c, 0x0205b71d
-	.thumb_set func_0205b788, 0x0205b789
-	.thumb_set func_0205b794, 0x0205b795
-	.thumb_set func_0205b7a8, 0x0205b7a9
-	.thumb_set func_0205b7b4, 0x0205b7b5
-	.thumb_set func_0205b7c4, 0x0205b7c5
-	.thumb_set func_0205b7f4, 0x0205b7f5
+	.thumb_set TrackLayout_GetPieceType, 0x0205add5
+	.thumb_set TrackPiece_IsGroupA, 0x0205ae21
+	.thumb_set HexGrid_PointToCell, 0x0205aeb1
+	.thumb_set HexGrid_GetDirection, 0x0205b03d
+	.thumb_set HexGrid_IsAdjacent, 0x0205b189
+	.thumb_set TrackLayout_DecodePieceTypes, 0x0205b211
+	.thumb_set TrackLayout_DecodeCells, 0x0205b285
+	.thumb_set TrackCanvas_Init, 0x0205b2e5
+	.thumb_set TrackCanvas_FillRowColors, 0x0205b315
+	.thumb_set TrackCanvas_CellToPixel, 0x0205b345
+	.set TrackCanvas_DrawCell, 0x0205b3b8
+	.type TrackCanvas_DrawCell, %function
+	.set TrackCanvas_EraseCell, 0x0205b544
+	.type TrackCanvas_EraseCell, %function
+	.thumb_set TrackCanvas_Clear, 0x0205b63d
+	.thumb_set TrackCanvas_MakeThumbnail, 0x0205b71d
+	.thumb_set TrackEditor_GetActivePlayer, 0x0205b789
+	.thumb_set TrackEditor_IsActivePlayer, 0x0205b795
+	.thumb_set TrackEditor_SetActivePlayer, 0x0205b7a9
+	.thumb_set TrackEditor_ResetRaceCycle, 0x0205b7b5
+	.thumb_set TrackEditor_NextRaceScene, 0x0205b7c5
+	.thumb_set TrackEditor_GetRaceCount, 0x0205b7f5
 	.thumb_set BgTable_Find, 0x0205b80d
 	.thumb_set func_0205f080, 0x0205f081
 	.thumb_set func_0205f12c, 0x0205f12d

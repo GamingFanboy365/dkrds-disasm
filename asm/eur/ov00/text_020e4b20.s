@@ -37,7 +37,7 @@ RaceScene_Ctor: @ 0x020e4b20
 	movs r0, #6
 	lsls r0, r0, #8
 	adds r0, r5, r0
-	bl func_02055bac
+	bl TrackPath_Ctor
 	ldr r0, ov00_data_020e4ec4 @ =0x0000060c
 	ldr r1, ov00_data_020e4ec8 @ =0x020fa9d0
 	str r1, [r5, r0]
@@ -55,7 +55,7 @@ RaceScene_Ctor: @ 0x020e4b20
 	bl RaceTimer_Ctor
 	ldr r0, ov00_data_020e4ed4 @ =0x00000818
 	adds r0, r5, r0
-	bl func_02054b6c
+	bl RaceSync_Ctor
 	ldr r1, ov00_data_020e4ed8 @ =0x000008e8
 	movs r2, #0
 	str r2, [r5, r1]
@@ -289,7 +289,7 @@ RaceScene_Ctor: @ 0x020e4b20
 	adds r0, r5, #0
 	adds r2, r1, #0
 	str r3, [sp]
-	blx func_020417dc
+	blx SceneBase_StartWipe
 	adds r0, r5, #0
 	adds r0, #0xd8
 	ldr r0, [r0]
@@ -672,7 +672,7 @@ ov00_data_020e4f6c: @ 0x020e4f6c
 	lsls r0, r0, #8
 	adds r0, r5, r0
 	adds r1, r5, r1
-	bl func_02055bc4
+	bl TrackPath_Load
 	ldr r0, ov00_data_020e52d0 @ =0x000008f8
 	movs r1, #0xe2
 	lsls r1, r1, #2
@@ -806,7 +806,7 @@ ov00_data_020e4f6c: @ 0x020e4f6c
 	ldr r1, [sp, #8]
 	ldr r0, [r7]
 	ldr r1, [r1]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	adds r4, r0, #0
 	beq .Lov00_020e5214
 .Lov00_020e51e2:
@@ -1001,7 +1001,7 @@ ov00_data_020e5320: @ 0x020e5320
 	bl RaceScene_CreateHud
 	ldr r0, ov00_data_020e5424 @ =0x00000818
 	adds r0, r5, r0
-	bl func_020555ac
+	bl RaceSync_Init
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov00_020e5384
@@ -1079,21 +1079,21 @@ ov00_data_020e5320: @ 0x020e5320
 .Lov00_020e53fa:
 	ldr r0, ov00_data_020e5444 @ =0x020d3608
 	movs r1, #3
-	bl func_02041548
+	bl PlayTimer_Start
 	b .Lov00_020e5416
 .Lov00_020e5404:
 	ldr r0, ov00_data_020e5444 @ =0x020d3608
 	movs r1, #4
-	bl func_02041548
+	bl PlayTimer_Start
 	b .Lov00_020e5416
 .Lov00_020e540e:
 	ldr r0, ov00_data_020e5444 @ =0x020d3608
 	movs r1, #5
-	bl func_02041548
+	bl PlayTimer_Start
 .Lov00_020e5416:
 	ldr r0, ov00_data_020e5444 @ =0x020d3608
 	movs r1, #6
-	bl func_02041548
+	bl PlayTimer_Start
 	adds r0, r5, #0
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
@@ -1146,7 +1146,7 @@ RaceScene_Update: @ 0x020e5448
 	bl func_0201daa4
 	bl func_0201d33c
 	adds r0, r4, #0
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 	adds r0, r4, #0
 	blx Fader_Update
 	ldr r1, ov00_data_020e5794 @ =0x000008e4
@@ -1158,7 +1158,7 @@ RaceScene_Update: @ 0x020e5448
 	bl Touch_Update
 	ldr r0, ov00_data_020e579c @ =0x00000818
 	adds r0, r4, r0
-	bl func_020555d8
+	bl RaceSync_Update
 	adds r0, r4, #0
 	adds r0, #0x28
 	movs r1, #0
@@ -1289,7 +1289,7 @@ RaceScene_Update: @ 0x020e5448
 	movs r2, #0
 	bl func_0201e28c
 	ldr r0, ov00_data_020e57bc @ =0x020d3608
-	bl func_02041678
+	bl PlayTimer_Resume
 	movs r0, #2
 	bl func_0203fd4c
 	cmp r0, #0
@@ -1322,7 +1322,7 @@ RaceScene_Update: @ 0x020e5448
 	ldr r0, ov00_data_020e57c0 @ =0x027e0ba4
 	ldr r1, [r1, #0x10]
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	cmp r0, #0
 	beq .Lov00_020e562a
 	ldr r1, [r0]
@@ -1401,7 +1401,7 @@ RaceScene_Update: @ 0x020e5448
 	ldr r0, ov00_data_020e57c0 @ =0x027e0ba4
 	ldr r1, [r1, #0x10]
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	cmp r0, #0
 	beq .Lov00_020e56d4
 	ldr r1, [r0]
@@ -1484,7 +1484,7 @@ RaceScene_Update: @ 0x020e5448
 	adds r0, r4, r0
 	bl RaceTimer_Pause
 	ldr r0, ov00_data_020e57bc @ =0x020d3608
-	bl func_02041668
+	bl PlayTimer_Pause
 .Lov00_020e5766:
 	adds r0, r4, #0
 	adds r0, #0xdc
@@ -2376,7 +2376,7 @@ RaceScene_StateRace: @ 0x020e5c80
 	beq .Lov00_020e5edc
 	ldr r0, ov00_data_020e5f14 @ =0x020d3608
 	movs r1, #1
-	bl func_0204155c
+	bl PlayTimer_Stop
 	adds r0, r5, #0
 	movs r1, #1
 	bl RaceScene_SaveResults
@@ -2533,7 +2533,7 @@ RaceScene_SaveResults: @ 0x020e5f20
 	adds r0, r5, #0
 	adds r0, #0xd0
 	ldr r0, [r0]
-	bl func_02056314
+	bl GhostRecord_Save
 	movs r0, #0
 	adds r5, #0xd0
 	str r0, [r5]
@@ -2826,7 +2826,7 @@ RaceScene_StateExit: @ 0x020e61a8
 	adds r0, r4, #0
 	adds r3, r2, #0
 	str r1, [sp]
-	blx func_020417dc
+	blx SceneBase_StartWipe
 	adds r0, r4, #0
 	movs r1, #0
 	bl RaceScene_FindObject
@@ -2835,9 +2835,9 @@ RaceScene_StateExit: @ 0x020e61a8
 	add sp, #4
 	pop {r3, r4, pc}
 .Lov00_020e61e8:
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 	adds r0, r4, #0
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .Lov00_020e622c
 	bl func_0201d354
@@ -3035,7 +3035,7 @@ RaceScene_Dtor: @ 0x020e6264
 	str r1, [r0]
 .Lov00_020e6382:
 	bl Hud_Shutdown
-	bl func_0204f8dc
+	bl NameTagList_Shutdown
 	ldr r0, ov00_data_020e6458 @ =0x000005ec
 	adds r0, r4, r0
 	bl func_020199f4
@@ -3050,7 +3050,7 @@ RaceScene_Dtor: @ 0x020e6264
 	bl func_0200e868
 	ldr r0, ov00_data_020e6430 @ =0x00000818
 	adds r0, r4, r0
-	bl func_02054bb4
+	bl RaceSync_Dtor
 	ldr r0, ov00_data_020e6460 @ =0x00000788
 	adds r0, r4, r0
 	bl func_020077d8
@@ -3063,7 +3063,7 @@ RaceScene_Dtor: @ 0x020e6264
 	movs r0, #6
 	lsls r0, r0, #8
 	adds r0, r4, r0
-	bl func_02055bb8
+	bl TrackPath_Dtor
 	ldr r0, ov00_data_020e6458 @ =0x000005ec
 	adds r0, r4, r0
 	bl func_02019990
@@ -3090,7 +3090,7 @@ RaceScene_Dtor: @ 0x020e6264
 	adds r0, #0x28
 	bl ObjectManager_Dtor
 	adds r0, r4, #0
-	bl func_020417bc
+	bl SceneBase_DtorBase
 	adds r0, r4, #0
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -3273,7 +3273,7 @@ RaceScene_DeletingDtor: @ 0x020e646c
 	str r1, [r0]
 .Lov00_020e658a:
 	bl Hud_Shutdown
-	bl func_0204f8dc
+	bl NameTagList_Shutdown
 	ldr r0, ov00_data_020e6664 @ =0x000005ec
 	adds r0, r4, r0
 	bl func_020199f4
@@ -3288,7 +3288,7 @@ RaceScene_DeletingDtor: @ 0x020e646c
 	bl func_0200e868
 	ldr r0, ov00_data_020e663c @ =0x00000818
 	adds r0, r4, r0
-	bl func_02054bb4
+	bl RaceSync_Dtor
 	ldr r0, ov00_data_020e666c @ =0x00000788
 	adds r0, r4, r0
 	bl func_020077d8
@@ -3301,7 +3301,7 @@ RaceScene_DeletingDtor: @ 0x020e646c
 	movs r0, #6
 	lsls r0, r0, #8
 	adds r0, r4, r0
-	bl func_02055bb8
+	bl TrackPath_Dtor
 	ldr r0, ov00_data_020e6664 @ =0x000005ec
 	adds r0, r4, r0
 	bl func_02019990
@@ -3328,7 +3328,7 @@ RaceScene_DeletingDtor: @ 0x020e646c
 	adds r0, #0x28
 	bl ObjectManager_Dtor
 	adds r0, r4, #0
-	bl func_020417bc
+	bl SceneBase_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -3436,21 +3436,21 @@ RaceScene_UpdateRace: @ 0x020e66c8
 	ldr r0, ov00_data_020e69fc @ =0x027e0bf4
 	ldr r0, [r0]
 	adds r1, r5, #0
-	bl func_0205602c
+	bl TrackPath_NextIndex
 	adds r7, r0, #0
 	ldr r0, ov00_data_020e69fc @ =0x027e0bf4
 	ldr r2, [r4]
 	ldr r0, [r0]
 	adds r1, r7, #0
 	adds r2, #0x20
-	bl func_02056004
+	bl TrackPath_ClassifyPoint
 	str r0, [sp, #0x3c]
 	ldr r0, ov00_data_020e69fc @ =0x027e0bf4
 	ldr r2, [r4]
 	ldr r0, [r0]
 	adds r1, r5, #0
 	adds r2, #0x20
-	bl func_02056004
+	bl TrackPath_ClassifyPoint
 	ldr r1, [sp, #0x3c]
 	cmp r1, #1
 	beq .Lov00_020e67d6
@@ -3562,7 +3562,7 @@ RaceScene_UpdateRace: @ 0x020e66c8
 	ldr r0, ov00_data_020e69fc @ =0x027e0bf4
 	adds r1, r5, #0
 	ldr r0, [r0]
-	bl func_0205603c
+	bl TrackPath_PrevIndex
 	ldr r1, [r4]
 	adds r1, #0x8a
 	strh r0, [r1]
@@ -3607,7 +3607,7 @@ RaceScene_UpdateRace: @ 0x020e66c8
 	ldrh r2, [r2]
 	adds r0, r6, r0
 	adds r1, #0x20
-	bl func_0205613c
+	bl TrackPath_GetFraction
 	ldr r1, [r4]
 	adds r1, #0x98
 	str r0, [r1]
@@ -4003,7 +4003,7 @@ ov00_data_020e6a24: @ 0x020e6a24
 	bne .Lov00_020e6b40
 	ldr r0, [sp, #8]
 	movs r1, #1
-	bl func_0205a2c0
+	bl Minimap_SortMarkers
 .Lov00_020e6b40:
 	bl Net_IsConnected
 	cmp r0, #0
@@ -4669,7 +4669,7 @@ RaceScene_CreateHud: @ 0x020e6f80
 	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r6, #0
-	bl func_02058638
+	bl HudText_SetText
 	adds r4, #0x14
 	movs r0, #1
 	lsls r1, r4, #0x10
@@ -4836,7 +4836,7 @@ RaceScene_CreateHud: @ 0x020e6f80
 	bl func_02056500
 	ldr r1, ov00_data_020e732c @ =0x020faa30
 	adds r0, r4, #0
-	bl func_02058638
+	bl HudText_SetText
 	movs r0, #4
 	str r0, [sp]
 	movs r0, #1
@@ -4857,7 +4857,7 @@ RaceScene_CreateHud: @ 0x020e6f80
 	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_02058638
+	bl HudText_SetText
 	bl Net_IsConnected
 	cmp r0, #0
 	bne .Lov00_020e7234
@@ -4944,7 +4944,7 @@ RaceScene_CreateHud: @ 0x020e6f80
 	bl Hud_CreateEx
 	ldr r1, [sp, #0x18]
 	adds r6, r0, #0
-	bl func_02058f5c
+	bl HudRacerRow_SetName
 	adds r0, r4, #0
 	bl func_0205f080
 	str r0, [sp, #0x38]
@@ -5027,11 +5027,11 @@ ov00_data_020e7348: @ 0x020e7348
 	ldr r2, [sp, #0x34]
 	ldr r3, [sp, #0x24]
 	adds r0, r6, #0
-	bl func_02058ef0
+	bl HudRacerRow_SetPortrait
 	ldr r1, [sp, #0x28]
 	adds r0, r6, #0
 	adds3 r1, r1, 1
-	bl func_02058f6c
+	bl HudRacerRow_SetNumber
 	ldr r1, [sp, #0x1c]
 	ldr r0, [sp, #0x30]
 	adds r0, r1, r0
@@ -5056,7 +5056,7 @@ ov00_data_020e7348: @ 0x020e7348
 	bge .Lov00_020e739a
 	b .Lov00_020e7282
 .Lov00_020e739a:
-	bl func_0204f8a8
+	bl NameTagList_Init
 	bl Net_IsConnected
 	cmp r0, #0
 	bne .Lov00_020e73ae
@@ -5096,7 +5096,7 @@ ov00_data_020e7348: @ 0x020e7348
 	ldr r3, ov00_data_020e7410 @ =0x000004cd
 	adds r0, r7, #0
 	asrs r2, r2, #0x10
-	bl func_0204f910
+	bl NameTagList_Add
 .Lov00_020e73f0:
 	adds3 r4, r4, 1
 	adds3 r5, r5, 4
@@ -5634,17 +5634,17 @@ ov00_data_020e7788: @ 0x020e7788
 	bne .Lov00_020e7842
 	ldr r0, ov00_data_020e7854 @ =0x00000818
 	adds r0, r5, r0
-	bl func_02055540
+	bl RaceSync_PopDropMessage
 	adds r1, r0, #0
 	beq .Lov00_020e7842
 	adds r0, r4, #0
-	bl func_02058638
+	bl HudText_SetText
 	movs r0, #0x22
 	movs r1, #3
 	movs r2, #0
 	bl Hud_Send
 .Lov00_020e7842:
-	bl func_0204f9a4
+	bl NameTagList_Update
 .Lov00_020e7846:
 	pop {r3, r4, r5, pc}
 ov00_data_020e7848: @ 0x020e7848
@@ -6701,7 +6701,7 @@ RaceScene_FindObject: @ 0x020e8024
 	adds r4, r1, #0
 	adds r0, #0x28
 	movs r1, #0xec
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	cmp r0, #0
 	beq .Lov00_020e803a
 	adds r1, r4, #0
@@ -6785,7 +6785,7 @@ RaceScene_FindObjectEC: @ 0x020e80b8
 	movs r1, #0xec
 	bx r3
 ov00_data_020e80c0: @ 0x020e80c0
-	.word ObjectManager_FindByHandle
+	.word ObjectManager_FindByType
 
 	thumb_func_start RaceIntro_Ctor
 RaceIntro_Ctor: @ 0x020e80c4
@@ -7377,7 +7377,7 @@ ov00_data_020e852c: @ 0x020e852c
 .Lov00_020e8530:
 	ldr r1, [r4, #0x10]
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	adds r6, r0, #0
 	cmp r5, #0
 	beq .Lov00_020e854a
@@ -7385,7 +7385,7 @@ ov00_data_020e852c: @ 0x020e852c
 	str r1, [r4, #0x14]
 	str r1, [r4, #0x18]
 	strh r1, [r4]
-	bl func_020277e0
+	bl Obj101Base_Start
 .Lov00_020e854a:
 	movs r0, #0
 	ldrsh r0, [r4, r0]
@@ -7394,7 +7394,7 @@ ov00_data_020e852c: @ 0x020e852c
 	cmp r0, #0x5f
 	bge .Lov00_020e856e
 	adds r0, r6, #0
-	bl func_02027a64
+	bl Obj101Base_GetPowerLevel
 	adds r5, r4, #0
 	adds r5, #0x14
 	ldr r2, [r4, #0x14]
@@ -7712,7 +7712,7 @@ ov00_data_020e852c: @ 0x020e852c
 	bl RaceTimer_Reset
 	ldr r0, ov00_data_020e8930 @ =0x020d3608
 	movs r1, #1
-	bl func_02041548
+	bl PlayTimer_Start
 	movs r0, #5
 	str r0, [r4, #8]
 .Lov00_020e8808:
@@ -7797,7 +7797,7 @@ ov00_data_020e852c: @ 0x020e852c
 	ldr r0, ov00_data_020e8934 @ =0x027e0ba4
 	ldr r1, [r4, #0x10]
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	bl Object_Destroy
 	movs r0, #0
 	ldrsh r0, [r4, r0]
@@ -7897,7 +7897,7 @@ ov00_data_020e8938: @ 0x020e8938
 	ldr r0, ov00_data_020e8a10 @ =0x027e0ba4
 	ldr r1, ov00_data_020e8a14 @ =0x0000015e
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	cmp r0, #0
 	beq .Lov00_020e898e
 	bl ov00_func_020f8f70
@@ -7926,11 +7926,11 @@ ov00_data_020e8938: @ 0x020e8938
 	ldr r0, [sp, #8]
 	movs r1, #0xec
 	adds r0, #0x28
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	ldr r2, ov00_data_020e8a18 @ =0x00000333
 	movs r1, #0
 	movs r3, #1
-	bl func_02050990
+	bl Obj0EC_SetSavedFade
 	b .Lov00_020e89d6
 .Lov00_020e89c4:
 	ldr r0, [sp, #8]

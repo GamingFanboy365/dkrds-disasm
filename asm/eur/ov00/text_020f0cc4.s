@@ -75,7 +75,7 @@ ov00_func_020f0d00: @ 0x020f0d00
 	movs r3, #0
 	bl Hud_Create
 	ldr r1, ov00_data_020f0f58 @ =0x020fb234
-	bl func_02058638
+	bl HudText_SetText
 	movs r0, #4
 	str r0, [sp]
 	movs r0, #1
@@ -94,7 +94,7 @@ ov00_func_020f0d00: @ 0x020f0d00
 	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r5, #0
-	bl func_02058638
+	bl HudText_SetText
 	ldr r0, ov00_data_020f0f60 @ =0x027e0bd8
 	ldr r1, [r0]
 	cmp r1, #0x83
@@ -148,10 +148,10 @@ ov00_func_020f0d00: @ 0x020f0d00
 	bne .Lov00_020f0dfc
 	ldr r0, ov00_data_020f0f68 @ =0x0000087d
 	adds r1, r0, #1
-	bl func_02058f90
+	bl HudRacerRow_SetMarkSprite
 	movs r0, #0
 	mvns r0, r0
-	bl func_02058f9c
+	bl HudRacerRow_SetMarkSpacing
 	b .Lov00_020f0e28
 .Lov00_020f0dfc:
 	cmp r0, #0x83
@@ -163,17 +163,17 @@ ov00_func_020f0d00: @ 0x020f0d00
 .Lov00_020f0e08:
 	ldr r0, ov00_data_020f0f6c @ =0x00000e91
 	adds r1, r0, #1
-	bl func_02058f90
+	bl HudRacerRow_SetMarkSprite
 	movs r0, #6
-	bl func_02058f9c
+	bl HudRacerRow_SetMarkSpacing
 	b .Lov00_020f0e28
 .Lov00_020f0e18:
 	ldr r0, ov00_data_020f0f70 @ =0x00000df1
 	adds r1, r0, #1
-	bl func_02058f90
+	bl HudRacerRow_SetMarkSprite
 	movs r0, #0
 	mvns r0, r0
-	bl func_02058f9c
+	bl HudRacerRow_SetMarkSpacing
 .Lov00_020f0e28:
 	ldr r0, ov00_data_020f0f74 @ =0x020d431c
 	ldr r2, [r0]
@@ -222,7 +222,7 @@ ov00_func_020f0d00: @ 0x020f0d00
 	bl Hud_CreateEx
 	ldr r1, [sp, #0x14]
 	adds r5, r0, #0
-	bl func_02058f5c
+	bl HudRacerRow_SetName
 	adds r0, r4, #0
 	bl func_0205f080
 	str r0, [sp, #0x30]
@@ -260,7 +260,7 @@ ov00_func_020f0d00: @ 0x020f0d00
 	ldr r2, [sp, #0x2c]
 	ldr r3, [sp, #0x20]
 	adds r0, r5, #0
-	bl func_02058ef0
+	bl HudRacerRow_SetPortrait
 	ldr r0, ov00_data_020f0f60 @ =0x027e0bd8
 	ldr r0, [r0]
 	subs r0, #0x81
@@ -271,7 +271,7 @@ ov00_func_020f0d00: @ 0x020f0d00
 	movs r0, #4
 	str r0, [r1]
 	adds r0, r5, #0
-	bl func_02058e70
+	bl HudRacerRow_UpdateWidth
 .Lov00_020f0ef4:
 	ldr r1, [sp, #0x18]
 	ldr r0, [sp, #0x28]
@@ -289,7 +289,7 @@ ov00_func_020f0d00: @ 0x020f0d00
 	str r0, [sp, #0x14]
 	cmp r4, #8
 	blt .Lov00_020f0e56
-	bl func_0204f8a8
+	bl NameTagList_Init
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov00_020f0f50
@@ -310,7 +310,7 @@ ov00_func_020f0d00: @ 0x020f0d00
 	ldr r1, [r5]
 	adds r0, r6, #0
 	adds r3, r7, #0
-	bl func_0204f910
+	bl NameTagList_Add
 .Lov00_020f0f46:
 	adds3 r4, r4, 1
 	adds3 r5, r5, 4
@@ -428,17 +428,17 @@ ov00_func_020f0f90: @ 0x020f0f90
 	bne .Lov00_020f1040
 	ldr r0, ov00_data_020f105c @ =0x0000069c
 	adds r0, r4, r0
-	bl func_02055540
+	bl RaceSync_PopDropMessage
 	adds r1, r0, #0
 	beq .Lov00_020f1040
 	adds r0, r5, #0
-	bl func_02058638
+	bl HudText_SetText
 	movs r0, #0x22
 	movs r1, #3
 	movs r2, #0
 	bl Hud_Send
 .Lov00_020f1040:
-	bl func_0204f9a4
+	bl NameTagList_Update
 .Lov00_020f1044:
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -470,19 +470,19 @@ ov00_func_020f1060: @ 0x020f1060
 	ldrh r4, [r0]
 	ldr r0, [r6]
 	adds r1, r4, #0
-	bl func_0205602c
+	bl TrackPath_NextIndex
 	str r0, [sp]
 	ldr r2, [r5]
 	ldr r0, [r6]
 	ldr r1, [sp]
 	adds r2, #0x20
-	bl func_02056004
+	bl TrackPath_ClassifyPoint
 	ldr r2, [r5]
 	str r0, [sp, #4]
 	ldr r0, [r6]
 	adds r1, r4, #0
 	adds r2, #0x20
-	bl func_02056004
+	bl TrackPath_ClassifyPoint
 	ldr r1, [sp, #4]
 	cmp r1, #1
 	beq .Lov00_020f10a8
@@ -496,7 +496,7 @@ ov00_func_020f1060: @ 0x020f1060
 	bne .Lov00_020f10ba
 	ldr r0, [r6]
 	adds r1, r4, #0
-	bl func_0205603c
+	bl TrackPath_PrevIndex
 	ldr r1, [r5]
 	adds r1, #0x8a
 	strh r0, [r1]
@@ -1306,7 +1306,7 @@ ov00_func_020f1684: @ 0x020f1684
 	ldr r0, ov00_data_020f16dc @ =0x027e0ba4
 	ldr r1, [sp]
 	ldr r0, [r0]
-	bl ObjectManager_FindByType
+	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	beq .Lov00_020f16c4
 	str r4, [r0, #0x14]
@@ -1596,7 +1596,7 @@ TokenTussleScene_Dtor: @ 0x020f18b4
 	beq .Lov00_020f18f2
 	bl Hud_Shutdown
 .Lov00_020f18f2:
-	bl func_0204f8dc
+	bl NameTagList_Shutdown
 	ldr r1, ov00_data_020f1a2c @ =0x00000624
 	ldr r0, ov00_data_020f1a30 @ =0x027e0c28
 	adds r1, r4, r1
@@ -1679,10 +1679,10 @@ TokenTussleScene_Dtor: @ 0x020f18b4
 	movs r0, #0x7a
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02055bb8
+	bl TrackPath_Dtor
 	ldr r0, ov00_data_020f1a24 @ =0x0000069c
 	adds r0, r4, r0
-	bl func_02054bb4
+	bl RaceSync_Dtor
 	ldr r0, ov00_data_020f1a5c @ =0x00000638
 	adds r0, r4, r0
 	bl func_020077d8
@@ -1716,7 +1716,7 @@ TokenTussleScene_Dtor: @ 0x020f18b4
 	adds r0, #0x28
 	bl func_0201f23c
 	adds r0, r4, #0
-	bl func_020417bc
+	bl SceneBase_DtorBase
 	adds r0, r4, #0
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -1785,7 +1785,7 @@ TokenTussleScene_DeletingDtor: @ 0x020f1a68
 	beq .Lov00_020f1aa6
 	bl Hud_Shutdown
 .Lov00_020f1aa6:
-	bl func_0204f8dc
+	bl NameTagList_Shutdown
 	ldr r1, ov00_data_020f1be4 @ =0x00000624
 	ldr r0, ov00_data_020f1be8 @ =0x027e0c28
 	adds r1, r4, r1
@@ -1868,10 +1868,10 @@ TokenTussleScene_DeletingDtor: @ 0x020f1a68
 	movs r0, #0x7a
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02055bb8
+	bl TrackPath_Dtor
 	ldr r0, ov00_data_020f1bdc @ =0x0000069c
 	adds r0, r4, r0
-	bl func_02054bb4
+	bl RaceSync_Dtor
 	ldr r0, ov00_data_020f1c14 @ =0x00000638
 	adds r0, r4, r0
 	bl func_020077d8
@@ -1905,7 +1905,7 @@ TokenTussleScene_DeletingDtor: @ 0x020f1a68
 	adds r0, #0x28
 	bl func_0201f23c
 	adds r0, r4, #0
-	bl func_020417bc
+	bl SceneBase_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -2452,7 +2452,7 @@ ov00_func_020f2010: @ 0x020f2010
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f202c @ =0x027e0ba4
 	ldr r0, [r0]
-	bl ObjectManager_FindByType
+	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	beq .Lov00_020f2028
 	ldr r2, [r0]
@@ -2659,7 +2659,7 @@ ov00_func_020f2108: @ 0x020f2108
 	ldr r0, ov00_data_020f233c @ =0x027e0ba4
 	movs r1, #0x74
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	adds r1, r0, #0
 	bne .Lov00_020f219a
 	b .Lov00_020f22ce
@@ -3541,13 +3541,13 @@ ov00_func_020f2620: @ 0x020f2620
 	strb r1, [r0]
 	ldr r0, [r4, #0x1c]
 	adds r1, r7, #0
-	bl func_02052998
+	bl Obj0EE_SetText
 	ldr r0, [r4, #0x1c]
 	movs r1, #1
 	adds r0, #0xb5
 	strb r1, [r0]
 	ldr r0, [r4, #0x1c]
-	bl func_02052b9c
+	bl Obj0EE_ReleaseInput
 	ldr r0, ov00_data_020f29fc @ =0x027e0bcc
 	ldr r1, [r0]
 	ldr r0, [r4, #0x1c]
@@ -3981,9 +3981,9 @@ ov00_data_020f2a04: @ 0x020f2a04
 	bl func_0204d64c
 	ldr r0, ov00_data_020f2c2c @ =0x020d3608
 	movs r1, #1
-	bl func_02041548
+	bl PlayTimer_Start
 	movs r0, #1
-	bl func_02051390
+	bl Obj0EC_SetEnabledGlobal
 	movs r0, #7
 	str r0, [r4, #4]
 	b .Lov00_020f2c00
@@ -4427,7 +4427,7 @@ BalloonChallengeScene_Ctor: @ 0x020f2c54
 	str r3, [sp, #4]
 	bl Object_Spawn
 	movs r0, #0
-	bl func_02051390
+	bl Obj0EC_SetEnabledGlobal
 	ldr r0, ov00_data_020f304c @ =0x0000071c
 	movs r2, #0
 	str r2, [r5, r0]
@@ -4687,7 +4687,7 @@ ov00_func_020f305c: @ 0x020f305c
 	adds r0, r4, #0
 	adds r0, #0x64
 	movs r1, #0x56
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	movs r2, #0
 	ldr r1, ov00_data_020f33c4 @ =0x000006cc
 	cmp r0, #0
@@ -4713,7 +4713,7 @@ ov00_func_020f305c: @ 0x020f305c
 	adds r0, r4, #0
 	adds r0, #0x64
 	movs r1, #0x58
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	movs r1, #0x6d
 	movs r2, #0
 	lsls r1, r1, #4
@@ -5088,7 +5088,7 @@ BalloonChallengeScene_Update: @ 0x020f345c
 	bl func_0201d33c
 	bl func_0201daa4
 	adds r0, r4, #0
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 	adds r0, r4, #0
 	blx Fader_Update
 	movs r0, #0
@@ -5499,7 +5499,7 @@ BalloonChallengeScene_Callback1: @ 0x020f37d8
 	movs r3, #0
 	adds r2, r1, #0
 	str r3, [sp]
-	blx func_020417dc
+	blx SceneBase_StartWipe
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInMain
@@ -5585,7 +5585,7 @@ BalloonChallengeScene_Callback2: @ 0x020f384c
 	adds r0, r5, #0
 	adds r0, #0x64
 	movs r1, #0x56
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	cmp r0, #0
 	beq .Lov00_020f38b2
 	adds r4, r5, #0
@@ -5602,7 +5602,7 @@ BalloonChallengeScene_Callback2: @ 0x020f384c
 	adds r0, r5, #0
 	adds r0, #0x64
 	movs r1, #0x58
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	cmp r0, #0
 	beq .Lov00_020f38d6
 	adds r4, r5, #0
@@ -5666,7 +5666,7 @@ BalloonChallengeScene_Callback3: @ 0x020f3900
 	adds r0, r5, #0
 	adds r0, #0x64
 	movs r1, #0x58
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f3c0c @ =0x00000000
 	ldr r1, ov00_data_020f3c10 @ =0x000006d8
@@ -5695,7 +5695,7 @@ BalloonChallengeScene_Callback3: @ 0x020f3900
 	adds r0, r5, #0
 	adds r0, #0x64
 	movs r1, #0x56
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	movs r6, #0
 	cmp r0, #0
 	beq .Lov00_020f3990
@@ -6091,11 +6091,11 @@ BalloonChallengeScene_Callback4: @ 0x020f3c48
 	movs r1, #4
 	bl Hud_Send
 	movs r0, #0
-	bl func_02051390
+	bl Obj0EC_SetEnabledGlobal
 	adds r0, r5, #0
 	adds r0, #0x64
 	movs r1, #0x58
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	adds r4, r0, #0
 	ldr r1, ov00_data_020f3e84 @ =0x00000000
 	ldr r0, ov00_data_020f3e88 @ =0x000006d8
@@ -6123,7 +6123,7 @@ BalloonChallengeScene_Callback4: @ 0x020f3c48
 	adds r0, r5, #0
 	adds r0, #0x64
 	movs r1, #0x56
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	cmp r0, #0
 	beq .Lov00_020f3cf2
 	adds r4, r5, #0
@@ -6144,7 +6144,7 @@ BalloonChallengeScene_Callback4: @ 0x020f3c48
 	adds r0, r5, #0
 	adds r0, #0x64
 	movs r1, #0x56
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	movs r7, #0
 	cmp r0, #0
 	beq .Lov00_020f3d24
@@ -6371,14 +6371,14 @@ BalloonChallengeScene_Callback5: @ 0x020f3eac
 	adds r0, r4, #0
 	adds r3, r2, #0
 	str r1, [sp]
-	blx func_020417dc
+	blx SceneBase_StartWipe
 	movs r0, #0
-	bl func_02051390
+	bl Obj0EC_SetEnabledGlobal
 .Lov00_020f3edc:
 	adds r0, r4, #0
 	bl ov00_func_020f341c
 	adds r0, r4, #0
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .Lov00_020f3f1a
 	bl func_0201d354
@@ -6615,7 +6615,7 @@ BalloonChallengeScene_Dtor: @ 0x020f3f84
 	adds r0, #0x2c
 	bl ObjectManager_Dtor
 	adds r0, r4, #0
-	bl func_020417bc
+	bl SceneBase_DtorBase
 	adds r0, r4, #0
 	pop {r3, r4, r5, pc}
 ov00_data_020f40e0: @ 0x020f40e0
@@ -6795,7 +6795,7 @@ BalloonChallengeScene_DeletingDtor: @ 0x020f4118
 	adds r0, #0x2c
 	bl ObjectManager_Dtor
 	adds r0, r4, #0
-	bl func_020417bc
+	bl SceneBase_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -7016,7 +7016,7 @@ ov00_func_020f43a8: @ 0x020f43a8
 	bl Object_Spawn
 	ldr r1, ov00_data_020f45a4 @ =0x0000110f
 	str r0, [r5, #0x10]
-	bl func_02052998
+	bl Obj0EE_SetText
 	ldr r0, [r5, #0x10]
 	movs r1, #0
 	adds r0, #0xa0
@@ -7071,7 +7071,7 @@ ov00_func_020f43a8: @ 0x020f43a8
 	movs r2, #0xb2
 	bl Hud_Create
 	movs r0, #1
-	bl func_02051390
+	bl Obj0EC_SetEnabledGlobal
 	ldr r1, ov00_data_020f459c @ =0x00000f5c
 	adds r0, r4, #0
 	bl func_02008c8c

@@ -257,7 +257,7 @@ Racer_OnWallCrash: @ 0x0203c538
 	str r1, [r0]
 	ldr r0, [r5, r3]
 	adds r1, r4, #1
-	bl func_02026c9c
+	bl Obj116_Emit
 .L0203c6ae:
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
@@ -423,7 +423,7 @@ Racer_OnWallScrape: @ 0x0203c6c8
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
 	adds r1, r2, #1
-	bl func_02026c9c
+	bl Obj116_Emit
 	ldr r6, [r4, #0x10]
 	bl Net_GetLocalPlayerId
 	cmp r6, r0
@@ -1108,7 +1108,7 @@ Racer_FindAlignedPathNode: @ 0x0203cd00
 	ldr r0, [r0]
 	adds r5, r2, #0
 	adds r6, r3, #0
-	bl func_02054ffc
+	bl TrackPath_GetCheckpoints
 	movs r1, #0x5c
 	muls r1, r4, r1
 	adds r0, r0, r1
@@ -2370,7 +2370,7 @@ Obj150_Dtor: @ 0x0203d55c
 	ldr r1, data_0203d574 @ =0x02098134
 	adds r4, r0, #0
 	str r1, [r4]
-	bl func_0203d600
+	bl Obj150_ClearTarget
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
@@ -2385,7 +2385,7 @@ Obj150_DeletingDtor: @ 0x0203d578
 	ldr r1, data_0203d594 @ =0x02098134
 	adds r4, r0, #0
 	str r1, [r4]
-	bl func_0203d600
+	bl Obj150_ClearTarget
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
@@ -2395,13 +2395,13 @@ Obj150_DeletingDtor: @ 0x0203d578
 data_0203d594: @ 0x0203d594
 	.word data_02098134
 
-	thumb_func_start func_0203d598
-func_0203d598: @ 0x0203d598
+	thumb_func_start Obj150_SetMinimapMode
+Obj150_SetMinimapMode: @ 0x0203d598
 	str r1, [r0, #0x48]
 	bx lr
 
-	thumb_func_start func_0203d59c
-func_0203d59c: @ 0x0203d59c
+	thumb_func_start Obj150_SetTarget
+Obj150_SetTarget: @ 0x0203d59c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -2455,14 +2455,14 @@ func_0203d59c: @ 0x0203d59c
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0203d600
-func_0203d600: @ 0x0203d600
+	thumb_func_start Obj150_ClearTarget
+Obj150_ClearTarget: @ 0x0203d600
 	ldr r3, data_0203d608 @ =0x0203d59d
 	movs r1, #0
 	bx r3
 	.byte 0xc0, 0x46
 data_0203d608: @ 0x0203d608
-	.word func_0203d59c
+	.word Obj150_SetTarget
 
 	thumb_func_start Obj150_Update
 Obj150_Update: @ 0x0203d60c
@@ -2480,8 +2480,8 @@ Obj150_Update: @ 0x0203d60c
 .L0203d622:
 	bx lr
 
-	thumb_func_start func_0203d624
-func_0203d624: @ 0x0203d624
+	thumb_func_start TargetScan_RacerInCone
+TargetScan_RacerInCone: @ 0x0203d624
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x24
 	adds r5, r1, #0
@@ -2557,8 +2557,8 @@ func_0203d624: @ 0x0203d624
 data_0203d6c4: @ 0x0203d6c4
 	.word 0x027e0bf4
 
-	thumb_func_start func_0203d6c8
-func_0203d6c8: @ 0x0203d6c8
+	thumb_func_start TargetScan_ObjectInCone
+TargetScan_ObjectInCone: @ 0x0203d6c8
 	push {r4, r5, lr}
 	sub sp, #0x24
 	adds r4, r1, #0
@@ -2625,8 +2625,8 @@ func_0203d6c8: @ 0x0203d6c8
 data_0203d754: @ 0x0203d754
 	.word 0x027e0bf4
 
-	thumb_func_start func_0203d758
-func_0203d758: @ 0x0203d758
+	thumb_func_start TargetScan_RacerInRange
+TargetScan_RacerInRange: @ 0x0203d758
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -2691,8 +2691,8 @@ func_0203d758: @ 0x0203d758
 data_0203d7d8: @ 0x0203d7d8
 	.word 0x027e0bf4
 
-	thumb_func_start func_0203d7dc
-func_0203d7dc: @ 0x0203d7dc
+	thumb_func_start TargetScan_RacerInRangeBand
+TargetScan_RacerInRangeBand: @ 0x0203d7dc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r1, #0
@@ -2759,8 +2759,8 @@ func_0203d7dc: @ 0x0203d7dc
 data_0203d860: @ 0x0203d860
 	.word 0x027e0bf4
 
-	thumb_func_start func_0203d864
-func_0203d864: @ 0x0203d864
+	thumb_func_start TargetScan_ObjectOnSide
+TargetScan_ObjectOnSide: @ 0x0203d864
 	push {r4, r5, lr}
 	sub sp, #0x24
 	adds r4, r1, #0
@@ -2830,8 +2830,8 @@ func_0203d864: @ 0x0203d864
 data_0203d8f4: @ 0x0203d8f4
 	.word 0x027e0bf4
 
-	thumb_func_start func_0203d8f8
-func_0203d8f8: @ 0x0203d8f8
+	thumb_func_start TargetScan_ObjectInRadius
+TargetScan_ObjectInRadius: @ 0x0203d8f8
 	push {r4, r5, lr}
 	sub sp, #0x24
 	adds r5, r1, #0
@@ -2860,8 +2860,8 @@ func_0203d8f8: @ 0x0203d8f8
 	add sp, #0x24
 	pop {r4, r5, pc}
 
-	thumb_func_start func_0203d934
-func_0203d934: @ 0x0203d934
+	thumb_func_start TargetScan_DirToNearerSide
+TargetScan_DirToNearerSide: @ 0x0203d934
 	push {r4, r5, r6, lr}
 	sub sp, #0x48
 	adds r5, r0, #0
@@ -2923,8 +2923,8 @@ data_0203d9b4: @ 0x0203d9b4
 data_0203d9b8: @ 0x0203d9b8
 	.word 0xffffee66
 
-	thumb_func_start func_0203d9bc
-func_0203d9bc: @ 0x0203d9bc
+	thumb_func_start Vec_DirFromRotation
+Vec_DirFromRotation: @ 0x0203d9bc
 	push {r3, r4, lr}
 	sub sp, #0x3c
 	adds r4, r0, #0
@@ -2947,8 +2947,8 @@ func_0203d9bc: @ 0x0203d9bc
 	add sp, #0x3c
 	pop {r3, r4, pc}
 
-	thumb_func_start func_0203d9e8
-func_0203d9e8: @ 0x0203d9e8
+	thumb_func_start TargetScan_FindBestRacer
+TargetScan_FindBestRacer: @ 0x0203d9e8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	str r0, [sp]
@@ -2988,8 +2988,8 @@ data_0203da28: @ 0x0203da28
 data_0203da2c: @ 0x0203da2c
 	.word 0x027e0c28
 
-	thumb_func_start func_0203da30
-func_0203da30: @ 0x0203da30
+	thumb_func_start TargetScan_FindBoss
+TargetScan_FindBoss: @ 0x0203da30
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	str r3, [sp, #8]
@@ -3009,7 +3009,7 @@ func_0203da30: @ 0x0203da30
 .L0203da50:
 	ldr r1, [r5]
 	adds r0, r6, #0
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	adds r7, r0, #0
 	beq .L0203da72
 	ldr r0, [sp]
@@ -3035,8 +3035,8 @@ func_0203da30: @ 0x0203da30
 data_0203da80: @ 0x0203da80
 	.word data_0208cdcc
 
-	thumb_func_start func_0203da84
-func_0203da84: @ 0x0203da84
+	thumb_func_start RacerEffect_Ctor
+RacerEffect_Ctor: @ 0x0203da84
 	ldr r1, data_0203daac @ =0x0209815c
 	str r1, [r0]
 	movs r1, #0
@@ -3062,8 +3062,8 @@ data_0203daac: @ 0x0203daac
 data_0203dab0: @ 0x0203dab0
 	.word data_0209313c
 
-	thumb_func_start func_0203dab4
-func_0203dab4: @ 0x0203dab4
+	thumb_func_start RacerEffect_Start
+RacerEffect_Start: @ 0x0203dab4
 	push {r3, lr}
 	str r1, [r0, #0x1c]
 	ldr r1, [r0]
@@ -3071,8 +3071,8 @@ func_0203dab4: @ 0x0203dab4
 	blx r1
 	pop {r3, pc}
 
-	thumb_func_start func_0203dac0
-func_0203dac0: @ 0x0203dac0
+	thumb_func_start RacerEffect_Update
+RacerEffect_Update: @ 0x0203dac0
 	push {r3, r4, r5, lr}
 	ldrb r1, [r0, #0x15]
 	cmp r1, #0
@@ -4853,11 +4853,11 @@ func_0203e824: @ 0x0203e824
 	strh r7, [r0, r1]
 .L0203e884:
 	adds r0, r6, #0
-	bl func_02041290
+	bl VehicleLook_Reset
 	adds r0, r4, #0
-	bl func_02041290
+	bl VehicleLook_Reset
 	adds r0, r5, #0
-	bl func_02041290
+	bl VehicleLook_Reset
 	adds3 r7, r7, 1
 	adds r6, #0x14
 	adds r4, #0x14
@@ -5023,7 +5023,7 @@ func_0203e98c: @ 0x0203e98c
 	add r7, sp, #8
 .L0203e9ca:
 	add r0, sp, #0x30
-	bl func_02041284
+	bl VehicleLook_Ctor
 	ldrh r0, [r7, #0x28]
 	strh r0, [r6]
 	ldrh r0, [r7, #0x2a]
@@ -5037,7 +5037,7 @@ func_0203e98c: @ 0x0203e98c
 	ldr r0, [sp, #0x40]
 	str r0, [r6, #0x10]
 	add r0, sp, #0x1c
-	bl func_02041284
+	bl VehicleLook_Ctor
 	ldrh r0, [r7, #0x14]
 	strh r0, [r4]
 	ldrh r0, [r7, #0x16]
@@ -5051,7 +5051,7 @@ func_0203e98c: @ 0x0203e98c
 	ldr r0, [sp, #0x2c]
 	str r0, [r4, #0x10]
 	add r0, sp, #8
-	bl func_02041284
+	bl VehicleLook_Ctor
 	ldrh r0, [r7]
 	movs r1, #0
 	mvns r1, r1
@@ -6306,9 +6306,9 @@ data_0203f394: @ 0x0203f394
 Game_ChangeScene: @ 0x0203f398
 	push {r4, lr}
 	ldr r0, data_0203f5bc @ =0x020d0cdc
-	bl func_020411f8
+	bl PlayTimer_StopAll
 	ldr r0, data_0203f5bc @ =0x020d0cdc
-	bl func_02041144
+	bl PlayTimer_Flush
 	ldr r0, data_0203f5c0 @ =0x027e0bcc
 	ldr r0, [r0]
 	cmp r0, #1
@@ -6778,7 +6778,7 @@ func_0203f734: @ 0x0203f734
 	cmp r0, #0
 	beq .L0203f794
 	movs r1, #0xec
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	adds r4, r0, #0
 	beq .L0203f794
 	ldr r5, data_0203f7a8 @ =0x020986a4
@@ -6816,7 +6816,7 @@ func_0203f734: @ 0x0203f734
 	bl func_0201d058
 	bl func_0201b2cc
 	adds r0, r4, #0
-	bl func_0204fc98
+	bl Obj0EC_Open
 .L0203f794:
 	bl func_02019b48
 	ldr r1, data_0203f7b0 @ =0x020d0c04
@@ -6943,7 +6943,7 @@ func_0203f874: @ 0x0203f874
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x34
-	bl func_02041284
+	bl VehicleLook_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -8085,7 +8085,7 @@ func_0203ffac: @ 0x0203ffac
 .L0203ffbc:
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl func_02041224
+	bl Track_IsVehicleAllowed
 	cmp r0, #0
 	beq .L0203ffd2
 	ldr r0, [r5, #0x2c]

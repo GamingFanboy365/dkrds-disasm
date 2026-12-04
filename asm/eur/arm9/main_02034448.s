@@ -1569,7 +1569,7 @@ Racer_Init: @ 0x02034e44
 .L02035048:
 	ldr r0, data_020351e0 @ =0x027e0bf4
 	ldr r0, [r0]
-	bl func_02056028
+	bl TrackPath_GetCount
 	subs r1, r0, #1
 	adds r0, r4, #0
 	adds r0, #0x8a
@@ -1942,7 +1942,7 @@ Racer_Vfunc8C: @ 0x02035318
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L020353cc
-	bl func_02056028
+	bl TrackPath_GetCount
 	cmp r0, #0
 	beq .L020353cc
 	adds r0, r5, #0
@@ -1955,7 +1955,7 @@ Racer_Vfunc8C: @ 0x02035318
 	adds r1, #0x8a
 	ldrh r1, [r1]
 	ldr r0, [r0]
-	bl func_0205615c
+	bl TrackPath_FindNode
 	movs r1, #0x77
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -1964,7 +1964,7 @@ Racer_Vfunc8C: @ 0x02035318
 	adds r1, #0x8a
 	ldrh r1, [r1]
 	ldr r0, [r0]
-	bl func_0205602c
+	bl TrackPath_NextIndex
 	adds r4, r0, #0
 	adds r0, r5, #0
 	ldr r1, [r0]
@@ -2103,7 +2103,7 @@ Racer_Vfunc84: @ 0x020353e0
 	movs r0, #9
 	lsls r0, r0, #6
 	ldr r0, [r5, r0]
-	bl func_02022034
+	bl Obj117_AllocParticles
 	movs r0, #0x8f
 	movs r1, #0
 	lsls r0, r0, #2
@@ -2503,7 +2503,7 @@ Racer_SpawnDroppedWeapon: @ 0x0203573c
 	ldr r2, [sp, #0x10]
 	ldr r3, [sp, #0xc]
 	add r0, sp, #0x18
-	bl func_0203dce8
+	bl Vec_DirFromRotation
 	add r2, sp, #0x30
 	adds r0, r4, #0
 	add r1, sp, #0x18
@@ -2763,7 +2763,7 @@ Racer_FireMissile: @ 0x020357ec
 	adds r3, r7, #0
 	str r1, [sp, #8]
 	ldr r1, [r4, #0x10]
-	bl func_02025cd0
+	bl HomingMissile_Fire
 	ldr r5, [r4, #0x10]
 	bl Net_GetLocalPlayerId
 	cmp r0, r5
@@ -3094,7 +3094,7 @@ Racer_DropTrap: @ 0x02035b08
 .L02035c1e:
 	movs r1, #0
 .L02035c20:
-	bl func_02028afc
+	bl BubbleTrap_SetFloatHeight
 	ldr r5, [r4, #0x10]
 	bl Net_GetLocalPlayerId
 	cmp r0, r5
@@ -4031,14 +4031,14 @@ Racer_VfuncF8: @ 0x0203623c
 	movs r1, #0x53
 	ldr r0, [r0]
 	lsls r1, r1, #2
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	adds r6, r0, #0
 	beq .L02036386
 	ldr r7, data_02036594 @ =0x027e0ba4
 .L02036370:
 	ldr r5, [r4, #0x10]
 	adds r0, r6, #0
-	bl func_02025fcc
+	bl HomingMissile_GetOwnerHandle
 	cmp r5, r0
 	beq .L02036386
 	ldr r0, [r7]
@@ -6377,7 +6377,7 @@ Racer_UpdateMagnet: @ 0x020374d8
 	ldr r2, [r4, #0x3c]
 	ldr r3, [r4, #0x40]
 	add r0, sp, #0x1c
-	bl func_0203dce8
+	bl Vec_DirFromRotation
 	adds r1, r4, #0
 	add r0, sp, #0x28
 	adds r1, #0x20
@@ -6386,7 +6386,7 @@ Racer_UpdateMagnet: @ 0x020374d8
 	ldr r1, data_02037808 @ =0x0203db91
 	adds r0, r4, #0
 	add r2, sp, #0x28
-	bl func_0203dd14
+	bl TargetScan_FindBestRacer
 	adds r5, r0, #0
 	beq .L02037680
 	adds r0, #0xc1
@@ -6516,7 +6516,7 @@ Racer_UpdateMagnet: @ 0x020374d8
 	ldr r2, [r4, #0x3c]
 	ldr r3, [r4, #0x40]
 	add r0, sp, #0x10
-	bl func_0203dce8
+	bl Vec_DirFromRotation
 	adds r1, r4, #0
 	add r0, sp, #0x28
 	adds r1, #0x20
@@ -6527,7 +6527,7 @@ Racer_UpdateMagnet: @ 0x020374d8
 	adds r0, r4, #0
 	adds r1, r5, #0
 	add r2, sp, #0x28
-	bl func_0203db90
+	bl TargetScan_ObjectOnSide
 	adds r6, r0, #0
 	cmp r6, #0
 	ble .L0203776a
@@ -6566,7 +6566,7 @@ Racer_UpdateMagnet: @ 0x020374d8
 	adds r1, r5, #0
 	add r2, sp, #0x10
 	add r3, sp, #4
-	bl func_0203dc60
+	bl TargetScan_DirToNearerSide
 	ldr r1, [sp, #0x3c]
 	adds r0, r6, #0
 	bl FX_Div
@@ -6678,7 +6678,7 @@ data_02037800: @ 0x02037800
 data_02037804: @ 0x02037804
 	.word 0x0000065e
 data_02037808: @ 0x02037808
-	.word func_0203db90
+	.word TargetScan_ObjectOnSide
 data_0203780c: @ 0x0203780c
 	.word 0x027e0bc0
 data_02037810: @ 0x02037810
@@ -6788,12 +6788,12 @@ Racer_AIFindNearestNode: @ 0x020378bc
 	ldr r2, [r2, #0x10]
 	adds r4, r1, #0
 	adds r6, r3, #0
-	bl func_0205615c
+	bl TrackPath_FindNode
 	cmp r0, #0
 	bne .L02037952
 	ldr r0, data_02037958 @ =0x027e0bf4
 	ldr r0, [r0]
-	bl func_02056024
+	bl TrackPath_GetCheckpoints
 	movs r1, #0x5c
 	muls r1, r4, r1
 	adds r0, r0, r1
@@ -6903,14 +6903,14 @@ Racer_AIPickNextNode: @ 0x02037960
 	subs3 r2, r2, 2
 	ldr r1, [sp, #4]
 	adds r2, r7, r2
-	bl func_0205615c
+	bl TrackPath_FindNode
 	b .L020379be
 .L020379b2:
 	ldr r0, data_02037aa0 @ =0x027e0bf4
 	ldr r1, [sp, #4]
 	ldr r0, [r0]
 	adds r2, r4, #0
-	bl func_0205615c
+	bl TrackPath_FindNode
 .L020379be:
 	cmp r0, #0
 	beq .L02037a9c
@@ -6931,7 +6931,7 @@ Racer_AIPickNextNode: @ 0x02037960
 .L020379de:
 	ldr r0, data_02037aa0 @ =0x027e0bf4
 	ldr r0, [r0]
-	bl func_02056024
+	bl TrackPath_GetCheckpoints
 	ldr r1, [sp, #4]
 	movs r2, #0x5c
 	muls r2, r1, r2
@@ -7090,7 +7090,7 @@ Racer_UpdateAI: @ 0x02037ab0
 	bne .L02037b1e
 	ldr r0, data_02037d34 @ =0x027e0bf4
 	ldr r0, [r0]
-	bl func_02056028
+	bl TrackPath_GetCount
 	movs r1, #0x1e
 	lsls r1, r1, #4
 	ldr r1, [r4, r1]
@@ -7102,7 +7102,7 @@ Racer_UpdateAI: @ 0x02037ab0
 	ble .L02037b42
 	ldr r0, data_02037d34 @ =0x027e0bf4
 	ldr r0, [r0]
-	bl func_02056028
+	bl TrackPath_GetCount
 	adds r1, r4, #0
 	adds r1, #0x8a
 	ldrh r1, [r1]
@@ -7124,7 +7124,7 @@ Racer_UpdateAI: @ 0x02037ab0
 	adds r1, #0x8a
 	ldrh r1, [r1]
 	ldr r0, [r0]
-	bl func_0205602c
+	bl TrackPath_NextIndex
 	adds r5, r0, #0
 	adds r0, r4, #0
 	ldr r1, [r0]
@@ -7168,7 +7168,7 @@ Racer_UpdateAI: @ 0x02037ab0
 	adds r1, #0x8a
 	ldrh r1, [r1]
 	ldr r0, [r0]
-	bl func_0205602c
+	bl TrackPath_NextIndex
 	adds r5, r0, #0
 	adds r0, r4, #0
 	ldr r1, [r0]
@@ -7211,14 +7211,14 @@ Racer_UpdateAI: @ 0x02037ab0
 	bge .L02037c36
 	ldr r0, data_02037d34 @ =0x027e0bf4
 	ldr r0, [r0]
-	bl func_02056024
+	bl TrackPath_GetCheckpoints
 	adds r1, r4, #0
 	adds r5, r0, #0
 	ldr r0, data_02037d34 @ =0x027e0bf4
 	adds r1, #0x8a
 	ldrh r1, [r1]
 	ldr r0, [r0]
-	bl func_0205602c
+	bl TrackPath_NextIndex
 	movs r1, #0x5c
 	muls r1, r0, r1
 	adds r0, r5, r1

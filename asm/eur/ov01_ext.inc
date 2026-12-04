@@ -149,8 +149,8 @@
 	.thumb_set ObjectManager_SpawnFromPlacement, 0x0200ee65
 	.thumb_set Object_Spawn, 0x0200eee1
 	.thumb_set ObjectManager_DeleteAll, 0x0200ef4d
-	.thumb_set ObjectManager_FindByHandle, 0x0200ef8d
-	.thumb_set ObjectManager_FindByType, 0x0200efad
+	.thumb_set ObjectManager_FindByType, 0x0200ef8d
+	.thumb_set ObjectManager_FindByHandle, 0x0200efad
 	.thumb_set ObjectManager_FindNext, 0x0200efd9
 	.thumb_set ObjectManager_GetFirst, 0x0200f005
 	.thumb_set ObjectManager_FindNearest, 0x0200f009
@@ -347,41 +347,41 @@
 	.thumb_set operator_new_array, 0x02020129
 	.thumb_set operator_delete, 0x02020151
 	.thumb_set operator_delete_array, 0x02020159
-	.thumb_set MeshObject_DtorBase, 0x020206c9
-	.thumb_set MeshObject_Update, 0x020206ed
-	.thumb_set func_02020714, 0x02020715
-	.thumb_set func_02020984, 0x02020985
-	.thumb_set func_02020a30, 0x02020a31
-	.thumb_set MeshObject_Vfunc3C, 0x02020a95
-	.thumb_set func_02020b40, 0x02020b41
-	.thumb_set MeshObject_Vfunc40, 0x02020b4d
-	.thumb_set func_02020c84, 0x02020c85
-	.thumb_set func_02020c94, 0x02020c95
-	.thumb_set func_02020cd0, 0x02020cd1
-	.thumb_set func_02020f04, 0x02020f05
-	.thumb_set func_0202102c, 0x0202102d
-	.thumb_set func_0202125c, 0x0202125d
-	.thumb_set func_020212a8, 0x020212a9
-	.thumb_set func_020212c0, 0x020212c1
-	.thumb_set func_020212f8, 0x020212f9
-	.thumb_set func_02021334, 0x02021335
-	.thumb_set func_02021350, 0x02021351
-	.thumb_set MeshObject_Vfunc44, 0x02021365
-	.thumb_set func_020214d0, 0x020214d1
-	.thumb_set func_02021594, 0x02021595
-	.thumb_set func_020215c0, 0x020215c1
-	.thumb_set func_020216b0, 0x020216b1
-	.thumb_set func_020218a8, 0x020218a9
+	.thumb_set ParticleSystem_DtorBase, 0x020206c9
+	.thumb_set ParticleSystem_Update, 0x020206ed
+	.thumb_set ParticleSystem_InitParticles, 0x02020715
+	.thumb_set ParticleSystem_SetModel, 0x02020985
+	.thumb_set ParticleSystem_EmitParticles, 0x02020a31
+	.thumb_set ParticleSystem_UpdateParticles, 0x02020a95
+	.thumb_set ParticleSystem_KillParticle, 0x02020b41
+	.thumb_set ParticleSystem_CopyParticle, 0x02020b4d
+	.thumb_set ParticleSystem_SetFieldBC, 0x02020c85
+	.thumb_set ParticleSystem_SetParticleOffset, 0x02020c95
+	.thumb_set ParticleSystem_RandomizeParticleOffset, 0x02020cd1
+	.thumb_set ParticleSystem_RandomizeParticleVelocityUp, 0x02020f05
+	.thumb_set ParticleSystem_RandomizeParticleVelocity, 0x0202102d
+	.thumb_set ParticleSystem_RandomizeParticleAlpha, 0x0202125d
+	.thumb_set ParticleSystem_AddParticleVelocityY, 0x020212a9
+	.thumb_set ParticleSystem_MoveParticleOffset, 0x020212c1
+	.thumb_set ParticleSystem_MoveParticle, 0x020212f9
+	.thumb_set ParticleSystem_ScaleParticle, 0x02021335
+	.thumb_set ParticleSystem_FadeParticle, 0x02021351
+	.thumb_set ParticleSystem_Draw, 0x02021365
+	.thumb_set Placement_Distance, 0x020214d1
+	.thumb_set PathFinder_Dtor, 0x02021595
+	.thumb_set PathFinder_Build, 0x020215c1
+	.thumb_set PathFinder_FindPath, 0x020216b1
+	.thumb_set PathFinder_FreePath, 0x020218a9
 	.thumb_set Obj116_Init, 0x02026ef5
 	.thumb_set Obj116_Update, 0x02026f9d
-	.thumb_set func_02026fc8, 0x02026fc9
-	.thumb_set func_02027064, 0x02027065
-	.thumb_set func_020271cc, 0x020271cd
+	.thumb_set Obj116_Emit, 0x02026fc9
+	.thumb_set Obj116_InitParticle, 0x02027065
+	.thumb_set Obj116_AgeParticle, 0x020271cd
 	.thumb_set Obj116_Draw, 0x02027215
-	.thumb_set func_020273e4, 0x020273e5
-	.thumb_set func_020273fc, 0x020273fd
-	.thumb_set func_02027400, 0x02027401
-	.thumb_set func_0202748c, 0x0202748d
+	.thumb_set TrailStrip_SetFade, 0x020273e5
+	.thumb_set TrailStrip_SetColor, 0x020273fd
+	.thumb_set TrailStrip_Break, 0x02027401
+	.thumb_set TrailStrip_Draw, 0x0202748d
 	.thumb_set Obj10A_SetVelocityXZ, 0x0202ba55
 	.thumb_set RibbonTrail_Ctor2, 0x0202bcad
 	.thumb_set RibbonTrail_AddPoint, 0x0202bd35
@@ -450,23 +450,23 @@
 	.thumb_set func_02041430, 0x02041431
 	.thumb_set func_02041440, 0x02041441
 	.thumb_set func_02041494, 0x02041495
-	.thumb_set func_02041548, 0x02041549
-	.thumb_set func_0204155c, 0x0204155d
-	.thumb_set func_02041668, 0x02041669
-	.thumb_set func_02041678, 0x02041679
-	.thumb_set func_020416f8, 0x020416f9
+	.thumb_set PlayTimer_Start, 0x02041549
+	.thumb_set PlayTimer_Stop, 0x0204155d
+	.thumb_set PlayTimer_Pause, 0x02041669
+	.thumb_set PlayTimer_Resume, 0x02041679
+	.thumb_set Track_GetDefaultVehicle, 0x020416f9
 	.thumb_set SceneBase_Ctor, 0x0204175d
-	.thumb_set func_020417bc, 0x020417bd
+	.thumb_set SceneBase_DtorBase, 0x020417bd
 	.thumb_set SceneBase_Start, 0x020417d1
 	.thumb_set SceneBase_Shutdown, 0x020417d5
 	.set SceneBase_OnVCount, 0x020417d8
 	.type SceneBase_OnVCount, %function
-	.set func_020417dc, 0x020417dc
-	.type func_020417dc, %function
-	.set func_02041848, 0x02041848
-	.type func_02041848, %function
-	.set func_020418b0, 0x020418b0
-	.type func_020418b0, %function
+	.set SceneBase_StartWipe, 0x020417dc
+	.type SceneBase_StartWipe, %function
+	.set SceneBase_UpdateWipe, 0x02041848
+	.type SceneBase_UpdateWipe, %function
+	.set SceneBase_IsWipeActive, 0x020418b0
+	.type SceneBase_IsWipeActive, %function
 	.set Fader_SetTarget, 0x02041900
 	.type Fader_SetTarget, %function
 	.set Fader_Update, 0x02041970
@@ -482,17 +482,17 @@
 	.thumb_set Scene_GetDef, 0x02041d01
 	.thumb_set Character_DeclareAssets, 0x02041e35
 	.thumb_set func_02042d7c, 0x02042d7d
-	.thumb_set func_020430f8, 0x020430f9
-	.thumb_set func_0204335c, 0x0204335d
-	.thumb_set func_0204337c, 0x0204337d
-	.thumb_set func_02043bb0, 0x02043bb1
-	.thumb_set func_02043bcc, 0x02043bcd
-	.thumb_set func_02043c84, 0x02043c85
-	.thumb_set func_02043d10, 0x02043d11
-	.thumb_set func_02043d60, 0x02043d61
-	.thumb_set func_02043d88, 0x02043d89
-	.thumb_set func_02043db0, 0x02043db1
-	.thumb_set func_02043e84, 0x02043e85
+	.thumb_set Obj11D_EmitBurst, 0x020430f9
+	.thumb_set Obj111_SetTarget, 0x0204335d
+	.thumb_set Obj111_StartShrink, 0x0204337d
+	.thumb_set PaintCanvas_Dtor, 0x02043bb1
+	.thumb_set PaintCanvas_Init, 0x02043bcd
+	.thumb_set PaintCanvas_CreateSprites, 0x02043c85
+	.thumb_set PaintCanvas_CreateSpritesEx, 0x02043d11
+	.thumb_set PaintCanvas_Flush, 0x02043d61
+	.thumb_set PaintCanvas_FreeSprites, 0x02043d89
+	.thumb_set PaintCanvas_Fill, 0x02043db1
+	.thumb_set PaintCanvas_GetPixel, 0x02043e85
 	.thumb_set func_02043f04, 0x02043f05
 	.thumb_set func_020441bc, 0x020441bd
 	.thumb_set func_02044340, 0x02044341
@@ -517,24 +517,24 @@
 	.thumb_set func_0204d69c, 0x0204d69d
 	.thumb_set func_0204d71c, 0x0204d71d
 	.thumb_set func_0204e278, 0x0204e279
-	.thumb_set func_0204e330, 0x0204e331
-	.thumb_set func_0204f4e4, 0x0204f4e5
-	.thumb_set func_0204f528, 0x0204f529
+	.thumb_set Obj0F0_ClearCanvas, 0x0204e331
+	.thumb_set Obj0F1_State1, 0x0204f4e5
+	.thumb_set Obj0F1_State3, 0x0204f529
 	.thumb_set func_02050038, 0x02050039
-	.thumb_set func_02051390, 0x02051391
-	.thumb_set func_020513a8, 0x020513a9
-	.thumb_set func_0205296c, 0x0205296d
-	.thumb_set func_02052998, 0x02052999
-	.thumb_set func_020529a8, 0x020529a9
-	.thumb_set func_02052b84, 0x02052b85
-	.thumb_set func_02052b9c, 0x02052b9d
-	.thumb_set func_02052bac, 0x02052bad
-	.thumb_set func_02052bc0, 0x02052bc1
+	.thumb_set Obj0EC_SetEnabledGlobal, 0x02051391
+	.thumb_set Obj0EC_GetInstance, 0x020513a9
+	.thumb_set Obj0EE_Close, 0x0205296d
+	.thumb_set Obj0EE_SetText, 0x02052999
+	.thumb_set Obj0EE_ShowText, 0x020529a9
+	.thumb_set Obj0EE_SetPlaceholderText, 0x02052b85
+	.thumb_set Obj0EE_ReleaseInput, 0x02052b9d
+	.thumb_set Obj0EE_CaptureInput, 0x02052bad
+	.thumb_set Obj0EE_IsTypingDone, 0x02052bc1
 	.thumb_set func_02053058, 0x02053059
-	.thumb_set func_02053134, 0x02053135
-	.thumb_set func_0205316c, 0x0205316d
-	.thumb_set func_02055bac, 0x02055bad
-	.thumb_set func_02055bb8, 0x02055bb9
+	.thumb_set Obj0EE_SetBlend, 0x02053135
+	.thumb_set Obj0EE_SetSkipTyping, 0x0205316d
+	.thumb_set TrackPath_Ctor, 0x02055bad
+	.thumb_set TrackPath_Dtor, 0x02055bb9
 	.thumb_set func_02056598, 0x02056599
 	.thumb_set func_020569ac, 0x020569ad
 	.thumb_set func_020569f8, 0x020569f9
@@ -551,7 +551,7 @@
 	.thumb_set Hud_Remove, 0x02057029
 	.thumb_set func_0205772c, 0x0205772d
 	.thumb_set func_02057afc, 0x02057afd
-	.thumb_set func_02058638, 0x02058639
+	.thumb_set HudText_SetText, 0x02058639
 	.thumb_set Minimap_Ctor, 0x02059a8d
 	.thumb_set Minimap_Dtor, 0x02059b6d
 	.thumb_set Minimap_FindMarker, 0x02059ba9
@@ -559,7 +559,7 @@
 	.thumb_set Minimap_InitBackground, 0x0205a30d
 	.thumb_set Minimap_LoadDefault, 0x0205a5e9
 	.thumb_set Minimap_OnVBlank, 0x0205a601
-	.thumb_set func_0205a904, 0x0205a905
+	.thumb_set Minimap_CenterLayerOn, 0x0205a905
 	.thumb_set Minimap_Reset, 0x0205a96d
 	.thumb_set Minimap_RemoveSprites, 0x0205aaa9
 	.thumb_set Minimap_SetFlag178, 0x0205ab31

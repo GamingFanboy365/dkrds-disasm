@@ -41,7 +41,7 @@ data_0205cbb4: @ 0x0205cbb4
 Obj113_Ctor: @ 0x0205cbb8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205cbcc @ =0x02097d0c
 	str r0, [r4]
 	ldr r0, data_0205cbd0 @ =0x02097d38
@@ -57,7 +57,7 @@ data_0205cbd0: @ 0x0205cbd0
 Obj114_Ctor: @ 0x0205cbd4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205cbe8 @ =0x02097c9c
 	str r0, [r4]
 	ldr r0, data_0205cbec @ =0x02097cc8
@@ -73,7 +73,7 @@ data_0205cbec: @ 0x0205cbec
 Obj116_Ctor: @ 0x0205cbf0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205cc04 @ =0x02098318
 	str r0, [r4]
 	ldr r0, data_0205cc08 @ =0x02098344
@@ -89,7 +89,7 @@ data_0205cc08: @ 0x0205cc08
 Obj117_Ctor: @ 0x0205cc0c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205cc20 @ =0x02097b6c
 	str r0, [r4]
 	ldr r0, data_0205cc24 @ =0x02097b98
@@ -105,7 +105,7 @@ data_0205cc24: @ 0x0205cc24
 Obj118_Ctor: @ 0x0205cc28
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205cc3c @ =0x02097e64
 	str r0, [r4]
 	ldr r0, data_0205cc40 @ =0x02097e90
@@ -121,7 +121,7 @@ data_0205cc40: @ 0x0205cc40
 Obj11D_Ctor: @ 0x0205cc44
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205cc58 @ =0x0209a748
 	str r0, [r4]
 	ldr r0, data_0205cc5c @ =0x0209a774
@@ -230,7 +230,7 @@ data_0205cd0c: @ 0x0205cd0c
 Obj115_Ctor: @ 0x0205cd10
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205cd2c @ =0x02098318
 	str r0, [r4]
 	ldr r0, data_0205cd30 @ =0x02098344
@@ -270,7 +270,7 @@ data_0205cd54: @ 0x0205cd54
 Obj119_Ctor: @ 0x0205cd58
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205cd6c @ =0x020f8c2c
 	str r0, [r4]
 	ldr r0, data_0205cd70 @ =0x020f8c58
@@ -327,7 +327,7 @@ data_0205cdbc: @ 0x0205cdbc
 Obj10C_Ctor: @ 0x0205cdc0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205cdd4 @ =0x020f9478
 	str r0, [r4]
 	ldr r0, data_0205cdd8 @ =0x020f94a4
@@ -547,7 +547,7 @@ Obj13C_Ctor: @ 0x0205cf50
 	movs r0, #0xa2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0204173c
+	bl VehicleLook_Ctor
 	ldr r0, data_0205cf90 @ =0x0210334c
 	str r0, [r4]
 	ldr r0, data_0205cf94 @ =0x02103378
@@ -584,7 +584,7 @@ Obj13D_Ctor: @ 0x0205cf98
 	movs r0, #0xa2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0204173c
+	bl VehicleLook_Ctor
 	ldr r0, data_0205cfd8 @ =0x021032ec
 	str r0, [r4]
 	ldr r0, data_0205cfdc @ =0x02103318
@@ -621,7 +621,7 @@ Obj13E_Ctor: @ 0x0205cfe0
 	movs r0, #0xa2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0204173c
+	bl VehicleLook_Ctor
 	ldr r0, data_0205d020 @ =0x0210340c
 	str r0, [r4]
 	ldr r0, data_0205d024 @ =0x02103438
@@ -658,7 +658,7 @@ Obj13F_Ctor: @ 0x0205d028
 	movs r0, #0xa2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0204173c
+	bl VehicleLook_Ctor
 	ldr r0, data_0205d070 @ =0x0210334c
 	str r0, [r4]
 	ldr r0, data_0205d074 @ =0x02103378
@@ -703,7 +703,7 @@ Obj140_Ctor: @ 0x0205d080
 	movs r0, #0xa2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0204173c
+	bl VehicleLook_Ctor
 	ldr r0, data_0205d0c8 @ =0x021032ec
 	str r0, [r4]
 	ldr r0, data_0205d0cc @ =0x02103318
@@ -748,7 +748,7 @@ Obj141_Ctor: @ 0x0205d0d8
 	movs r0, #0xa2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0204173c
+	bl VehicleLook_Ctor
 	ldr r0, data_0205d120 @ =0x0210340c
 	str r0, [r4]
 	ldr r0, data_0205d124 @ =0x02103438
@@ -1906,7 +1906,7 @@ data_0205d9bc: @ 0x0205d9bc
 Obj03A_Ctor: @ 0x0205d9c0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205d9d4 @ =0x020faca0
 	str r0, [r4]
 	ldr r0, data_0205d9d8 @ =0x020faccc
@@ -1922,7 +1922,7 @@ data_0205d9d8: @ 0x0205d9d8
 Obj038_Ctor: @ 0x0205d9dc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205d9f0 @ =0x020982c8
 	str r0, [r4]
 	ldr r0, data_0205d9f4 @ =0x020982f4
@@ -1938,7 +1938,7 @@ data_0205d9f4: @ 0x0205d9f4
 Obj03E_Ctor: @ 0x0205d9f8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205da14 @ =0x02098578
 	str r0, [r4]
 	ldr r0, data_0205da18 @ =0x020985a4
@@ -1962,7 +1962,7 @@ data_0205da20: @ 0x0205da20
 Obj03B_Ctor: @ 0x0205da24
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205da40 @ =0x02098578
 	str r0, [r4]
 	ldr r0, data_0205da44 @ =0x020985a4
@@ -1986,7 +1986,7 @@ data_0205da4c: @ 0x0205da4c
 Obj03C_Ctor: @ 0x0205da50
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205da6c @ =0x02098578
 	str r0, [r4]
 	ldr r0, data_0205da70 @ =0x020985a4
@@ -2010,7 +2010,7 @@ data_0205da78: @ 0x0205da78
 Obj03D_Ctor: @ 0x0205da7c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205da98 @ =0x02098578
 	str r0, [r4]
 	ldr r0, data_0205da9c @ =0x020985a4
@@ -2215,7 +2215,7 @@ data_0205dc0c: @ 0x0205dc0c
 Obj041_Ctor: @ 0x0205dc10
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205dc24 @ =0x020981e0
 	str r0, [r4]
 	ldr r0, data_0205dc28 @ =0x0209820c
@@ -2769,7 +2769,7 @@ Obj05E_Ctor: @ 0x0205e00c
 	str r0, [r4, r1]
 	adds r1, #0x54
 	adds r0, r4, r1
-	bl func_02021580
+	bl PathFinder_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2906,15 +2906,15 @@ data_0205e14c: @ 0x0205e14c
 data_0205e150: @ 0x0205e150
 	.word 0x00002fff
 data_0205e154: @ 0x0205e154
-	.word func_02043bb0
+	.word PaintCanvas_Dtor
 data_0205e158: @ 0x0205e158
-	.word func_02043b88
+	.word PaintCanvas_Ctor
 
 	thumb_func_start Obj042_Ctor
 Obj042_Ctor: @ 0x0205e15c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205e170 @ =0x020f9748
 	str r0, [r4]
 	ldr r0, data_0205e174 @ =0x020f9774
@@ -3055,7 +3055,7 @@ data_0205e270: @ 0x0205e270
 Obj05A_Ctor: @ 0x0205e274
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205e288 @ =0x020f9848
 	str r0, [r4]
 	ldr r0, data_0205e28c @ =0x020f9874
@@ -3813,7 +3813,7 @@ data_0205e838: @ 0x0205e838
 Obj159_Ctor: @ 0x0205e83c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205e850 @ =0x020a0438
 	str r0, [r4]
 	ldr r0, data_0205e854 @ =0x020a0464
@@ -3927,7 +3927,7 @@ data_0205e910: @ 0x0205e910
 Obj15B_Ctor: @ 0x0205e914
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205e928 @ =0x020f31bc
 	str r0, [r4]
 	ldr r0, data_0205e92c @ =0x020f31e8
@@ -3975,7 +3975,7 @@ data_0205e964: @ 0x0205e964
 Obj11C_Ctor: @ 0x0205e968
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205e984 @ =0x020982c8
 	str r0, [r4]
 	ldr r0, data_0205e988 @ =0x020982f4
@@ -3999,7 +3999,7 @@ data_0205e990: @ 0x0205e990
 Obj11E_Ctor: @ 0x0205e994
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205e9a8 @ =0x02098068
 	str r0, [r4]
 	ldr r0, data_0205e9ac @ =0x02098094
@@ -4040,8 +4040,8 @@ Obj152Base_Vfunc3C: @ 0x0205e9d4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205e9d8
-func_0205e9d8: @ 0x0205e9d8
+	thumb_func_start Obj152Base_Vfunc24
+Obj152Base_Vfunc24: @ 0x0205e9d8
 	movs r0, #0
 	bx lr
 
@@ -6050,16 +6050,16 @@ Obj159_Init: @ 0x0205f97c
 	ldr r1, data_0205f9e0 @ =0x000001b6
 	movs r2, #0x10
 	adds r4, r0, #0
-	bl func_02020714
+	bl ParticleSystem_InitParticles
 	movs r1, #1
 	adds r0, r4, #0
 	lsls r1, r1, #0xc
-	bl func_02020c84
+	bl ParticleSystem_SetFieldBC
 	ldr r0, data_0205f9e4 @ =0x00000925
 	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_02020984
+	bl ParticleSystem_SetModel
 	movs r2, #2
 	adds r1, r4, #0
 	movs r3, #3
@@ -6078,7 +6078,7 @@ Obj159_Init: @ 0x0205f97c
 	strh r1, [r0]
 	adds r0, r4, #0
 	movs r1, #6
-	bl func_02020a30
+	bl ParticleSystem_EmitParticles
 	adds r0, r4, #0
 	movs r1, #1
 	adds r0, #0xc4
@@ -6118,7 +6118,7 @@ Obj159_Update: @ 0x0205f9e8
 	beq .L0205fa20
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_02020a30
+	bl ParticleSystem_EmitParticles
 	pop {r4, pc}
 .L0205fa1a:
 	adds r0, r4, #0
@@ -6151,7 +6151,7 @@ func_0205fa24: @ 0x0205fa24
 	ldr r2, data_0205fb00 @ =0x000004cd
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02020cd0
+	bl ParticleSystem_RandomizeParticleOffset
 	lsls r6, r4, #1
 	movs r1, #0x7d
 	adds r0, r5, r6
@@ -6186,7 +6186,7 @@ func_0205fa24: @ 0x0205fa24
 	adds r0, r5, #0
 	adds r1, r4, #0
 	asrs r2, r2, #0x10
-	bl func_0202102c
+	bl ParticleSystem_RandomizeParticleVelocity
 	adds r3, r7, #0
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
@@ -6250,7 +6250,7 @@ func_0205fb08: @ 0x0205fb08
 	ldrh r4, [r3, r2]
 	adds3 r4, r4, 1
 	strh r4, [r3, r2]
-	bl func_02021350
+	bl ParticleSystem_FadeParticle
 	adds r0, r7, #0
 	adds r0, #0xb4
 	ldr r0, [r0]
@@ -6259,12 +6259,12 @@ func_0205fb08: @ 0x0205fb08
 	bhi .L0205fb32
 	adds r0, r7, #0
 	adds r1, r5, #0
-	bl func_02020b40
+	bl ParticleSystem_KillParticle
 .L0205fb32:
 	adds r0, r7, #0
 	adds r1, r5, #0
 	movs r2, #1
-	bl func_020212a8
+	bl ParticleSystem_AddParticleVelocityY
 	adds r0, r7, #0
 	adds r0, #0x94
 	ldr r4, [r0]
@@ -6285,7 +6285,7 @@ func_0205fb08: @ 0x0205fb08
 	strh r0, [r6, #4]
 	adds r0, r7, #0
 	adds r1, r5, #0
-	bl func_020212c0
+	bl ParticleSystem_MoveParticleOffset
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 data_0205fb70: @ 0x0205fb70
@@ -6295,7 +6295,7 @@ data_0205fb70: @ 0x0205fb70
 Obj159_Dtor: @ 0x0205fb74
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_DtorBase
+	bl ParticleSystem_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -6303,7 +6303,7 @@ Obj159_Dtor: @ 0x0205fb74
 Obj159_DeletingDtor: @ 0x0205fb80
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_DtorBase
+	bl ParticleSystem_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0

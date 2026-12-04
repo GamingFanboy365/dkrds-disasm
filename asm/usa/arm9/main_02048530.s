@@ -156,7 +156,7 @@ func_02048610: @ 0x02048610
 	adds r0, #0x98
 	ldr r0, [r0]
 	adds r1, r4, #0
-	bl func_02054f60
+	bl TrackPath_FindSegment
 	ldr r1, [sp]
 	cmp r1, r0
 	bne .L0204866a
@@ -195,13 +195,13 @@ func_02048610: @ 0x02048610
 	movs r5, #0
 	ldr r4, [r0]
 	adds r0, r4, #0
-	bl func_02055000
+	bl TrackPath_GetCount
 	cmp r0, #0
 	ble .L020486ce
 .L020486b2:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl func_02054ff0
+	bl TrackPath_GetCheckpoint
 	ldr r0, [r0, #0x44]
 	cmp r0, r6
 	bne .L020486c2
@@ -209,7 +209,7 @@ func_02048610: @ 0x02048610
 .L020486c2:
 	adds r0, r4, #0
 	adds3 r5, r5, 1
-	bl func_02055000
+	bl TrackPath_GetCount
 	cmp r5, r0
 	blt .L020486b2
 .L020486ce:
@@ -267,7 +267,7 @@ func_02048610: @ 0x02048610
 	adds r0, #0x98
 	ldr r0, [r0]
 	add r1, sp, #0x10
-	bl func_02054f60
+	bl TrackPath_FindSegment
 	ldr r1, [sp]
 	cmp r1, r0
 	bne .L0204875a
@@ -306,7 +306,7 @@ func_0204877c: @ 0x0204877c
 	adds r4, r0, #0
 	adds r0, #0x98
 	ldr r0, [r0]
-	bl func_02055000
+	bl TrackPath_GetCount
 	adds r7, r0, #0
 	adds r0, r4, #0
 	adds r0, #0x90
@@ -336,7 +336,7 @@ func_0204877c: @ 0x0204877c
 	adds r0, #0x98
 	ldr r0, [r0]
 	adds r1, #0x20
-	bl func_02054f60
+	bl TrackPath_FindSegment
 	adds r5, r0, #0
 .L020487c6:
 	movs r0, #0
@@ -358,7 +358,7 @@ func_0204877c: @ 0x0204877c
 	adds r0, #0x98
 	ldr r0, [r0]
 	adds r1, r6, #0
-	bl func_02055004
+	bl TrackPath_NextIndex
 	adds r6, r0, #0
 	ldr r0, [sp, #0x10]
 	adds3 r0, r0, 1
@@ -386,7 +386,7 @@ func_0204877c: @ 0x0204877c
 	adds r0, #0x98
 	ldr r0, [r0]
 	adds r1, r5, #0
-	bl func_02055014
+	bl TrackPath_PrevIndex
 	adds r5, r0, #0
 	ldr r0, [sp, #4]
 	adds3 r6, r6, 1
@@ -6854,14 +6854,14 @@ data_0204b9a4: @ 0x0204b9a4
 	add r0, sp, #0xc
 	strh r1, [r0]
 	adds r0, r6, #0
-	bl func_020553c4
+	bl GhostRecord_IsField30Zero
 	cmp r0, #0
 	beq .L0204b9c4
 	ldr r0, [r6]
 	ldr r1, [r6, #8]
 	ldr r2, [r6, #0x10]
 	add r3, sp, #0xc
-	bl func_02055320
+	bl GhostRecord_PickSaveSlot
 .L0204b9c4:
 	add r0, sp, #0xc
 	ldrh r3, [r0]

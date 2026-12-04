@@ -296,7 +296,7 @@ ov01_func_020ee44c: @ 0x020ee44c
 	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_020574d0
+	bl HudText_SetText
 	movs r0, #1
 	str r0, [sp]
 	movs r0, #0xd
@@ -1013,7 +1013,7 @@ ov01_func_020eea84: @ 0x020eea84
 	ldr r0, ov01_data_020eecdc @ =0x027e0bb4
 	movs r1, #0x73
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	ldr r6, [r5, #0x48]
 	movs r3, #1
 	ldr r1, [r6, #0x20]
@@ -1205,7 +1205,7 @@ ov01_func_020eea84: @ 0x020eea84
 	ldr r0, ov01_data_020eecdc @ =0x027e0bb4
 	movs r1, #0x73
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	adds r4, r0, #0
 	ldr r0, [r4, #0x24]
 	movs r1, #0x5c
@@ -1406,7 +1406,7 @@ Obj10F_Vfunc3C: @ 0x020eedc0
 	ldr r0, ov01_data_020eee08 @ =0x027e0bb4
 	movs r1, #0x5b
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	ldr r7, ov01_data_020eee08 @ =0x027e0bb4
 	adds r4, r0, #0
 	movs r6, #0
@@ -1472,7 +1472,7 @@ ov01_func_020eee3c: @ 0x020eee3c
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .Lov01_020eee5e
-	bl func_02042bd4
+	bl Obj111_StartShrink
 	movs r0, #0
 	adds r4, #0xdc
 	str r0, [r4]
@@ -1492,7 +1492,7 @@ ov01_func_020eee60: @ 0x020eee60
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .Lov01_020eee82
-	bl func_02042bd4
+	bl Obj111_StartShrink
 	movs r0, #0
 	adds r4, #0xdc
 	str r0, [r4]
@@ -1643,7 +1643,7 @@ ov01_func_020eee84: @ 0x020eee84
 	ldr r1, [sp, #0xc]
 	adds r0, #0xdc
 	ldr r0, [r0]
-	bl func_02042bb4
+	bl Obj111_SetTarget
 .Lov01_020eefa0:
 	ldr r0, [sp, #0x10]
 	cmp r0, #0
@@ -1871,7 +1871,7 @@ ov01_func_020ef014: @ 0x020ef014
 	ldr r0, ov01_data_020ef220 @ =0x027e0bb4
 	movs r1, #0x73
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	adds r4, r0, #0
 	ldr r0, [r4, #0x24]
 	movs r1, #0x5c
@@ -2187,7 +2187,7 @@ ov01_func_020ef3c8: @ 0x020ef3c8
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .Lov01_020ef3f4
-	bl func_02042bd4
+	bl Obj111_StartShrink
 	movs r0, #0
 	adds r4, #0xc0
 	str r0, [r4]
@@ -2212,7 +2212,7 @@ ov01_func_020ef3f8: @ 0x020ef3f8
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .Lov01_020ef424
-	bl func_02042bd4
+	bl Obj111_StartShrink
 	movs r0, #0
 	adds r4, #0xc0
 	str r0, [r4]
@@ -2292,7 +2292,7 @@ ov01_func_020ef428: @ 0x020ef428
 	beq .Lov01_020ef4be
 	adds r5, #0xb4
 	ldr r1, [r5]
-	bl func_02042bb4
+	bl Obj111_SetTarget
 .Lov01_020ef4be:
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
@@ -2701,7 +2701,7 @@ ov01_func_020ef674: @ 0x020ef674
 	ldr r0, ov01_data_020ef878 @ =0x027e0bb4
 	movs r1, #0x73
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	ldr r5, [r5, #0x48]
 	movs r3, #1
 	ldr r1, [r5, #0x20]
@@ -3338,7 +3338,7 @@ Obj0B4_State1: @ 0x020efccc
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	ldr r1, ov01_data_020efd48 @ =0x00000586
-	bl func_02051acc
+	bl Obj0EE_SetText
 	movs r0, #6
 	str r0, [sp]
 	ldr r0, ov01_data_020efd4c @ =0x04001050
@@ -3917,15 +3917,15 @@ Obj042_Init: @ 0x020f0170
 	ldr r1, ov01_data_020f01b4 @ =0x00000196
 	movs r2, #0x40
 	adds r4, r0, #0
-	bl func_020203e8
+	bl ParticleSystem_InitParticles
 	ldr r1, ov01_data_020f01b8 @ =0x0000099a
 	adds r0, r4, #0
-	bl func_02020958
+	bl ParticleSystem_SetFieldBC
 	ldr r0, ov01_data_020f01bc @ =0x00000925
 	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_02020658
+	bl ParticleSystem_SetModel
 	movs r2, #3
 	adds r1, r4, #0
 	movs r3, #5
@@ -3956,19 +3956,19 @@ ov01_func_020f01c0: @ 0x020f01c0
 	adds r5, r0, #0
 	adds r4, r1, #0
 	str r2, [sp]
-	bl func_02020968
+	bl ParticleSystem_SetParticleOffset
 	movs r2, #0x29
 	str r2, [sp]
 	adds r0, r5, #0
 	adds r1, r4, #0
 	lsls r2, r2, #3
 	movs r3, #0x52
-	bl func_02020bd8
+	bl ParticleSystem_RandomizeParticleVelocityUp
 	adds r0, r5, #0
 	adds r1, r4, #0
 	movs r2, #0xa
 	movs r3, #0x1e
-	bl func_02020f30
+	bl ParticleSystem_RandomizeParticleAlpha
 	adds r0, r5, #0
 	adds r0, #0xa4
 	ldr r1, [r0]
@@ -4042,7 +4042,7 @@ ov01_func_020f0208: @ 0x020f0208
 	adds r0, r5, #0
 	adds r1, r4, #0
 	mvns r2, r2
-	bl func_02020f7c
+	bl ParticleSystem_AddParticleVelocityY
 	adds r0, r5, #0
 	adds r0, #0x94
 	ldr r2, [r0]
@@ -4069,7 +4069,7 @@ ov01_func_020f0208: @ 0x020f0208
 .Lov01_020f02aa:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02020f94
+	bl ParticleSystem_MoveParticleOffset
 .Lov01_020f02b2:
 	adds r0, r5, #0
 	adds r0, #0xa4
@@ -4083,7 +4083,7 @@ ov01_func_020f0208: @ 0x020f0208
 	ldr r2, ov01_data_020f0368 @ =0x00001029
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02021008
+	bl ParticleSystem_ScaleParticle
 .Lov01_020f02ce:
 	movs r0, #6
 	adds r6, r4, #0
@@ -4224,7 +4224,7 @@ ov01_func_020f03b4: @ 0x020f03b4
 Obj042_Dtor: @ 0x020f03e0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_DtorBase
+	bl ParticleSystem_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -4232,7 +4232,7 @@ Obj042_Dtor: @ 0x020f03e0
 Obj042_DeletingDtor: @ 0x020f03ec
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_DtorBase
+	bl ParticleSystem_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -5416,16 +5416,16 @@ Obj05A_Init: @ 0x020f0d38
 	ldr r1, ov01_data_020f0da4 @ =0x000001b6
 	movs r2, #0x20
 	adds r4, r0, #0
-	bl func_020203e8
+	bl ParticleSystem_InitParticles
 	movs r1, #1
 	adds r0, r4, #0
 	lsls r1, r1, #0xc
-	bl func_02020958
+	bl ParticleSystem_SetFieldBC
 	ldr r0, ov01_data_020f0da8 @ =0x00000925
 	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_02020658
+	bl ParticleSystem_SetModel
 	movs r2, #2
 	adds r1, r4, #0
 	movs r3, #3
@@ -5452,7 +5452,7 @@ Obj05A_Init: @ 0x020f0d38
 	str r2, [r4, r0]
 	adds r0, r4, #0
 	movs r1, #6
-	bl func_02020704
+	bl ParticleSystem_EmitParticles
 	movs r0, #1
 	adds r4, #0xc4
 	str r0, [r4]
@@ -5486,7 +5486,7 @@ Obj05A_Update: @ 0x020f0dac
 	beq .Lov01_020f0dda
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_02020704
+	bl ParticleSystem_EmitParticles
 	pop {r4, pc}
 .Lov01_020f0dda:
 	cmp r1, #0xa
@@ -5496,7 +5496,7 @@ Obj05A_Update: @ 0x020f0dac
 	beq .Lov01_020f0df4
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_02020704
+	bl ParticleSystem_EmitParticles
 	pop {r4, pc}
 .Lov01_020f0dee:
 	adds r0, r4, #0
@@ -5517,7 +5517,7 @@ ov01_func_020f0df8: @ 0x020f0df8
 	cmp r2, #0xa
 	bhs .Lov01_020f0ef0
 	ldr r2, ov01_data_020f0fbc @ =0x000004cd
-	bl func_020209a4
+	bl ParticleSystem_RandomizeParticleOffset
 	lsls r7, r5, #1
 	movs r0, #0xfa
 	adds r1, r4, r7
@@ -5557,7 +5557,7 @@ ov01_func_020f0df8: @ 0x020f0df8
 	adds r0, r4, #0
 	adds r1, r5, #0
 	asrs r2, r2, #0x10
-	bl func_02020d00
+	bl ParticleSystem_RandomizeParticleVelocity
 	adds r0, r4, #0
 	adds r0, #0x94
 	ldr r6, [r0]
@@ -5626,7 +5626,7 @@ ov01_func_020f0df8: @ 0x020f0df8
 	movs r2, #0
 	adds r3, r2, #0
 	str r2, [sp]
-	bl func_02020968
+	bl ParticleSystem_SetParticleOffset
 	lsls r0, r5, #1
 	adds r0, r4, r0
 	movs r1, #0
@@ -5643,7 +5643,7 @@ ov01_func_020f0df8: @ 0x020f0df8
 	bgt .Lov01_020f0f22
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl func_02020814
+	bl ParticleSystem_KillParticle
 	movs r1, #1
 .Lov01_020f0f22:
 	adds r0, r4, #0
@@ -5743,7 +5743,7 @@ ov01_func_020f0fcc: @ 0x020f0fcc
 	lsls r2, r2, #2
 	cmp r3, r2
 	blo .Lov01_020f1040
-	bl func_02021024
+	bl ParticleSystem_FadeParticle
 	adds r0, r5, #0
 	adds r0, #0xb4
 	ldr r0, [r0]
@@ -5752,12 +5752,12 @@ ov01_func_020f0fcc: @ 0x020f0fcc
 	bhi .Lov01_020f1002
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02020814
+	bl ParticleSystem_KillParticle
 .Lov01_020f1002:
 	adds r0, r5, #0
 	adds r1, r4, #0
 	movs r2, #1
-	bl func_02020f7c
+	bl ParticleSystem_AddParticleVelocityY
 	adds r0, r5, #0
 	adds r0, #0x94
 	ldr r6, [r0]
@@ -5778,12 +5778,12 @@ ov01_func_020f0fcc: @ 0x020f0fcc
 	strh r0, [r7, #4]
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02020f94
+	bl ParticleSystem_MoveParticleOffset
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov01_020f1040:
 	movs r2, #2
-	bl func_02020f7c
+	bl ParticleSystem_AddParticleVelocityY
 	adds r0, r5, #0
 	adds r0, #0x90
 	ldr r7, [r0]
@@ -5803,7 +5803,7 @@ ov01_func_020f0fcc: @ 0x020f0fcc
 	strh r0, [r6, #4]
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02020f94
+	bl ParticleSystem_MoveParticleOffset
 	movs r0, #2
 	ldrsh r1, [r6, r0]
 	lsls r0, r0, #0xb
@@ -5811,7 +5811,7 @@ ov01_func_020f0fcc: @ 0x020f0fcc
 	ble .Lov01_020f109a
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02021024
+	bl ParticleSystem_FadeParticle
 	adds r0, r5, #0
 	adds r0, #0xb4
 	ldr r0, [r0]
@@ -5820,7 +5820,7 @@ ov01_func_020f0fcc: @ 0x020f0fcc
 	bhi .Lov01_020f109a
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02020814
+	bl ParticleSystem_KillParticle
 .Lov01_020f109a:
 	movs r0, #2
 	ldrsh r1, [r6, r0]
@@ -5829,12 +5829,12 @@ ov01_func_020f0fcc: @ 0x020f0fcc
 	ble .Lov01_020f10ac
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02020814
+	bl ParticleSystem_KillParticle
 .Lov01_020f10ac:
 	ldr r2, ov01_data_020f10c4 @ =0x00000fc7
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02021008
+	bl ParticleSystem_ScaleParticle
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -5849,7 +5849,7 @@ ov01_data_020f10c4: @ 0x020f10c4
 Obj05A_Dtor: @ 0x020f10c8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_DtorBase
+	bl ParticleSystem_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -5857,7 +5857,7 @@ Obj05A_Dtor: @ 0x020f10c8
 Obj05A_DeletingDtor: @ 0x020f10d4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_DtorBase
+	bl ParticleSystem_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -6675,7 +6675,7 @@ Obj073_Init: @ 0x020f1718
 	ldr r0, ov01_data_020f18d0 @ =0x0000069d
 	strb r2, [r1, r0]
 	movs r0, #0
-	bl func_02050604
+	bl Obj0EC_SetEnabledGlobal
 	ldr r3, ov01_data_020f18d4 @ =0x020f6f50
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -7624,7 +7624,7 @@ ov01_func_020f1e78: @ 0x020f1e78
 	adds r1, #0xb0
 	movs r0, #0
 	strb r3, [r5, r1]
-	bl func_02050604
+	bl Obj0EC_SetEnabledGlobal
 	movs r1, #0x95
 	lsls r1, r1, #2
 	ldr r0, ov01_data_020f1f44 @ =0x027e0c48
@@ -7946,7 +7946,7 @@ ov01_func_020f20d8: @ 0x020f20d8
 	ldr r0, ov01_data_020f2164 @ =0x027e0bb4
 	movs r1, #0x5d
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	adds r3, r0, #0
 	movs r1, #2
 	ldr r2, [r3, #0x20]
@@ -7979,7 +7979,7 @@ ov01_func_020f20d8: @ 0x020f20d8
 	ldr r1, ov01_data_020f2174 @ =0x000003b2
 	movs r0, #1
 	strb r0, [r4, r1]
-	bl func_02050604
+	bl Obj0EC_SetEnabledGlobal
 	add sp, #8
 	pop {r4, pc}
 ov01_data_020f2160: @ 0x020f2160

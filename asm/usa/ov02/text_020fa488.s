@@ -4769,7 +4769,7 @@ FrontEndScene_Ctor: @ 0x020fc95c
 	adds r4, #0xac
 .Lov02_020fc984:
 	adds r0, r5, #0
-	bl func_02041284
+	bl VehicleLook_Ctor
 	adds r5, #0x14
 	cmp r5, r4
 	blo .Lov02_020fc984
@@ -4778,7 +4778,7 @@ FrontEndScene_Ctor: @ 0x020fc95c
 	adds r5, r6, r0
 .Lov02_020fc996:
 	adds r0, r4, #0
-	bl func_02041284
+	bl VehicleLook_Ctor
 	adds r4, #0x14
 	cmp r4, r5
 	blo .Lov02_020fc996
@@ -4787,7 +4787,7 @@ FrontEndScene_Ctor: @ 0x020fc95c
 	adds r4, r6, r0
 .Lov02_020fc9a8:
 	adds r0, r5, #0
-	bl func_02041284
+	bl VehicleLook_Ctor
 	adds r5, #0x14
 	cmp r5, r4
 	blo .Lov02_020fc9a8
@@ -4901,7 +4901,7 @@ FrontEndScene_Load: @ 0x020fca70
 	adds r0, r5, #0
 	adds r0, #0x3c
 	movs r1, #0xc0
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	ldr r1, ov02_data_020fcc24 @ =0x00000534
 	movs r3, #0
 	str r0, [r5, r1]
@@ -5283,7 +5283,7 @@ FrontEndScene_MainUpdate: @ 0x020fcd30
 	cmp r2, r1
 	beq .Lov02_020fcdbe
 	movs r1, #0
-	bl func_020410a4
+	bl PlayTimer_Stop
 	b .Lov02_020fcdbe
 .Lov02_020fcdae:
 	movs r0, #0x37
@@ -6434,7 +6434,7 @@ FrontEndScene_MainHandleInput: @ 0x020fd64c
 	cmp r2, r1
 	beq .Lov02_020fd6fa
 	movs r1, #0
-	bl func_020410a4
+	bl PlayTimer_Stop
 .Lov02_020fd6fa:
 	ldr r0, ov02_data_020fd810 @ =0x020d14bc
 	bl Progress_GetField40
@@ -6702,7 +6702,7 @@ ov02_func_020fd86c: @ 0x020fd86c
 	adds r5, r0, #0
 	ldr r0, ov02_data_020fdbc0 @ =0x020d0cdc
 	movs r1, #0
-	bl func_02041090
+	bl PlayTimer_Start
 	ldr r0, ov02_data_020fdbc4 @ =0x020d1070
 	movs r1, #0
 	ldrb r0, [r0]
@@ -6728,7 +6728,7 @@ ov02_func_020fd86c: @ 0x020fd86c
 	bl func_02040aec
 	ldr r0, ov02_data_020fdbc0 @ =0x020d0cdc
 	movs r1, #0
-	bl func_02041090
+	bl PlayTimer_Start
 	movs r5, #0
 	b .Lov02_020fdf02
 .Lov02_020fd948:
@@ -7988,7 +7988,7 @@ Obj12F_Update: @ 0x020fe2a4
 	beq .Lov02_020fe2fa
 	adds r1, #0x20
 	ldr r0, [r4, r1]
-	bl func_02043098
+	bl Character_GetInfo
 	adds r2, r0, #0
 	movs r0, #4
 	str r0, [sp]
@@ -8175,7 +8175,7 @@ ov02_func_020fe444: @ 0x020fe444
 	movs r0, #0x7f
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
-	bl func_02043098
+	bl Character_GetInfo
 	adds r4, r0, #0
 	movs r0, #0
 	ldrsh r0, [r4, r0]

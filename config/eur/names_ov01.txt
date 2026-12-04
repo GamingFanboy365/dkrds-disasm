@@ -258,7 +258,7 @@
 0x020f6614 Obj073_State17
 0x020f6e50 Obj073_State18
 # propagated from usa ov01 by fingerprint
-0x020e8938 thunk_MeshObject_Vfunc44_3
+0x020e8938 thunk_ParticleSystem_Draw_3
 0x020e8c38 Obj0BF_Vfunc44
 0x020e934c Obj0BF_Vfunc14
 0x020e9c08 Obj109_Init

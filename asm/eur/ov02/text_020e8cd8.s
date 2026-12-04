@@ -356,7 +356,7 @@ TrackPicker_RefreshIcons: @ 0x020e8e4c
 	bl TrackPicker_GetEntry
 	ldr r0, [r0, #0x28]
 	movs r1, #0
-	bl func_020416dc
+	bl Track_IsVehicleAllowed
 	cmp r0, #0
 	beq .Lov02_020e8fc4
 	ldr r0, ov02_data_020e90d4 @ =0x027e0bb4
@@ -374,7 +374,7 @@ TrackPicker_RefreshIcons: @ 0x020e8e4c
 	bl TrackPicker_GetEntry
 	ldr r0, [r0, #0x28]
 	movs r1, #1
-	bl func_020416dc
+	bl Track_IsVehicleAllowed
 	cmp r0, #0
 	beq .Lov02_020e8ff0
 	ldr r0, ov02_data_020e90d4 @ =0x027e0bb4
@@ -393,7 +393,7 @@ TrackPicker_RefreshIcons: @ 0x020e8e4c
 	bl TrackPicker_GetEntry
 	ldr r0, [r0, #0x28]
 	movs r1, #2
-	bl func_020416dc
+	bl Track_IsVehicleAllowed
 	cmp r0, #0
 	beq .Lov02_020e901a
 	ldr r0, ov02_data_020e90d4 @ =0x027e0bb4
@@ -1869,7 +1869,7 @@ ov02_data_020e997c: @ 0x020e997c
 	cmp r0, #0
 	bne .Lov02_020e9b2e
 	ldr r0, ov02_data_020e9b80 @ =0x020d3608
-	bl func_020415fc
+	bl PlayTimer_Flush
 	bl func_02040d1c
 .Lov02_020e9b2e:
 	movs r0, #0xff

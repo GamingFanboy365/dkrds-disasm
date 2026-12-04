@@ -1040,7 +1040,7 @@ ov07_data_02108ebc: @ 0x02108ebc
 	bl operator_new_tagged
 	cmp r0, #0
 	beq .Lov07_02108f26
-	bl func_0205455c
+	bl YesNoPrompt_Ctor
 .Lov07_02108f26:
 	movs r1, #0x5b
 	lsls r1, r1, #4
@@ -1052,11 +1052,11 @@ ov07_data_02108ebc: @ 0x02108ebc
 	movs r0, #0x5b
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_020549fc
+	bl YesNoPrompt_SetMessage
 	movs r0, #0x5b
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_02054a98
+	bl YesNoPrompt_SetOkOnly
 .Lov07_02108f4a:
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x10]
@@ -1070,13 +1070,13 @@ ov07_data_02108ebc: @ 0x02108ebc
 	ldr r1, [r0, #0x28]
 	cmp r1, #1
 	bne .Lov07_02108f6c
-	bl func_02054b0c
+	bl YesNoPrompt_Close
 	bl Sound_PlayButton3
 .Lov07_02108f6c:
 	movs r0, #0x5b
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_020546bc
+	bl YesNoPrompt_Update
 	movs r1, #0x5b
 	lsls r1, r1, #4
 	ldr r0, [r4, r1]
@@ -1098,7 +1098,7 @@ ov07_data_02108ebc: @ 0x02108ebc
 	cmp r5, #0
 	beq .Lov07_02108fae
 	adds r0, r5, #0
-	bl func_02054664
+	bl YesNoPrompt_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov07_02108fae:
@@ -1134,7 +1134,7 @@ ov07_data_02108ebc: @ 0x02108ebc
 	bl operator_new_tagged
 	cmp r0, #0
 	beq .Lov07_02108ff0
-	bl func_0205455c
+	bl YesNoPrompt_Ctor
 .Lov07_02108ff0:
 	movs r1, #0x5b
 	lsls r1, r1, #4
@@ -1146,7 +1146,7 @@ ov07_data_02108ebc: @ 0x02108ebc
 	movs r0, #0x5b
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_020549fc
+	bl YesNoPrompt_SetMessage
 .Lov07_0210900a:
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x10]
@@ -1160,13 +1160,13 @@ ov07_data_02108ebc: @ 0x02108ebc
 	ldr r1, [r0, #0x28]
 	cmp r1, #1
 	bne .Lov07_0210902c
-	bl func_02054b0c
+	bl YesNoPrompt_Close
 	bl Sound_PlayButton3
 .Lov07_0210902c:
 	movs r0, #0x5b
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_020546bc
+	bl YesNoPrompt_Update
 	movs r1, #0x5b
 	lsls r1, r1, #4
 	ldr r2, [r4, r1]
@@ -1234,7 +1234,7 @@ ov07_data_02108ebc: @ 0x02108ebc
 	cmp r5, #0
 	beq .Lov07_021090d0
 	adds r0, r5, #0
-	bl func_02054664
+	bl YesNoPrompt_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov07_021090d0:
@@ -1300,7 +1300,7 @@ ov07_data_02108ebc: @ 0x02108ebc
 	bl operator_new_tagged
 	cmp r0, #0
 	beq .Lov07_0210915c
-	bl func_0205455c
+	bl YesNoPrompt_Ctor
 .Lov07_0210915c:
 	movs r1, #0x5b
 	lsls r1, r1, #4
@@ -1312,7 +1312,7 @@ ov07_data_02108ebc: @ 0x02108ebc
 	movs r0, #0x5b
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_020549fc
+	bl YesNoPrompt_SetMessage
 .Lov07_02109176:
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x10]
@@ -1326,13 +1326,13 @@ ov07_data_02108ebc: @ 0x02108ebc
 	ldr r1, [r0, #0x28]
 	cmp r1, #1
 	bne .Lov07_02109198
-	bl func_02054b0c
+	bl YesNoPrompt_Close
 	bl Sound_PlayButton3
 .Lov07_02109198:
 	movs r0, #0x5b
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_020546bc
+	bl YesNoPrompt_Update
 	movs r0, #0x5b
 	lsls r0, r0, #4
 	ldr r2, [r4, r0]
@@ -1418,7 +1418,7 @@ ov07_data_0210922c: @ 0x0210922c
 	cmp r5, #0
 	beq .Lov07_02109258
 	adds r0, r5, #0
-	bl func_02054664
+	bl YesNoPrompt_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov07_02109258:
@@ -1626,7 +1626,7 @@ ov07_data_0210922c: @ 0x0210922c
 	bl operator_new_tagged
 	cmp r0, #0
 	beq .Lov07_02109406
-	bl func_0205455c
+	bl YesNoPrompt_Ctor
 .Lov07_02109406:
 	movs r1, #0x5b
 	lsls r1, r1, #4
@@ -1638,7 +1638,7 @@ ov07_data_0210922c: @ 0x0210922c
 	movs r0, #0x5b
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_020549fc
+	bl YesNoPrompt_SetMessage
 .Lov07_02109420:
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x10]
@@ -1652,13 +1652,13 @@ ov07_data_0210922c: @ 0x0210922c
 	ldr r1, [r0, #0x28]
 	cmp r1, #1
 	bne .Lov07_02109442
-	bl func_02054b0c
+	bl YesNoPrompt_Close
 	bl Sound_PlayButton3
 .Lov07_02109442:
 	movs r0, #0x5b
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_020546bc
+	bl YesNoPrompt_Update
 	movs r0, #0x5b
 	lsls r0, r0, #4
 	ldr r2, [r4, r0]
@@ -1708,7 +1708,7 @@ ov07_data_0210922c: @ 0x0210922c
 	cmp r5, #0
 	beq .Lov07_021094b6
 	adds r0, r5, #0
-	bl func_02054664
+	bl YesNoPrompt_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov07_021094b6:
@@ -1836,7 +1836,7 @@ ov07_data_0210922c: @ 0x0210922c
 	bl operator_new_tagged
 	cmp r0, #0
 	beq .Lov07_021095b6
-	bl func_0205455c
+	bl YesNoPrompt_Ctor
 .Lov07_021095b6:
 	movs r1, #0x5b
 	lsls r1, r1, #4
@@ -1876,7 +1876,7 @@ ov07_data_021095f0: @ 0x021095f0
 	movs r0, #0x5b
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_020549fc
+	bl YesNoPrompt_SetMessage
 .Lov07_02109606:
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x10]
@@ -1890,12 +1890,12 @@ ov07_data_021095f0: @ 0x021095f0
 	ldr r1, [r0, #0x28]
 	cmp r1, #1
 	bne .Lov07_02109624
-	bl func_020549e8
+	bl YesNoPrompt_Cancel
 .Lov07_02109624:
 	movs r0, #0x5b
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_020546bc
+	bl YesNoPrompt_Update
 	cmp r0, #0
 	beq .Lov07_021096c2
 	movs r1, #0x5b
@@ -1960,7 +1960,7 @@ ov07_data_021095f0: @ 0x021095f0
 	cmp r5, #0
 	beq .Lov07_021096ba
 	adds r0, r5, #0
-	bl func_02054664
+	bl YesNoPrompt_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov07_021096ba:
@@ -2154,7 +2154,7 @@ WishesScene_ShopUpdate: @ 0x02109804
 	beq .Lov07_02109836
 	ldr r0, ov07_data_02109894 @ =0x000005cc
 	ldr r0, [r4, r0]
-	bl func_020537a4
+	bl Obj0F4_Back
 .Lov07_02109836:
 	ldr r0, ov07_data_02109894 @ =0x000005cc
 	movs r1, #0x17
@@ -2925,7 +2925,7 @@ CharacterSelectScene_Update: @ 0x02109cd0
 	bl sym_02101938
 	ldr r0, ov07_data_02109fc4 @ =0x000004d8
 	ldr r0, [r5, r0]
-	bl func_02043840
+	bl Character_GetInfo
 	ldr r0, [r0, #0x18]
 	movs r1, #1
 	lsls r0, r0, #0x10
@@ -4161,7 +4161,7 @@ WishesScene_BillboardPickerUpdate: @ 0x0210a54c
 	bl operator_new_tagged
 	cmp r0, #0
 	beq .Lov07_0210a81c
-	bl func_0205455c
+	bl YesNoPrompt_Ctor
 .Lov07_0210a81c:
 	movs r1, #0x5b
 	lsls r1, r1, #4
@@ -4173,7 +4173,7 @@ WishesScene_BillboardPickerUpdate: @ 0x0210a54c
 	movs r0, #0x5b
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_020549fc
+	bl YesNoPrompt_SetMessage
 .Lov07_0210a836:
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x10]
@@ -4187,13 +4187,13 @@ WishesScene_BillboardPickerUpdate: @ 0x0210a54c
 	ldr r1, [r0, #0x28]
 	cmp r1, #1
 	bne .Lov07_0210a858
-	bl func_02054b0c
+	bl YesNoPrompt_Close
 	bl Sound_PlayButton3
 .Lov07_0210a858:
 	movs r0, #0x5b
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_020546bc
+	bl YesNoPrompt_Update
 	movs r0, #0x5b
 	lsls r0, r0, #4
 	ldr r2, [r4, r0]
@@ -4280,7 +4280,7 @@ ov07_data_0210a8c0: @ 0x0210a8c0
 	cmp r5, #0
 	beq .Lov07_0210a918
 	adds r0, r5, #0
-	bl func_02054664
+	bl YesNoPrompt_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov07_0210a918:
@@ -4326,7 +4326,7 @@ ov07_data_0210a8c0: @ 0x0210a8c0
 	bl operator_new_tagged
 	cmp r0, #0
 	beq .Lov07_0210a978
-	bl func_0205455c
+	bl YesNoPrompt_Ctor
 .Lov07_0210a978:
 	movs r1, #0x5b
 	lsls r1, r1, #4
@@ -4338,7 +4338,7 @@ ov07_data_0210a8c0: @ 0x0210a8c0
 	movs r0, #0x5b
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_020549fc
+	bl YesNoPrompt_SetMessage
 .Lov07_0210a992:
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x10]
@@ -4352,13 +4352,13 @@ ov07_data_0210a8c0: @ 0x0210a8c0
 	ldr r1, [r0, #0x28]
 	cmp r1, #1
 	bne .Lov07_0210a9b4
-	bl func_02054b0c
+	bl YesNoPrompt_Close
 	bl Sound_PlayButton3
 .Lov07_0210a9b4:
 	movs r0, #0x5b
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_020546bc
+	bl YesNoPrompt_Update
 	cmp r0, #0
 	beq .Lov07_0210a9ce
 	movs r0, #0x5b
@@ -4424,7 +4424,7 @@ ov07_data_0210a8c0: @ 0x0210a8c0
 	cmp r5, #0
 	beq .Lov07_0210aa4a
 	adds r0, r5, #0
-	bl func_02054664
+	bl YesNoPrompt_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov07_0210aa4a:
@@ -4581,7 +4581,7 @@ ov07_data_0210a8c0: @ 0x0210a8c0
 	bl operator_new_tagged
 	cmp r0, #0
 	beq .Lov07_0210ab88
-	bl func_0205455c
+	bl YesNoPrompt_Ctor
 .Lov07_0210ab88:
 	movs r1, #0x5b
 	lsls r1, r1, #4
@@ -4593,7 +4593,7 @@ ov07_data_0210a8c0: @ 0x0210a8c0
 	movs r0, #0x5b
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_020549fc
+	bl YesNoPrompt_SetMessage
 .Lov07_0210aba2:
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x10]
@@ -4607,13 +4607,13 @@ ov07_data_0210a8c0: @ 0x0210a8c0
 	ldr r1, [r0, #0x28]
 	cmp r1, #1
 	bne .Lov07_0210abc4
-	bl func_02054b0c
+	bl YesNoPrompt_Close
 	bl Sound_PlayButton3
 .Lov07_0210abc4:
 	movs r0, #0x5b
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_020546bc
+	bl YesNoPrompt_Update
 	movs r0, #0x5b
 	lsls r0, r0, #4
 	ldr r2, [r4, r0]
@@ -4687,7 +4687,7 @@ ov07_data_0210ac24: @ 0x0210ac24
 	cmp r5, #0
 	beq .Lov07_0210ac66
 	adds r0, r5, #0
-	bl func_02054664
+	bl YesNoPrompt_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov07_0210ac66:

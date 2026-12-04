@@ -65,7 +65,7 @@ WifiUserNameState_Enter: @ 0x020fcf54
 	str r0, [sp, #4]
 	ldr r0, [r4, #8]
 	movs r3, #0xd
-	bl func_0204f3e4
+	bl Obj0ED_SetLayout
 	movs r0, #0
 	str r0, [r4, #0xc]
 	movs r1, #1
@@ -258,7 +258,7 @@ WifiUserNameState_Update: @ 0x020fcfd0
 	ldrb r1, [r0, r1]
 	cmp r1, #0
 	beq .Lov02_020fd18a
-	bl func_0204f3dc
+	bl Obj0ED_GetName
 	ldr r1, ov02_data_020fd1e0 @ =0x020d3b92
 	bl WStr_Copy
 	ldr r0, ov02_data_020fd1e0 @ =0x020d3b92
@@ -417,7 +417,7 @@ WifiFriendNameState_Enter: @ 0x020fd234
 	str r0, [sp, #4]
 	ldr r0, [r4, #8]
 	movs r3, #0xd
-	bl func_0204f3e4
+	bl Obj0ED_SetLayout
 	movs r0, #0
 	str r0, [r4, #0xc]
 	movs r1, #1
@@ -613,7 +613,7 @@ WifiFriendNameState_Update: @ 0x020fd29c
 	ldrb r1, [r0, r1]
 	cmp r1, #0
 	beq .Lov02_020fd47a
-	bl func_0204f3dc
+	bl Obj0ED_GetName
 	adds r1, r0, #0
 	ldr r0, [r5, #0x14]
 	bl func_0200a9dc
@@ -5855,7 +5855,7 @@ FrontEndScene_Ctor: @ 0x020ffcd8
 	adds r4, #0xac
 .Lov02_020ffd00:
 	adds r0, r5, #0
-	bl func_0204173c
+	bl VehicleLook_Ctor
 	adds r5, #0x14
 	cmp r5, r4
 	blo .Lov02_020ffd00
@@ -5864,7 +5864,7 @@ FrontEndScene_Ctor: @ 0x020ffcd8
 	adds r5, r6, r0
 .Lov02_020ffd12:
 	adds r0, r4, #0
-	bl func_0204173c
+	bl VehicleLook_Ctor
 	adds r4, #0x14
 	cmp r4, r5
 	blo .Lov02_020ffd12
@@ -5873,7 +5873,7 @@ FrontEndScene_Ctor: @ 0x020ffcd8
 	adds r4, r6, r0
 .Lov02_020ffd24:
 	adds r0, r5, #0
-	bl func_0204173c
+	bl VehicleLook_Ctor
 	adds r5, #0x14
 	cmp r5, r4
 	blo .Lov02_020ffd24
@@ -5987,7 +5987,7 @@ FrontEndScene_Load: @ 0x020ffdec
 	adds r0, r5, #0
 	adds r0, #0x3c
 	movs r1, #0xc0
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	ldr r1, ov02_data_020fffa0 @ =0x00000534
 	movs r3, #0
 	str r0, [r5, r1]
@@ -6369,7 +6369,7 @@ FrontEndScene_MainUpdate: @ 0x021000ac
 	cmp r2, r1
 	beq .Lov02_0210013a
 	movs r1, #0
-	bl func_0204155c
+	bl PlayTimer_Stop
 	b .Lov02_0210013a
 .Lov02_0210012a:
 	movs r0, #0x37
@@ -7503,7 +7503,7 @@ FrontEndScene_MainHandleInput: @ 0x021009a0
 	cmp r2, r1
 	beq .Lov02_02100a4e
 	movs r1, #0
-	bl func_0204155c
+	bl PlayTimer_Stop
 .Lov02_02100a4e:
 	ldr r0, ov02_data_02100b64 @ =0x020d3de8
 	bl Progress_GetField40
@@ -7771,7 +7771,7 @@ ov02_func_02100bc0: @ 0x02100bc0
 	adds r5, r0, #0
 	ldr r0, ov02_data_02100f14 @ =0x020d3608
 	movs r1, #0
-	bl func_02041548
+	bl PlayTimer_Start
 	ldr r0, ov02_data_02100f18 @ =0x020d399c
 	movs r1, #0
 	ldrb r0, [r0]
@@ -7797,7 +7797,7 @@ ov02_func_02100bc0: @ 0x02100bc0
 	bl func_02040f84
 	ldr r0, ov02_data_02100f14 @ =0x020d3608
 	movs r1, #0
-	bl func_02041548
+	bl PlayTimer_Start
 	movs r5, #0
 	b .Lov02_02101256
 .Lov02_02100c9c:

@@ -473,7 +473,7 @@ Obj12F_Update: @ 0x021015f8
 	beq .Lov02_0210164e
 	adds r1, #0x20
 	ldr r0, [r4, r1]
-	bl func_02043840
+	bl Character_GetInfo
 	adds r2, r0, #0
 	movs r0, #4
 	str r0, [sp]
@@ -660,7 +660,7 @@ ov02_func_02101798: @ 0x02101798
 	movs r0, #0x7f
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
-	bl func_02043840
+	bl Character_GetInfo
 	adds r4, r0, #0
 	movs r0, #0
 	ldrsh r0, [r4, r0]
@@ -873,7 +873,7 @@ ov02_func_02101938: @ 0x02101938
 	movs r0, #0x7f
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl func_02043840
+	bl Character_GetInfo
 	adds r2, r0, #0
 	ldrb r0, [r2, #0x1c]
 	cmp r0, #0

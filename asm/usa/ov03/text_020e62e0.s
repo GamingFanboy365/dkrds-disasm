@@ -186,7 +186,7 @@ ov03_func_020e6388: @ 0x020e6388
 	ldr r1, ov03_data_020e6454 @ =0x00007fff
 	ldr r3, ov03_data_020e6458 @ =0x00000e66
 	lsls r2, r2, #0xa
-	bl func_02022338
+	bl Obj114_Emit
 	add sp, #0x10
 	pop {r4, r5, r6, pc}
 ov03_data_020e6450: @ 0x020e6450
@@ -3526,7 +3526,7 @@ Obj0E2_Init: @ 0x020e7d10
 	str r0, [r5, r1]
 	ldr r0, [r5, r1]
 	movs r1, #3
-	bl func_020237d0
+	bl Obj118_SetKind
 	movs r0, #0x26
 	lsls r0, r0, #4
 	movs r1, #2
@@ -3708,14 +3708,14 @@ ov03_func_020e7f44: @ 0x020e7f44
 	ldr r0, [r5, r1]
 	subs r1, #0x98
 	ldr r1, [r5, r1]
-	bl func_02023880
+	bl Obj118_SetBrightness
 	movs r0, #0x26
 	lsls r0, r0, #4
 	movs r1, #2
 	ldr r0, [r5, r0]
 	lsls r1, r1, #0xc
 	adds r2, r4, #0
-	bl func_02023944
+	bl Obj118_Emit
 	add sp, #0x18
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
@@ -5074,7 +5074,7 @@ Obj0DE_Init: @ 0x020e88fc
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	movs r1, #2
-	bl func_020237d0
+	bl Obj118_SetKind
 	movs r0, #0x26
 	lsls r0, r0, #4
 	ldr r1, [r4, r0]
@@ -5283,7 +5283,7 @@ ov03_func_020e8b64: @ 0x020e8b64
 	ldr r0, [r5, r1]
 	subs r1, #0x98
 	ldr r1, [r5, r1]
-	bl func_02023880
+	bl Obj118_SetBrightness
 	movs r1, #0x97
 	lsls r1, r1, #2
 	ldr r2, [r5, r1]
@@ -5305,7 +5305,7 @@ ov03_func_020e8b64: @ 0x020e8b64
 	cmp r1, #1
 	beq .Lov03_020e8c3e
 	movs r1, #1
-	bl func_020237d0
+	bl Obj118_SetKind
 	b .Lov03_020e8c3e
 .Lov03_020e8c08:
 	lsls r0, r2, #1
@@ -5321,7 +5321,7 @@ ov03_func_020e8b64: @ 0x020e8b64
 	cmp r1, #2
 	beq .Lov03_020e8c3e
 	movs r1, #2
-	bl func_020237d0
+	bl Obj118_SetKind
 	b .Lov03_020e8c3e
 .Lov03_020e8c28:
 	adds r0, r1, #4
@@ -5333,7 +5333,7 @@ ov03_func_020e8b64: @ 0x020e8b64
 	cmp r1, #2
 	beq .Lov03_020e8c3e
 	movs r1, #2
-	bl func_020237d0
+	bl Obj118_SetKind
 .Lov03_020e8c3e:
 	movs r0, #0x26
 	lsls r0, r0, #4
@@ -5341,7 +5341,7 @@ ov03_func_020e8b64: @ 0x020e8b64
 	ldr r0, [r5, r0]
 	asrs r1, r1, #0x10
 	adds r2, r6, #0
-	bl func_02023944
+	bl Obj118_Emit
 	add sp, #0x18
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00

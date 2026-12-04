@@ -151,7 +151,7 @@ ov02_func_020fe5e4: @ 0x020fe5e4
 	movs r0, #0x7f
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl func_02043098
+	bl Character_GetInfo
 	adds r2, r0, #0
 	ldrb r0, [r2, #0x1c]
 	cmp r0, #0

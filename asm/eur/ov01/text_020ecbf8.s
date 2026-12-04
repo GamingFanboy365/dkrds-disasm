@@ -170,15 +170,15 @@ Obj061_Dtor: @ 0x020ecd24
 	bne .Lov01_020ecd6a
 	subs r0, #0xdc
 	adds r0, r4, r0
-	bl func_02043d88
+	bl PaintCanvas_FreeSprites
 	movs r0, #0x65
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02043d88
+	bl PaintCanvas_FreeSprites
 	movs r0, #0x77
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02043d88
+	bl PaintCanvas_FreeSprites
 	movs r0, #0x8a
 	movs r1, #0
 	lsls r0, r0, #2
@@ -224,7 +224,7 @@ ov01_data_020ecdc0: @ 0x020ecdc0
 ov01_data_020ecdc4: @ 0x020ecdc4
 	.word 0x027e0c28
 ov01_data_020ecdc8: @ 0x020ecdc8
-	.word func_02043bb0
+	.word PaintCanvas_Dtor
 
 	thumb_func_start Obj061_DeletingDtor
 Obj061_DeletingDtor: @ 0x020ecdcc
@@ -246,15 +246,15 @@ Obj061_DeletingDtor: @ 0x020ecdcc
 	bne .Lov01_020ece12
 	subs r0, #0xdc
 	adds r0, r4, r0
-	bl func_02043d88
+	bl PaintCanvas_FreeSprites
 	movs r0, #0x65
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02043d88
+	bl PaintCanvas_FreeSprites
 	movs r0, #0x77
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02043d88
+	bl PaintCanvas_FreeSprites
 	movs r0, #0x8a
 	movs r1, #0
 	lsls r0, r0, #2
@@ -303,7 +303,7 @@ ov01_data_020ece70: @ 0x020ece70
 ov01_data_020ece74: @ 0x020ece74
 	.word 0x027e0c28
 ov01_data_020ece78: @ 0x020ece78
-	.word func_02043bb0
+	.word PaintCanvas_Dtor
 
 	thumb_func_start Obj061_State1
 Obj061_State1: @ 0x020ece7c
@@ -821,7 +821,7 @@ Obj061_State7: @ 0x020ed0d8
 	lsls r2, r2, #8
 	bl func_02044340
 	adds r0, r4, #0
-	bl func_02043d60
+	bl PaintCanvas_Flush
 	adds3 r6, r6, 1
 	adds r4, #0x48
 	cmp r6, #3
@@ -919,7 +919,7 @@ Obj061_State7: @ 0x020ed0d8
 	movs r0, #0x48
 	muls r0, r2, r0
 	adds r0, r1, r0
-	bl func_02043d60
+	bl PaintCanvas_Flush
 	movs r0, #0x41
 	ldr r3, ov01_data_020ed3c0 @ =0x020f9178
 	lsls r0, r0, #4
@@ -1027,7 +1027,7 @@ Obj061_State2: @ 0x020ed3cc
 	movs r0, #0x48
 	muls r0, r1, r0
 	adds r0, r2, r0
-	bl func_02043d60
+	bl PaintCanvas_Flush
 	movs r0, #0x89
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -1303,7 +1303,7 @@ Obj061_State3: @ 0x020ed528
 	movs r3, #7
 	bl func_020441bc
 	adds r0, r4, #0
-	bl func_02043d60
+	bl PaintCanvas_Flush
 	adds3 r7, r7, 1
 	adds r6, #0x48
 	adds r4, #0x48
@@ -1512,15 +1512,15 @@ Obj061_State4: @ 0x020ed83c
 	movs r0, #0x53
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02043d88
+	bl PaintCanvas_FreeSprites
 	movs r0, #0x65
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02043d88
+	bl PaintCanvas_FreeSprites
 	movs r0, #0x77
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02043d88
+	bl PaintCanvas_FreeSprites
 	movs r0, #0x8a
 	movs r1, #0
 	lsls r0, r0, #2
@@ -1647,7 +1647,7 @@ ov01_func_020ed93c: @ 0x020ed93c
 	movs r1, #0x18
 	movs r2, #0x61
 	movs r3, #0
-	bl func_02043d10
+	bl PaintCanvas_CreateSpritesEx
 	movs r0, #5
 	lsls r0, r0, #6
 	adds r1, r4, r0
@@ -1661,7 +1661,7 @@ ov01_func_020ed93c: @ 0x020ed93c
 	movs r1, #0x5d
 	movs r2, #0x61
 	movs r3, #0
-	bl func_02043d10
+	bl PaintCanvas_CreateSpritesEx
 	movs r0, #5
 	lsls r0, r0, #6
 	adds r1, r4, r0
@@ -1675,7 +1675,7 @@ ov01_func_020ed93c: @ 0x020ed93c
 	movs r1, #0xa2
 	movs r2, #0x61
 	movs r3, #0
-	bl func_02043d10
+	bl PaintCanvas_CreateSpritesEx
 	movs r0, #0x61
 	lsls r0, r0, #2
 	movs r5, #0
@@ -1775,7 +1775,7 @@ ov01_func_020ed9d4: @ 0x020ed9d4
 	adds r2, r4, #0
 	adds r0, r1, r0
 	adds r1, r6, #0
-	bl func_02043e84
+	bl PaintCanvas_GetPixel
 	cmp r0, #0
 	bne .Lov01_020edaec
 	movs r0, #0
@@ -3248,7 +3248,7 @@ Obj107_Init: @ 0x020ee4c0
 	strb r1, [r4, r0]
 	adds r0, #8
 	adds r0, r4, r0
-	bl func_02027400
+	bl TrailStrip_Break
 	add sp, #4
 	pop {r3, r4, pc}
 ov01_data_020ee544: @ 0x020ee544
@@ -3409,7 +3409,7 @@ Obj107_State1: @ 0x020ee5a4
 	movs r1, #1
 	lsls r1, r1, #0xc
 	adds r5, r0, #0
-	bl func_02020c84
+	bl ParticleSystem_SetFieldBC
 	ldr r6, ov01_data_020ee6d8 @ =0x020f8984
 	add r3, sp, #8
 	ldm r6!, {r0, r1}
@@ -3419,7 +3419,7 @@ Obj107_State1: @ 0x020ee5a4
 	adds r1, r2, #0
 	str r0, [r3]
 	adds r0, r5, #0
-	bl func_020430f8
+	bl Obj11D_EmitBurst
 	ldr r3, ov01_data_020ee6dc @ =0x020f92e8
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -3478,7 +3478,7 @@ Obj107_Draw: @ 0x020ee6ec
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	add r1, sp, #0
-	bl func_0202748c
+	bl TrailStrip_Draw
 	add r0, sp, #0
 	bl GeomBuffer_EndDL
 	add sp, #0x14
@@ -3777,7 +3777,7 @@ Obj048_Callback1: @ 0x020ee908
 	adds r1, r3, #0
 	str r0, [r4]
 	adds r0, r2, #0
-	bl func_020430f8
+	bl Obj11D_EmitBurst
 	ldr r3, ov01_data_020eeabc @ =0x027e0c10
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
@@ -5352,7 +5352,7 @@ ov01_func_020ef50c: @ 0x020ef50c
 	ldr r1, [r1, #0x44]
 	blx r1
 	movs r0, #0
-	bl func_02051390
+	bl Obj0EC_SetEnabledGlobal
 	b .Lov01_020ef5a6
 .Lov01_020ef598:
 	movs r2, #1
@@ -5574,7 +5574,7 @@ ov01_func_020ef6e4: @ 0x020ef6e4
 	subs r0, #0x12
 	ldr r0, [r5, r0]
 	ldr r1, ov01_data_020ef9b4 @ =0x00000e8f
-	bl func_02052998
+	bl Obj0EE_SetText
 	movs r0, #0xaf
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
@@ -5594,20 +5594,20 @@ ov01_func_020ef6e4: @ 0x020ef6e4
 	ldr r0, [r5, r1]
 	beq .Lov01_020ef774
 	ldr r1, ov01_data_020ef9b8 @ =0x000012a5
-	bl func_02052998
+	bl Obj0EE_SetText
 	b .Lov01_020ef77a
 .Lov01_020ef774:
 	ldr r1, ov01_data_020ef9bc @ =0x000005a2
-	bl func_02052998
+	bl Obj0EE_SetText
 .Lov01_020ef77a:
 	movs r0, #0xaf
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
-	bl func_0205316c
+	bl Obj0EE_SetSkipTyping
 	movs r0, #0xaf
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
-	bl func_02052b9c
+	bl Obj0EE_ReleaseInput
 	ldr r0, ov01_data_020ef9c0 @ =0x000002a9
 	movs r1, #0
 	strb r1, [r5, r0]
@@ -5781,13 +5781,13 @@ ov01_func_020ef6e4: @ 0x020ef6e4
 	movs r0, #0xaf
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
-	bl func_0205296c
+	bl Obj0EE_Close
 	movs r0, #0xaa
 	movs r1, #0
 	lsls r0, r0, #2
 	strb r1, [r5, r0]
 	movs r0, #1
-	bl func_02051390
+	bl Obj0EC_SetEnabledGlobal
 	adds r0, r5, #0
 	bl ov01_func_020efbe8
 	adds r0, r5, #0
@@ -5805,7 +5805,7 @@ ov01_func_020ef6e4: @ 0x020ef6e4
 	subs r1, #0x4f
 	movs r0, #1
 	strb r2, [r5, r1]
-	bl func_02051390
+	bl Obj0EC_SetEnabledGlobal
 	adds r0, r5, #0
 	bl ov01_func_020efbe8
 	adds r0, r5, #0
@@ -5816,7 +5816,7 @@ ov01_func_020ef6e4: @ 0x020ef6e4
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	beq .Lov01_020ef95e
-	bl func_02052bc0
+	bl Obj0EE_IsTypingDone
 	cmp r0, #0
 	beq .Lov01_020ef99c
 .Lov01_020ef95e:
@@ -6596,15 +6596,15 @@ Obj10C_Init: @ 0x020eff40
 	movs r1, #0x96
 	movs r2, #0x64
 	adds r4, r0, #0
-	bl func_02020714
+	bl ParticleSystem_InitParticles
 	ldr r1, ov01_data_020eff90 @ =0x00000666
 	adds r0, r4, #0
-	bl func_02020c84
+	bl ParticleSystem_SetFieldBC
 	ldr r0, ov01_data_020eff94 @ =0x00000fef
 	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_02020984
+	bl ParticleSystem_SetModel
 	movs r2, #2
 	lsls r2, r2, #0xc
 	adds r1, r4, #0
@@ -6635,7 +6635,7 @@ ov01_data_020eff94: @ 0x020eff94
 Obj10C_Update: @ 0x020eff98
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Update
+	bl ParticleSystem_Update
 	adds r0, r4, #0
 	adds r0, #0xc8
 	ldrb r0, [r0]
@@ -6686,7 +6686,7 @@ Obj10C_Update: @ 0x020eff98
 	movs r1, #0xec
 	ldr r0, [r0]
 	adds r0, #0x44
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	movs r1, #0
 	bl func_02050038
 	movs r0, #1
@@ -6755,7 +6755,7 @@ ov01_func_020f0090: @ 0x020f0090
 	adds r6, r1, #0
 	lsls r2, r2, #0xc
 	adds r5, r0, #0
-	bl func_0202102c
+	bl ParticleSystem_RandomizeParticleVelocity
 	movs r0, #6
 	adds r4, r6, #0
 	muls r4, r0, r4
@@ -6879,7 +6879,7 @@ ov01_func_020f0124: @ 0x020f0124
 	strh r0, [r1, #4]
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl func_020212c0
+	bl ParticleSystem_MoveParticleOffset
 	adds r1, r5, #0
 	adds r1, #0xa4
 	ldr r1, [r1]
@@ -6939,7 +6939,7 @@ ov01_data_020f0204: @ 0x020f0204
 Obj10C_Dtor: @ 0x020f0208
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_DtorBase
+	bl ParticleSystem_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -6947,7 +6947,7 @@ Obj10C_Dtor: @ 0x020f0208
 Obj10C_DeletingDtor: @ 0x020f0214
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_DtorBase
+	bl ParticleSystem_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -6961,7 +6961,7 @@ Obj10EBase_Init: @ 0x020f0228
 	ldr r0, ov01_data_020f025c @ =0x027e0ba4
 	movs r1, #0x5d
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	str r0, [r4, #0x6c]
 	ldr r0, ov01_data_020f0260 @ =0x027e0c48
 	movs r1, #0
@@ -7203,7 +7203,7 @@ Obj10EBase_Dtor: @ 0x020f03b0
 	adds r1, #0x50
 	bl Input_RemoveHandler
 .Lov01_020f0404:
-	bl func_020513a8
+	bl Obj0EC_GetInstance
 	cmp r0, #0
 	beq .Lov01_020f0412
 	movs r1, #0
@@ -7267,7 +7267,7 @@ Obj10EBase_DeletingDtor: @ 0x020f0430
 	adds r1, #0x50
 	bl Input_RemoveHandler
 .Lov01_020f0484:
-	bl func_020513a8
+	bl Obj0EC_GetInstance
 	cmp r0, #0
 	beq .Lov01_020f0492
 	movs r1, #0
@@ -7334,7 +7334,7 @@ Obj10EBase_DtorBase: @ 0x020f04b8
 	adds r1, #0x50
 	bl Input_RemoveHandler
 .Lov01_020f050c:
-	bl func_020513a8
+	bl Obj0EC_GetInstance
 	cmp r0, #0
 	beq .Lov01_020f051a
 	movs r1, #0
@@ -7612,7 +7612,7 @@ ov01_func_020f0740: @ 0x020f0740
 	adds r0, r4, #0
 	movs r1, #3
 	bl Racer_SetControlMode
-	bl func_020513a8
+	bl Obj0EC_GetInstance
 	cmp r0, #0
 	beq .Lov01_020f0764
 	movs r1, #1
@@ -7774,7 +7774,7 @@ Obj10EBase_State3: @ 0x020f07c8
 	ldr r2, [r2, #0x5c]
 	blx r2
 .Lov01_020f0890:
-	bl func_020513a8
+	bl Obj0EC_GetInstance
 	cmp r0, #0
 	beq .Lov01_020f089e
 	movs r1, #0
@@ -7782,7 +7782,7 @@ Obj10EBase_State3: @ 0x020f07c8
 	strb r1, [r0]
 .Lov01_020f089e:
 	movs r0, #0
-	bl func_02051390
+	bl Obj0EC_SetEnabledGlobal
 	ldr r0, ov01_data_020f09d0 @ =0x027e0be8
 	ldr r1, ov01_data_020f09cc @ =0x027e0c48
 	ldr r0, [r0]
@@ -8077,7 +8077,7 @@ Obj10EBase_State4: @ 0x020f09f0
 	movs r1, #4
 	str r0, [r4, #0x64]
 	bl Sprite_SetFlags
-	bl func_020513a8
+	bl Obj0EC_GetInstance
 	cmp r0, #0
 	beq .Lov01_020f0aea
 	movs r1, #0
@@ -8122,7 +8122,7 @@ Obj10EBase_State4: @ 0x020f09f0
 	ldr r0, ov01_data_020f0c28 @ =0x027e0ba4
 	movs r1, #0x73
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	ldr r3, [r4, #0x68]
 	adds r5, r0, #0
 	cmp r3, #0

@@ -177,7 +177,7 @@ TrackEditorScene_PreUpdate: @ 0x020f65a4
 	ldr r0, [r5, r0]
 	ldr r1, [r4, r1]
 	ldr r2, [r4, r2]
-	blx func_0205a268
+	blx TrackCanvas_EraseCell
 	ldr r0, [r5, r7]
 	adds3 r6, r6, 1
 	adds r4, #8
@@ -194,7 +194,7 @@ TrackEditorScene_PreUpdate: @ 0x020f65a4
 	beq .Lov02_020f65fc
 	adds r0, #0x1c
 	ldr r0, [r5, r0]
-	bl func_0205a360
+	bl TrackCanvas_Clear
 	ldr r0, ov02_data_020f6710 @ =0x0000142e
 	movs r1, #0
 	strb r1, [r5, r0]
@@ -282,7 +282,7 @@ TrackEditorScene_PreUpdate: @ 0x020f65a4
 	ldr r1, [r7, r1]
 	ldr r2, [r7, r2]
 	asrs r3, r3, #1
-	blx func_0205a0dc
+	blx TrackCanvas_DrawCell
 	movs r0, #0x43
 	lsls r0, r0, #6
 	adds r2, r4, r0
@@ -478,7 +478,7 @@ ov02_func_020f67f4: @ 0x020f67f4
 	subs r1, r3, #1
 	lsls r1, r1, #3
 	adds r1, r2, r1
-	bl func_02059eac
+	bl HexGrid_IsAdjacent
 	cmp r0, #0
 	beq .Lov02_020f683e
 	ldr r1, ov02_data_020f6840 @ =0x000010b4
@@ -540,7 +540,7 @@ ov02_func_020f6850: @ 0x020f6850
 	lsls r1, r1, #3
 	adds r0, r4, r6
 	adds r1, r4, r1
-	bl func_02059d60
+	bl HexGrid_GetDirection
 	ldr r1, ov02_data_020f68cc @ =0x00000e04
 	str r0, [sp, #4]
 	adds r2, r5, r1
@@ -548,12 +548,12 @@ ov02_func_020f6850: @ 0x020f6850
 	adds r0, r4, r6
 	lsls r1, r1, #3
 	adds r1, r2, r1
-	bl func_02059d60
+	bl HexGrid_GetDirection
 	adds r1, r0, #0
 	ldr r0, [sp, #4]
-	bl func_02059af8
+	bl TrackLayout_GetPieceType
 	adds r4, r0, #0
-	bl func_02059b44
+	bl TrackPiece_IsGroupA
 	cmp r0, #0
 	beq .Lov02_020f68c0
 	cmp r7, #0
@@ -825,7 +825,7 @@ ov02_func_020f69dc: @ 0x020f69dc
 	lsls r2, r1, #3
 	ldr r1, [sp, #0x10]
 	adds r1, r1, r2
-	bl func_02059d60
+	bl HexGrid_GetDirection
 	adds r2, r0, #0
 	adds r0, r5, #4
 	adds r1, r6, #0
@@ -937,7 +937,7 @@ ov02_func_020f6b60: @ 0x020f6b60
 	adds r1, r2, #0
 	movs r2, #0
 	adds r3, r4, r3
-	bl func_02059bd4
+	bl HexGrid_PointToCell
 	ldr r0, ov02_data_020f6bec @ =0x00000dfc
 	add r1, sp, #8
 	adds r0, r4, r0
@@ -1048,7 +1048,7 @@ ov02_func_020f6bf4: @ 0x020f6bf4
 	ldr r0, [r5, r0]
 	ldr r2, [r5, r2]
 	add r3, sp, #8
-	bl func_0205a068
+	bl TrackCanvas_CellToPixel
 	ldr r1, [sp, #8]
 	ldr r0, [sp, #4]
 	adds r1, #8
@@ -1139,7 +1139,7 @@ TrackEditorScene_State19: @ 0x020f6d04
 	bx r3
 	.byte 0xc0, 0x46
 ov02_data_020f6d0c: @ 0x020f6d0c
-	.word func_0205a4cc
+	.word TrackEditor_SetActivePlayer
 
 	thumb_func_start TrackEditorScene_State20
 TrackEditorScene_State20: @ 0x020f6d10
@@ -1279,22 +1279,22 @@ ov02_func_020f6ddc: @ 0x020f6ddc
 	str r1, [sp, #0xc]
 	ldr r1, [sp, #0x1c]
 	adds r3, r2, #0
-	bl func_0205a008
+	bl TrackCanvas_Init
 	str r0, [sp, #0x18]
 .Lov02_020f6e1c:
 	ldr r0, [sp, #0x18]
 	ldr r1, ov02_data_020f6e90 @ =0x00002b26
-	bl func_0205a360
+	bl TrackCanvas_Clear
 	movs r1, #0x1f
 	ldr r0, [sp, #0x18]
 	lsls r1, r1, #0xa
-	bl func_0205a038
+	bl TrackCanvas_FillRowColors
 	adds r0, r7, #0
 	add r1, sp, #0x2c8
-	bl func_02059f34
+	bl TrackLayout_DecodePieceTypes
 	adds r0, r7, #0
 	add r1, sp, #0x20
-	bl func_02059fa8
+	bl TrackLayout_DecodeCells
 	ldrb r0, [r7]
 	movs r6, #0
 	cmp r0, #0
@@ -1310,7 +1310,7 @@ ov02_func_020f6ddc: @ 0x020f6ddc
 	ldr r1, [r5]
 	ldr r2, [r5, #4]
 	asrs r3, r3, #1
-	blx func_0205a0dc
+	blx TrackCanvas_DrawCell
 	ldrb r0, [r7]
 	adds3 r6, r6, 1
 	adds3 r4, r4, 4
@@ -1321,7 +1321,7 @@ ov02_func_020f6ddc: @ 0x020f6ddc
 	ldr r0, [sp, #0x18]
 	ldr r1, [sp, #0x10]
 	ldr r2, [sp, #0x14]
-	bl func_0205a440
+	bl TrackCanvas_MakeThumbnail
 	adds r4, r0, #0
 	ldr r0, [sp, #0x18]
 	bl operator_delete
@@ -2993,7 +2993,7 @@ WifiConnectState_Leave: @ 0x020f7b7c
 	ldr r0, ov02_data_020f7b9c @ =0x027e0bb4
 	ldr r1, ov02_data_020f7ba0 @ =0x0000012d
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	ldr r4, ov02_data_020f7b9c @ =0x027e0bb4
 	b .Lov02_020f7b96
 .Lov02_020f7b8c:
@@ -3042,7 +3042,7 @@ WifiConnectState_Enter: @ 0x020f7ba4
 	movs r0, #1
 	strb r0, [r4, #4]
 	add r0, sp, #0
-	bl func_02041284
+	bl VehicleLook_Ctor
 	movs r0, #0
 	add sp, #0x14
 	pop {r3, r4, pc}
@@ -5021,7 +5021,7 @@ WifiMatchmakingState_Update: @ 0x020f8a98
 	ldr r0, ov02_data_020f8d40 @ =0x020d2e14
 	movs r1, #0
 	str r1, [r0]
-	bl func_020548a0
+	bl RaceSync_CachePlayerNames
 	ldr r0, ov02_data_020f8d14 @ =0x02100fe4
 	ldr r0, [r0]
 	bl FrontEndPage_DestroyBackButton
@@ -5111,7 +5111,7 @@ WifiMatchmakingState_Update: @ 0x020f8a98
 	ldr r0, ov02_data_020f8d4c @ =0x027e0bb4
 	ldr r1, ov02_data_020f8d50 @ =0x0000012d
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	ldr r5, ov02_data_020f8d4c @ =0x027e0bb4
 	b .Lov02_020f8cee
 .Lov02_020f8ce4:
@@ -7187,7 +7187,7 @@ WifiNameEntryState_Enter: @ 0x020f9d40
 	str r0, [sp, #4]
 	ldr r0, [r4, #8]
 	movs r3, #0xd
-	bl func_0204e760
+	bl Obj0ED_SetLayout
 	movs r0, #0
 	str r0, [r4, #0xc]
 	add sp, #8
@@ -7398,7 +7398,7 @@ WifiUserNameState_Enter: @ 0x020f9ed8
 	str r0, [sp, #4]
 	ldr r0, [r4, #8]
 	movs r3, #0xd
-	bl func_0204e760
+	bl Obj0ED_SetLayout
 	movs r0, #0
 	str r0, [r4, #0xc]
 	movs r1, #1
@@ -7551,7 +7551,7 @@ WifiUserNameState_Update: @ 0x020f9f54
 	ldrb r1, [r0, r1]
 	cmp r1, #0
 	beq .Lov02_020fa0ba
-	bl func_0204e758
+	bl Obj0ED_GetName
 	ldr r1, ov02_data_020fa10c @ =0x020d1266
 	bl WStr_Copy
 	ldr r0, ov02_data_020fa10c @ =0x020d1266
@@ -7708,7 +7708,7 @@ WifiFriendNameState_Enter: @ 0x020fa160
 	str r0, [sp, #4]
 	ldr r0, [r4, #8]
 	movs r3, #0xd
-	bl func_0204e760
+	bl Obj0ED_SetLayout
 	movs r0, #0
 	str r0, [r4, #0xc]
 	movs r1, #1
@@ -7864,7 +7864,7 @@ WifiFriendNameState_Update: @ 0x020fa1c8
 	ldrb r1, [r0, r1]
 	cmp r1, #0
 	beq .Lov02_020fa352
-	bl func_0204e758
+	bl Obj0ED_GetName
 	adds r1, r0, #0
 	ldr r0, [r5, #0x14]
 	bl func_0200aa30

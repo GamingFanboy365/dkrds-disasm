@@ -5266,11 +5266,11 @@ TokenTussleScene_Ctor: @ 0x020ef4e8
 	bl func_020077bc
 	ldr r0, ov00_data_020ef898 @ =0x0000069c
 	adds r0, r4, r0
-	bl func_02054b6c
+	bl RaceSync_Ctor
 	movs r0, #0x7a
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02055bac
+	bl TrackPath_Ctor
 	ldr r0, ov00_data_020ef89c @ =0x027e0bd8
 	ldr r0, [r0]
 	bl Scene_GetDef
@@ -5414,7 +5414,7 @@ TokenTussleScene_Ctor: @ 0x020ef4e8
 	adds r0, r4, #0
 	adds r2, r1, #0
 	str r3, [sp]
-	blx func_020417dc
+	blx SceneBase_StartWipe
 	adds r0, r4, #0
 	adds r0, #0x84
 	ldr r0, [r0]
@@ -5621,7 +5621,7 @@ TokenTussleScene_Ctor: @ 0x020ef4e8
 	lsls r1, r1, #2
 	adds r0, r4, r0
 	adds r1, r4, r1
-	bl func_02055bc4
+	bl TrackPath_Load
 .Lov00_020ef856:
 	movs r0, #0xb7
 	lsls r0, r0, #2
@@ -5807,7 +5807,7 @@ ov00_data_020ef914: @ 0x020ef914
 	subs r1, #0xe0
 	strb r2, [r4, r0]
 	adds r0, r4, r1
-	bl func_020555ac
+	bl RaceSync_Init
 	ldr r0, ov00_data_020efb64 @ =0x027e0bc0
 	ldr r0, [r0]
 	cmp r0, #0
@@ -5941,7 +5941,7 @@ ov00_data_020ef914: @ 0x020ef914
 	bl func_0201e4f4
 	ldr r0, ov00_data_020efba4 @ =0x020d3608
 	movs r1, #6
-	bl func_02041548
+	bl PlayTimer_Start
 	ldr r0, ov00_data_020efba8 @ =0x027e0bdc
 	ldr r0, [r0]
 	cmp r0, #0
@@ -5954,20 +5954,20 @@ ov00_data_020ef914: @ 0x020ef914
 .Lov00_020efb1c:
 	ldr r0, ov00_data_020efba4 @ =0x020d3608
 	movs r1, #3
-	bl func_02041548
+	bl PlayTimer_Start
 	b .Lov00_020efb38
 .Lov00_020efb26:
 	ldr r0, ov00_data_020efba4 @ =0x020d3608
 	movs r1, #4
-	bl func_02041548
+	bl PlayTimer_Start
 	b .Lov00_020efb38
 .Lov00_020efb30:
 	ldr r0, ov00_data_020efba4 @ =0x020d3608
 	movs r1, #5
-	bl func_02041548
+	bl PlayTimer_Start
 .Lov00_020efb38:
 	movs r0, #0
-	bl func_02051390
+	bl Obj0EC_SetEnabledGlobal
 	adds r0, r4, #0
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
@@ -6094,7 +6094,7 @@ ov00_func_020efbf4: @ 0x020efbf4
 	ldr r0, ov00_data_020efc4c @ =0x027e0ba4
 	movs r1, #0x74
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	movs r5, #0
 	cmp r4, #0
 	ble .Lov00_020efc44
@@ -6177,7 +6177,7 @@ TokenTussleScene_Update: @ 0x020efc88
 	bl func_0201d33c
 	bl func_0201daa4
 	adds r0, r5, #0
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 	adds r0, r5, #0
 	blx Fader_Update
 	movs r0, #0
@@ -6189,7 +6189,7 @@ TokenTussleScene_Update: @ 0x020efc88
 	bl Input_Read
 	ldr r0, ov00_data_020effcc @ =0x0000069c
 	adds r0, r5, r0
-	bl func_020555d8
+	bl RaceSync_Update
 	adds r0, r5, #0
 	adds r0, #0x4c
 	movs r1, #0
@@ -6277,7 +6277,7 @@ TokenTussleScene_Update: @ 0x020efc88
 	bl ObjectManager_Update
 	bl TrapList_Age
 	ldr r0, ov00_data_020effe0 @ =0x020d3608
-	bl func_02041678
+	bl PlayTimer_Resume
 	bl func_0203fd38
 	cmp r0, #0
 	beq .Lov00_020efdf4
@@ -6344,7 +6344,7 @@ TokenTussleScene_Update: @ 0x020efc88
 	bl Minimap_SetFlag178
 .Lov00_020efe4a:
 	ldr r0, ov00_data_020effe0 @ =0x020d3608
-	bl func_02041668
+	bl PlayTimer_Pause
 	ldr r0, ov00_data_020effd0 @ =0x00000608
 	ldr r4, ov00_data_020effd4 @ =0x020fb198
 	adds r1, r5, r0
@@ -6788,7 +6788,7 @@ TokenTussleScene_Callback2: @ 0x020f0140
 	movs r1, #0x74
 	ldr r0, [r0]
 	str r4, [sp, #0x24]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	adds r5, r0, #0
 	bne .Lov00_020f01b2
 	b .Lov00_020f02f2
@@ -7559,7 +7559,7 @@ TokenTussleScene_Callback3: @ 0x020f0770
 .Lov00_020f0782:
 	ldr r0, ov00_data_020f0a7c @ =0x020d3608
 	movs r1, #1
-	bl func_0204155c
+	bl PlayTimer_Stop
 	adds r0, r5, #0
 	bl ov00_func_020f1268
 	ldr r4, ov00_data_020f0a80 @ =0x027e0c48
@@ -7988,11 +7988,11 @@ TokenTussleScene_Callback4: @ 0x020f0adc
 	adds r0, r4, #0
 	adds r3, r2, #0
 	str r1, [sp]
-	blx func_020417dc
+	blx SceneBase_StartWipe
 	adds r0, r4, #0
 	adds r0, #0x4c
 	movs r1, #0xec
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	cmp r0, #0
 	beq .Lov00_020f0b18
 	movs r1, #0
@@ -8034,7 +8034,7 @@ ov00_data_020f0b50: @ 0x020f0b50
 TokenTussleScene_Callback5: @ 0x020f0b54
 	push {r4, lr}
 	adds r4, r0, #0
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .Lov00_020f0b8e
 	bl func_0201d354

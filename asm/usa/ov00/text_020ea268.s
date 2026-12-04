@@ -5087,10 +5087,10 @@ TokenTussleScene_Ctor: @ 0x020ec98c
 	bl func_020077cc
 	ldr r0, ov00_data_020ecd38 @ =0x0000069c
 	adds r0, r4, r0
-	bl func_02053b50
+	bl RaceSync_Ctor
 	ldr r0, ov00_data_020ecd3c @ =0x0000079c
 	adds r0, r4, r0
-	bl func_02054b84
+	bl TrackPath_Ctor
 	ldr r0, ov00_data_020ecd40 @ =0x027e0bcc
 	ldr r0, [r0]
 	bl Scene_GetDef
@@ -5233,7 +5233,7 @@ TokenTussleScene_Ctor: @ 0x020ec98c
 	adds r0, r4, #0
 	adds r2, r1, #0
 	str r3, [sp]
-	blx func_02041324
+	blx SceneBase_StartWipe
 	adds r0, r4, #0
 	adds r0, #0x84
 	ldr r0, [r0]
@@ -5440,7 +5440,7 @@ TokenTussleScene_Ctor: @ 0x020ec98c
 	lsls r1, r1, #2
 	adds r0, r4, r0
 	adds r1, r4, r1
-	bl func_02054b9c
+	bl TrackPath_Load
 .Lov00_020eccf6:
 	movs r0, #0xb7
 	lsls r0, r0, #2
@@ -5629,7 +5629,7 @@ ov00_data_020ecdb8: @ 0x020ecdb8
 	subs r1, #0xe0
 	strb r2, [r4, r0]
 	adds r0, r4, r1
-	bl func_0205458c
+	bl RaceSync_Init
 	ldr r0, ov00_data_020ed008 @ =0x027e0bbc
 	ldr r0, [r0]
 	cmp r0, #0
@@ -5763,7 +5763,7 @@ ov00_data_020ecdb8: @ 0x020ecdb8
 	bl func_0201e1c8
 	ldr r0, ov00_data_020ed048 @ =0x020d0cdc
 	movs r1, #6
-	bl func_02041090
+	bl PlayTimer_Start
 	ldr r0, ov00_data_020ed04c @ =0x027e0bd0
 	ldr r0, [r0]
 	cmp r0, #0
@@ -5776,20 +5776,20 @@ ov00_data_020ecdb8: @ 0x020ecdb8
 .Lov00_020ecfc2:
 	ldr r0, ov00_data_020ed048 @ =0x020d0cdc
 	movs r1, #3
-	bl func_02041090
+	bl PlayTimer_Start
 	b .Lov00_020ecfde
 .Lov00_020ecfcc:
 	ldr r0, ov00_data_020ed048 @ =0x020d0cdc
 	movs r1, #4
-	bl func_02041090
+	bl PlayTimer_Start
 	b .Lov00_020ecfde
 .Lov00_020ecfd6:
 	ldr r0, ov00_data_020ed048 @ =0x020d0cdc
 	movs r1, #5
-	bl func_02041090
+	bl PlayTimer_Start
 .Lov00_020ecfde:
 	movs r0, #0
-	bl func_02050604
+	bl Obj0EC_SetEnabledGlobal
 	adds r0, r4, #0
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
@@ -5915,7 +5915,7 @@ ov00_func_020ed098: @ 0x020ed098
 	ldr r0, ov00_data_020ed0f0 @ =0x027e0bb4
 	movs r1, #0x74
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	movs r5, #0
 	cmp r4, #0
 	ble .Lov00_020ed0e8
@@ -5998,7 +5998,7 @@ TokenTussleScene_Update: @ 0x020ed12c
 	bl func_0201d010
 	bl func_0201d778
 	adds r0, r5, #0
-	blx func_02041390
+	blx SceneBase_UpdateWipe
 	adds r0, r5, #0
 	blx Fader_Update
 	movs r0, #0
@@ -6010,7 +6010,7 @@ TokenTussleScene_Update: @ 0x020ed12c
 	bl Input_Read
 	ldr r0, ov00_data_020ed41c @ =0x0000069c
 	adds r0, r5, r0
-	bl func_020545b8
+	bl RaceSync_Update
 	adds r0, r5, #0
 	adds r0, #0x4c
 	movs r1, #0
@@ -6111,11 +6111,11 @@ TokenTussleScene_Update: @ 0x020ed12c
 .Lov00_020ed266:
 	bl TrapList_Age
 	ldr r0, ov00_data_020ed430 @ =0x020d0cdc
-	bl func_020411c0
+	bl PlayTimer_Resume
 	b .Lov00_020ed2ce
 .Lov00_020ed272:
 	ldr r0, ov00_data_020ed430 @ =0x020d0cdc
-	bl func_020411b0
+	bl PlayTimer_Pause
 	ldr r0, ov00_data_020ed420 @ =0x00000608
 	ldr r4, ov00_data_020ed424 @ =0x020f8480
 	adds r1, r5, r0
@@ -6556,7 +6556,7 @@ TokenTussleScene_Callback2: @ 0x020ed564
 	movs r1, #0x74
 	ldr r0, [r0]
 	str r4, [sp, #0x24]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	adds r5, r0, #0
 	bne .Lov00_020ed5d6
 	b .Lov00_020ed716
@@ -7291,7 +7291,7 @@ TokenTussleScene_Callback3: @ 0x020edb50
 .Lov00_020edb62:
 	ldr r0, ov00_data_020ede10 @ =0x020d0cdc
 	movs r1, #1
-	bl func_020410a4
+	bl PlayTimer_Stop
 	adds r0, r5, #0
 	bl ov00_func_020ee5fc
 	ldr r4, ov00_data_020ede14 @ =0x027e0c28
@@ -7684,15 +7684,15 @@ TokenTussleScene_Callback4: @ 0x020ede70
 	adds r0, r4, #0
 	adds r3, r2, #0
 	str r1, [sp]
-	blx func_02041324
+	blx SceneBase_StartWipe
 	adds r0, r4, #0
 	adds r0, #0x4c
 	movs r1, #0xec
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	cmp r0, #0
 	beq .Lov00_020edeac
 	movs r1, #0
-	bl func_0204f39c
+	bl Obj0EC_SetEnabled
 .Lov00_020edeac:
 	movs r0, #0
 	ldr r1, ov00_data_020ededc @ =0x027e0c28
@@ -7730,7 +7730,7 @@ ov00_data_020edee4: @ 0x020edee4
 TokenTussleScene_Callback5: @ 0x020edee8
 	push {r4, lr}
 	adds r4, r0, #0
-	blx func_020413f8
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .Lov00_020edf22
 	bl func_0201d028
@@ -8002,7 +8002,7 @@ ov00_func_020ee094: @ 0x020ee094
 	movs r3, #0
 	bl Hud_Create
 	ldr r1, ov00_data_020ee2ec @ =0x020f851c
-	bl func_020574d0
+	bl HudText_SetText
 	movs r0, #4
 	str r0, [sp]
 	movs r0, #1
@@ -8021,7 +8021,7 @@ ov00_func_020ee094: @ 0x020ee094
 	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r5, #0
-	bl func_020574d0
+	bl HudText_SetText
 	ldr r0, ov00_data_020ee2f4 @ =0x027e0bcc
 	ldr r1, [r0]
 	cmp r1, #0x83
@@ -8075,10 +8075,10 @@ ov00_func_020ee094: @ 0x020ee094
 	bne .Lov00_020ee190
 	ldr r0, ov00_data_020ee2fc @ =0x0000087d
 	adds r1, r0, #1
-	bl func_02057dbc
+	bl HudRacerRow_SetMarkSprite
 	movs r0, #0
 	mvns r0, r0
-	bl func_02057dc8
+	bl HudRacerRow_SetMarkSpacing
 	b .Lov00_020ee1bc
 .Lov00_020ee190:
 	cmp r0, #0x83
@@ -8090,17 +8090,17 @@ ov00_func_020ee094: @ 0x020ee094
 .Lov00_020ee19c:
 	ldr r0, ov00_data_020ee300 @ =0x00000e91
 	adds r1, r0, #1
-	bl func_02057dbc
+	bl HudRacerRow_SetMarkSprite
 	movs r0, #6
-	bl func_02057dc8
+	bl HudRacerRow_SetMarkSpacing
 	b .Lov00_020ee1bc
 .Lov00_020ee1ac:
 	ldr r0, ov00_data_020ee304 @ =0x00000df1
 	adds r1, r0, #1
-	bl func_02057dbc
+	bl HudRacerRow_SetMarkSprite
 	movs r0, #0
 	mvns r0, r0
-	bl func_02057dc8
+	bl HudRacerRow_SetMarkSpacing
 .Lov00_020ee1bc:
 	ldr r0, ov00_data_020ee308 @ =0x020d19f8
 	ldr r2, [r0]
@@ -8149,7 +8149,7 @@ ov00_func_020ee094: @ 0x020ee094
 	bl Hud_CreateEx
 	ldr r1, [sp, #0x14]
 	adds r5, r0, #0
-	bl func_02057d88
+	bl HudRacerRow_SetName
 	adds r0, r4, #0
 	bl func_0205dcc4
 	str r0, [sp, #0x30]
@@ -8187,7 +8187,7 @@ ov00_func_020ee094: @ 0x020ee094
 	ldr r2, [sp, #0x2c]
 	ldr r3, [sp, #0x20]
 	adds r0, r5, #0
-	bl func_02057d1c
+	bl HudRacerRow_SetPortrait
 	ldr r0, ov00_data_020ee2f4 @ =0x027e0bcc
 	ldr r0, [r0]
 	subs r0, #0x81
@@ -8198,7 +8198,7 @@ ov00_func_020ee094: @ 0x020ee094
 	movs r0, #4
 	str r0, [r1]
 	adds r0, r5, #0
-	bl func_02057c9c
+	bl HudRacerRow_UpdateWidth
 .Lov00_020ee288:
 	ldr r1, [sp, #0x18]
 	ldr r0, [sp, #0x28]
@@ -8216,7 +8216,7 @@ ov00_func_020ee094: @ 0x020ee094
 	str r0, [sp, #0x14]
 	cmp r4, #8
 	blt .Lov00_020ee1ea
-	bl func_0204ec24
+	bl NameTagList_Init
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov00_020ee2e4
@@ -8237,7 +8237,7 @@ ov00_func_020ee094: @ 0x020ee094
 	ldr r1, [r5]
 	adds r0, r6, #0
 	adds r3, r7, #0
-	bl func_0204ec8c
+	bl NameTagList_Add
 .Lov00_020ee2da:
 	adds3 r4, r4, 1
 	adds3 r5, r5, 4

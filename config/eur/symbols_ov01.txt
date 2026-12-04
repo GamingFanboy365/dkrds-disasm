@@ -109,7 +109,7 @@ ov01_func_020e8864 0x020e8864 thumb
 ov01_func_020e88c0 0x020e88c0 thumb
 Obj119_Dtor 0x020e8918 thumb
 Obj119_DeletingDtor 0x020e8924 thumb
-thunk_MeshObject_Vfunc44_3 0x020e8938 thumb
+thunk_ParticleSystem_Draw_3 0x020e8938 thumb
 Obj0BF_Dtor 0x020e8954 thumb
 Obj0BF_DeletingDtor 0x020e89bc thumb
 Obj0BF_Init 0x020e8a28 thumb

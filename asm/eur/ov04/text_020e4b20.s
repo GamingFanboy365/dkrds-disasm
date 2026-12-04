@@ -607,7 +607,7 @@ CutsceneScene_Dtor: @ 0x020e4f2c
 	adds r0, #0x3c
 	bl SpriteList_Dtor
 	adds r0, r4, #0
-	bl func_020417bc
+	bl SceneBase_DtorBase
 	adds r0, r4, #0
 	pop {r3, r4, r5, pc}
 ov04_data_020e502c: @ 0x020e502c
@@ -725,7 +725,7 @@ CutsceneScene_DeletingDtor: @ 0x020e5034
 	adds r0, #0x3c
 	bl SpriteList_Dtor
 	adds r0, r4, #0
-	bl func_020417bc
+	bl SceneBase_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -846,7 +846,7 @@ CutsceneScene_BaseDtor: @ 0x020e5144
 	adds r0, #0x3c
 	bl SpriteList_Dtor
 	adds r0, r4, #0
-	bl func_020417bc
+	bl SceneBase_DtorBase
 	adds r0, r4, #0
 	pop {r3, r4, r5, pc}
 ov04_data_020e5244: @ 0x020e5244
@@ -1372,7 +1372,7 @@ ov04_data_020e5660: @ 0x020e5660
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov04_020e567e
-	bl func_02052bc0
+	bl Obj0EE_IsTypingDone
 	cmp r0, #0
 	bne .Lov04_020e567e
 	ldr r0, ov04_data_020e5710 @ =0x000004a4
@@ -1417,7 +1417,7 @@ ov04_data_020e5660: @ 0x020e5660
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov04_020e56d6
-	bl func_02052bc0
+	bl Obj0EE_IsTypingDone
 	cmp r0, #0
 	beq .Lov04_020e56d6
 	ldr r0, ov04_data_020e5718 @ =0x0000048c
@@ -1444,7 +1444,7 @@ ov04_data_020e5660: @ 0x020e5660
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov04_020e570a
-	bl func_02052bc0
+	bl Obj0EE_IsTypingDone
 	cmp r0, #0
 	beq .Lov04_020e570a
 	adds r0, r4, #0
@@ -1766,7 +1766,7 @@ CutsceneScene_ShowSubtitle: @ 0x020e5924
 	str r2, [r0]
 	ldr r0, [r5, r1]
 	adds r1, r4, #0
-	bl func_02052998
+	bl Obj0EE_SetText
 	movs r0, #0x9d
 	str r0, [sp]
 	ldr r0, ov04_data_020e59bc @ =0x000004a4
@@ -1774,7 +1774,7 @@ CutsceneScene_ShowSubtitle: @ 0x020e5924
 	ldr r0, [r5, r0]
 	movs r2, #0x23
 	movs r3, #0xd0
-	bl func_02052b64
+	bl Obj0EE_SetRect
 	ldr r1, ov04_data_020e59bc @ =0x000004a4
 	movs r2, #1
 	ldr r3, [r5, r1]
@@ -1787,7 +1787,7 @@ CutsceneScene_ShowSubtitle: @ 0x020e5924
 	adds r0, #0xb2
 	strb r2, [r0]
 	ldr r0, [r5, r1]
-	bl func_02052b9c
+	bl Obj0EE_ReleaseInput
 	ldr r0, ov04_data_020e59c4 @ =0x0000049c
 	ldrb r1, [r5, r0]
 	cmp r1, #0
@@ -1814,7 +1814,7 @@ CutsceneScene_IsSubtitleDone: @ 0x020e59c8
 	ldr r0, [r0, r1]
 	cmp r0, #0
 	beq .Lov04_020e59d8
-	bl func_02052bc0
+	bl Obj0EE_IsTypingDone
 	pop {r3, pc}
 .Lov04_020e59d8:
 	movs r0, #1
@@ -2060,7 +2060,7 @@ CutsceneDeps_Collect: @ 0x020e5ae4
 	ands r6, r0
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl func_02042c08
+	bl Vehicle_DeclareAssets
 	ldr r7, ov04_data_020e5d18 @ =0x020d3ba8
 	movs r4, #0
 .Lov04_020e5ba6:
@@ -2384,7 +2384,7 @@ CutBalloonWin_DeletingDtor: @ 0x020e5e34
 	beq .Lov04_020e5e52
 	beq .Lov04_020e5e52
 	adds r0, r5, #0
-	bl func_0204e5ec
+	bl ProgressPanel_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov04_020e5e52:
@@ -2443,7 +2443,7 @@ CutBalloonWin_Run: @ 0x020e5e6c
 	subs r0, r1, #4
 	ldr r0, [r4, r0]
 	ldr r1, [r4, r1]
-	bl func_0204e6b4
+	bl ProgressPanel_SetBalloonCount
 .Lov04_020e5ec8:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2470,7 +2470,7 @@ CutBalloonWin_Dtor: @ 0x020e5ee0
 	beq .Lov04_020e5efe
 	beq .Lov04_020e5efe
 	adds r0, r5, #0
-	bl func_0204e5ec
+	bl ProgressPanel_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov04_020e5efe:
@@ -2540,7 +2540,7 @@ CutBalloonWin_Create: @ 0x020e5f1c
 	beq .Lov04_020e5f96
 	beq .Lov04_020e5f90
 	adds r0, r5, #0
-	bl func_0204e5ec
+	bl ProgressPanel_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov04_020e5f90:
@@ -2560,14 +2560,14 @@ CutBalloonWin_Create: @ 0x020e5f1c
 	adds r1, r4, #0
 	adds r1, #0x3c
 	movs r2, #1
-	bl func_0204e33c
+	bl ProgressPanel_Init
 .Lov04_020e5fb6:
 	ldr r1, ov04_data_020e600c @ =0x000004b4
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	adds3 r1, r1, 4
 	ldr r1, [r4, r1]
-	bl func_0204e6b4
+	bl ProgressPanel_SetBalloonCount
 	movs r0, #0x4b
 	movs r1, #0
 	lsls r0, r0, #4
@@ -8220,7 +8220,7 @@ CutPlayerlose_DeletingDtor: @ 0x020e89c0
 	beq .Lov04_020e89de
 	beq .Lov04_020e89de
 	adds r0, r5, #0
-	bl func_0204e5ec
+	bl ProgressPanel_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov04_020e89de:
@@ -8282,7 +8282,7 @@ CutPlayerlose_Dtor: @ 0x020e8a38
 	beq .Lov04_020e8a56
 	beq .Lov04_020e8a56
 	adds r0, r5, #0
-	bl func_0204e5ec
+	bl ProgressPanel_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov04_020e8a56:
@@ -8340,7 +8340,7 @@ CutPlayerlose_Create: @ 0x020e8a74
 	beq .Lov04_020e8ad2
 	beq .Lov04_020e8acc
 	adds r0, r5, #0
-	bl func_0204e5ec
+	bl ProgressPanel_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov04_020e8acc:
@@ -8355,7 +8355,7 @@ CutPlayerlose_Create: @ 0x020e8a74
 	adds r1, r4, #0
 	adds r1, #0x3c
 	movs r2, #1
-	bl func_0204e33c
+	bl ProgressPanel_Init
 .Lov04_020e8ae6:
 	ldr r1, ov04_data_020e8b30 @ =0x000004b4
 	movs r2, #0

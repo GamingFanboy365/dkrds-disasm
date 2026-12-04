@@ -4693,19 +4693,19 @@ ov00_func_020f45fc: @ 0x020f45fc
 	movs r1, #0xa
 	str r1, [sp, #0xc]
 	ldr r1, [sp, #0xa8]
-	bl func_0205a008
+	bl TrackCanvas_Init
 	adds r7, r0, #0
 .Lov00_020f467e:
 	ldr r1, ov00_data_020f49ac @ =0x00002b26
 	adds r0, r7, #0
-	bl func_0205a360
+	bl TrackCanvas_Clear
 	ldr r1, ov00_data_020f49b0 @ =0x000005e0
 	adds r0, r4, #0
 	add r1, sp
-	bl func_02059f34
+	bl TrackLayout_DecodePieceTypes
 	adds r0, r4, #0
 	add r1, sp, #0x338
-	bl func_02059fa8
+	bl TrackLayout_DecodeCells
 	ldr r0, ov00_data_020f49b4 @ =0x000006ec
 	movs r6, #0
 	add r0, sp
@@ -4724,7 +4724,7 @@ ov00_func_020f45fc: @ 0x020f45fc
 	ldr r2, [r5, #4]
 	adds r0, r7, #0
 	asrs r3, r3, #1
-	blx func_0205a0dc
+	blx TrackCanvas_DrawCell
 	ldr r0, ov00_data_020f49b4 @ =0x000006ec
 	adds3 r6, r6, 1
 	add r0, sp
@@ -4747,7 +4747,7 @@ ov00_func_020f45fc: @ 0x020f45fc
 	ldr r2, [r2, r3]
 	adds r0, r7, #0
 	add r3, sp, #0x1e4
-	bl func_0205a068
+	bl TrackCanvas_CellToPixel
 	ldr r0, ov00_data_020f49b4 @ =0x000006ec
 	movs r6, #0
 	add r0, sp
@@ -4764,7 +4764,7 @@ ov00_func_020f45fc: @ 0x020f45fc
 	ldr r2, [r5, #4]
 	adds r0, r7, #0
 	add r3, sp, #0x100
-	bl func_0205a068
+	bl TrackCanvas_CellToPixel
 	ldr r1, [sp, #0xfc]
 	ldr r0, [sp, #0x1e8]
 	ldr r3, [sp, #0x100]
@@ -4802,7 +4802,7 @@ ov00_func_020f45fc: @ 0x020f45fc
 	ldr r2, [r2, r3]
 	adds r0, r7, #0
 	add r3, sp, #0x1ec
-	bl func_0205a068
+	bl TrackCanvas_CellToPixel
 	ldr r0, [sp, #0x1e4]
 	add r1, sp, #0xf8
 	adds r0, #8
@@ -4823,7 +4823,7 @@ ov00_func_020f45fc: @ 0x020f45fc
 	ldr r0, ov00_data_020f49ac @ =0x00002b26
 	str r0, [sp, #4]
 	adds r0, r7, #0
-	bl func_0205a390
+	bl TrackCanvas_ConvertToTiles
 	ldr r0, ov00_data_020f49b8 @ =0x000011ff
 	bl Asset_GetThunk
 	movs r1, #7
@@ -7122,7 +7122,7 @@ ov00_func_020f5734: @ 0x020f5734
 	str r0, [r5, #0x70]
 	ldr r0, [sp, #0x2c]
 	lsls r0, r0, #1
-	bl func_02059b8c
+	bl TrackLayout_IsEven1Eto34
 	cmp r0, #0
 	beq .Lov00_020f5956
 	movs r0, #2
@@ -7512,7 +7512,7 @@ ov00_func_020f5c24: @ 0x020f5c24
 	ldrb r1, [r1, #3]
 	add r2, sp, #0x18
 	add r3, sp, #0x14
-	bl func_02059f10
+	bl HexGrid_CellCenter
 	ldr r0, [sp, #0x18]
 	subs r0, #8
 	str r0, [sp, #0x18]
@@ -7579,9 +7579,9 @@ ov00_func_020f5c24: @ 0x020f5c24
 	adds r6, r5, #0
 .Lov00_020f5ce6:
 	ldr r7, [r4]
-	bl func_02059b08
+	bl HexGrid_OppositeDir
 	adds r1, r7, #0
-	bl func_02059af8
+	bl TrackLayout_GetPieceType
 	str r0, [r6, #0x14]
 	ldr r1, [sp, #4]
 	ldr r2, [r5]
@@ -8346,7 +8346,7 @@ ov00_func_020f6278: @ 0x020f6278
 	adds r5, r0, #0
 	adds r0, #0x20
 	add r1, sp, #8
-	bl func_02059984
+	bl Minimap_WorldToScreen
 	ldr r0, [sp, #0xc]
 	ldr r1, ov00_data_020f6368 @ =0x0000109e
 	str r0, [sp]

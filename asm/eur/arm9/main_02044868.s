@@ -1838,7 +1838,7 @@ MenuScene_Dtor: @ 0x02045550
 	adds r0, #0x28
 	bl SpriteList_Dtor
 	adds r0, r4, #0
-	bl func_020417bc
+	bl SceneBase_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -1883,7 +1883,7 @@ MenuScene_DeletingDtor: @ 0x020455bc
 	adds r0, #0x28
 	bl SpriteList_Dtor
 	adds r0, r4, #0
-	bl func_020417bc
+	bl SceneBase_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -1929,7 +1929,7 @@ MenuScene_BaseDtor: @ 0x0204562c
 	adds r0, #0x28
 	bl SpriteList_Dtor
 	adds r0, r4, #0
-	bl func_020417bc
+	bl SceneBase_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2676,7 +2676,7 @@ MenuScene_StateFadeIn: @ 0x02045c34
 	str r0, [sp]
 	adds r0, r4, #0
 	adds r2, r1, #0
-	blx func_020417dc
+	blx SceneBase_StartWipe
 	add sp, #4
 	pop {r3, r4, pc}
 .L02045c76:
@@ -2687,7 +2687,7 @@ MenuScene_StateFadeIn: @ 0x02045c34
 	blx Fader_Update
 	b .L02045c88
 .L02045c84:
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 .L02045c88:
 	movs r0, #0xd3
 	lsls r0, r0, #2
@@ -2705,7 +2705,7 @@ MenuScene_StateFadeIn: @ 0x02045c34
 	cmp r0, #0
 	bne .L02045cba
 	adds r0, r4, #0
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .L02045cba
 .L02045cb0:
@@ -2834,7 +2834,7 @@ MenuScene_StateFadeOut: @ 0x02045d50
 	adds r0, r4, #0
 	movs r1, #1
 	str r2, [sp]
-	blx func_020417dc
+	blx SceneBase_StartWipe
 	add sp, #4
 	pop {r3, r4, pc}
 .L02045d9a:
@@ -2845,7 +2845,7 @@ MenuScene_StateFadeOut: @ 0x02045d50
 	blx Fader_Update
 	b .L02045dac
 .L02045da8:
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 .L02045dac:
 	movs r0, #0xd3
 	lsls r0, r0, #2
@@ -2863,7 +2863,7 @@ MenuScene_StateFadeOut: @ 0x02045d50
 	cmp r0, #0
 	bne .L02045e18
 	adds r0, r4, #0
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .L02045e18
 .L02045dd4:
@@ -5606,7 +5606,7 @@ func_0204736c: @ 0x0204736c
 	lsls r1, r0, #4
 	ldr r0, data_0204739c @ =0x0209b42c
 	ldr r0, [r0, r1]
-	bl func_020416f8
+	bl Track_GetDefaultVehicle
 	ldr r1, data_020473a0 @ =0x027e0bdc
 	str r0, [r1]
 	ldr r0, data_02047398 @ =0x020d4da8
@@ -5711,7 +5711,7 @@ data_02047428: @ 0x02047428
 data_0204742c: @ 0x0204742c
 	.word data_0209b42c
 data_02047430: @ 0x02047430
-	.word func_020416f8
+	.word Track_GetDefaultVehicle
 
 	thumb_func_start func_02047434
 func_02047434: @ 0x02047434
@@ -5869,7 +5869,7 @@ RootScene_DeletingDtor: @ 0x020474bc
 	adds r0, #0x28
 	bl SpriteList_Dtor
 	adds r0, r4, #0
-	bl func_020417bc
+	bl SceneBase_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -6667,7 +6667,7 @@ data_020478d0: @ 0x020478d0
 	movs r0, #0
 	ldr r2, [r2]
 	adds r1, r7, #0
-	bl func_020562ec
+	bl GhostKey_Make
 	adds r1, r0, #0
 	ldr r2, data_02047c34 @ =0x00001118
 	movs r0, #3
@@ -6678,7 +6678,7 @@ data_020478d0: @ 0x020478d0
 	adds r0, r5, #0
 	ldr r2, [r2]
 	adds r1, r7, #0
-	bl func_020562ec
+	bl GhostKey_Make
 	adds r6, r0, #0
 	adds r0, r5, #0
 	bl func_0205f0e4
@@ -8109,7 +8109,7 @@ RootScene_Dtor: @ 0x02048670
 	adds r0, #0x28
 	bl SpriteList_Dtor
 	adds r0, r4, #0
-	bl func_020417bc
+	bl SceneBase_DtorBase
 	adds r0, r4, #0
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46

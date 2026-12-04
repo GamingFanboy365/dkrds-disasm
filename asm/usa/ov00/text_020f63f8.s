@@ -1984,8 +1984,8 @@ ov00_data_020f7f88: @ 0x020f7f88
 	.word 0x00000000, 0x00000000, Obj03A_Init, Obj03A_Update
 	.word Obj03A_Dtor, Obj03A_DeletingDtor, func_0200e66c, func_0200e668
 	.word func_0200e6ac, func_0200e6b0, Object_GetSegments, 0x00000000
-	.word 0x00000000, thunk_MeshObject_Vfunc44_2, thunk_Object_GetSegments_2, ov00_func_020e8988
-	.word ov00_func_020e89ac, MeshObject_Vfunc3C, MeshObject_Vfunc40, MeshObject_Vfunc44
+	.word 0x00000000, thunk_ParticleSystem_Draw_2, thunk_Object_GetSegments_2, ov00_func_020e8988
+	.word ov00_func_020e89ac, ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw
 ov00_data_020f7fe8: @ 0x020f7fe8
 	.word 0x00000048, 0x00000001
 ov00_data_020f7ff0: @ 0x020f7ff0

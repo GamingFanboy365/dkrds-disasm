@@ -1568,7 +1568,7 @@ Racer_UpdateDragObjectEffect: @ 0x02039018
 	str r1, [r0]
 	ldr r0, [r4, r2]
 	adds r1, r6, #0
-	bl func_02026fc8
+	bl Obj116_Emit
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 .L02039140:
@@ -1774,7 +1774,7 @@ Racer_UpdateBoost: @ 0x020391e8
 	ldr r1, data_020392fc @ =0x00000808
 	ldr r1, [r4, r1]
 	ldr r1, [r1]
-	bl func_02022268
+	bl Obj117_StartBoost
 .L020392c6:
 	movs r0, #0x5d
 	lsls r0, r0, #2
@@ -3271,7 +3271,7 @@ Racer_Vfunc14: @ 0x02039c34
 	ldr r0, data_02039fb8 @ =0x027e0ba4
 	ldr r1, [r1, #0x2c]
 	ldr r0, [r0]
-	bl ObjectManager_FindByType
+	bl ObjectManager_FindByHandle
 	adds r3, r0, #0
 	ldr r0, [r0, #0x38]
 	ldr r1, data_02039fbc @ =0x00000814
@@ -4181,7 +4181,7 @@ Racer_UpdateSurfaceEffect: @ 0x0203a4e0
 	bl Object_Spawn
 	ldr r1, [sp, #8]
 	str r0, [r4]
-	bl func_02023afc
+	bl Obj118_SetKind
 	ldr r0, [sp, #0x10]
 	cmp r0, #0
 	beq .L0203a59c
@@ -4191,7 +4191,7 @@ Racer_UpdateSurfaceEffect: @ 0x0203a4e0
 	movs r1, #4
 .L0203a59e:
 	ldr r0, [r4]
-	bl func_02023a8c
+	bl Obj118_SetCapacity
 .L0203a5a4:
 	ldr r0, [sp, #0xc]
 	cmp r0, #0
@@ -4234,7 +4234,7 @@ Racer_UpdateSurfaceEffect: @ 0x0203a4e0
 	ldr r1, data_0203a620 @ =0x00000634
 	ldr r0, [r4]
 	ldr r1, [r5, r1]
-	bl func_02023bac
+	bl Obj118_SetBrightness
 	adds r5, #0xf4
 	ldr r1, [r5]
 	ldr r0, data_0203a624 @ =0x0000019a
@@ -4244,7 +4244,7 @@ Racer_UpdateSurfaceEffect: @ 0x0203a4e0
 	ldr r0, [r4]
 	ldr r2, [sp, #0x18]
 	asrs r1, r1, #0x10
-	bl func_02023c70
+	bl Obj118_Emit
 .L0203a60e:
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
@@ -4971,7 +4971,7 @@ Racer_VfuncD8: @ 0x0203a9e4
 	ldr r3, data_0203abe0 @ =0x00001666
 	lsrs r1, r1, #0x10
 	subs r2, #0xa2
-	bl func_02022664
+	bl Obj114_Emit
 .L0203abbc:
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
@@ -5271,7 +5271,7 @@ Racer_ApplyVehicleLook: @ 0x0203add4
 .L0203adf4:
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl func_02041704
+	bl Vehicle_GetBodyPartIndex
 	adds r1, r0, #0
 	bmi .L0203ae32
 	movs r0, #0
@@ -5363,7 +5363,7 @@ Racer_Deactivate: @ 0x0203ae50
 	cmp r5, r0
 	beq .L0203aeae
 	adds r0, r4, #0
-	bl func_0204f958
+	bl NameTagList_RemoveForObject
 .L0203aeae:
 	movs r1, #0x72
 	lsls r1, r1, #2

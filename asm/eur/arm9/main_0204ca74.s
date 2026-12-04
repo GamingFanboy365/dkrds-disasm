@@ -1713,7 +1713,7 @@ Obj0F2_Ctor: @ 0x0204d770
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x4c
-	bl func_02043b88
+	bl PaintCanvas_Ctor
 	adds r1, r4, #0
 	movs r0, #0
 	adds r1, #0x47
@@ -1851,10 +1851,10 @@ Obj0F2_Dtor: @ 0x0204d7e4
 .L0204d888:
 	adds r0, r4, #0
 	adds r0, #0x4c
-	bl func_02043d88
+	bl PaintCanvas_FreeSprites
 	adds r0, r4, #0
 	adds r0, #0x4c
-	bl func_02043bb0
+	bl PaintCanvas_Dtor
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
@@ -1953,10 +1953,10 @@ Obj0F2_DeletingDtor: @ 0x0204d8ac
 .L0204d950:
 	adds r0, r4, #0
 	adds r0, #0x4c
-	bl func_02043d88
+	bl PaintCanvas_FreeSprites
 	adds r0, r4, #0
 	adds r0, #0x4c
-	bl func_02043bb0
+	bl PaintCanvas_Dtor
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
@@ -2002,7 +2002,7 @@ func_0204d978: @ 0x0204d978
 	adds r0, #0x4c
 	adds r2, r1, #0
 	str r3, [sp]
-	bl func_02043bcc
+	bl PaintCanvas_Init
 	ldr r0, data_0204dadc @ =0x027e0bb4
 	movs r1, #0x48
 	ldr r0, [r0]
@@ -2012,7 +2012,7 @@ func_0204d978: @ 0x0204d978
 	adds r0, #0x4c
 	movs r3, #1
 	str r5, [sp, #4]
-	bl func_02043c84
+	bl PaintCanvas_CreateSprites
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0x88
@@ -2026,7 +2026,7 @@ func_0204d978: @ 0x0204d978
 	strh r2, [r0]
 	adds r0, r4, #0
 	adds r0, #0x4c
-	bl func_02043db0
+	bl PaintCanvas_Fill
 	adds r0, r4, #0
 	bl func_0204df78
 	movs r1, #0x2e
@@ -2220,7 +2220,7 @@ Obj0F2_Update: @ 0x0204db58
 	blx r1
 	adds r4, #0x4c
 	adds r0, r4, #0
-	bl func_02043d60
+	bl PaintCanvas_Flush
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
@@ -2347,7 +2347,7 @@ func_0204db8c: @ 0x0204db8c
 	adds r0, r4, #0
 	adds r0, #0x4c
 	movs r1, #0
-	bl func_02043db0
+	bl PaintCanvas_Fill
 	bl Sound_PlayPress
 	b .L0204dcd2
 .L0204dc82:
@@ -2596,7 +2596,7 @@ Obj0F2_State1: @ 0x0204dd24
 	ldr r2, [sp, #0xc]
 	adds r0, #0x4c
 	movs r5, #0
-	bl func_02043ddc
+	bl PaintCanvas_Contains
 	cmp r0, #0
 	beq .L0204de6c
 	movs r5, #1
@@ -3040,7 +3040,7 @@ func_0204e1b8: @ 0x0204e1b8
 	bl SpriteList_Init
 	adds r0, r4, #0
 	adds r0, #0x54
-	bl func_02043b88
+	bl PaintCanvas_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0204e1d8: @ 0x0204e1d8
@@ -3058,7 +3058,7 @@ Obj0F0_Ctor: @ 0x0204e1dc
 	bl SpriteList_Init
 	adds r0, r4, #0
 	adds r0, #0x54
-	bl func_02043b88
+	bl PaintCanvas_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0204e1fc: @ 0x0204e1fc
@@ -3072,14 +3072,14 @@ Obj0F0_Dtor: @ 0x0204e200
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x54
-	bl func_02043d88
+	bl PaintCanvas_FreeSprites
 	adds r0, r4, #0
 	adds r0, #0x48
 	movs r1, #1
 	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x54
-	bl func_02043bb0
+	bl PaintCanvas_Dtor
 	adds r0, r4, #0
 	adds r0, #0x48
 	bl SpriteList_Dtor
@@ -3098,14 +3098,14 @@ Obj0F0_DeletingDtor: @ 0x0204e238
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x54
-	bl func_02043d88
+	bl PaintCanvas_FreeSprites
 	adds r0, r4, #0
 	adds r0, #0x48
 	movs r1, #1
 	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x54
-	bl func_02043bb0
+	bl PaintCanvas_Dtor
 	adds r0, r4, #0
 	adds r0, #0x48
 	bl SpriteList_Dtor
@@ -3127,14 +3127,14 @@ func_0204e278: @ 0x0204e278
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x54
-	bl func_02043d88
+	bl PaintCanvas_FreeSprites
 	adds r0, r4, #0
 	adds r0, #0x48
 	movs r1, #1
 	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x54
-	bl func_02043bb0
+	bl PaintCanvas_Dtor
 	adds r0, r4, #0
 	adds r0, #0x48
 	bl SpriteList_Dtor
@@ -3155,7 +3155,7 @@ Obj0F0_Init: @ 0x0204e2b0
 	adds r0, #0x54
 	adds r2, r1, #0
 	str r3, [sp]
-	bl func_02043bcc
+	bl PaintCanvas_Init
 	adds r0, r4, #0
 	adds r0, #0x48
 	str r0, [sp]
@@ -3166,7 +3166,7 @@ Obj0F0_Init: @ 0x0204e2b0
 	adds r0, #0x54
 	movs r2, #0x20
 	movs r3, #0
-	bl func_02043c84
+	bl PaintCanvas_CreateSprites
 	adds r0, r4, #0
 	movs r1, #1
 	adds r0, #0x8c
@@ -3197,28 +3197,28 @@ Obj0F0_Update: @ 0x0204e2f4
 	cmp r0, #0
 	bne .L0204e31c
 	adds r0, r4, #0
-	bl func_0204e330
+	bl Obj0F0_ClearCanvas
 .L0204e31c:
 	adds r0, r4, #0
 	adds r0, #0x54
-	bl func_02043d60
+	bl PaintCanvas_Flush
 	adds r4, #0x48
 	adds r0, r4, #0
 	bl SpriteList_Update
 	add sp, #8
 	pop {r4, pc}
 
-	thumb_func_start func_0204e330
-func_0204e330: @ 0x0204e330
+	thumb_func_start Obj0F0_ClearCanvas
+Obj0F0_ClearCanvas: @ 0x0204e330
 	ldr r3, data_0204e338 @ =0x02043db1
 	adds r0, #0x54
 	movs r1, #0
 	bx r3
 data_0204e338: @ 0x0204e338
-	.word func_02043db0
+	.word PaintCanvas_Fill
 
-	thumb_func_start func_0204e33c
-func_0204e33c: @ 0x0204e33c
+	thumb_func_start ProgressPanel_Init
+ProgressPanel_Init: @ 0x0204e33c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x28
 	adds r5, r0, #0
@@ -3557,8 +3557,8 @@ data_0204e5e4: @ 0x0204e5e4
 data_0204e5e8: @ 0x0204e5e8
 	.word 0x000012e5
 
-	thumb_func_start func_0204e5ec
-func_0204e5ec: @ 0x0204e5ec
+	thumb_func_start ProgressPanel_Dtor
+ProgressPanel_Dtor: @ 0x0204e5ec
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #8]
@@ -3673,8 +3673,8 @@ func_0204e5ec: @ 0x0204e5ec
 	adds r0, r6, #0
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0204e6b4
-func_0204e6b4: @ 0x0204e6b4
+	thumb_func_start ProgressPanel_SetBalloonCount
+ProgressPanel_SetBalloonCount: @ 0x0204e6b4
 	push {r3, r4, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -3946,7 +3946,7 @@ Obj0ED_Init: @ 0x0204e858
 	str r0, [sp, #4]
 	adds r0, r4, #0
 	movs r3, #0x18
-	bl func_0204f3e4
+	bl Obj0ED_SetLayout
 	movs r1, #0x59
 	lsls r1, r1, #2
 	movs r2, #0
@@ -4253,8 +4253,8 @@ data_0204eb04: @ 0x0204eb04
 data_0204eb08: @ 0x0204eb08
 	.word data_0209b97c
 
-	thumb_func_start func_0204eb0c
-func_0204eb0c: @ 0x0204eb0c
+	thumb_func_start Obj0ED_ShowName
+Obj0ED_ShowName: @ 0x0204eb0c
 	push {r3, r4, r5, lr}
 	sub sp, #0x20
 	adds r4, r1, #0
@@ -4335,8 +4335,8 @@ func_0204eb0c: @ 0x0204eb0c
 data_0204ebac: @ 0x0204ebac
 	.word 0x027e0bb4
 
-	thumb_func_start func_0204ebb0
-func_0204ebb0: @ 0x0204ebb0
+	thumb_func_start Obj0ED_DrawKeyBackgrounds
+Obj0ED_DrawKeyBackgrounds: @ 0x0204ebb0
 	push {r3, r4, r5, r6, r7, lr}
 	movs r7, #0x61
 	adds r5, r0, #0
@@ -4399,8 +4399,8 @@ func_0204ebb0: @ 0x0204ebb0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204ec28
-func_0204ec28: @ 0x0204ec28
+	thumb_func_start Obj0ED_HandleTouch
+Obj0ED_HandleTouch: @ 0x0204ec28
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -4449,7 +4449,7 @@ func_0204ec28: @ 0x0204ec28
 	b .L0204eca4
 .L0204ec86:
 	adds r0, r4, #0
-	bl func_0204ed88
+	bl Obj0ED_Backspace
 	movs r0, #0x1a
 	movs r1, #0x25
 	lsls r0, r0, #4
@@ -4457,7 +4457,7 @@ func_0204ec28: @ 0x0204ec28
 	b .L0204eca4
 .L0204ec96:
 	adds r0, r4, #0
-	bl func_0204eddc
+	bl Obj0ED_AddSpace
 	movs r0, #0x1a
 	movs r1, #0x26
 	lsls r0, r0, #4
@@ -4504,7 +4504,7 @@ func_0204ec28: @ 0x0204ec28
 	lsls r0, r0, #4
 	str r1, [r4, r0]
 	adds r0, r4, #0
-	bl func_0204edfc
+	bl Obj0ED_Confirm
 	b .L0204ed08
 .L0204ecfa:
 	movs r0, #0x1a
@@ -4572,7 +4572,7 @@ func_0204ec28: @ 0x0204ec28
 	beq .L0204ed7e
 	adds r0, r4, #0
 	mov r1, ip
-	bl func_0204ee74
+	bl Obj0ED_AddChar
 	bl Sound_PlayPress
 .L0204ed7e:
 	add sp, #8
@@ -4581,8 +4581,8 @@ func_0204ec28: @ 0x0204ec28
 data_0204ed84: @ 0x0204ed84
 	.word data_0209b97c
 
-	thumb_func_start func_0204ed88
-func_0204ed88: @ 0x0204ed88
+	thumb_func_start Obj0ED_Backspace
+Obj0ED_Backspace: @ 0x0204ed88
 	push {r3, r4, lr}
 	sub sp, #0x3c
 	adds r4, r0, #0
@@ -4607,7 +4607,7 @@ func_0204ed88: @ 0x0204ed88
 	add r1, sp, #0
 	strh r2, [r1, r0]
 	adds r0, r4, #0
-	bl func_0204eb0c
+	bl Obj0ED_ShowName
 	bl Sound_PlayButton3
 	add sp, #0x3c
 	pop {r3, r4, pc}
@@ -4621,8 +4621,8 @@ func_0204ed88: @ 0x0204ed88
 	pop {r3, r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204eddc
-func_0204eddc: @ 0x0204eddc
+	thumb_func_start Obj0ED_AddSpace
+Obj0ED_AddSpace: @ 0x0204eddc
 	push {r3, lr}
 	movs r1, #0x5a
 	lsls r1, r1, #2
@@ -4633,13 +4633,13 @@ func_0204eddc: @ 0x0204eddc
 	pop {r3, pc}
 .L0204edee:
 	movs r1, #0x20
-	bl func_0204ee74
+	bl Obj0ED_AddChar
 	bl Sound_PlayPress
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204edfc
-func_0204edfc: @ 0x0204edfc
+	thumb_func_start Obj0ED_Confirm
+Obj0ED_Confirm: @ 0x0204edfc
 	movs r1, #0x6b
 	lsls r1, r1, #2
 	ldr r2, [r0, r1]
@@ -4687,12 +4687,12 @@ func_0204ee34: @ 0x0204ee34
 	bl Sound_PlayFail
 	pop {r3, pc}
 .L0204ee46:
-	bl func_0204ee50
+	bl Obj0ED_Close
 	bl Sound_PlaySelect
 	pop {r3, pc}
 
-	thumb_func_start func_0204ee50
-func_0204ee50: @ 0x0204ee50
+	thumb_func_start Obj0ED_Close
+Obj0ED_Close: @ 0x0204ee50
 	push {r3, lr}
 	ldr r1, data_0204ee6c @ =0x0000019b
 	ldrb r1, [r0, r1]
@@ -4712,8 +4712,8 @@ data_0204ee6c: @ 0x0204ee6c
 data_0204ee70: @ 0x0204ee70
 	.word data_0209b7d8
 
-	thumb_func_start func_0204ee74
-func_0204ee74: @ 0x0204ee74
+	thumb_func_start Obj0ED_AddChar
+Obj0ED_AddChar: @ 0x0204ee74
 	push {r4, r5, lr}
 	sub sp, #0x3c
 	adds r5, r0, #0
@@ -4743,7 +4743,7 @@ func_0204ee74: @ 0x0204ee74
 	lsls r0, r0, #1
 	strh r2, [r1, r0]
 	adds r0, r5, #0
-	bl func_0204eb0c
+	bl Obj0ED_ShowName
 	add sp, #0x3c
 	pop {r4, r5, pc}
 .L0204eeb6:
@@ -4846,7 +4846,7 @@ Obj0ED_State1: @ 0x0204eec0
 	strh r1, [r0]
 	adds r0, r5, #0
 	add r1, sp, #8
-	bl func_0204eb0c
+	bl Obj0ED_ShowName
 .L0204ef8c:
 	adds r0, r4, #0
 	movs r1, #0
@@ -4858,7 +4858,7 @@ Obj0ED_State1: @ 0x0204eec0
 	cmp r0, #0
 	bne .L0204efa4
 	adds r0, r5, #0
-	bl func_0204ebb0
+	bl Obj0ED_DrawKeyBackgrounds
 .L0204efa4:
 	adds r0, r4, #0
 	blx Fader_Update
@@ -4887,15 +4887,15 @@ data_0204efd4: @ 0x0204efd4
 data_0204efd8: @ 0x0204efd8
 	.word data_0209b7e0
 
-	thumb_func_start func_0204efdc
-func_0204efdc: @ 0x0204efdc
+	thumb_func_start Obj0ED_State3
+Obj0ED_State3: @ 0x0204efdc
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	bl Touch_JustTouched
 	cmp r0, #0
 	beq .L0204efee
 	adds r0, r5, #0
-	bl func_0204ec28
+	bl Obj0ED_HandleTouch
 .L0204efee:
 	adds r1, r5, #0
 	ldr r0, data_0204f274 @ =0x027e0c28
@@ -5191,7 +5191,7 @@ func_0204efdc: @ 0x0204efdc
 	cmp r4, #0x25
 	bne .L0204f1f8
 	adds r0, r5, #0
-	bl func_0204ed88
+	bl Obj0ED_Backspace
 	b .L0204f2a4
 .L0204f1f8:
 	cmp r4, #0x27
@@ -5203,13 +5203,13 @@ func_0204efdc: @ 0x0204efdc
 	cmp r4, #0x26
 	bne .L0204f210
 	adds r0, r5, #0
-	bl func_0204eddc
+	bl Obj0ED_AddSpace
 	b .L0204f2a4
 .L0204f210:
 	cmp r4, #0x29
 	bne .L0204f21c
 	adds r0, r5, #0
-	bl func_0204edfc
+	bl Obj0ED_Confirm
 	b .L0204f2a4
 .L0204f21c:
 	cmp r4, #0x28
@@ -5231,7 +5231,7 @@ func_0204efdc: @ 0x0204efdc
 	lsls r3, r3, #1
 	ldrh r1, [r3, r1]
 	adds r0, r5, #0
-	bl func_0204ee74
+	bl Obj0ED_AddChar
 	bl Sound_PlayPress
 	b .L0204f2a4
 .L0204f24c:
@@ -5251,7 +5251,7 @@ func_0204efdc: @ 0x0204efdc
 	cmp r0, #0
 	beq .L0204f27c
 	adds r0, r5, #0
-	bl func_0204edfc
+	bl Obj0ED_Confirm
 	b .L0204f2a4
 	.byte 0xc0, 0x46
 data_0204f274: @ 0x0204f274
@@ -5288,7 +5288,7 @@ data_0204f278: @ 0x0204f278
 	cmp r0, #0
 	bne .L0204f2b8
 	adds r0, r5, #0
-	bl func_0204ebb0
+	bl Obj0ED_DrawKeyBackgrounds
 .L0204f2b8:
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
@@ -5317,7 +5317,7 @@ Obj0ED_State2: @ 0x0204f2bc
 	cmp r0, #0
 	beq .L0204f2ee
 	adds r0, r6, #0
-	bl func_0204ebb0
+	bl Obj0ED_DrawKeyBackgrounds
 .L0204f2ee:
 	adds r0, r4, #0
 	blx Fader_Update
@@ -5439,22 +5439,22 @@ data_0204f3cc: @ 0x0204f3cc
 data_0204f3d0: @ 0x0204f3d0
 	.word 0x0000019a
 
-	thumb_func_start func_0204f3d4
-func_0204f3d4: @ 0x0204f3d4
+	thumb_func_start Obj0ED_SetName
+Obj0ED_SetName: @ 0x0204f3d4
 	ldr r3, data_0204f3d8 @ =0x0204eb0d
 	bx r3
 data_0204f3d8: @ 0x0204f3d8
-	.word func_0204eb0c
+	.word Obj0ED_ShowName
 
-	thumb_func_start func_0204f3dc
-func_0204f3dc: @ 0x0204f3dc
+	thumb_func_start Obj0ED_GetName
+Obj0ED_GetName: @ 0x0204f3dc
 	movs r1, #0x5a
 	lsls r1, r1, #2
 	adds r0, r0, r1
 	bx lr
 
-	thumb_func_start func_0204f3e4
-func_0204f3e4: @ 0x0204f3e4
+	thumb_func_start Obj0ED_SetLayout
+Obj0ED_SetLayout: @ 0x0204f3e4
 	push {r3, r4}
 	movs r4, #0x63
 	lsls r4, r4, #2
@@ -5589,8 +5589,8 @@ Obj0F1_Update: @ 0x0204f4b8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204f4e4
-func_0204f4e4: @ 0x0204f4e4
+	thumb_func_start Obj0F1_State1
+Obj0F1_State1: @ 0x0204f4e4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x54]
@@ -5624,13 +5624,13 @@ data_0204f51c: @ 0x0204f51c
 data_0204f520: @ 0x0204f520
 	.word data_0209bc18
 
-	thumb_func_start func_0204f524
-func_0204f524: @ 0x0204f524
+	thumb_func_start Obj0F1_State2
+Obj0F1_State2: @ 0x0204f524
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204f528
-func_0204f528: @ 0x0204f528
+	thumb_func_start Obj0F1_State3
+Obj0F1_State3: @ 0x0204f528
 	push {r3, lr}
 	ldr r2, [r0, #0x54]
 	ldr r1, [r2, #0x34]
@@ -5655,8 +5655,8 @@ func_0204f528: @ 0x0204f528
 data_0204f550: @ 0x0204f550
 	.word 0xfffff000
 
-	thumb_func_start func_0204f554
-func_0204f554: @ 0x0204f554
+	thumb_func_start NameTag_Ctor
+NameTag_Ctor: @ 0x0204f554
 	movs r2, #0
 	strb r2, [r0, #4]
 	str r2, [r0, #8]
@@ -5668,13 +5668,13 @@ func_0204f554: @ 0x0204f554
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204f568
-func_0204f568: @ 0x0204f568
+	thumb_func_start NameTag_Dtor
+NameTag_Dtor: @ 0x0204f568
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204f56c
-func_0204f56c: @ 0x0204f56c
+	thumb_func_start NameTag_Init
+NameTag_Init: @ 0x0204f56c
 	push {r4, r5, r6, lr}
 	ldr r6, data_0204f5a4 @ =0x00000001
 	adds r5, r0, #0
@@ -5708,8 +5708,8 @@ data_0204f5a4: @ 0x0204f5a4
 data_0204f5a8: @ 0x0204f5a8
 	.word 0x00000000
 
-	thumb_func_start func_0204f5ac
-func_0204f5ac: @ 0x0204f5ac
+	thumb_func_start NameTag_Release
+NameTag_Release: @ 0x0204f5ac
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #8]
@@ -5737,8 +5737,8 @@ func_0204f5ac: @ 0x0204f5ac
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204f5dc
-func_0204f5dc: @ 0x0204f5dc
+	thumb_func_start NameTag_UpdateSprites
+NameTag_UpdateSprites: @ 0x0204f5dc
 	push {r4, lr}
 	adds r4, r0, #0
 	cmp r1, #0
@@ -5823,8 +5823,8 @@ data_0204f67c: @ 0x0204f67c
 data_0204f680: @ 0x0204f680
 	.word 0x0000061e
 
-	thumb_func_start func_0204f684
-func_0204f684: @ 0x0204f684
+	thumb_func_start NameTag_Project
+NameTag_Project: @ 0x0204f684
 	push {r3, r4, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -5875,8 +5875,8 @@ func_0204f684: @ 0x0204f684
 data_0204f6e4: @ 0x0204f6e4
 	.word 0x027e0bbc
 
-	thumb_func_start func_0204f6e8
-func_0204f6e8: @ 0x0204f6e8
+	thumb_func_start NameTag_Overlaps
+NameTag_Overlaps: @ 0x0204f6e8
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	ldr r5, [r0, #8]
@@ -5943,15 +5943,15 @@ func_0204f6e8: @ 0x0204f6e8
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204f760
-func_0204f760: @ 0x0204f760
+	thumb_func_start NameTag_SetLabelPos
+NameTag_SetLabelPos: @ 0x0204f760
 	str r1, [r0, #0x28]
 	str r2, [r0, #0x2c]
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204f768
-func_0204f768: @ 0x0204f768
+	thumb_func_start NameTag_PlaceAtSlot
+NameTag_PlaceAtSlot: @ 0x0204f768
 	push {r4, lr}
 	ldr r4, data_0204f790 @ =0x0209bc74
 	lsls r2, r1, #3
@@ -5971,15 +5971,15 @@ func_0204f768: @ 0x0204f768
 	ldr r3, data_0204f794 @ =0x0209bc78
 	ldr r2, [r3, r2]
 	adds r2, r4, r2
-	bl func_0204f760
+	bl NameTag_SetLabelPos
 	pop {r4, pc}
 data_0204f790: @ 0x0204f790
 	.word data_0209bc74
 data_0204f794: @ 0x0204f794
 	.word data_0209bc78
 
-	thumb_func_start func_0204f798
-func_0204f798: @ 0x0204f798
+	thumb_func_start NameTag_UpdateSpritePos
+NameTag_UpdateSpritePos: @ 0x0204f798
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #8]
@@ -6021,8 +6021,8 @@ func_0204f798: @ 0x0204f798
 .L0204f7e2:
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_0204f7e4
-func_0204f7e4: @ 0x0204f7e4
+	thumb_func_start NameTag_DrawLeader
+NameTag_DrawLeader: @ 0x0204f7e4
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldrb r0, [r5, #4]
@@ -6121,8 +6121,8 @@ func_0204f7e4: @ 0x0204f7e4
 data_0204f8a4: @ 0x0204f8a4
 	.word 0xffffa000
 
-	thumb_func_start func_0204f8a8
-func_0204f8a8: @ 0x0204f8a8
+	thumb_func_start NameTagList_Init
+NameTagList_Init: @ 0x0204f8a8
 	push {r3, lr}
 	ldr r0, data_0204f8cc @ =0x020d4ee4
 	movs r1, #0
@@ -6149,8 +6149,8 @@ data_0204f8d4: @ 0x0204f8d4
 data_0204f8d8: @ 0x0204f8d8
 	.word 0x020d4f04
 
-	thumb_func_start func_0204f8dc
-func_0204f8dc: @ 0x0204f8dc
+	thumb_func_start NameTagList_Shutdown
+NameTagList_Shutdown: @ 0x0204f8dc
 	push {r3, r4, r5, lr}
 	ldr r5, data_0204f904 @ =0x020d4f1c
 	movs r4, #0
@@ -6159,7 +6159,7 @@ func_0204f8dc: @ 0x0204f8dc
 	cmp r0, #0
 	beq .L0204f8ee
 	adds r0, r5, #0
-	bl func_0204f5ac
+	bl NameTag_Release
 .L0204f8ee:
 	adds3 r4, r4, 1
 	adds r5, #0x38
@@ -6178,8 +6178,8 @@ data_0204f908: @ 0x0204f908
 data_0204f90c: @ 0x0204f90c
 	.word 0x020d4ef4
 
-	thumb_func_start func_0204f910
-func_0204f910: @ 0x0204f910
+	thumb_func_start NameTagList_Add
+NameTagList_Add: @ 0x0204f910
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r2, #0
@@ -6199,7 +6199,7 @@ func_0204f910: @ 0x0204f910
 	adds r1, r6, #0
 	adds r2, r5, #0
 	adds r3, r4, #0
-	bl func_0204f56c
+	bl NameTag_Init
 	ldr r0, data_0204f954 @ =0x020d4ee4
 	add sp, #4
 	ldrb r1, [r0, #1]
@@ -6218,8 +6218,8 @@ data_0204f950: @ 0x0204f950
 data_0204f954: @ 0x0204f954
 	.word 0x020d4ee4
 
-	thumb_func_start func_0204f958
-func_0204f958: @ 0x0204f958
+	thumb_func_start NameTagList_RemoveForObject
+NameTagList_RemoveForObject: @ 0x0204f958
 	push {r4, lr}
 	ldr r1, data_0204f99c @ =0x020d4ee4
 	ldrb r1, [r1, #1]
@@ -6249,7 +6249,7 @@ func_0204f958: @ 0x0204f958
 	ldr r1, data_0204f9a0 @ =0x020d4f1c
 	muls r0, r2, r0
 	adds r0, r1, r0
-	bl func_0204f5ac
+	bl NameTag_Release
 	ldr r0, data_0204f99c @ =0x020d4ee4
 	ldrb r1, [r0, #1]
 	subs3 r1, r1, 1
@@ -6262,8 +6262,8 @@ data_0204f99c: @ 0x0204f99c
 data_0204f9a0: @ 0x0204f9a0
 	.word 0x020d4f1c
 
-	thumb_func_start func_0204f9a4
-func_0204f9a4: @ 0x0204f9a4
+	thumb_func_start NameTagList_Update
+NameTagList_Update: @ 0x0204f9a4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x50
 	ldr r0, data_0204fbe0 @ =0x020d4ee4
@@ -6290,7 +6290,7 @@ func_0204f9a4: @ 0x0204f9a4
 	cmp r0, #0
 	beq .L0204fa40
 	adds r0, r5, #0
-	bl func_0204f684
+	bl NameTag_Project
 	ldrb r0, [r5, #5]
 	cmp r0, #0
 	beq .L0204fa38
@@ -6339,12 +6339,12 @@ func_0204f9a4: @ 0x0204f9a4
 .L0204fa2e:
 	adds r0, r5, #0
 	movs r1, #1
-	bl func_0204f5dc
+	bl NameTag_UpdateSprites
 	b .L0204fa40
 .L0204fa38:
 	adds r0, r5, #0
 	movs r1, #1
-	bl func_0204f5dc
+	bl NameTag_UpdateSprites
 .L0204fa40:
 	adds3 r4, r4, 1
 	adds r5, #0x38
@@ -6412,7 +6412,7 @@ func_0204f9a4: @ 0x0204f9a4
 .L0204fab2:
 	ldr r0, [r5]
 	adds r1, r6, #0
-	bl func_0204f5dc
+	bl NameTag_UpdateSprites
 	ldr r0, [sp, #0x10]
 	adds3 r4, r4, 1
 	adds3 r5, r5, 4
@@ -6461,7 +6461,7 @@ func_0204f9a4: @ 0x0204f9a4
 	str r0, [sp]
 	ldr r0, [r6]
 	ldr r1, [sp, #8]
-	bl func_0204f768
+	bl NameTag_PlaceAtSlot
 	b .L0204fba4
 .L0204fb14:
 	ldr r0, [r6]
@@ -6486,7 +6486,7 @@ func_0204f9a4: @ 0x0204f9a4
 .L0204fb36:
 	ldr r0, [r6]
 	ldr r1, [sp, #8]
-	bl func_0204f768
+	bl NameTag_PlaceAtSlot
 	movs r0, #0
 	adds r4, r0, #0
 	str r0, [sp, #4]
@@ -6499,7 +6499,7 @@ func_0204f9a4: @ 0x0204f9a4
 .L0204fb50:
 	ldr r0, [r6]
 	ldr r1, [r5]
-	bl func_0204f6e8
+	bl NameTag_Overlaps
 	cmp r0, #0
 	beq .L0204fb6c
 	ldr r0, [sp, #0x20]
@@ -6552,9 +6552,9 @@ func_0204f9a4: @ 0x0204f9a4
 	str r0, [r1, #0x34]
 	ldr r0, [r6]
 	movs r1, #0
-	bl func_0204f5dc
+	bl NameTag_UpdateSprites
 	ldr r0, [r6]
-	bl func_0204f798
+	bl NameTag_UpdateSpritePos
 	b .L0204fbce
 .L0204fbc0:
 	ldr r0, [r6]
@@ -6562,7 +6562,7 @@ func_0204f9a4: @ 0x0204f9a4
 	str r1, [r0, #0x34]
 	ldr r0, [r6]
 	movs r1, #1
-	bl func_0204f5dc
+	bl NameTag_UpdateSprites
 .L0204fbce:
 	ldr r0, [sp, #0x10]
 	adds3 r7, r7, 1
@@ -6587,8 +6587,8 @@ data_0204fbf0: @ 0x0204fbf0
 data_0204fbf4: @ 0x0204fbf4
 	.word 0x027e0bb8
 
-	thumb_func_start func_0204fbf8
-func_0204fbf8: @ 0x0204fbf8
+	thumb_func_start NameTagList_HideAll
+NameTagList_HideAll: @ 0x0204fbf8
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r6, data_0204fc28 @ =0x020d4ee4
 	movs r0, #1
@@ -6605,7 +6605,7 @@ func_0204fbf8: @ 0x0204fbf8
 	beq .L0204fc1a
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl func_0204f5dc
+	bl NameTag_UpdateSprites
 .L0204fc1a:
 	ldrb r0, [r6, #1]
 	adds3 r4, r4, 1
@@ -6620,8 +6620,8 @@ data_0204fc28: @ 0x0204fc28
 data_0204fc2c: @ 0x0204fc2c
 	.word 0x020d4f1c
 
-	thumb_func_start func_0204fc30
-func_0204fc30: @ 0x0204fc30
+	thumb_func_start NameTagList_Unhide
+NameTagList_Unhide: @ 0x0204fc30
 	ldr r0, data_0204fc40 @ =0x0209bc50
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -6636,8 +6636,8 @@ data_0204fc40: @ 0x0204fc40
 data_0204fc44: @ 0x0204fc44
 	.word 0x020d4ee4
 
-	thumb_func_start func_0204fc48
-func_0204fc48: @ 0x0204fc48
+	thumb_func_start NameTagList_Draw
+NameTagList_Draw: @ 0x0204fc48
 	push {r4, r5, r6, lr}
 	sub sp, #0x98
 	ldr r0, data_0204fd30 @ =0x020d4ee4
@@ -6714,7 +6714,7 @@ func_0204fc48: @ 0x0204fc48
 .L0204fcf4:
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl func_0204f7e4
+	bl NameTag_DrawLeader
 	adds3 r4, r4, 1
 	adds r5, #0x38
 	cmp r4, #8
@@ -6744,13 +6744,13 @@ data_0204fd34: @ 0x0204fd34
 data_0204fd38: @ 0x0204fd38
 	.word 0x020d4f1c
 
-	thumb_func_start func_0204fd3c
-func_0204fd3c: @ 0x0204fd3c
+	thumb_func_start NameTagList_Vfunc04
+NameTagList_Vfunc04: @ 0x0204fd3c
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_0204fd40
-func_0204fd40: @ 0x0204fd40
+	thumb_func_start NameTagList_StaticDtor
+NameTagList_StaticDtor: @ 0x0204fd40
 	push {r3, lr}
 	ldr r0, data_0204fd50 @ =0x020d4f1c
 	ldr r3, data_0204fd54 @ =0x0204f569
@@ -6761,10 +6761,10 @@ func_0204fd40: @ 0x0204fd40
 data_0204fd50: @ 0x0204fd50
 	.word 0x020d4f1c
 data_0204fd54: @ 0x0204fd54
-	.word func_0204f568
+	.word NameTag_Dtor
 
-	thumb_func_start func_0204fd58
-func_0204fd58: @ 0x0204fd58
+	thumb_func_start BillboardSprite_Ctor
+BillboardSprite_Ctor: @ 0x0204fd58
 	movs r1, #0
 	str r1, [r0]
 	bx lr
@@ -7023,7 +7023,7 @@ Obj0EC_Update: @ 0x0204ff38
 	cmp r1, r0
 	beq .L0204ff6a
 	adds r0, r4, #0
-	bl func_020504fc
+	bl Obj0EC_BuildPage
 	adds r0, r4, #0
 	adds r0, #0xb7
 	ldrb r1, [r0]
@@ -7194,7 +7194,7 @@ func_02050038: @ 0x02050038
 	str r1, [r0]
 .L0205009e:
 	adds r0, r4, #0
-	bl func_02050150
+	bl Obj0EC_ClearMenu
 	adds r0, r4, #0
 	adds r0, #0xb0
 	ldr r0, [r0]
@@ -7218,8 +7218,8 @@ data_020500c8: @ 0x020500c8
 data_020500cc: @ 0x020500cc
 	.word data_0209bd44
 
-	thumb_func_start func_020500d0
-func_020500d0: @ 0x020500d0
+	thumb_func_start Obj0EC_AddMenuItem
+Obj0EC_AddMenuItem: @ 0x020500d0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r0, r1, #0
@@ -7263,7 +7263,7 @@ func_020500d0: @ 0x020500d0
 .L02050126:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_020501fc
+	bl Obj0EC_GetItemY
 	adds r2, r0, #0
 	adds r0, r6, #0
 	adds r0, #0x94
@@ -7282,8 +7282,8 @@ func_020500d0: @ 0x020500d0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02050150
-func_02050150: @ 0x02050150
+	thumb_func_start Obj0EC_ClearMenu
+Obj0EC_ClearMenu: @ 0x02050150
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r0, #0xb4
@@ -7379,8 +7379,8 @@ func_02050150: @ 0x02050150
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020501fc
-func_020501fc: @ 0x020501fc
+	thumb_func_start Obj0EC_GetItemY
+Obj0EC_GetItemY: @ 0x020501fc
 	adds r2, r0, #0
 	adds r2, #0xb6
 	ldrb r2, [r2]
@@ -7411,8 +7411,8 @@ func_020501fc: @ 0x020501fc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02050230
-func_02050230: @ 0x02050230
+	thumb_func_start Obj0EC_DrawItemBackgrounds
+Obj0EC_DrawItemBackgrounds: @ 0x02050230
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -7449,7 +7449,7 @@ func_02050230: @ 0x02050230
 .L02050272:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_020501fc
+	bl Obj0EC_GetItemY
 	adds r2, r0, #0
 	adds r0, r5, #0
 	adds r0, #0xa4
@@ -7470,8 +7470,8 @@ func_02050230: @ 0x02050230
 data_0205029c: @ 0x0205029c
 	.word 0x00000d0b
 
-	thumb_func_start func_020502a0
-func_020502a0: @ 0x020502a0
+	thumb_func_start Obj0EC_SelectItem
+Obj0EC_SelectItem: @ 0x020502a0
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r2, r4, #0
@@ -7662,7 +7662,7 @@ func_020502a0: @ 0x020502a0
 	beq .L0205041a
 	pop {r4, pc}
 .L0205040a:
-	bl func_020506e8
+	bl Obj0EC_SignalObj10E
 	ldr r3, data_02050450 @ =0x0209bd04
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -7699,14 +7699,14 @@ data_0205044c: @ 0x0205044c
 data_02050450: @ 0x02050450
 	.word data_0209bd04
 
-	thumb_func_start func_02050454
-func_02050454: @ 0x02050454
+	thumb_func_start Obj0EC_UpdateCursorPos
+Obj0EC_UpdateCursorPos: @ 0x02050454
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
 	adds r1, #0xb5
 	ldrb r1, [r1]
-	bl func_020501fc
+	bl Obj0EC_GetItemY
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r0, #0xa8
@@ -7721,7 +7721,7 @@ func_02050454: @ 0x02050454
 	adds r1, #0xb5
 	ldrb r1, [r1]
 	adds r0, r4, #0
-	bl func_020501fc
+	bl Obj0EC_GetItemY
 	adds r2, r0, #0
 	adds r4, #0xac
 	ldr r0, [r4]
@@ -7734,8 +7734,8 @@ func_02050454: @ 0x02050454
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02050498
-func_02050498: @ 0x02050498
+	thumb_func_start Obj0EC_SetCursor
+Obj0EC_SetCursor: @ 0x02050498
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, #0xb5
@@ -7778,14 +7778,14 @@ func_02050498: @ 0x02050498
 	bl Sprite_SetFlags
 .L020504ee:
 	adds r0, r4, #0
-	bl func_02050454
+	bl Obj0EC_UpdateCursorPos
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 data_020504f8: @ 0x020504f8
 	.word 0x00000d0c
 
-	thumb_func_start func_020504fc
-func_020504fc: @ 0x020504fc
+	thumb_func_start Obj0EC_BuildPage
+Obj0EC_BuildPage: @ 0x020504fc
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r2, r4, #0
@@ -7809,7 +7809,7 @@ func_020504fc: @ 0x020504fc
 	.short 0x0086 @ case 7 -> .L0205059e
 .L02050526:
 	ldr r1, data_020505fc @ =0x00000ce5
-	bl func_020500d0
+	bl Obj0EC_AddMenuItem
 	bl Net_IsConnected
 	cmp r0, #0
 	bne .L02050544
@@ -7819,18 +7819,18 @@ func_020504fc: @ 0x020504fc
 	bne .L02050544
 	ldr r1, data_02050604 @ =0x000012ea
 	adds r0, r4, #0
-	bl func_020500d0
+	bl Obj0EC_AddMenuItem
 .L02050544:
 	ldr r1, data_02050608 @ =0x00000ce7
 	adds r0, r4, #0
-	bl func_020500d0
+	bl Obj0EC_AddMenuItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_02050498
+	bl Obj0EC_SetCursor
 	pop {r4, pc}
 .L02050556:
 	ldr r1, data_020505fc @ =0x00000ce5
-	bl func_020500d0
+	bl Obj0EC_AddMenuItem
 	adds r0, r4, #0
 	adds r0, #0xba
 	ldrb r0, [r0]
@@ -7838,26 +7838,26 @@ func_020504fc: @ 0x020504fc
 	beq .L0205056e
 	ldr r1, data_0205060c @ =0x000014cb
 	adds r0, r4, #0
-	bl func_020500d0
+	bl Obj0EC_AddMenuItem
 .L0205056e:
 	ldr r1, data_02050610 @ =0x00000ce6
 	adds r0, r4, #0
-	bl func_020500d0
+	bl Obj0EC_AddMenuItem
 	ldr r1, data_02050608 @ =0x00000ce7
 	adds r0, r4, #0
-	bl func_020500d0
+	bl Obj0EC_AddMenuItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_02050498
+	bl Obj0EC_SetCursor
 	pop {r4, pc}
 .L02050588:
 	ldr r1, data_020505fc @ =0x00000ce5
-	bl func_020500d0
+	bl Obj0EC_AddMenuItem
 	adds r0, r4, #0
-	bl func_0205072c
+	bl Obj0EC_ShowStatistics
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_02050498
+	bl Obj0EC_SetCursor
 	pop {r4, pc}
 .L0205059e:
 	ldr r1, data_02050600 @ =0x027e0b88
@@ -7865,7 +7865,7 @@ func_020504fc: @ 0x020504fc
 	cmp r1, #0
 	beq .L020505ae
 	ldr r1, data_02050614 @ =0x00000f86
-	bl func_0205067c
+	bl Obj0EC_ShowPrompt
 	b .L020505e2
 .L020505ae:
 	adds r1, r4, #0
@@ -7874,13 +7874,13 @@ func_020504fc: @ 0x020504fc
 	cmp r1, #7
 	bne .L020505c0
 	ldr r1, data_02050618 @ =0x000014ef
-	bl func_0205067c
+	bl Obj0EC_ShowPrompt
 	b .L020505e2
 .L020505c0:
 	cmp r1, #2
 	bne .L020505cc
 	ldr r1, data_0205061c @ =0x00001484
-	bl func_0205067c
+	bl Obj0EC_ShowPrompt
 	b .L020505e2
 .L020505cc:
 	ldr r1, data_02050620 @ =0x027e0b70
@@ -7888,21 +7888,21 @@ func_020504fc: @ 0x020504fc
 	cmp r1, #0
 	beq .L020505dc
 	ldr r1, data_02050624 @ =0x00000f83
-	bl func_0205067c
+	bl Obj0EC_ShowPrompt
 	b .L020505e2
 .L020505dc:
 	ldr r1, data_02050628 @ =0x00000f85
-	bl func_0205067c
+	bl Obj0EC_ShowPrompt
 .L020505e2:
 	ldr r1, data_0205062c @ =0x00000ce8
 	adds r0, r4, #0
-	bl func_020500d0
+	bl Obj0EC_AddMenuItem
 	ldr r1, data_02050630 @ =0x00000ce9
 	adds r0, r4, #0
-	bl func_020500d0
+	bl Obj0EC_AddMenuItem
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_02050498
+	bl Obj0EC_SetCursor
 .L020505fa:
 	pop {r4, pc}
 data_020505fc: @ 0x020505fc
@@ -7967,14 +7967,14 @@ func_02050634: @ 0x02050634
 	str r1, [r0]
 .L0205066c:
 	adds r0, r4, #0
-	bl func_02050150
+	bl Obj0EC_ClearMenu
 	adds r4, #0x7c
 	adds r0, r4, #0
 	bl SpriteList_Cleanup
 	pop {r4, pc}
 
-	thumb_func_start func_0205067c
-func_0205067c: @ 0x0205067c
+	thumb_func_start Obj0EC_ShowPrompt
+Obj0EC_ShowPrompt: @ 0x0205067c
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #4
@@ -8024,27 +8024,27 @@ func_0205067c: @ 0x0205067c
 data_020506e4: @ 0x020506e4
 	.word 0x00000202
 
-	thumb_func_start func_020506e8
-func_020506e8: @ 0x020506e8
+	thumb_func_start Obj0EC_SignalObj10E
+Obj0EC_SignalObj10E: @ 0x020506e8
 	push {r3, lr}
 	ldr r0, data_02050720 @ =0x027e0ba4
 	ldr r1, data_02050724 @ =0x0000010e
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	cmp r0, #0
 	bne .L02050704
 	ldr r0, data_02050720 @ =0x027e0ba4
 	movs r1, #0x11
 	ldr r0, [r0]
 	lsls r1, r1, #4
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 .L02050704:
 	cmp r0, #0
 	bne .L02050712
 	ldr r0, data_02050720 @ =0x027e0ba4
 	ldr r1, data_02050728 @ =0x0000010f
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 .L02050712:
 	cmp r0, #0
 	beq .L0205071c
@@ -8061,13 +8061,13 @@ data_02050724: @ 0x02050724
 data_02050728: @ 0x02050728
 	.word 0x0000010f
 
-	thumb_func_start func_0205072c
-func_0205072c: @ 0x0205072c
+	thumb_func_start Obj0EC_ShowStatistics
+Obj0EC_ShowStatistics: @ 0x0205072c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x2c
 	adds r5, r0, #0
 	ldr r0, data_02050980 @ =0x020d3608
-	bl func_020415fc
+	bl PlayTimer_Flush
 	movs r0, #0
 	str r0, [sp, #8]
 	adds r0, r5, #0
@@ -8306,7 +8306,7 @@ func_0205072c: @ 0x0205072c
 	ldr r1, data_0205098c @ =0x0209bdb0
 	b .L0205095a
 .L0205094e:
-	bl func_0202888c
+	bl Weapon_GetNameText
 	movs r1, #0
 	bl Text_Get
 	adds r1, r0, #0
@@ -8338,8 +8338,8 @@ data_02050988: @ 0x02050988
 data_0205098c: @ 0x0205098c
 	.word data_0209bdb0
 
-	thumb_func_start func_02050990
-func_02050990: @ 0x02050990
+	thumb_func_start Obj0EC_SetSavedFade
+Obj0EC_SetSavedFade: @ 0x02050990
 	lsls r3, r3, #1
 	adds r3, r0, r3
 	adds r3, #0xc0
@@ -8349,8 +8349,8 @@ func_02050990: @ 0x02050990
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020509a0
-func_020509a0: @ 0x020509a0
+	thumb_func_start Obj0EC_State8
+Obj0EC_State8: @ 0x020509a0
 	bx lr
 	.byte 0x00, 0x00
 

@@ -131,7 +131,7 @@ ov00_func_020f8f70: @ 0x020f8f70
 	adds r5, r0, #0
 	adds r0, #0x20
 	add r1, sp, #8
-	bl func_0205ac60
+	bl Minimap_WorldToScreen
 	ldr r0, [sp, #0xc]
 	ldr r1, ov00_data_020f9060 @ =0x0000109e
 	str r0, [sp]
@@ -2316,8 +2316,8 @@ ov00_data_020fac88: @ 0x020fac88
 	.word 0x00000000, 0x00000000, Obj03A_Init, Obj03A_Update
 	.word Obj03A_Dtor, Obj03A_DeletingDtor, func_0200e660, func_0200e65c
 	.word func_0200e6a0, func_0200e6a4, Object_GetSegments, 0x00000000
-	.word 0x00000000, thunk_MeshObject_Vfunc44_2, thunk_Object_GetSegments_2, ov00_func_020eb3bc
-	.word ov00_func_020eb3e0, MeshObject_Vfunc3C, MeshObject_Vfunc40, MeshObject_Vfunc44
+	.word 0x00000000, thunk_ParticleSystem_Draw_2, thunk_Object_GetSegments_2, ov00_func_020eb3bc
+	.word ov00_func_020eb3e0, ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw
 ov00_data_020face8: @ 0x020face8
 	.word 0x00000048, 0x00000001
 ov00_data_020facf0: @ 0x020facf0

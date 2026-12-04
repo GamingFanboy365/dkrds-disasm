@@ -770,11 +770,11 @@ Obj073_State3: @ 0x020f2620
 	ldr r0, [r4, r1]
 	adds r1, #0x20
 	ldr r1, [r4, r1]
-	bl func_02051acc
+	bl Obj0EE_SetText
 	movs r0, #0xd2
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl func_02051cdc
+	bl Obj0EE_CaptureInput
 	movs r0, #0xd2
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]
@@ -785,7 +785,7 @@ Obj073_State3: @ 0x020f2620
 	beq .Lov01_020f2972
 	ldr r0, [r4, r0]
 	add r1, sp, #0x14
-	bl func_02051cb4
+	bl Obj0EE_SetPlaceholderText
 .Lov01_020f2972:
 	movs r0, #5
 	str r0, [sp]
@@ -986,7 +986,7 @@ ov01_data_020f29e8: @ 0x020f29e8
 	ldr r0, [r4, r2]
 	adds r2, #0x20
 	ldr r1, [r4, r2]
-	bl func_02051adc
+	bl Obj0EE_ShowText
 	b .Lov01_020f2ca6
 .Lov01_020f2afe:
 	adds r1, r0, #4
@@ -996,7 +996,7 @@ ov01_data_020f29e8: @ 0x020f29e8
 	ldr r0, [r4, r2]
 	adds r2, #0x20
 	ldr r1, [r4, r2]
-	bl func_02051adc
+	bl Obj0EE_ShowText
 	b .Lov01_020f2ca6
 .Lov01_020f2b12:
 	adds r1, r0, #4
@@ -1006,7 +1006,7 @@ ov01_data_020f29e8: @ 0x020f29e8
 	ldr r0, [r4, r2]
 	adds r2, #0x20
 	ldr r1, [r4, r2]
-	bl func_02051adc
+	bl Obj0EE_ShowText
 	b .Lov01_020f2ca6
 .Lov01_020f2b26:
 	adds r0, r2, #0
@@ -1016,7 +1016,7 @@ ov01_data_020f29e8: @ 0x020f29e8
 	ldr r0, [r4, r2]
 	adds r2, #0x20
 	ldr r1, [r4, r2]
-	bl func_02051adc
+	bl Obj0EE_ShowText
 	movs r0, #0x3c
 	add r1, sp, #0x14
 	bl WStr_FromInt
@@ -1024,7 +1024,7 @@ ov01_data_020f29e8: @ 0x020f29e8
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
 	add r1, sp, #0x14
-	bl func_02051cb4
+	bl Obj0EE_SetPlaceholderText
 	b .Lov01_020f2ca6
 .Lov01_020f2b4e:
 	adds r0, r2, #0
@@ -1034,7 +1034,7 @@ ov01_data_020f29e8: @ 0x020f29e8
 	ldr r0, [r4, r2]
 	adds r2, #0x20
 	ldr r1, [r4, r2]
-	bl func_02051adc
+	bl Obj0EE_ShowText
 	b .Lov01_020f2ca6
 .Lov01_020f2b62:
 	adds r0, r6, #0
@@ -1270,7 +1270,7 @@ Obj073_State4: @ 0x020f2cf0
 	ldr r0, [r5, r1]
 	cmp r0, #0
 	beq .Lov01_020f2d34
-	bl func_02051ccc
+	bl Obj0EE_ReleaseInput
 .Lov01_020f2d34:
 	movs r0, #0x37
 	ldr r1, ov01_data_020f3054 @ =0x027e0c28
@@ -1413,14 +1413,14 @@ Obj073_State4: @ 0x020f2cf0
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
 	ldr r1, ov01_data_020f3068 @ =0x00001496
-	bl func_02051adc
+	bl Obj0EE_ShowText
 	b .Lov01_020f2e66
 .Lov01_020f2e5a:
 	movs r0, #0xd2
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
 	ldr r1, ov01_data_020f306c @ =0x000009c5
-	bl func_02051adc
+	bl Obj0EE_ShowText
 .Lov01_020f2e66:
 	ldr r7, ov01_data_020f3070 @ =0xfffff000
 	movs r6, #0
@@ -1858,7 +1858,7 @@ ov01_data_020f3078: @ 0x020f3078
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
 	ldr r1, ov01_data_020f33fc @ =0x000009c3
-	bl func_02051adc
+	bl Obj0EE_ShowText
 	ldr r1, ov01_data_020f3400 @ =0x000003ab
 	movs r0, #3
 	strb r0, [r5, r1]
@@ -2244,7 +2244,7 @@ ov01_data_020f3420: @ 0x020f3420
 	adds r1, #0x9c
 	ldr r0, [r5, r1]
 	ldr r1, ov01_data_020f377c @ =0x000009c4
-	bl func_02051adc
+	bl Obj0EE_ShowText
 	ldr r0, ov01_data_020f3780 @ =0x020d14bc
 	movs r1, #2
 	bl Progress_HasFlags
@@ -2751,7 +2751,7 @@ ov01_data_020f3798: @ 0x020f3798
 	beq .Lov01_020f389a
 	subs r0, #0x28
 	ldr r0, [r5, r0]
-	bl func_02051aa0
+	bl Obj0EE_Close
 .Lov01_020f389a:
 	movs r0, #0xd2
 	lsls r0, r0, #2
@@ -2963,7 +2963,7 @@ Obj073_State6: @ 0x020f3a24
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	movs r0, #1
-	bl func_02050604
+	bl Obj0EC_SetEnabledGlobal
 	movs r1, #0x95
 	lsls r1, r1, #2
 	ldr r0, ov01_data_020f3abc @ =0x027e0c48
@@ -4072,7 +4072,7 @@ Obj073_State13: @ 0x020f40cc
 	lsls r2, r2, #6
 	movs r1, #0
 	adds r2, r5, r2
-	bl func_02059634
+	bl Minimap_CenterLayerOn
 	adds r0, r7, #0
 	ldr r1, [r0]
 	movs r0, #0xd1
@@ -4276,7 +4276,7 @@ Obj073_State14: @ 0x020f4394
 	adds r0, #0xb4
 	strb r1, [r0]
 	movs r0, #0
-	bl func_02050604
+	bl Obj0EC_SetEnabledGlobal
 	ldr r3, ov01_data_020f44e8 @ =0x020f6e58
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -4799,7 +4799,7 @@ ov01_func_020f488c: @ 0x020f488c
 	ldr r4, [r5, r0]
 	movs r0, #0
 	adds r4, #0x20
-	bl func_02050604
+	bl Obj0EC_SetEnabledGlobal
 	movs r1, #0x99
 	lsls r1, r1, #2
 	ldr r0, ov01_data_020f495c @ =0x027e0c48
@@ -5426,7 +5426,7 @@ Obj0E0_State5: @ 0x020f4d4c
 	ldr r0, [r4, r1]
 	adds r1, #0xc
 	ldr r1, [r4, r1]
-	bl func_02051acc
+	bl Obj0EE_SetText
 	movs r0, #6
 	str r0, [sp]
 	ldr r0, ov01_data_020f4ddc @ =0x04001050
@@ -5515,7 +5515,7 @@ Obj0E0_State7: @ 0x020f4e34
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #1
-	bl func_02050604
+	bl Obj0EC_SetEnabledGlobal
 	movs r1, #0x99
 	lsls r1, r1, #2
 	ldr r0, ov01_data_020f4ee4 @ =0x027e0c48
@@ -5801,7 +5801,7 @@ Obj0BC_Init: @ 0x020f4f98
 	movs r0, #0xbd
 	lsls r0, r0, #2
 	adds r0, r5, r0
-	bl func_020270d4
+	bl TrailStrip_Break
 	movs r3, #0xa7
 	lsls r3, r3, #2
 	adds r1, r5, r3
@@ -6042,7 +6042,7 @@ Obj0BC_Update: @ 0x020f517c
 	movs r0, #0xbd
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020270d4
+	bl TrailStrip_Break
 	b .Lov01_020f5278
 .Lov01_020f5266:
 	movs r0, #0x2f
@@ -6151,7 +6151,7 @@ ov01_func_020f5320: @ 0x020f5320
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	add r1, sp, #0
-	bl func_02027160
+	bl TrailStrip_Draw
 	add r0, sp, #0
 	bl GeomBuffer_EndDL
 	add sp, #0x14
@@ -7432,14 +7432,14 @@ ov01_func_020f5d34: @ 0x020f5d34
 	ldr r0, ov01_data_020f5d5c @ =0x020f713c
 	str r0, [r4]
 	adds r0, r4, #4
-	bl func_020270d4
+	bl TrailStrip_Break
 	ldr r1, ov01_data_020f5d60 @ =0x00007fff
 	adds r0, r4, #4
-	bl func_020270d0
+	bl TrailStrip_SetColor
 	movs r1, #0xa
 	adds r0, r4, #4
 	adds r2, r1, #0
-	bl func_020270b8
+	bl TrailStrip_SetFade
 	adds r0, r4, #0
 	pop {r4, pc}
 ov01_data_020f5d5c: @ 0x020f5d5c
@@ -7624,9 +7624,9 @@ ov01_data_020f614c: @ 0x020f614c
 	.word func_0201944c, Obj10D_Vfunc3C, 0x00000000, 0x00000000
 	.word Obj119_Init, Obj119_Update, Obj119_Dtor, Obj119_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word Object_GetSegments, 0x00000000, 0x00000000, thunk_MeshObject_Vfunc44_3
-	.word thunk_Object_GetSegments_3, ov01_func_020e5e70, ov01_func_020e5ecc, MeshObject_Vfunc3C
-	.word MeshObject_Vfunc40, MeshObject_Vfunc44
+	.word Object_GetSegments, 0x00000000, 0x00000000, thunk_ParticleSystem_Draw_3
+	.word thunk_Object_GetSegments_3, ov01_func_020e5e70, ov01_func_020e5ecc, ParticleSystem_UpdateParticles
+	.word ParticleSystem_CopyParticle, ParticleSystem_Draw
 ov01_data_020f61b4: @ 0x020f61b4
 	.word Obj0BF_State2, 0x00000000
 ov01_data_020f61bc: @ 0x020f61bc
@@ -7744,7 +7744,7 @@ ov01_data_020f6440: @ 0x020f6440
 	.word Obj108_Dtor, Obj108_DeletingDtor, func_0200e66c, func_0200e668
 	.word func_0200e6ac, func_0200e6b0
 ov01_data_020f6488: @ 0x020f6488
-	.word func_0204e860, 0x00000000
+	.word Obj0F1_State1, 0x00000000
 ov01_data_020f6490: @ 0x020f6490
 	.word Obj05B_State1, 0x00000000
 ov01_data_020f6498: @ 0x020f6498
@@ -7758,7 +7758,7 @@ ov01_data_020f64b0: @ 0x020f64b0
 ov01_data_020f64b8: @ 0x020f64b8
 	.word Obj05B_State1, 0x00000000
 ov01_data_020f64c0: @ 0x020f64c0
-	.word func_0204e8a4, 0x00000000, 0x00000000, 0x00000000
+	.word Obj0F1_State3, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f64d0: @ 0x020f64d0
 	.word Obj05B_Init, Obj05B_Update, Obj05B_Dtor, Obj05B_DeletingDtor
 	.word func_0200e66c, Obj05B_Vfunc14, func_0200e6ac, func_0200e6b0
@@ -7768,8 +7768,8 @@ ov01_data_020f64fc: @ 0x020f64fc
 	.word 0x00000000, Obj116_Init, Obj116_Update, Obj115_Dtor
 	.word Obj115_DeletingDtor, func_0200e66c, func_0200e668, func_0200e6ac
 	.word func_0200e6b0, Object_GetSegments, 0x00000000, 0x00000000
-	.word thunk_Obj116_Draw_2, thunk_Object_GetSegments_3, func_02026d38, ov01_func_020e9630
-	.word MeshObject_Vfunc3C, MeshObject_Vfunc40, Obj116_Draw
+	.word thunk_Obj116_Draw_2, thunk_Object_GetSegments_3, Obj116_InitParticle, ov01_func_020e9630
+	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, Obj116_Draw
 ov01_data_020f6558: @ 0x020f6558
 	.word func_0204ac7c, 0x00000000
 ov01_data_020f6560: @ 0x020f6560
@@ -7833,7 +7833,7 @@ ov01_data_020f66a0: @ 0x020f66a0
 ov01_data_020f66a8: @ 0x020f66a8
 	.word Obj061_State1, 0x00000000
 ov01_data_020f66b0: @ 0x020f66b0
-	.word func_0204e8a4, 0x00000000
+	.word Obj0F1_State3, 0x00000000
 ov01_data_020f66b8: @ 0x020f66b8
 	.word func_0204ac7c, 0x00000000
 ov01_data_020f66c0: @ 0x020f66c0
@@ -7932,8 +7932,8 @@ ov01_data_020f69a0: @ 0x020f69a0
 	.word 0x00000000, 0x00000000, Obj10C_Init, Obj10C_Update
 	.word Obj10C_Dtor, Obj10C_DeletingDtor, func_0200e66c, func_0200e668
 	.word func_0200e6ac, func_0200e6b0, Object_GetSegments, 0x00000000
-	.word 0x00000000, thunk_MeshObject_Vfunc44_3, thunk_Object_GetSegments_3, ov01_func_020ed66c
-	.word ov01_func_020ed700, MeshObject_Vfunc3C, MeshObject_Vfunc40, MeshObject_Vfunc44
+	.word 0x00000000, thunk_ParticleSystem_Draw_3, thunk_Object_GetSegments_3, ov01_func_020ed66c
+	.word ov01_func_020ed700, ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw
 ov01_data_020f6a00: @ 0x020f6a00
 	.word ov01_func_020e934c, 0x00000000
 ov01_data_020f6a08: @ 0x020f6a08
@@ -8026,11 +8026,11 @@ ov01_data_020f6c34: @ 0x020f6c34
 ov01_data_020f6c60: @ 0x020f6c60
 	.word ov01_func_020ec7cc, thunk_Object_GetSegments_3, AnimObject_Draw, func_0200fab8
 	.word SimpleTrigger_Vfunc3C, TriggerObject_Vfunc40, Obj0B4_Vfunc44, TriggerObject_Vfunc48
-	.word 0x00000000, 0x00000000, Obj042_Init, MeshObject_Update
+	.word 0x00000000, 0x00000000, Obj042_Init, ParticleSystem_Update
 	.word Obj042_Dtor, Obj042_DeletingDtor, func_0200e66c, func_0200e668
 	.word func_0200e6ac, func_0200e6b0, Object_GetSegments, 0x00000000
-	.word 0x00000000, thunk_MeshObject_Vfunc44_3, thunk_Object_GetSegments_3, ov01_func_020f01c0
-	.word ov01_func_020f0208, MeshObject_Vfunc3C, MeshObject_Vfunc40, MeshObject_Vfunc44
+	.word 0x00000000, thunk_ParticleSystem_Draw_3, thunk_Object_GetSegments_3, ov01_func_020f01c0
+	.word ov01_func_020f0208, ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw
 ov01_data_020f6cd0: @ 0x020f6cd0
 	.word Obj04E_State1, 0x00000000
 ov01_data_020f6cd8: @ 0x020f6cd8
@@ -8057,8 +8057,8 @@ ov01_data_020f6d70: @ 0x020f6d70
 	.word 0x00000000, 0x00000000, Obj05A_Init, Obj05A_Update
 	.word Obj05A_Dtor, Obj05A_DeletingDtor, func_0200e66c, func_0200e668
 	.word func_0200e6ac, func_0200e6b0, Object_GetSegments, 0x00000000
-	.word 0x00000000, thunk_MeshObject_Vfunc44_3, thunk_Object_GetSegments_3, ov01_func_020f0df8
-	.word ov01_func_020f0fcc, MeshObject_Vfunc3C, MeshObject_Vfunc40, MeshObject_Vfunc44
+	.word 0x00000000, thunk_ParticleSystem_Draw_3, thunk_Object_GetSegments_3, ov01_func_020f0df8
+	.word ov01_func_020f0fcc, ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw
 	.word 0x00000000, 0x00000000
 ov01_data_020f6dd8: @ 0x020f6dd8
 	.word Obj0B3_Init, Obj0B3_Update, Obj0B3_Dtor, Obj0B3_DeletingDtor

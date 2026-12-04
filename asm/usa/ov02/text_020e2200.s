@@ -4553,7 +4553,7 @@ FrontEndScene_SaveDataCreateLabel: @ 0x020e4580
 	bl Object_SetPosition
 .Lov02_020e4646:
 	ldr r0, ov02_data_020e4784 @ =0x020d0cdc
-	bl func_02041144
+	bl PlayTimer_Flush
 	movs r0, #0xf0
 	muls r0, r4, r0
 	adds r1, r5, r0
@@ -5966,7 +5966,7 @@ TrackSelectScene_OnTrackChosen: @ 0x020e515c
 .Lov02_020e51b6:
 	ldr r0, ov02_data_020e5200 @ =0x020d0c08
 	ldrb r0, [r0]
-	bl func_02041240
+	bl Track_GetDefaultVehicle
 	ldr r1, ov02_data_020e5210 @ =0x027e0bd0
 	str r0, [r1]
 	movs r0, #0xfb
@@ -7656,7 +7656,7 @@ TrackPicker_ShowInfo: @ 0x020e5cdc
 	bl TrackPicker_GetEntry
 	ldr r0, [r0, #0x28]
 	adds r1, r4, #0
-	bl func_02041224
+	bl Track_IsVehicleAllowed
 	cmp r0, #0
 	bne .Lov02_020e5e9a
 .Lov02_020e5e7a:
@@ -7670,7 +7670,7 @@ TrackPicker_ShowInfo: @ 0x020e5cdc
 	adds r0, r5, #0
 	bl TrackPicker_GetEntry
 	ldr r0, [r0, #0x28]
-	bl func_02041240
+	bl Track_GetDefaultVehicle
 	cmp r4, r0
 	beq .Lov02_020e5e9a
 .Lov02_020e5e98:

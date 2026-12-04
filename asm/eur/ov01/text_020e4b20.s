@@ -32,7 +32,7 @@ HubScene_Ctor: @ 0x020e4b20
 	movs r0, #0xd3
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02055bac
+	bl TrackPath_Ctor
 	movs r0, #0xd7
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -707,10 +707,10 @@ ov01_data_020e4f34: @ 0x020e4f34
 	blx r1
 	ldr r0, ov01_data_020e5160 @ =0x020d3608
 	movs r1, #2
-	bl func_02041548
+	bl PlayTimer_Start
 	ldr r0, ov01_data_020e5160 @ =0x020d3608
 	movs r1, #6
-	bl func_02041548
+	bl PlayTimer_Start
 	adds r0, r4, #0
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
@@ -774,7 +774,7 @@ HubScene_Update: @ 0x020e5164
 	bl func_0201d33c
 	bl func_0201daa4
 	adds r0, r4, #0
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 	adds r0, r4, #0
 	blx Fader_Update
 	ldr r1, ov01_data_020e53b0 @ =0x0000068c
@@ -936,7 +936,7 @@ HubScene_Update: @ 0x020e5164
 	movs r2, #0
 	bl func_0201e28c
 	ldr r0, ov01_data_020e53c8 @ =0x020d3608
-	bl func_02041678
+	bl PlayTimer_Resume
 	b .Lov01_020e5366
 .Lov01_020e530c:
 	ldr r0, ov01_data_020e53ac @ =0x00000694
@@ -980,7 +980,7 @@ HubScene_Update: @ 0x020e5164
 	ldr r0, [sp, #0x18]
 	str r0, [sp, #4]
 	ldr r0, ov01_data_020e53c8 @ =0x020d3608
-	bl func_02041668
+	bl PlayTimer_Pause
 .Lov01_020e5366:
 	add r0, sp, #0x40
 	str r0, [sp]
@@ -1046,7 +1046,7 @@ HubScene_Callback1: @ 0x020e53d8
 	adds r2, r1, #0
 	adds r4, r0, #0
 	str r3, [sp]
-	blx func_020417dc
+	blx SceneBase_StartWipe
 	ldr r3, ov01_data_020e53f8 @ =0x020f8a38
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -1083,7 +1083,7 @@ ov01_func_020e5424: @ 0x020e5424
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0
-	bl func_02051390
+	bl Obj0EC_SetEnabledGlobal
 	movs r0, #0x1e
 	bl func_0201d308
 	ldr r0, ov01_data_020e545c @ =0x027e0c48
@@ -1132,11 +1132,11 @@ ov01_func_020e5464: @ 0x020e5464
 	adds r3, r2, #0
 	str r0, [sp]
 	adds r0, r4, #0
-	blx func_020417dc
+	blx SceneBase_StartWipe
 	adds r0, r4, #0
 	adds r0, #0x44
 	movs r1, #0xec
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	cmp r0, #0
 	beq .Lov01_020e54a6
 	movs r1, #0
@@ -1148,7 +1148,7 @@ ov01_func_020e5464: @ 0x020e5464
 	strb r1, [r4, r0]
 	pop {r3, r4, pc}
 .Lov01_020e54b0:
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 	bl ov01_func_020e79fc
 	cmp r0, #0
 	bne .Lov01_020e54d2
@@ -1164,7 +1164,7 @@ ov01_func_020e5464: @ 0x020e5464
 	strb r1, [r4, r0]
 .Lov01_020e54d2:
 	adds r0, r4, #0
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .Lov01_020e5510
 	bl func_0201d354
@@ -1383,7 +1383,7 @@ HubScene_Dtor: @ 0x020e55f8
 	movs r0, #0xd3
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02055bb8
+	bl TrackPath_Dtor
 	movs r0, #0xce
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -1408,7 +1408,7 @@ HubScene_Dtor: @ 0x020e55f8
 	adds r0, #0x28
 	bl BgScreen_Dtor
 	adds r0, r4, #0
-	bl func_020417bc
+	bl SceneBase_DtorBase
 	adds r0, r4, #0
 	pop {r3, r4, r5, pc}
 ov01_data_020e56f8: @ 0x020e56f8
@@ -1499,7 +1499,7 @@ HubScene_DeletingDtor: @ 0x020e5710
 	movs r0, #0xd3
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02055bb8
+	bl TrackPath_Dtor
 	movs r0, #0xce
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -1524,7 +1524,7 @@ HubScene_DeletingDtor: @ 0x020e5710
 	adds r0, #0x28
 	bl BgScreen_Dtor
 	adds r0, r4, #0
-	bl func_020417bc
+	bl SceneBase_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -2005,7 +2005,7 @@ HubScene_SpawnObjects: @ 0x020e5b6c
 	strh r1, [r0]
 	ldr r0, ov01_data_020e5c48 @ =0x020d3608
 	movs r1, #3
-	bl func_02041548
+	bl PlayTimer_Start
 	b .Lov01_020e5bfe
 .Lov01_020e5bd8:
 	ldr r0, ov01_data_020e5c44 @ =0x020d3ba8
@@ -2013,7 +2013,7 @@ HubScene_SpawnObjects: @ 0x020e5b6c
 	strh r1, [r0]
 	ldr r0, ov01_data_020e5c48 @ =0x020d3608
 	movs r1, #4
-	bl func_02041548
+	bl PlayTimer_Start
 	b .Lov01_020e5bfe
 .Lov01_020e5be8:
 	ldr r0, ov01_data_020e5c44 @ =0x020d3ba8
@@ -2021,7 +2021,7 @@ HubScene_SpawnObjects: @ 0x020e5b6c
 	strh r1, [r0]
 	ldr r0, ov01_data_020e5c48 @ =0x020d3608
 	movs r1, #5
-	bl func_02041548
+	bl PlayTimer_Start
 	b .Lov01_020e5bfe
 .Lov01_020e5bf8:
 	ldr r0, ov01_data_020e5c44 @ =0x020d3ba8
@@ -2099,17 +2099,17 @@ ov01_func_020e5c50: @ 0x020e5c50
 .Lov01_020e5c88:
 	ldr r0, ov01_data_020e5cb4 @ =0x020d3608
 	movs r1, #3
-	bl func_0204155c
+	bl PlayTimer_Stop
 	pop {r3, pc}
 .Lov01_020e5c92:
 	ldr r0, ov01_data_020e5cb4 @ =0x020d3608
 	movs r1, #4
-	bl func_0204155c
+	bl PlayTimer_Stop
 	pop {r3, pc}
 .Lov01_020e5c9c:
 	ldr r0, ov01_data_020e5cb4 @ =0x020d3608
 	movs r1, #5
-	bl func_0204155c
+	bl PlayTimer_Stop
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 ov01_data_020e5ca8: @ 0x020e5ca8
@@ -5661,11 +5661,11 @@ ov01_func_020e7700: @ 0x020e7700
 	adds r1, #0x80
 	ldr r0, [r4, #0x7c]
 	ldr r1, [r1]
-	bl func_02052998
+	bl Obj0EE_SetText
 	ldr r0, [r4, #0x7c]
-	bl func_02052b9c
+	bl Obj0EE_ReleaseInput
 	ldr r0, [r4, #0x7c]
-	bl func_0205316c
+	bl Obj0EE_SetSkipTyping
 	adds r0, r4, #0
 	adds r0, #0x80
 	ldr r1, [r0]
@@ -5730,7 +5730,7 @@ ov01_func_020e7700: @ 0x020e7700
 	bl WStr_FromInt
 	ldr r0, [r4, #0x7c]
 	add r1, sp, #8
-	bl func_02052b84
+	bl Obj0EE_SetPlaceholderText
 	bl Sound_PlayFail
 	b .Lov01_020e77d4
 .Lov01_020e77d0:
@@ -5813,7 +5813,7 @@ ov01_func_020e7850: @ 0x020e7850
 	ldr r0, ov01_data_020e7864 @ =0x027e0ba4
 	ldr r1, [r1, #0x10]
 	ldr r0, [r0]
-	bl ObjectManager_FindByType
+	bl ObjectManager_FindByHandle
 	bl ov01_func_020e7690
 	pop {r3, pc}
 ov01_data_020e7864: @ 0x020e7864
@@ -5826,7 +5826,7 @@ ov01_func_020e7868: @ 0x020e7868
 	ldr r0, ov01_data_020e787c @ =0x027e0ba4
 	ldr r1, [r1, #0x10]
 	ldr r0, [r0]
-	bl ObjectManager_FindByType
+	bl ObjectManager_FindByHandle
 	bl ov01_func_020e7700
 	pop {r3, pc}
 ov01_data_020e787c: @ 0x020e787c
@@ -5839,7 +5839,7 @@ ov01_func_020e7880: @ 0x020e7880
 	ldr r0, ov01_data_020e789c @ =0x027e0ba4
 	ldr r1, [r1, #0x10]
 	ldr r0, [r0]
-	bl ObjectManager_FindByType
+	bl ObjectManager_FindByHandle
 	adds r4, r0, #0
 	bl ov01_func_020e76c8
 	adds r0, r4, #0
@@ -6236,7 +6236,7 @@ ov01_func_020e7b14: @ 0x020e7b14
 	adds r4, #0x44
 	adds r0, r4, #0
 	movs r1, #0xec
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	movs r1, #0
 	bl func_02050038
 	ldr r0, ov01_data_020e7c38 @ =0x020d3534
@@ -6248,7 +6248,7 @@ ov01_func_020e7b14: @ 0x020e7b14
 	ldr r0, [r5, #0x10]
 	beq .Lov01_020e7b58
 	bl Track_FromScene
-	bl func_020416f8
+	bl Track_GetDefaultVehicle
 	ldr r1, ov01_data_020e7c3c @ =0x027e0bdc
 	str r0, [r1]
 	b .Lov01_020e7b8a
@@ -6395,7 +6395,7 @@ ov01_func_020e7c64: @ 0x020e7c64
 	ldr r5, [r0]
 	adds r5, #0x44
 	adds r0, r5, #0
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	movs r1, #0
 	bl func_02050038
 	ldr r0, ov01_data_020e7cec @ =0x027e0be8
@@ -7200,7 +7200,7 @@ ov01_func_020e82a4: @ 0x020e82a4
 	adds r0, r5, #0
 	adds r0, #0xcc
 	ldr r0, [r0]
-	bl func_020416f8
+	bl Track_GetDefaultVehicle
 	ldr r1, ov01_data_020e8410 @ =0x027e0bdc
 	str r0, [r1]
 	b .Lov01_020e83a2
@@ -7781,13 +7781,13 @@ ov01_func_020e8728: @ 0x020e8728
 	bl Object_Spawn
 	str r0, [r4, #0x2c]
 	ldr r1, [r4, #0x30]
-	bl func_020529a8
+	bl Obj0EE_ShowText
 	ldr r0, [r4, #0x2c]
-	bl func_02052b9c
+	bl Obj0EE_ReleaseInput
 	ldr r0, [r4, #0x2c]
-	bl func_0205316c
+	bl Obj0EE_SetSkipTyping
 	ldr r0, [r4, #0x2c]
-	bl func_02053134
+	bl Obj0EE_SetBlend
 .Lov01_020e8760:
 	add sp, #8
 	pop {r4, pc}
@@ -7851,15 +7851,15 @@ Obj119_Init: @ 0x020e879c
 .Lov01_020e87ca:
 	adds r0, r4, #0
 	movs r1, #0x96
-	bl func_02020714
+	bl ParticleSystem_InitParticles
 	ldr r1, ov01_data_020e881c @ =0x00000333
 	adds r0, r4, #0
-	bl func_02020c84
+	bl ParticleSystem_SetFieldBC
 	ldr r0, ov01_data_020e8820 @ =0x000008d5
 	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_02020984
+	bl ParticleSystem_SetModel
 	movs r2, #2
 	lsls r2, r2, #0xc
 	adds r1, r4, #0
@@ -7913,7 +7913,7 @@ Obj119_Update: @ 0x020e8828
 	bgt .Lov01_020e8852
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_02020a30
+	bl ParticleSystem_EmitParticles
 .Lov01_020e8852:
 	adds r0, r4, #0
 	adds r0, #0xc8
@@ -7932,13 +7932,13 @@ ov01_func_020e8864: @ 0x020e8864
 	ldr r2, ov01_data_020e88b4 @ =0x00000666
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl func_02020cd0
+	bl ParticleSystem_RandomizeParticleOffset
 	movs r2, #0x52
 	ldr r3, ov01_data_020e88b8 @ =0x0000019a
 	adds r0, r5, #0
 	adds r1, r4, #0
 	str r2, [sp]
-	bl func_02020f04
+	bl ParticleSystem_RandomizeParticleVelocityUp
 	ldr r3, ov01_data_020e88bc @ =0x027e0c10
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
@@ -7978,10 +7978,10 @@ ov01_func_020e88c0: @ 0x020e88c0
 	adds r5, r0, #0
 	adds r4, r1, #0
 	mvns r2, r2
-	bl func_020212a8
+	bl ParticleSystem_AddParticleVelocityY
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_020212c0
+	bl ParticleSystem_MoveParticleOffset
 	adds r0, r5, #0
 	adds r0, #0xa4
 	ldr r2, [r0]
@@ -8008,7 +8008,7 @@ ov01_func_020e88c0: @ 0x020e88c0
 	bne .Lov01_020e8910
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02020b40
+	bl ParticleSystem_KillParticle
 .Lov01_020e8910:
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
@@ -8019,7 +8019,7 @@ ov01_data_020e8914: @ 0x020e8914
 Obj119_Dtor: @ 0x020e8918
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_DtorBase
+	bl ParticleSystem_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -8027,15 +8027,15 @@ Obj119_Dtor: @ 0x020e8918
 Obj119_DeletingDtor: @ 0x020e8924
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_DtorBase
+	bl ParticleSystem_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start thunk_MeshObject_Vfunc44_3
-thunk_MeshObject_Vfunc44_3: @ 0x020e8938
+	thumb_func_start thunk_ParticleSystem_Draw_3
+thunk_ParticleSystem_Draw_3: @ 0x020e8938
 	push {r2}
 	ldr r2, ov01_data_020e894c @ =0xffffffb8
 	adds r0, r2, r0
@@ -8049,7 +8049,7 @@ thunk_MeshObject_Vfunc44_3: @ 0x020e8938
 ov01_data_020e894c: @ 0x020e894c
 	.word 0xffffffb8
 ov01_data_020e8950: @ 0x020e8950
-	.word MeshObject_Vfunc44
+	.word ParticleSystem_Draw
 
 	thumb_func_start Obj0BF_Dtor
 Obj0BF_Dtor: @ 0x020e8954

@@ -136,7 +136,7 @@ ov00_func_020e8988 0x020e8988 thumb
 ov00_func_020e89ac 0x020e89ac thumb
 Obj03A_Dtor 0x020e89e4 thumb
 Obj03A_DeletingDtor 0x020e89f0 thumb
-thunk_MeshObject_Vfunc44_2 0x020e8a04 thumb
+thunk_ParticleSystem_Draw_2 0x020e8a04 thumb
 ov00_func_020e8a20 0x020e8a20 thumb
 Obj14D_Vfunc48 0x020e8a94 thumb
 Obj14E_Init 0x020e8ba0 thumb

@@ -59,7 +59,7 @@ BossScene_Ctor: @ 0x020e4b24
 	bl func_02019980
 	ldr r0, ov03_data_020e4ed8 @ =0x00000694
 	adds r0, r4, r0
-	bl func_02055bac
+	bl TrackPath_Ctor
 	movs r2, #0x6a
 	ldr r0, ov03_data_020e4edc @ =0x020f2254
 	lsls r2, r2, #4
@@ -598,7 +598,7 @@ ov03_data_020e4f6c: @ 0x020e4f6c
 	lsls r1, r1, #2
 	adds r0, r4, r0
 	adds r1, r4, r1
-	bl func_02055bc4
+	bl TrackPath_Load
 	ldr r1, ov03_data_020e51fc @ =0x0000072c
 	str r0, [r4, r1]
 	movs r0, #0xb2
@@ -695,12 +695,12 @@ ov03_data_020e4f6c: @ 0x020e4f6c
 	movs r1, #0xb2
 	lsls r1, r1, #2
 	adds r1, r4, r1
-	bl func_0205617c
+	bl TrackPath_CountToEndCheckpoint
 	ldr r1, ov03_data_020e520c @ =0x000006e8
 	str r0, [r4, r1]
 	subs r1, #0x54
 	adds r0, r4, r1
-	bl func_02056028
+	bl TrackPath_GetCount
 	ldr r1, ov03_data_020e520c @ =0x000006e8
 	ldr r2, [r4, r1]
 	subs r2, r0, r2
@@ -711,7 +711,7 @@ ov03_data_020e4f6c: @ 0x020e4f6c
 	subs r1, r1, r2
 	adds r0, r4, r0
 	movs r2, #0
-	bl func_02056200
+	bl TrackPath_GetLengthBetween
 	ldr r1, ov03_data_020e5210 @ =0x0000069c
 	ldr r2, [r4, r1]
 	adds r1, #0x94
@@ -792,7 +792,7 @@ ov03_data_020e4f6c: @ 0x020e4f6c
 	bl ov03_func_020e55b0
 	ldr r0, ov03_data_020e5234 @ =0x020d3608
 	movs r1, #6
-	bl func_02041548
+	bl PlayTimer_Start
 	ldr r0, ov03_data_020e5238 @ =0x027e0bdc
 	ldr r0, [r0]
 	cmp r0, #0
@@ -805,17 +805,17 @@ ov03_data_020e4f6c: @ 0x020e4f6c
 .Lov03_020e51c0:
 	ldr r0, ov03_data_020e5234 @ =0x020d3608
 	movs r1, #3
-	bl func_02041548
+	bl PlayTimer_Start
 	b .Lov03_020e51dc
 .Lov03_020e51ca:
 	ldr r0, ov03_data_020e5234 @ =0x020d3608
 	movs r1, #4
-	bl func_02041548
+	bl PlayTimer_Start
 	b .Lov03_020e51dc
 .Lov03_020e51d4:
 	ldr r0, ov03_data_020e5234 @ =0x020d3608
 	movs r1, #5
-	bl func_02041548
+	bl PlayTimer_Start
 .Lov03_020e51dc:
 	adds r0, r4, #0
 	add sp, #4
@@ -968,7 +968,7 @@ ov03_func_020e52e4: @ 0x020e52e4
 .Lov03_020e52f0:
 	ldr r0, [r6]
 	ldr r1, [r5]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	cmp r0, #0
 	beq .Lov03_020e5304
 	ldr r1, [sp]
@@ -1027,7 +1027,7 @@ ov03_func_020e5358: @ 0x020e5358
 	adds r4, r1, #0
 	adds r0, #0x28
 	movs r1, #0xec
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	cmp r0, #0
 	beq .Lov03_020e536e
 	adds r1, r4, #0
@@ -1068,7 +1068,7 @@ BossScene_Update: @ 0x020e5370
 	bl func_0201d33c
 	bl func_0201daa4
 	adds r0, r4, #0
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 	adds r0, r4, #0
 	blx Fader_Update
 	movs r1, #0x5e
@@ -1138,7 +1138,7 @@ BossScene_Update: @ 0x020e5370
 .Lov03_020e5466:
 	bl TrapList_Age
 	ldr r0, ov03_data_020e5594 @ =0x020d3608
-	bl func_02041678
+	bl PlayTimer_Resume
 	b .Lov03_020e54bc
 .Lov03_020e5472:
 	ldr r0, ov03_data_020e5584 @ =0x0000067c
@@ -1165,7 +1165,7 @@ BossScene_Update: @ 0x020e5370
 	ldr r0, ov03_data_020e559c @ =0x027e0ba4
 	ldr r1, [r1, #0x28]
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	cmp r0, #0
 	beq .Lov03_020e54b6
 	ldr r1, [r0]
@@ -1173,7 +1173,7 @@ BossScene_Update: @ 0x020e5370
 	blx r1
 .Lov03_020e54b6:
 	ldr r0, ov03_data_020e5594 @ =0x020d3608
-	bl func_02041668
+	bl PlayTimer_Pause
 .Lov03_020e54bc:
 	bl func_0203fd38
 	cmp r0, #0
@@ -1390,7 +1390,7 @@ BossScene_Callback1: @ 0x020e5630
 	adds r0, r4, #0
 	adds r2, r1, #0
 	str r3, [sp]
-	blx func_020417dc
+	blx SceneBase_StartWipe
 .Lov03_020e5668:
 	adds r0, r4, #0
 	bl ov03_func_020e662c
@@ -1416,7 +1416,7 @@ BossScene_Callback1: @ 0x020e5630
 	str r1, [r4, r0]
 	ldr r0, ov03_data_020e56b8 @ =0x020d3608
 	movs r1, #1
-	bl func_02041548
+	bl PlayTimer_Start
 	ldr r3, ov03_data_020e56bc @ =0x020f21c0
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -1493,7 +1493,7 @@ BossScene_Callback3: @ 0x020e571c
 	str r1, [r5, r0]
 	ldr r0, ov03_data_020e5920 @ =0x020d3608
 	movs r1, #1
-	bl func_0204155c
+	bl PlayTimer_Stop
 	movs r0, #0x2a
 	bl func_020200bc
 	movs r0, #0x10
@@ -2109,11 +2109,11 @@ BossScene_Callback4: @ 0x020e5b64
 	movs r1, #1
 	adds r3, r2, #0
 	str r2, [sp]
-	blx func_020417dc
+	blx SceneBase_StartWipe
 	adds r4, #0x28
 	adds r0, r4, #0
 	movs r1, #0xec
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	cmp r0, #0
 	beq .Lov03_020e5bde
 	movs r1, #0
@@ -2121,7 +2121,7 @@ BossScene_Callback4: @ 0x020e5b64
 	add sp, #4
 	pop {r3, r4, pc}
 .Lov03_020e5ba6:
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .Lov03_020e5bde
 	bl func_0201d354
@@ -2540,7 +2540,7 @@ ov03_func_020e5e60: @ 0x020e5e60
 	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r7, #0
-	bl func_02058638
+	bl HudText_SetText
 .Lov03_020e5ed4:
 	movs r0, #2
 	tst r0, r4
@@ -2697,7 +2697,7 @@ ov03_func_020e5e60: @ 0x020e5e60
 	movs r3, #0
 	bl Hud_Create
 	ldr r1, ov03_data_020e602c @ =0x020f227c
-	bl func_02058638
+	bl HudText_SetText
 .Lov03_020e601c:
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
@@ -3128,7 +3128,7 @@ ov03_func_020e6364: @ 0x020e6364
 	ldr r3, ov03_data_020e638c @ =0x00000694
 	adds r0, r0, r3
 	add r3, sp, #0
-	bl func_0205622c
+	bl TrackPath_MakeSidePlane
 	add r0, sp, #0
 	adds r1, r4, #0
 	bl func_02011138
@@ -3158,7 +3158,7 @@ ov03_func_020e6390: @ 0x020e6390
 	ldr r0, ov03_data_020e6608 @ =0x027e0bf4
 	ldr r0, [r0]
 	adds r1, r7, #0
-	bl func_0205602c
+	bl TrackPath_NextIndex
 	adds r6, r0, #0
 	ldr r0, ov03_data_020e660c @ =0x027e0bd8
 	ldr r0, [r0]
@@ -3183,14 +3183,14 @@ ov03_func_020e6390: @ 0x020e6390
 	ldr r0, [r0]
 	adds r1, r6, #0
 	adds r2, #0x20
-	bl func_02056004
+	bl TrackPath_ClassifyPoint
 	str r0, [sp]
 	ldr r0, ov03_data_020e6608 @ =0x027e0bf4
 	adds r2, r4, #0
 	ldr r0, [r0]
 	adds r1, r7, #0
 	adds r2, #0x20
-	bl func_02056004
+	bl TrackPath_ClassifyPoint
 	ldr r1, [sp]
 	cmp r1, #1
 	beq .Lov03_020e647c
@@ -3271,7 +3271,7 @@ ov03_func_020e6390: @ 0x020e6390
 	ldr r0, ov03_data_020e6608 @ =0x027e0bf4
 	adds r1, r7, #0
 	ldr r0, [r0]
-	bl func_0205603c
+	bl TrackPath_PrevIndex
 	adds r1, r4, #0
 	adds r1, #0x8a
 	strh r0, [r1]
@@ -3302,7 +3302,7 @@ ov03_func_020e6390: @ 0x020e6390
 	ldrh r2, [r2]
 	adds r0, r5, r0
 	adds r1, #0x20
-	bl func_02056124
+	bl TrackPath_GetDistance
 	movs r1, #0x73
 	lsls r1, r1, #4
 	ldr r1, [r5, r1]
@@ -3500,21 +3500,21 @@ ov03_func_020e662c: @ 0x020e662c
 	ldr r0, ov03_data_020e6760 @ =0x027e0bf4
 	ldr r0, [r0]
 	adds r1, r6, #0
-	bl func_0205602c
+	bl TrackPath_NextIndex
 	adds r4, r0, #0
 	ldr r0, ov03_data_020e6760 @ =0x027e0bf4
 	ldr r2, [r5, #0x60]
 	ldr r0, [r0]
 	adds r1, r4, #0
 	adds r2, #0x20
-	bl func_02056004
+	bl TrackPath_ClassifyPoint
 	adds r7, r0, #0
 	ldr r0, ov03_data_020e6760 @ =0x027e0bf4
 	ldr r2, [r5, #0x60]
 	ldr r0, [r0]
 	adds r1, r6, #0
 	adds r2, #0x20
-	bl func_02056004
+	bl TrackPath_ClassifyPoint
 	cmp r7, #1
 	beq .Lov03_020e66d4
 	movs r0, #0x7d
@@ -3584,7 +3584,7 @@ ov03_func_020e662c: @ 0x020e662c
 	ldrh r2, [r3, r2]
 	adds r0, r5, r0
 	adds r1, #0x20
-	bl func_02056124
+	bl TrackPath_GetDistance
 	movs r1, #0x73
 	lsls r1, r1, #4
 	ldr r1, [r5, r1]
@@ -3759,7 +3759,7 @@ BossScene_Dtor: @ 0x020e6778
 	blx MirrorMode_Set
 	ldr r0, ov03_data_020e68e0 @ =0x00000694
 	adds r0, r4, r0
-	bl func_02055bb8
+	bl TrackPath_Dtor
 	movs r0, #0x1a
 	lsls r0, r0, #6
 	adds r0, r4, r0
@@ -3794,7 +3794,7 @@ BossScene_Dtor: @ 0x020e6778
 	adds r0, #0x28
 	bl ObjectManager_Dtor
 	adds r0, r4, #0
-	bl func_020417bc
+	bl SceneBase_DtorBase
 	adds r0, r4, #0
 	pop {r3, r4, r5, pc}
 ov03_data_020e68bc: @ 0x020e68bc
@@ -3926,7 +3926,7 @@ BossScene_DeletingDtor: @ 0x020e68f0
 	blx MirrorMode_Set
 	ldr r0, ov03_data_020e6a60 @ =0x00000694
 	adds r0, r4, r0
-	bl func_02055bb8
+	bl TrackPath_Dtor
 	movs r0, #0x1a
 	lsls r0, r0, #6
 	adds r0, r4, r0
@@ -3961,7 +3961,7 @@ BossScene_DeletingDtor: @ 0x020e68f0
 	adds r0, #0x28
 	bl ObjectManager_Dtor
 	adds r0, r4, #0
-	bl func_020417bc
+	bl SceneBase_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -4332,7 +4332,7 @@ ov03_func_020e6ad0: @ 0x020e6ad0
 	ldr r0, ov03_data_020e6dd8 @ =0x027e0ba4
 	ldr r1, [r4, #0x28]
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	str r0, [sp, #8]
 	cmp r6, #0
 	beq .Lov03_020e6d0c
@@ -4340,14 +4340,14 @@ ov03_func_020e6ad0: @ 0x020e6ad0
 	str r1, [r4, #0x2c]
 	str r1, [r4, #0x30]
 	strh r1, [r4]
-	bl func_020277e0
+	bl Obj101Base_Start
 .Lov03_020e6d0c:
 	cmp r7, #0xaa
 	blo .Lov03_020e6d2e
 	cmp r7, #0xbe
 	bhs .Lov03_020e6d2e
 	ldr r0, [sp, #8]
-	bl func_02027a64
+	bl Obj101Base_GetPowerLevel
 	adds r3, r4, #0
 	adds r3, #0x2c
 	adds r6, r0, #0
@@ -4787,7 +4787,7 @@ ov03_data_020e6e04: @ 0x020e6e04
 	ldr r0, ov03_data_020e7170 @ =0x027e0ba4
 	ldr r1, [r4, #0x28]
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	bl Object_Destroy
 	movs r0, #0
 	ldrsh r0, [r4, r0]
@@ -4831,11 +4831,11 @@ ov03_data_020e6e04: @ 0x020e6e04
 	adds r0, r5, #0
 	adds r0, #0x28
 	movs r1, #0xec
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	ldr r2, ov03_data_020e716c @ =0x00000333
 	movs r1, #0
 	movs r3, #1
-	bl func_02050990
+	bl Obj0EC_SetSavedFade
 	b .Lov03_020e711a
 .Lov03_020e7108:
 	adds r0, r5, #0
@@ -5405,7 +5405,7 @@ ov03_func_020e74c8: @ 0x020e74c8
 	ands r6, r0
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl func_02042c08
+	bl Vehicle_DeclareAssets
 	movs r4, #0
 	movs r7, #1
 .Lov03_020e74f0:
@@ -5721,7 +5721,7 @@ Obj0DEBase_Init: @ 0x020e7778
 	adds r1, r4, #0
 	ldr r0, [r0]
 	adds r1, #0x20
-	bl func_02055f88
+	bl TrackPath_FindSegment
 	movs r1, #0x7d
 	lsls r1, r1, #2
 	adds r2, r1, #0
@@ -6362,7 +6362,7 @@ Obj0E3_Init: @ 0x020e7b48
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	movs r1, #2
-	bl func_02023afc
+	bl Obj118_SetKind
 	movs r0, #0x37
 	lsls r0, r0, #4
 	ldr r1, [r4, r0]
@@ -6845,14 +6845,14 @@ ov03_func_020e7f60: @ 0x020e7f60
 	lsls r1, r1, #2
 	ldr r0, [r5, r0]
 	ldr r1, [r5, r1]
-	bl func_02023bac
+	bl Obj118_SetBrightness
 	movs r0, #0x37
 	lsls r0, r0, #4
 	lsls r1, r4, #0x10
 	ldr r0, [r5, r0]
 	asrs r1, r1, #0x10
 	movs r2, #1
-	bl func_02023c70
+	bl Obj118_Emit
 	add sp, #0x30
 	pop {r4, r5, r6, pc}
 

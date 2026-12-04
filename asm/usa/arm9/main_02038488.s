@@ -1247,7 +1247,7 @@ Racer_UpdateDragObjectEffect: @ 0x02038cec
 	str r1, [r0]
 	ldr r0, [r4, r2]
 	adds r1, r6, #0
-	bl func_02026c9c
+	bl Obj116_Emit
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 .L02038e14:
@@ -1453,7 +1453,7 @@ Racer_UpdateBoost: @ 0x02038ebc
 	ldr r1, data_02038fd0 @ =0x00000808
 	ldr r1, [r4, r1]
 	ldr r1, [r1]
-	bl func_02021f3c
+	bl Obj117_StartBoost
 .L02038f9a:
 	movs r0, #0x5d
 	lsls r0, r0, #2
@@ -2950,7 +2950,7 @@ Racer_Vfunc14: @ 0x02039908
 	ldr r0, data_02039c8c @ =0x027e0bb4
 	ldr r1, [r1, #0x2c]
 	ldr r0, [r0]
-	bl ObjectManager_FindByType
+	bl ObjectManager_FindByHandle
 	adds r3, r0, #0
 	ldr r0, [r0, #0x38]
 	ldr r1, data_02039c90 @ =0x00000814
@@ -3860,7 +3860,7 @@ Racer_UpdateSurfaceEffect: @ 0x0203a1b4
 	bl Object_Spawn
 	ldr r1, [sp, #8]
 	str r0, [r4]
-	bl func_020237d0
+	bl Obj118_SetKind
 	ldr r0, [sp, #0x10]
 	cmp r0, #0
 	beq .L0203a270
@@ -3870,7 +3870,7 @@ Racer_UpdateSurfaceEffect: @ 0x0203a1b4
 	movs r1, #4
 .L0203a272:
 	ldr r0, [r4]
-	bl func_02023760
+	bl Obj118_SetCapacity
 .L0203a278:
 	ldr r0, [sp, #0xc]
 	cmp r0, #0
@@ -3913,7 +3913,7 @@ Racer_UpdateSurfaceEffect: @ 0x0203a1b4
 	ldr r1, data_0203a2f4 @ =0x00000634
 	ldr r0, [r4]
 	ldr r1, [r5, r1]
-	bl func_02023880
+	bl Obj118_SetBrightness
 	adds r5, #0xf4
 	ldr r1, [r5]
 	ldr r0, data_0203a2f8 @ =0x0000019a
@@ -3923,7 +3923,7 @@ Racer_UpdateSurfaceEffect: @ 0x0203a1b4
 	ldr r0, [r4]
 	ldr r2, [sp, #0x18]
 	asrs r1, r1, #0x10
-	bl func_02023944
+	bl Obj118_Emit
 .L0203a2e2:
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
@@ -4650,7 +4650,7 @@ Racer_VfuncD8: @ 0x0203a6b8
 	ldr r3, data_0203a8b4 @ =0x00001666
 	lsrs r1, r1, #0x10
 	subs r2, #0xa2
-	bl func_02022338
+	bl Obj114_Emit
 .L0203a890:
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
@@ -4950,7 +4950,7 @@ Racer_ApplyVehicleLook: @ 0x0203aaa8
 .L0203aac8:
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl func_0204124c
+	bl Vehicle_GetBodyPartIndex
 	adds r1, r0, #0
 	bmi .L0203ab06
 	movs r0, #0
@@ -5042,7 +5042,7 @@ Racer_Deactivate: @ 0x0203ab24
 	cmp r5, r0
 	beq .L0203ab82
 	adds r0, r4, #0
-	bl func_0204ecd4
+	bl NameTagList_RemoveForObject
 .L0203ab82:
 	movs r1, #0x72
 	lsls r1, r1, #2
@@ -8371,7 +8371,7 @@ Racer_Respawn: @ 0x0203c3c4
 	ldr r0, data_0203c4a4 @ =0x027e0bf0
 	adds r6, r1, #0
 	ldr r0, [r0]
-	bl func_02055000
+	bl TrackPath_GetCount
 	cmp r0, #0
 	bne .L0203c3fc
 	adds r0, r5, #0
@@ -8407,7 +8407,7 @@ Racer_Respawn: @ 0x0203c3c4
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	ldr r1, [r5, r1]
-	bl func_02055014
+	bl TrackPath_PrevIndex
 	adds r4, r0, #0
 	movs r0, #0x79
 	lsls r0, r0, #2
@@ -8420,7 +8420,7 @@ Racer_Respawn: @ 0x0203c3c4
 	ldr r0, data_0203c4a4 @ =0x027e0bf0
 	ldr r0, [r0]
 	adds r1, r4, #0
-	bl func_02055004
+	bl TrackPath_NextIndex
 	adds r7, r0, #0
 .L0203c43c:
 	adds r0, r5, #0
@@ -8431,14 +8431,14 @@ Racer_Respawn: @ 0x0203c3c4
 	ldr r0, data_0203c4a4 @ =0x027e0bf0
 	adds r1, r4, #0
 	ldr r0, [r0]
-	bl func_02055134
+	bl TrackPath_FindNode
 	str r0, [sp, #8]
 	ldr r0, data_0203c4a4 @ =0x027e0bf0
 	adds r1, r4, #0
 	ldr r0, [r0]
 	adds r2, r7, #0
 	add r3, sp, #0xc
-	bl func_02055204
+	bl TrackPath_MakeSidePlane
 	ldr r0, [sp, #0x14]
 	ldr r2, [sp, #0xc]
 	rsbs r0, r0, #0

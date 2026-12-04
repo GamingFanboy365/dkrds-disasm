@@ -417,7 +417,7 @@ WishesScene_Load: @ 0x021047bc
 	b .Lov07_02104b80
 .Lov07_02104a24:
 	adds r0, r4, #0
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	ldr r0, [r6]
 	bne .Lov07_02104a38
@@ -7173,7 +7173,7 @@ WishesScene_UpdateActors: @ 0x02107acc
 	b .Lov07_02107dc8
 .Lov07_02107cb2:
 	adds r0, r4, #0
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	ldr r0, [r6]
 	bne .Lov07_02107cc6
@@ -7533,13 +7533,13 @@ WishesScene_StateFadeOut: @ 0x02107f30
 	adds r0, r4, #0
 	adds r3, r2, #0
 	str r1, [sp]
-	blx func_020417dc
+	blx SceneBase_StartWipe
 	b .Lov07_02107faa
 .Lov07_02107f62:
 	adds r0, r4, #0
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 	adds r0, r4, #0
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .Lov07_02107faa
 	bl Hud_Shutdown
@@ -7606,13 +7606,13 @@ WishesScene_StateFadeIn: @ 0x02107fb4
 	adds r0, r4, #0
 	adds r2, r1, #0
 	str r3, [sp]
-	blx func_020417dc
+	blx SceneBase_StartWipe
 	b .Lov07_0210801a
 .Lov07_02108000:
 	adds r0, r4, #0
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 	adds r0, r4, #0
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .Lov07_0210801a
 	ldr r3, ov07_data_02108028 @ =0x0210c198
@@ -7822,22 +7822,22 @@ WishesScene_SoundRecorderUpdate: @ 0x02108150
 	ldr r1, [r0, r1]
 	cmp r1, #0
 	bne .Lov07_02108252
-	bl func_02051798
+	bl Obj0F3_IsInState10
 	cmp r0, #0
 	bne .Lov07_02108252
 	ldr r0, ov07_data_021084a4 @ =0x000005b8
 	ldr r0, [r4, r0]
-	bl func_0205225c
+	bl Obj0F3_IsInState5
 	cmp r0, #0
 	bne .Lov07_021081de
 	ldr r0, ov07_data_021084a4 @ =0x000005b8
 	ldr r0, [r4, r0]
-	bl func_020522a0
+	bl Obj0F3_IsInState1
 	cmp r0, #0
 	bne .Lov07_021081de
 	ldr r0, ov07_data_021084a4 @ =0x000005b8
 	ldr r0, [r4, r0]
-	bl func_020522e4
+	bl Obj0F3_IsInState8
 	cmp r0, #0
 	bne .Lov07_021081de
 	ldr r1, [sp, #0x14]
@@ -7848,7 +7848,7 @@ WishesScene_SoundRecorderUpdate: @ 0x02108150
 	beq .Lov07_021081de
 	ldr r0, ov07_data_021084a4 @ =0x000005b8
 	ldr r0, [r4, r0]
-	bl func_02051990
+	bl Obj0F3_RequestExit
 .Lov07_021081de:
 	ldr r0, ov07_data_021084a4 @ =0x000005b8
 	ldr r0, [r4, r0]
@@ -7873,7 +7873,7 @@ WishesScene_SoundRecorderUpdate: @ 0x02108150
 	blx Fader_FadeInSub
 	ldr r0, ov07_data_021084a4 @ =0x000005b8
 	ldr r0, [r4, r0]
-	bl func_0205265c
+	bl Obj0F3_CopyRecording
 	ldr r1, ov07_data_021084ac @ =0x000005bc
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]

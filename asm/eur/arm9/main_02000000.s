@@ -777,12 +777,12 @@ MpMenuPage_Update: @ 0x020010c0
 	movs r1, #1
 	ldr r0, [r4, #0xc]
 	adds r2, r1, #0
-	blx func_020417dc
+	blx SceneBase_StartWipe
 .L0200116a:
 	ldr r0, [r4, #0xc]
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 	ldr r0, [r4, #0xc]
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .L0200123e
 	movs r0, #0xa
@@ -814,14 +814,14 @@ MpMenuPage_Update: @ 0x020010c0
 	adds r3, r0, #0
 	ldr r0, [r4, #0xc]
 	movs r1, #1
-	blx func_020417dc
+	blx SceneBase_StartWipe
 	movs r0, #0x1e
 	bl func_0201d308
 .L020011c6:
 	ldr r0, [r4, #0xc]
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 	ldr r0, [r4, #0xc]
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .L0200123e
 	bl func_0201d354
@@ -1628,12 +1628,12 @@ MpHostPage_Update: @ 0x020017c0
 	movs r1, #1
 	ldr r0, [r4, #0xc]
 	adds r2, r1, #0
-	blx func_020417dc
+	blx SceneBase_StartWipe
 .L02001866:
 	ldr r0, [r4, #0xc]
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 	ldr r0, [r4, #0xc]
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	beq .L02001878
 .L02001876:
@@ -1671,14 +1671,14 @@ MpHostPage_Update: @ 0x020017c0
 	adds r3, r0, #0
 	ldr r0, [r4, #0xc]
 	movs r1, #1
-	blx func_020417dc
+	blx SceneBase_StartWipe
 	movs r0, #0x1e
 	bl func_0201d308
 .L020018ca:
 	ldr r0, [r4, #0xc]
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 	ldr r0, [r4, #0xc]
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .L02001998
 	bl func_0201d354
@@ -2177,7 +2177,7 @@ data_02001b30: @ 0x02001b30
 	strb r5, [r1, #0x10]
 	bl LinkManager_Send
 .L02001cda:
-	bl func_020558c8
+	bl RaceSync_CachePlayerNames
 	ldr r0, data_02001e94 @ =0x027e0bc0
 	movs r1, #0xa
 	ldr r0, [r0]

@@ -411,7 +411,7 @@ MpVehiclePage_Start: @ 0x020f1064
 	str r1, [r5, r0]
 	ldr r0, ov02_data_020f121c @ =0x020d352c
 	ldrb r0, [r0]
-	bl func_020416f8
+	bl Track_GetDefaultVehicle
 	ldr r1, ov02_data_020f1220 @ =0x027e0bdc
 	str r0, [r1]
 	adds r0, r5, #0
@@ -754,12 +754,12 @@ MpVehiclePage_Update: @ 0x020f12d4
 	movs r1, #1
 	ldr r0, [r4, #0xc]
 	adds r2, r1, #0
-	blx func_020417dc
+	blx SceneBase_StartWipe
 .Lov02_020f13f2:
 	ldr r0, [r4, #0xc]
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 	ldr r0, [r4, #0xc]
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .Lov02_020f145e
 	ldr r0, ov02_data_020f1628 @ =0x027e0b70
@@ -787,16 +787,16 @@ MpVehiclePage_Update: @ 0x020f12d4
 	adds r3, r0, #0
 	ldr r0, [r4, #0xc]
 	movs r1, #1
-	blx func_020417dc
+	blx SceneBase_StartWipe
 	movs r0, #0x1e
 	bl func_0201d308
 	adds r0, r4, #0
 	bl FrontEndPage_DestroyBackButton
 .Lov02_020f1446:
 	ldr r0, [r4, #0xc]
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 	ldr r0, [r4, #0xc]
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .Lov02_020f145e
 	bl func_0201d354
@@ -902,7 +902,7 @@ MpVehiclePage_Update: @ 0x020f12d4
 	adds r6, r0, #0
 	ldrb r0, [r7]
 	adds r1, r6, #0
-	bl func_020416dc
+	bl Track_IsVehicleAllowed
 	cmp r0, #0
 	beq .Lov02_020f1528
 	movs r0, #1
@@ -1501,7 +1501,7 @@ TrackSelectScene_InfoPageEnter: @ 0x020f1980
 	bl MenuScene_CreateBackButton
 	ldr r0, ov02_data_020f1ad0 @ =0x020d352c
 	ldrb r0, [r0]
-	bl func_020416f8
+	bl Track_GetDefaultVehicle
 	ldr r1, ov02_data_020f1ad4 @ =0x027e0bdc
 	str r0, [r1]
 	ldr r1, ov02_data_020f1ad8 @ =0x027e0bcc
@@ -1872,7 +1872,7 @@ TrackSelectScene_InfoPageUpdate: @ 0x020f1afc
 	ldr r0, ov02_data_020f1dfc @ =0x020d352c
 	adds r1, r6, #0
 	ldrb r0, [r0]
-	bl func_020416dc
+	bl Track_IsVehicleAllowed
 	cmp r0, #0
 	beq .Lov02_020f1cb8
 	movs r0, #1
@@ -2788,7 +2788,7 @@ MpCharacterPage_Update: @ 0x020f233c
 	movs r1, #1
 	ldr r0, [r4, #0xc]
 	adds r2, r1, #0
-	blx func_020417dc
+	blx SceneBase_StartWipe
 	movs r2, #1
 	ldr r1, ov02_data_020f2658 @ =0x0000078a
 	adds r0, r4, #0
@@ -2853,9 +2853,9 @@ MpCharacterPage_Update: @ 0x020f233c
 	bl func_0200d798
 .Lov02_020f2472:
 	ldr r0, [r4, #0xc]
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 	ldr r0, [r4, #0xc]
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .Lov02_020f2490
 	adds r0, r4, #0
@@ -2887,7 +2887,7 @@ MpCharacterPage_Update: @ 0x020f233c
 	adds r3, r0, #0
 	ldr r0, [r4, #0xc]
 	movs r1, #1
-	blx func_020417dc
+	blx SceneBase_StartWipe
 .Lov02_020f24c2:
 	movs r0, #0x1e
 	bl func_0201d308
@@ -2901,9 +2901,9 @@ MpCharacterPage_Update: @ 0x020f233c
 	b .Lov02_020f2558
 .Lov02_020f24d6:
 	ldr r0, [r4, #0xc]
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 	ldr r0, [r4, #0xc]
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	beq .Lov02_020f24ee
 	ldr r0, ov02_data_020f2654 @ =0x000049a0
@@ -2959,10 +2959,10 @@ MpCharacterPage_Update: @ 0x020f233c
 	b .Lov02_020f2558
 .Lov02_020f2546:
 	bne .Lov02_020f2554
-	bl func_0205b7b4
+	bl TrackEditor_ResetRaceCycle
 	movs r0, #0
 	mvns r0, r0
-	bl func_0205b7a8
+	bl TrackEditor_SetActivePlayer
 .Lov02_020f2554:
 	movs r0, #0x8a
 	str r0, [r4, #8]
@@ -3145,7 +3145,7 @@ ov02_data_020f2698: @ 0x020f2698
 	bl ov02_func_02101938
 	ldr r0, ov02_data_020f2844 @ =0x00004978
 	ldr r0, [r4, r0]
-	bl func_02043840
+	bl Character_GetInfo
 	ldr r0, [r0, #0x18]
 	movs r1, #1
 	lsls r0, r0, #0x10
@@ -4139,7 +4139,7 @@ ov02_func_020f2e4c: @ 0x020f2e4c
 	ldr r0, ov02_data_020f2e64 @ =0x027e0ba4
 	ldr r1, [r1, #0x30]
 	ldr r0, [r0]
-	bl ObjectManager_FindByType
+	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	beq .Lov02_020f2e62
 	bl func_020470a0
@@ -4180,7 +4180,7 @@ LobbyPlayerList_Vfunc0C: @ 0x020f2e68
 	adds3 r1, r1, 1
 	bl func_02046f78
 	add r0, sp, #8
-	bl func_0204173c
+	bl VehicleLook_Ctor
 	adds r0, r4, #0
 	add r1, sp, #8
 	bl func_02046fe8
@@ -4279,7 +4279,7 @@ ov02_func_020f2f60: @ 0x020f2f60
 	ldr r0, ov02_data_020f2f80 @ =0x027e0ba4
 	ldr r1, [r4, #0x30]
 	ldr r0, [r0]
-	bl ObjectManager_FindByType
+	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	beq .Lov02_020f2f7e
 	beq .Lov02_020f2f78
@@ -4686,7 +4686,7 @@ LobbySync_Send: @ 0x020f30c0
 	ldr r1, [r5, #4]
 	ldr r0, [r0]
 	ldr r1, [r1, #0x30]
-	bl ObjectManager_FindByType
+	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	bne .Lov02_020f32ca
 	ldr r0, ov02_data_020f3330 @ =0x027e0b98
@@ -5399,7 +5399,7 @@ FrontEndPage_Update: @ 0x020f37dc
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020f3802
-	bl func_020558c8
+	bl RaceSync_CachePlayerNames
 	ldr r0, ov02_data_020f3944 @ =0x000048a0
 	adds r0, r5, r0
 	bl func_02009354
@@ -6979,7 +6979,7 @@ WifiPage_StartTransition: @ 0x020f43f8
 	movs r1, #1
 	ldr r0, [r4, #0xc]
 	adds r2, r1, #0
-	blx func_020417dc
+	blx SceneBase_StartWipe
 	add sp, #4
 	pop {r3, r4, pc}
 .Lov02_020f4442:
@@ -6989,7 +6989,7 @@ WifiPage_StartTransition: @ 0x020f43f8
 	adds r3, r0, #0
 	ldr r0, [r4, #0xc]
 	movs r1, #1
-	blx func_020417dc
+	blx SceneBase_StartWipe
 	add sp, #4
 	pop {r3, r4, pc}
 .Lov02_020f4458:
@@ -7133,9 +7133,9 @@ WifiPage_UpdateTransition: @ 0x020f4518
 	pop {r4, pc}
 .Lov02_020f454e:
 	ldr r0, [r4, #0xc]
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 	ldr r0, [r4, #0xc]
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .Lov02_020f45ae
 	adds r0, r4, #0

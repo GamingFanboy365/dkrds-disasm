@@ -4260,7 +4260,7 @@ ov03_func_020ee9c4: @ 0x020ee9c4
 	ldr r1, [sp, #0x24]
 	ldr r2, [sp, #0x28]
 	adds r3, r5, r3
-	bl func_02059c1c
+	bl Minimap_MapToWorld
 	ldr r0, ov03_data_020eeb8c @ =0x027e0bd4
 	add r1, sp, #0x1c
 	ldr r0, [r0]
@@ -4273,7 +4273,7 @@ ov03_func_020ee9c4: @ 0x020ee9c4
 	ldr r1, [sp, #0x1c]
 	ldr r2, [sp, #0x20]
 	adds r3, r5, r3
-	bl func_02059c1c
+	bl Minimap_MapToWorld
 	movs r0, #0xe5
 	movs r1, #1
 	lsls r0, r0, #2
@@ -4590,7 +4590,7 @@ Obj152_State2: @ 0x020eed48
 	ldr r0, [r0]
 	ldr r2, [r4, r2]
 	movs r3, #0xc
-	bl func_0205aac8
+	bl Minimap_FindObjectAt
 	movs r1, #0xed
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -4993,7 +4993,7 @@ Obj152_State5: @ 0x020ef08c
 	ldr r0, [r0]
 	ldr r2, [sp, #4]
 	add r3, sp, #0x10
-	bl func_02059c1c
+	bl Minimap_MapToWorld
 	movs r0, #0xed
 	lsls r0, r0, #2
 	ldr r3, [r5, r0]
@@ -8393,7 +8393,7 @@ Obj0C2_Init: @ 0x020f09e4
 	adds r1, r4, #0
 	ldr r0, [r0]
 	adds r1, #0x20
-	bl func_02055f88
+	bl TrackPath_FindSegment
 	movs r1, #0xb2
 	lsls r1, r1, #2
 	strh r0, [r4, r1]

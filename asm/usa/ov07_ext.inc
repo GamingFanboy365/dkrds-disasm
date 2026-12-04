@@ -107,12 +107,12 @@
 	.thumb_set func_02041060, 0x02041061
 	.set SceneBase_OnVCount, 0x02041320
 	.type SceneBase_OnVCount, %function
-	.set func_02041324, 0x02041324
-	.type func_02041324, %function
-	.set func_02041390, 0x02041390
-	.type func_02041390, %function
-	.set func_020413f8, 0x020413f8
-	.type func_020413f8, %function
+	.set SceneBase_StartWipe, 0x02041324
+	.type SceneBase_StartWipe, %function
+	.set SceneBase_UpdateWipe, 0x02041390
+	.type SceneBase_UpdateWipe, %function
+	.set SceneBase_IsWipeActive, 0x020413f8
+	.type SceneBase_IsWipeActive, %function
 	.set Fader_IsFading, 0x02041494
 	.type Fader_IsFading, %function
 	.set Fader_Update, 0x020414b8
@@ -125,7 +125,7 @@
 	.type Fader_FadeOutSub, %function
 	.thumb_set Scene_Ctor, 0x020417d5
 	.thumb_set Scene_Dtor, 0x020417f1
-	.thumb_set func_02043098, 0x02043099
+	.thumb_set Character_GetInfo, 0x02043099
 	.thumb_set WishesScene_NameEntryEnter, 0x02043d9d
 	.thumb_set WishesScene_NameEntryUpdate, 0x02043dfd
 	.thumb_set WishesScene_NameEntryLeave, 0x02044051
@@ -199,20 +199,20 @@
 	.thumb_set func_0204d664, 0x0204d665
 	.thumb_set func_0204d6a4, 0x0204d6a5
 	.thumb_set func_0204d7ec, 0x0204d7ed
-	.thumb_set func_020509f0, 0x020509f1
-	.thumb_set func_02050bcc, 0x02050bcd
-	.thumb_set func_020513ac, 0x020513ad
-	.thumb_set func_020513f0, 0x020513f1
-	.thumb_set func_02051434, 0x02051435
-	.thumb_set func_02051790, 0x02051791
-	.thumb_set func_0205289c, 0x0205289d
-	.thumb_set func_0205364c, 0x0205364d
-	.thumb_set func_02053740, 0x02053741
-	.thumb_set func_02053790, 0x02053791
-	.thumb_set func_020539ac, 0x020539ad
-	.thumb_set func_020539c0, 0x020539c1
-	.thumb_set func_02053a5c, 0x02053a5d
-	.thumb_set func_02053af0, 0x02053af1
+	.thumb_set Obj0F3_IsInState10, 0x020509f1
+	.thumb_set Obj0F3_RequestExit, 0x02050bcd
+	.thumb_set Obj0F3_IsInState5, 0x020513ad
+	.thumb_set Obj0F3_IsInState1, 0x020513f1
+	.thumb_set Obj0F3_IsInState8, 0x02051435
+	.thumb_set Obj0F3_CopyRecording, 0x02051791
+	.thumb_set Obj0F4_Back, 0x0205289d
+	.thumb_set YesNoPrompt_Ctor, 0x0205364d
+	.thumb_set YesNoPrompt_Dtor, 0x02053741
+	.thumb_set YesNoPrompt_Update, 0x02053791
+	.thumb_set YesNoPrompt_Cancel, 0x020539ad
+	.thumb_set YesNoPrompt_SetMessage, 0x020539c1
+	.thumb_set YesNoPrompt_SetOkOnly, 0x02053a5d
+	.thumb_set YesNoPrompt_Close, 0x02053af1
 	.thumb_set Hud_Exists, 0x02055d15
 	.thumb_set Hud_Init, 0x02055d29
 	.thumb_set Hud_Shutdown, 0x02055d59

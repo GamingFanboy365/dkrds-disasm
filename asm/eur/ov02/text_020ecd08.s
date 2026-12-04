@@ -1306,7 +1306,7 @@ Obj0C0_Init: @ 0x020ed650
 	adds r0, #0xca
 	strb r1, [r0]
 	ldr r0, [r4, r2]
-	bl func_02022b10
+	bl Obj113_SetMode
 	movs r0, #0x1b
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -2007,7 +2007,7 @@ ov02_func_020edb78: @ 0x020edb78
 	movs r1, #0x5c
 	movs r2, #8
 	movs r3, #0xf8
-	bl func_02052b64
+	bl Obj0EE_SetRect
 	b .Lov02_020edc06
 .Lov02_020edbf6:
 	movs r0, #0xba
@@ -2016,7 +2016,7 @@ ov02_func_020edb78: @ 0x020edb78
 	movs r1, #8
 	movs r2, #0x70
 	movs r3, #0xf8
-	bl func_02052b64
+	bl Obj0EE_SetRect
 .Lov02_020edc06:
 	movs r0, #0x62
 	lsls r0, r0, #2
@@ -2033,13 +2033,13 @@ ov02_func_020edb78: @ 0x020edb78
 	adds r1, #0xb0
 	strb r2, [r1]
 	ldr r0, [r4, r0]
-	bl func_02052b9c
+	bl Obj0EE_ReleaseInput
 	movs r1, #0x62
 	lsls r1, r1, #2
 	ldr r0, [r4, r1]
 	adds3 r1, r1, 4
 	ldr r1, [r4, r1]
-	bl func_02052998
+	bl Obj0EE_SetText
 	movs r0, #0x62
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -2061,7 +2061,7 @@ ov02_func_020edb78: @ 0x020edb78
 	adds r1, #0xc4
 	ldr r0, [r4, r2]
 	ldr r1, [r4, r1]
-	bl func_020529a8
+	bl Obj0EE_ShowText
 .Lov02_020edc62:
 	add sp, #0x10
 	pop {r4, r5, r6, pc}
@@ -2146,7 +2146,7 @@ Obj13BBase_Vfunc48: @ 0x020edd1c
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov02_020edd36
-	bl func_0205296c
+	bl Obj0EE_Close
 .Lov02_020edd36:
 	movs r0, #0x62
 	lsls r0, r0, #2
@@ -2599,7 +2599,7 @@ Obj13CBase_Vfunc54: @ 0x020ee074
 .Lov02_020ee0c0:
 	ldr r0, [r5, r7]
 	adds r1, r4, #0
-	bl func_02041704
+	bl Vehicle_GetBodyPartIndex
 	adds r1, r0, #0
 	bmi .Lov02_020ee104
 	movs r2, #0x9f
@@ -4175,12 +4175,12 @@ MpJoinPage_Update: @ 0x020eec50
 	movs r1, #1
 	ldr r0, [r4, #0xc]
 	adds r2, r1, #0
-	blx func_020417dc
+	blx SceneBase_StartWipe
 .Lov02_020eed36:
 	ldr r0, [r4, #0xc]
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 	ldr r0, [r4, #0xc]
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .Lov02_020eee0c
 	movs r0, #0xa
@@ -4211,7 +4211,7 @@ MpJoinPage_Update: @ 0x020eec50
 	adds r3, r0, #0
 	ldr r0, [r4, #0xc]
 	movs r1, #1
-	blx func_020417dc
+	blx SceneBase_StartWipe
 	movs r0, #0x1e
 	bl func_0201d308
 	ldr r0, ov02_data_020eef8c @ =0x00004934
@@ -4222,9 +4222,9 @@ MpJoinPage_Update: @ 0x020eec50
 	bl Sprite_SetFlags
 .Lov02_020eed9e:
 	ldr r0, [r4, #0xc]
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 	ldr r0, [r4, #0xc]
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .Lov02_020eee0c
 	bl func_0201d354
@@ -5099,7 +5099,7 @@ ov02_data_020ef338: @ 0x020ef338
 	movs r1, #0xa
 	ldr r0, [r0]
 	bl func_0200d304
-	bl func_020558c8
+	bl RaceSync_CachePlayerNames
 .Lov02_020ef4aa:
 	ldr r0, ov02_data_020ef6b4 @ =0x00004940
 	ldr r1, [r4, r0]
@@ -5424,7 +5424,7 @@ ov02_data_020ef6c8: @ 0x020ef6c8
 	ldr r0, ov02_data_020ef90c @ =0x027e0ba4
 	ldr r1, ov02_data_020ef910 @ =0x0000012d
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	ldr r5, ov02_data_020ef90c @ =0x027e0ba4
 	b .Lov02_020ef750
 .Lov02_020ef746:
@@ -7251,7 +7251,7 @@ MpTrackPage_Update: @ 0x020f0408
 	movs r1, #1
 	ldr r0, [r4, #0xc]
 	adds r2, r1, #0
-	blx func_020417dc
+	blx SceneBase_StartWipe
 	ldr r0, ov02_data_020f0740 @ =0x027e0b94
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -7276,9 +7276,9 @@ MpTrackPage_Update: @ 0x020f0408
 	blt .Lov02_020f053a
 .Lov02_020f0556:
 	ldr r0, [r4, #0xc]
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 	ldr r0, [r4, #0xc]
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .Lov02_020f0582
 	ldr r0, ov02_data_020f0758 @ =0x027e0b70
@@ -7374,7 +7374,7 @@ MpTrackPage_Update: @ 0x020f0408
 	adds r3, r0, #0
 	ldr r0, [r4, #0xc]
 	movs r1, #1
-	blx func_020417dc
+	blx SceneBase_StartWipe
 	movs r0, #0x1e
 	bl func_0201d308
 	adds r0, r4, #0
@@ -7392,9 +7392,9 @@ MpTrackPage_Update: @ 0x020f0408
 	bl TrackPicker_UpdateCursor
 .Lov02_020f064e:
 	ldr r0, [r4, #0xc]
-	blx func_02041848
+	blx SceneBase_UpdateWipe
 	ldr r0, [r4, #0xc]
-	blx func_020418b0
+	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .Lov02_020f0666
 	bl func_0201d354
@@ -7474,7 +7474,7 @@ MpTrackPage_Update: @ 0x020f0408
 	bne .Lov02_020f0704
 	ldr r0, ov02_data_020f0780 @ =0x020d352c
 	ldrb r0, [r0]
-	bl func_020416f8
+	bl Track_GetDefaultVehicle
 	ldr r1, ov02_data_020f077c @ =0x027e0bdc
 	add sp, #0x24
 	str r0, [r1]

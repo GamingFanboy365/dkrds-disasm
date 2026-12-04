@@ -73,8 +73,8 @@ Minimap_ApplyOffset: @ 0x02058914
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205894c
-func_0205894c: @ 0x0205894c
+	thumb_func_start Minimap_MapToWorld
+Minimap_MapToWorld: @ 0x0205894c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r1, #0
 	movs r1, #0x56
@@ -922,8 +922,8 @@ Minimap_CreateMarkerSprite: @ 0x02058f40
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02058fb4
-func_02058fb4: @ 0x02058fb4
+	thumb_func_start Minimap_InsertMarkerByDepth
+Minimap_InsertMarkerByDepth: @ 0x02058fb4
 	push {r4, lr}
 	adds r3, r0, #0
 	adds r3, #0xa0
@@ -936,7 +936,7 @@ func_02058fb4: @ 0x02058fb4
 	cmp r2, #0
 	bne .L02058fd0
 	adds r0, r3, #0
-	bl func_02059a38
+	bl MinimapList_PushBack
 	pop {r4, pc}
 .L02058fd0:
 	beq .L02058fe8
@@ -946,7 +946,7 @@ func_02058fb4: @ 0x02058fb4
 	cmp r0, r4
 	bhs .L02058fe2
 	adds r0, r3, #0
-	bl func_02059a54
+	bl MinimapList_InsertBefore
 	pop {r4, pc}
 .L02058fe2:
 	ldr r2, [r2, #4]
@@ -954,11 +954,11 @@ func_02058fb4: @ 0x02058fb4
 	bne .L02058fd4
 .L02058fe8:
 	adds r0, r3, #0
-	bl func_02059a38
+	bl MinimapList_PushBack
 	pop {r4, pc}
 
-	thumb_func_start func_02058ff0
-func_02058ff0: @ 0x02058ff0
+	thumb_func_start Minimap_SortMarkers
+Minimap_SortMarkers: @ 0x02058ff0
 	push {r4, r5, r6, lr}
 	movs r6, #0
 	cmp r1, #0
@@ -991,7 +991,7 @@ func_02058ff0: @ 0x02058ff0
 	adds r0, r6, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02059a54
+	bl MinimapList_InsertBefore
 	b .L02059008
 .L02059030:
 	adds r4, r5, #0
@@ -1492,7 +1492,7 @@ Minimap_AddObjectMarker: @ 0x020593ac
 	str r5, [r4, #8]
 	adds r0, r6, #0
 	adds r1, r7, #0
-	bl MinimapMarker_New
+	bl MinimapIcon_New
 	str r0, [r4, #0xc]
 	movs r0, #0
 	movs r1, #1
@@ -1552,7 +1552,7 @@ Minimap_AddObjectMarker: @ 0x020593ac
 	adds r0, r6, #0
 	adds r1, r4, #0
 	movs r2, #0
-	bl func_02058fb4
+	bl Minimap_InsertMarkerByDepth
 .L02059460:
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -1586,7 +1586,7 @@ Minimap_AddRacerMarker: @ 0x02059468
 	str r6, [r4, #8]
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl MinimapMarker_New
+	bl MinimapIcon_New
 	str r0, [r4, #0xc]
 	movs r1, #0
 	movs r0, #1
@@ -1611,7 +1611,7 @@ Minimap_AddRacerMarker: @ 0x02059468
 	ldr r0, [sp, #0x18]
 	str r0, [r4, #0x10]
 	adds r0, r5, #0
-	bl func_02058fb4
+	bl Minimap_InsertMarkerByDepth
 .L020594d2:
 	pop {r3, r4, r5, r6, r7, pc}
 data_020594d4: @ 0x020594d4
@@ -1645,7 +1645,7 @@ Minimap_RemoveObjectMarker: @ 0x020594d8
 	cmp r0, #0
 	bne .L02059510
 	adds r0, r5, #0
-	bl MinimapMarker_Delete
+	bl MinimapIcon_Delete
 .L02059510:
 	adds r5, #0xa0
 	adds r0, r5, #0
@@ -1675,7 +1675,7 @@ Minimap_RemoveRacerMarker: @ 0x02059524
 	cmp r0, #0
 	bne .L0205954a
 	adds r0, r5, #0
-	bl MinimapMarker_Delete
+	bl MinimapIcon_Delete
 .L0205954a:
 	adds r5, #0xac
 	adds r0, r5, #0
@@ -1703,7 +1703,7 @@ Minimap_DeleteMarkers: @ 0x0205955c
 .L02059574:
 	adds r0, r4, #0
 	adds r0, #0xa0
-	bl func_02059ac4
+	bl MinimapList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0xac
 	ldr r5, [r0]
@@ -1718,14 +1718,14 @@ Minimap_DeleteMarkers: @ 0x0205955c
 .L02059592:
 	adds r0, r4, #0
 	adds r0, #0xac
-	bl func_02059ac4
+	bl MinimapList_RemoveAll
 	adds r0, r4, #0
-	bl func_02059700
+	bl Minimap_DeleteAllMarkerEntries
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020595a4
-func_020595a4: @ 0x020595a4
+	thumb_func_start Minimap_SetFollowObject
+Minimap_SetFollowObject: @ 0x020595a4
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r2, #0
@@ -1800,8 +1800,8 @@ func_020595a4: @ 0x020595a4
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02059634
-func_02059634: @ 0x02059634
+	thumb_func_start Minimap_CenterLayerOn
+Minimap_CenterLayerOn: @ 0x02059634
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1914,8 +1914,8 @@ Minimap_Reset: @ 0x0205969c
 data_020596fc: @ 0x020596fc
 	.word data_0209bc30
 
-	thumb_func_start func_02059700
-func_02059700: @ 0x02059700
+	thumb_func_start Minimap_DeleteAllMarkerEntries
+Minimap_DeleteAllMarkerEntries: @ 0x02059700
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, #0xb8
@@ -1931,15 +1931,15 @@ func_02059700: @ 0x02059700
 .L02059718:
 	adds r0, r4, #0
 	adds r0, #0xb8
-	bl func_02059a20
+	bl MinimapList_UnlinkAll
 	adds r0, r4, #0
 	movs r1, #1
 	bl SpriteList_RemoveAll
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start MinimapMarker_New
-MinimapMarker_New: @ 0x0205972c
+	thumb_func_start MinimapIcon_New
+MinimapIcon_New: @ 0x0205972c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r0, #0xb8
@@ -1979,12 +1979,12 @@ MinimapMarker_New: @ 0x0205972c
 	str r0, [r4, #0x10]
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl MinimapList_Append
+	bl MinimapIconList_Append
 	adds r0, r4, #0
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start MinimapMarker_Delete
-MinimapMarker_Delete: @ 0x0205977c
+	thumb_func_start MinimapIcon_Delete
+MinimapIcon_Delete: @ 0x0205977c
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r0, #0
@@ -1998,7 +1998,7 @@ MinimapMarker_Delete: @ 0x0205977c
 	adds r5, #0xb8
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_020599d0
+	bl MinimapList_Unlink
 	adds r0, r4, #0
 	bl operator_delete
 	pop {r3, r4, r5, pc}
@@ -2052,8 +2052,8 @@ Minimap_RemoveSprites: @ 0x020597cc
 data_020597e8: @ 0x020597e8
 	.word SpriteList_RemoveAll
 
-	thumb_func_start func_020597ec
-func_020597ec: @ 0x020597ec
+	thumb_func_start Minimap_FindObjectAt
+Minimap_FindObjectAt: @ 0x020597ec
 	push {r4, r5, r6, r7}
 	adds r5, r1, #0
 	movs r1, #0x56
@@ -2144,7 +2144,7 @@ Minimap_AddObject: @ 0x0205985c
 	adds r1, r4, #0
 	ldr r0, [r0]
 	movs r2, #0
-	bl func_020595a4
+	bl Minimap_SetFollowObject
 .L02059890:
 	add sp, #8
 	movs r0, #1
@@ -2291,8 +2291,8 @@ data_0205997c: @ 0x0205997c
 data_02059980: @ 0x02059980
 	.word Minimap_Reset
 
-	thumb_func_start func_02059984
-func_02059984: @ 0x02059984
+	thumb_func_start Minimap_WorldToScreen
+Minimap_WorldToScreen: @ 0x02059984
 	push {r4, lr}
 	sub sp, #8
 	adds r2, r0, #0
@@ -2322,8 +2322,8 @@ func_02059984: @ 0x02059984
 data_020599bc: @ 0x020599bc
 	.word 0x020d2ee4
 
-	thumb_func_start MinimapList_Append
-MinimapList_Append: @ 0x020599c0
+	thumb_func_start MinimapIconList_Append
+MinimapIconList_Append: @ 0x020599c0
 	ldr r2, [r0, #4]
 	cmp r2, #0
 	beq .L020599ca
@@ -2335,8 +2335,8 @@ MinimapList_Append: @ 0x020599c0
 	str r1, [r0, #4]
 	bx lr
 
-	thumb_func_start func_020599d0
-func_020599d0: @ 0x020599d0
+	thumb_func_start MinimapList_Unlink
+MinimapList_Unlink: @ 0x020599d0
 	ldr r2, [r0, #4]
 	ldr r3, [r0]
 	cmp r3, r2
@@ -2386,8 +2386,8 @@ func_020599d0: @ 0x020599d0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02059a20
-func_02059a20: @ 0x02059a20
+	thumb_func_start MinimapList_UnlinkAll
+MinimapList_UnlinkAll: @ 0x02059a20
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4]
@@ -2395,15 +2395,15 @@ func_02059a20: @ 0x02059a20
 	beq .L02059a36
 .L02059a2a:
 	adds r0, r4, #0
-	bl func_020599d0
+	bl MinimapList_Unlink
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .L02059a2a
 .L02059a36:
 	pop {r4, pc}
 
-	thumb_func_start func_02059a38
-func_02059a38: @ 0x02059a38
+	thumb_func_start MinimapList_PushBack
+MinimapList_PushBack: @ 0x02059a38
 	ldr r2, [r0, #4]
 	cmp r2, #0
 	beq .L02059a46
@@ -2421,18 +2421,18 @@ func_02059a38: @ 0x02059a38
 	strh r1, [r0, #8]
 	bx lr
 
-	thumb_func_start func_02059a54
-func_02059a54: @ 0x02059a54
+	thumb_func_start MinimapList_InsertBefore
+MinimapList_InsertBefore: @ 0x02059a54
 	push {r3, lr}
 	cmp r2, #0
 	bne .L02059a60
-	bl func_02059adc
+	bl MinimapList_PushFront
 	pop {r3, pc}
 .L02059a60:
 	ldr r3, [r2]
 	cmp r3, #0
 	bne .L02059a6c
-	bl func_02059adc
+	bl MinimapList_PushFront
 	pop {r3, pc}
 .L02059a6c:
 	str r1, [r3, #4]
@@ -2487,8 +2487,8 @@ MinimapList_Remove: @ 0x02059a80
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02059ac4
-func_02059ac4: @ 0x02059ac4
+	thumb_func_start MinimapList_RemoveAll
+MinimapList_RemoveAll: @ 0x02059ac4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4]
@@ -2503,8 +2503,8 @@ func_02059ac4: @ 0x02059ac4
 .L02059ada:
 	pop {r4, pc}
 
-	thumb_func_start func_02059adc
-func_02059adc: @ 0x02059adc
+	thumb_func_start MinimapList_PushFront
+MinimapList_PushFront: @ 0x02059adc
 	ldr r2, [r0]
 	cmp r2, #0
 	beq .L02059aea
@@ -2522,8 +2522,8 @@ func_02059adc: @ 0x02059adc
 	strh r1, [r0, #8]
 	bx lr
 
-	thumb_func_start func_02059af8
-func_02059af8: @ 0x02059af8
+	thumb_func_start TrackLayout_GetPieceType
+TrackLayout_GetPieceType: @ 0x02059af8
 	movs r2, #6
 	muls r2, r0, r2
 	ldr r0, data_02059b04 @ =0x0208d9e4
@@ -2533,8 +2533,8 @@ func_02059af8: @ 0x02059af8
 data_02059b04: @ 0x02059b04
 	.word data_0208d9e4
 
-	thumb_func_start func_02059b08
-func_02059b08: @ 0x02059b08
+	thumb_func_start HexGrid_OppositeDir
+HexGrid_OppositeDir: @ 0x02059b08
 	cmp r0, #5
 	bhi .L02059b3c
 	adds r0, r0, r0
@@ -2573,8 +2573,8 @@ func_02059b08: @ 0x02059b08
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02059b44
-func_02059b44: @ 0x02059b44
+	thumb_func_start TrackPiece_IsGroupA
+TrackPiece_IsGroupA: @ 0x02059b44
 	cmp r0, #0x16
 	bgt .L02059b72
 	bge .L02059b82
@@ -2617,8 +2617,8 @@ func_02059b44: @ 0x02059b44
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02059b8c
-func_02059b8c: @ 0x02059b8c
+	thumb_func_start TrackLayout_IsEven1Eto34
+TrackLayout_IsEven1Eto34: @ 0x02059b8c
 	subs r0, #0x1e
 	cmp r0, #0x16
 	bhi .L02059bd0
@@ -2658,8 +2658,8 @@ func_02059b8c: @ 0x02059b8c
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_02059bd4
-func_02059bd4: @ 0x02059bd4
+	thumb_func_start HexGrid_PointToCell
+HexGrid_PointToCell: @ 0x02059bd4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x38
 	adds r7, r0, #0
@@ -2861,8 +2861,8 @@ data_02059d58: @ 0x02059d58
 data_02059d5c: @ 0x02059d5c
 	.word 0x00000000
 
-	thumb_func_start func_02059d60
-func_02059d60: @ 0x02059d60
+	thumb_func_start HexGrid_GetDirection
+HexGrid_GetDirection: @ 0x02059d60
 	push {r4, lr}
 	sub sp, #0x10
 	adds r2, r0, #0
@@ -2871,7 +2871,7 @@ func_02059d60: @ 0x02059d60
 	ldr r1, [r2, #4]
 	add r2, sp, #0xc
 	add r3, sp, #8
-	bl func_02059f10
+	bl HexGrid_CellCenter
 	ldr r0, [sp, #0xc]
 	movs r1, #0x10
 	blx FX_Mul
@@ -2884,7 +2884,7 @@ func_02059d60: @ 0x02059d60
 	ldr r1, [r4, #4]
 	add r2, sp, #4
 	add r3, sp, #0
-	bl func_02059f10
+	bl HexGrid_CellCenter
 	ldr r0, [sp, #4]
 	movs r1, #0x10
 	blx FX_Mul
@@ -2960,8 +2960,8 @@ func_02059d60: @ 0x02059d60
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02059e20
-func_02059e20: @ 0x02059e20
+	thumb_func_start HexGrid_Step
+HexGrid_Step: @ 0x02059e20
 	ldr r3, [r0]
 	cmp r1, #5
 	str r3, [r2]
@@ -3040,8 +3040,8 @@ func_02059e20: @ 0x02059e20
 .L02059eaa:
 	bx lr
 
-	thumb_func_start func_02059eac
-func_02059eac: @ 0x02059eac
+	thumb_func_start HexGrid_IsAdjacent
+HexGrid_IsAdjacent: @ 0x02059eac
 	push {r4, r5}
 	ldr r3, [r1]
 	ldr r4, [r0]
@@ -3097,8 +3097,8 @@ func_02059eac: @ 0x02059eac
 	pop {r4, r5}
 	bx lr
 
-	thumb_func_start func_02059f10
-func_02059f10: @ 0x02059f10
+	thumb_func_start HexGrid_CellCenter
+HexGrid_CellCenter: @ 0x02059f10
 	push {r4, r5}
 	movs r5, #1
 	lsls r0, r0, #0xc
@@ -3119,8 +3119,8 @@ func_02059f10: @ 0x02059f10
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02059f34
-func_02059f34: @ 0x02059f34
+	thumb_func_start TrackLayout_DecodePieceTypes
+TrackLayout_DecodePieceTypes: @ 0x02059f34
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x164
 	ldrb r7, [r0]
@@ -3168,9 +3168,9 @@ func_02059f34: @ 0x02059f34
 	lsls r1, r0, #2
 	ldr r0, [sp, #0xc]
 	ldr r0, [r0, r1]
-	bl func_02059b08
+	bl HexGrid_OppositeDir
 	ldr r1, [r5]
-	bl func_02059af8
+	bl TrackLayout_GetPieceType
 	adds3 r4, r4, 1
 	stm r6!, {r0}
 	adds3 r5, r5, 4
@@ -3181,8 +3181,8 @@ func_02059f34: @ 0x02059f34
 	add sp, #0x164
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02059fa8
-func_02059fa8: @ 0x02059fa8
+	thumb_func_start TrackLayout_DecodeCells
+TrackLayout_DecodeCells: @ 0x02059fa8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r7, r0, #0
@@ -3217,7 +3217,7 @@ func_02059fa8: @ 0x02059fa8
 	adds r1, r0, #0
 	add r0, sp, #0xc
 	add r2, sp, #4
-	bl func_02059e20
+	bl HexGrid_Step
 	ldr r0, [sp, #4]
 	adds3 r6, r6, 1
 	str r0, [sp, #0xc]
@@ -3233,8 +3233,8 @@ func_02059fa8: @ 0x02059fa8
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0205a008
-func_0205a008: @ 0x0205a008
+	thumb_func_start TrackCanvas_Init
+TrackCanvas_Init: @ 0x0205a008
 	push {r4, lr}
 	adds r4, r0, #0
 	str r1, [r4]
@@ -3248,7 +3248,7 @@ func_0205a008: @ 0x0205a008
 	str r1, [r4, #0x14]
 	ldr r1, [sp, #0x14]
 	str r1, [r4, #0x18]
-	bl func_0205a04c
+	bl TrackCanvas_LoadRowColors
 	ldr r0, data_0205a034 @ =0x00000fb5
 	bl Asset_GetThunk
 	str r0, [r4, #0x1c]
@@ -3258,8 +3258,8 @@ func_0205a008: @ 0x0205a008
 data_0205a034: @ 0x0205a034
 	.word 0x00000fb5
 
-	thumb_func_start func_0205a038
-func_0205a038: @ 0x0205a038
+	thumb_func_start TrackCanvas_FillRowColors
+TrackCanvas_FillRowColors: @ 0x0205a038
 	adds r2, r0, #0
 	adds r2, #0x20
 	adds r0, r1, #0
@@ -3271,8 +3271,8 @@ func_0205a038: @ 0x0205a038
 data_0205a048: @ 0x0205a048
 	.word MIi_CpuClear16
 
-	thumb_func_start func_0205a04c
-func_0205a04c: @ 0x0205a04c
+	thumb_func_start TrackCanvas_LoadRowColors
+TrackCanvas_LoadRowColors: @ 0x0205a04c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0205a064 @ =0x00000fa1
@@ -3286,8 +3286,8 @@ func_0205a04c: @ 0x0205a04c
 data_0205a064: @ 0x0205a064
 	.word 0x00000fa1
 
-	thumb_func_start func_0205a068
-func_0205a068: @ 0x0205a068
+	thumb_func_start TrackCanvas_CellToPixel
+TrackCanvas_CellToPixel: @ 0x0205a068
 	push {r3, r4}
 	lsls r1, r1, #4
 	str r1, [r3]
@@ -3316,8 +3316,8 @@ func_0205a068: @ 0x0205a068
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205a09c
-func_0205a09c: @ 0x0205a09c
+	thumb_func_start TrackCanvas_ClipCell
+TrackCanvas_ClipCell: @ 0x0205a09c
 	push {r3, r4, r5, r6}
 	adds r4, r0, #0
 	ldr r6, [r4, #0x14]
@@ -3355,8 +3355,8 @@ func_0205a09c: @ 0x0205a09c
 	pop {r3, r4, r5, r6}
 	bx lr
 
-	arm_func_start func_0205a0dc
-func_0205a0dc: @ 0x0205a0dc
+	arm_func_start TrackCanvas_DrawCell
+TrackCanvas_DrawCell: @ 0x0205a0dc
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x38
 	mov r4, r3
@@ -3365,7 +3365,7 @@ func_0205a0dc: @ 0x0205a0dc
 	str r0, [sp, #0xc]
 	str r5, [sp]
 	ldr sl, [sp, #0x60]
-	blx func_0205a068
+	blx TrackCanvas_CellToPixel
 	add r0, sp, #0x28
 	str r0, [sp]
 	add r1, sp, #0x24
@@ -3376,7 +3376,7 @@ func_0205a0dc: @ 0x0205a0dc
 	ldr r2, [sp, #0x30]
 	ldr r0, [sp, #0xc]
 	add r3, sp, #0x2c
-	blx func_0205a09c
+	blx TrackCanvas_ClipCell
 	ldr r0, [sp, #0xc]
 	ldr fp, [sp, #0x24]
 	ldr r2, [r0, #0x1c]
@@ -3464,15 +3464,15 @@ func_0205a0dc: @ 0x0205a0dc
 data_0205a264: @ 0x0205a264
 	.word 0x000083ff
 
-	arm_func_start func_0205a268
-func_0205a268: @ 0x0205a268
+	arm_func_start TrackCanvas_EraseCell
+TrackCanvas_EraseCell: @ 0x0205a268
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x24
 	add ip, sp, #0x1c
 	add r3, sp, #0x20
 	mov r4, r0
 	str ip, [sp]
-	blx func_0205a068
+	blx TrackCanvas_CellToPixel
 	add r0, sp, #0x14
 	str r0, [sp]
 	add r1, sp, #0x10
@@ -3483,7 +3483,7 @@ func_0205a268: @ 0x0205a268
 	ldr r2, [sp, #0x1c]
 	add r3, sp, #0x18
 	mov r0, r4
-	blx func_0205a09c
+	blx TrackCanvas_ClipCell
 	ldr r0, [sp, #0x10]
 	ldr r2, [sp, #0x1c]
 	ldr r1, [sp, #0xc]
@@ -3535,8 +3535,8 @@ func_0205a268: @ 0x0205a268
 data_0205a35c: @ 0x0205a35c
 	.word data_0208da08
 
-	thumb_func_start func_0205a360
-func_0205a360: @ 0x0205a360
+	thumb_func_start TrackCanvas_Clear
+TrackCanvas_Clear: @ 0x0205a360
 	push {r3, lr}
 	adds r2, r0, #0
 	cmp r1, #0
@@ -3561,8 +3561,8 @@ func_0205a360: @ 0x0205a360
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205a390
-func_0205a390: @ 0x0205a390
+	thumb_func_start TrackCanvas_ConvertToTiles
+TrackCanvas_ConvertToTiles: @ 0x0205a390
 	push {r4, lr}
 	sub sp, #0x10
 	str r1, [sp]
@@ -3581,8 +3581,8 @@ func_0205a390: @ 0x0205a390
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205a3b4
-func_0205a3b4: @ 0x0205a3b4
+	thumb_func_start TrackCanvas_Resample
+TrackCanvas_Resample: @ 0x0205a3b4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	str r0, [sp]
@@ -3656,8 +3656,8 @@ func_0205a3b4: @ 0x0205a3b4
 	add sp, #0x20
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0205a440
-func_0205a440: @ 0x0205a440
+	thumb_func_start TrackCanvas_MakeThumbnail
+TrackCanvas_MakeThumbnail: @ 0x0205a440
 	push {r3, r4, r5, lr}
 	sub sp, #0x1fc
 	sub sp, #0x1fc
@@ -3681,7 +3681,7 @@ func_0205a440: @ 0x0205a440
 	adds r4, r1, #0
 	add r1, sp, #8
 	adds r3, r2, #0
-	bl func_0205a3b4
+	bl TrackCanvas_Resample
 	movs r1, #0x40
 	ldr r0, data_0205a4a8 @ =0x00007c1f
 	str r5, [sp]
@@ -3711,8 +3711,8 @@ func_0205a440: @ 0x0205a440
 data_0205a4a8: @ 0x0205a4a8
 	.word 0x00007c1f
 
-	thumb_func_start func_0205a4ac
-func_0205a4ac: @ 0x0205a4ac
+	thumb_func_start TrackEditor_GetActivePlayer
+TrackEditor_GetActivePlayer: @ 0x0205a4ac
 	ldr r1, data_0205a4b4 @ =0x0209bc48
 	movs r0, #0
 	ldrsh r0, [r1, r0]
@@ -3720,8 +3720,8 @@ func_0205a4ac: @ 0x0205a4ac
 data_0205a4b4: @ 0x0205a4b4
 	.word data_0209bc48
 
-	thumb_func_start func_0205a4b8
-func_0205a4b8: @ 0x0205a4b8
+	thumb_func_start TrackEditor_IsActivePlayer
+TrackEditor_IsActivePlayer: @ 0x0205a4b8
 	ldr r1, data_0205a4c8 @ =0x0209bc48
 	movs r2, #0
 	ldrsh r1, [r1, r2]
@@ -3734,8 +3734,8 @@ func_0205a4b8: @ 0x0205a4b8
 data_0205a4c8: @ 0x0205a4c8
 	.word data_0209bc48
 
-	thumb_func_start func_0205a4cc
-func_0205a4cc: @ 0x0205a4cc
+	thumb_func_start TrackEditor_SetActivePlayer
+TrackEditor_SetActivePlayer: @ 0x0205a4cc
 	ldr r1, data_0205a4d4 @ =0x0209bc48
 	strh r0, [r1]
 	bx lr
@@ -3743,8 +3743,8 @@ func_0205a4cc: @ 0x0205a4cc
 data_0205a4d4: @ 0x0205a4d4
 	.word data_0209bc48
 
-	thumb_func_start func_0205a4d8
-func_0205a4d8: @ 0x0205a4d8
+	thumb_func_start TrackEditor_ResetRaceCycle
+TrackEditor_ResetRaceCycle: @ 0x0205a4d8
 	ldr r0, data_0205a4e4 @ =0x020d2ee8
 	movs r1, #0
 	strh r1, [r0, #2]
@@ -3754,8 +3754,8 @@ func_0205a4d8: @ 0x0205a4d8
 data_0205a4e4: @ 0x0205a4e4
 	.word 0x020d2ee8
 
-	thumb_func_start func_0205a4e8
-func_0205a4e8: @ 0x0205a4e8
+	thumb_func_start TrackEditor_NextRaceScene
+TrackEditor_NextRaceScene: @ 0x0205a4e8
 	push {r4, lr}
 	ldr r1, data_0205a510 @ =0x020d2ee8
 	movs r0, #2
@@ -3780,8 +3780,8 @@ data_0205a510: @ 0x0205a510
 data_0205a514: @ 0x0205a514
 	.word data_0208daa8
 
-	thumb_func_start func_0205a518
-func_0205a518: @ 0x0205a518
+	thumb_func_start TrackEditor_GetRaceCount
+TrackEditor_GetRaceCount: @ 0x0205a518
 	ldr r1, data_0205a520 @ =0x020d2ee8
 	movs r0, #0
 	ldrsh r0, [r1, r0]
@@ -5979,7 +5979,7 @@ data_0205b748: @ 0x0205b748
 Obj11B_Ctor: @ 0x0205b74c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205b760 @ =0x020973e8
 	str r0, [r4]
 	ldr r0, data_0205b764 @ =0x02097414
@@ -5995,7 +5995,7 @@ data_0205b764: @ 0x0205b764
 Obj11A_Ctor: @ 0x0205b768
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205b77c @ =0x02096380
 	str r0, [r4]
 	ldr r0, data_0205b780 @ =0x020963ac
@@ -6204,7 +6204,7 @@ data_0205b8d8: @ 0x0205b8d8
 Obj113_Ctor: @ 0x0205b8dc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205b8f0 @ =0x02096330
 	str r0, [r4]
 	ldr r0, data_0205b8f4 @ =0x0209635c
@@ -6220,7 +6220,7 @@ data_0205b8f4: @ 0x0205b8f4
 Obj114_Ctor: @ 0x0205b8f8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205b90c @ =0x020962c0
 	str r0, [r4]
 	ldr r0, data_0205b910 @ =0x020962ec
@@ -6236,7 +6236,7 @@ data_0205b910: @ 0x0205b910
 Obj116_Ctor: @ 0x0205b914
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205b928 @ =0x0209693c
 	str r0, [r4]
 	ldr r0, data_0205b92c @ =0x02096968
@@ -6252,7 +6252,7 @@ data_0205b92c: @ 0x0205b92c
 Obj117_Ctor: @ 0x0205b930
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205b944 @ =0x02096190
 	str r0, [r4]
 	ldr r0, data_0205b948 @ =0x020961bc
@@ -6268,7 +6268,7 @@ data_0205b948: @ 0x0205b948
 Obj118_Ctor: @ 0x0205b94c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205b960 @ =0x02096488
 	str r0, [r4]
 	ldr r0, data_0205b964 @ =0x020964b4
@@ -6284,7 +6284,7 @@ data_0205b964: @ 0x0205b964
 Obj11D_Ctor: @ 0x0205b968
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205b97c @ =0x02098bf4
 	str r0, [r4]
 	ldr r0, data_0205b980 @ =0x02098c20
@@ -6393,7 +6393,7 @@ data_0205ba30: @ 0x0205ba30
 Obj115_Ctor: @ 0x0205ba34
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205ba50 @ =0x0209693c
 	str r0, [r4]
 	ldr r0, data_0205ba54 @ =0x02096968
@@ -6433,7 +6433,7 @@ data_0205ba78: @ 0x0205ba78
 Obj119_Ctor: @ 0x0205ba7c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205ba90 @ =0x020f616c
 	str r0, [r4]
 	ldr r0, data_0205ba94 @ =0x020f6198
@@ -6490,7 +6490,7 @@ data_0205bae0: @ 0x0205bae0
 Obj10C_Ctor: @ 0x0205bae4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205baf8 @ =0x020f69b8
 	str r0, [r4]
 	ldr r0, data_0205bafc @ =0x020f69e4
@@ -6704,7 +6704,7 @@ Obj13C_Ctor: @ 0x0205bc64
 	movs r0, #0xa2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02041284
+	bl VehicleLook_Ctor
 	ldr r0, data_0205bca4 @ =0x020fff5c
 	str r0, [r4]
 	ldr r0, data_0205bca8 @ =0x020fff88
@@ -6741,7 +6741,7 @@ Obj13D_Ctor: @ 0x0205bcac
 	movs r0, #0xa2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02041284
+	bl VehicleLook_Ctor
 	ldr r0, data_0205bcec @ =0x020ffefc
 	str r0, [r4]
 	ldr r0, data_0205bcf0 @ =0x020fff28
@@ -6778,7 +6778,7 @@ Obj13E_Ctor: @ 0x0205bcf4
 	movs r0, #0xa2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02041284
+	bl VehicleLook_Ctor
 	ldr r0, data_0205bd34 @ =0x0210001c
 	str r0, [r4]
 	ldr r0, data_0205bd38 @ =0x02100048
@@ -6815,7 +6815,7 @@ Obj13F_Ctor: @ 0x0205bd3c
 	movs r0, #0xa2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02041284
+	bl VehicleLook_Ctor
 	ldr r0, data_0205bd84 @ =0x020fff5c
 	str r0, [r4]
 	ldr r0, data_0205bd88 @ =0x020fff88
@@ -6860,7 +6860,7 @@ Obj140_Ctor: @ 0x0205bd94
 	movs r0, #0xa2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02041284
+	bl VehicleLook_Ctor
 	ldr r0, data_0205bddc @ =0x020ffefc
 	str r0, [r4]
 	ldr r0, data_0205bde0 @ =0x020fff28
@@ -6905,7 +6905,7 @@ Obj141_Ctor: @ 0x0205bdec
 	movs r0, #0xa2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02041284
+	bl VehicleLook_Ctor
 	ldr r0, data_0205be34 @ =0x0210001c
 	str r0, [r4]
 	ldr r0, data_0205be38 @ =0x02100048
@@ -8063,7 +8063,7 @@ data_0205c6d0: @ 0x0205c6d0
 Obj03A_Ctor: @ 0x0205c6d4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205c6e8 @ =0x020f7fa0
 	str r0, [r4]
 	ldr r0, data_0205c6ec @ =0x020f7fcc
@@ -8079,7 +8079,7 @@ data_0205c6ec: @ 0x0205c6ec
 Obj038_Ctor: @ 0x0205c6f0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205c704 @ =0x020968ec
 	str r0, [r4]
 	ldr r0, data_0205c708 @ =0x02096918
@@ -8095,7 +8095,7 @@ data_0205c708: @ 0x0205c708
 Obj03E_Ctor: @ 0x0205c70c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205c728 @ =0x02096b9c
 	str r0, [r4]
 	ldr r0, data_0205c72c @ =0x02096bc8
@@ -8119,7 +8119,7 @@ data_0205c734: @ 0x0205c734
 Obj03B_Ctor: @ 0x0205c738
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205c754 @ =0x02096b9c
 	str r0, [r4]
 	ldr r0, data_0205c758 @ =0x02096bc8
@@ -8143,7 +8143,7 @@ data_0205c760: @ 0x0205c760
 Obj03C_Ctor: @ 0x0205c764
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205c780 @ =0x02096b9c
 	str r0, [r4]
 	ldr r0, data_0205c784 @ =0x02096bc8
@@ -8167,7 +8167,7 @@ data_0205c78c: @ 0x0205c78c
 Obj03D_Ctor: @ 0x0205c790
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_Ctor
+	bl ParticleSystem_Ctor
 	ldr r0, data_0205c7ac @ =0x02096b9c
 	str r0, [r4]
 	ldr r0, data_0205c7b0 @ =0x02096bc8

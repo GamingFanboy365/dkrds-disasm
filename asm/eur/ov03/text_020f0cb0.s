@@ -1908,7 +1908,7 @@ ov03_func_020f1af4: @ 0x020f1af4
 	ldr r1, ov03_data_020f1b00 @ =0x000001bd
 	bx r3
 ov03_data_020f1afc: @ 0x020f1afc
-	.word func_02020714
+	.word ParticleSystem_InitParticles
 ov03_data_020f1b00: @ 0x020f1b00
 	.word 0x000001bd
 
@@ -1919,15 +1919,15 @@ Obj15B_Init: @ 0x020f1b04
 	ldr r1, ov03_data_020f1b90 @ =0x000001bd
 	movs r2, #8
 	adds r4, r0, #0
-	bl func_02020714
+	bl ParticleSystem_InitParticles
 	ldr r1, ov03_data_020f1b94 @ =0x00001ccd
 	adds r0, r4, #0
-	bl func_02020c84
+	bl ParticleSystem_SetFieldBC
 	ldr r0, ov03_data_020f1b98 @ =0x00000bb4
 	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_02020984
+	bl ParticleSystem_SetModel
 	movs r2, #3
 	adds r1, r4, #0
 	movs r3, #2
@@ -2231,7 +2231,7 @@ Obj15B_Update: @ 0x020f1cac
 	lsls r1, r4, #0x10
 	adds r0, r5, #0
 	lsrs r1, r1, #0x10
-	bl func_02020a30
+	bl ParticleSystem_EmitParticles
 .Lov03_020f1d7e:
 	movs r1, #0x52
 	lsls r1, r1, #2
@@ -2397,7 +2397,7 @@ ov03_func_020f1ea0: @ 0x020f1ea0
 	ldr r6, [r5, r6]
 	ldr r2, [r5, #0x20]
 	adds r3, r3, r6
-	bl func_02020cb8
+	bl ParticleSystem_SetParticlePos
 	lsls r6, r4, #1
 	movs r1, #0
 	b .Lov03_020f1f60
@@ -2448,7 +2448,7 @@ ov03_func_020f1ea0: @ 0x020f1ea0
 	ldr r3, [r5, r3]
 	adds r1, r4, #0
 	adds r3, r6, r3
-	bl func_02020cb8
+	bl ParticleSystem_SetParticlePos
 	adds r3, r7, #0
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
@@ -2508,7 +2508,7 @@ ov03_func_020f1ea0: @ 0x020f1ea0
 	adds r1, r4, #0
 	asrs r2, r2, #0x10
 	asrs r3, r3, #0x10
-	bl func_02020ee0
+	bl ParticleSystem_SetParticleVelocity
 	adds r0, r5, #0
 	adds r0, #0xb4
 	ldr r0, [r0]
@@ -2516,7 +2516,7 @@ ov03_func_020f1ea0: @ 0x020f1ea0
 	strb r1, [r0, r4]
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_020211e0
+	bl ParticleSystem_RandomizeParticleRotation
 	adds r5, #0xa4
 	ldr r1, ov03_data_020f1fd0 @ =0x00000666
 	ldr r0, [r5]
@@ -2532,11 +2532,11 @@ ov03_func_020f1fd4: @ 0x020f1fd4
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl func_020212f8
+	bl ParticleSystem_MoveParticle
 	ldr r2, ov03_data_020f2064 @ =0x00001266
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02021334
+	bl ParticleSystem_ScaleParticle
 	adds r0, r5, #0
 	adds r0, #0xa4
 	ldr r3, [r0]
@@ -2566,7 +2566,7 @@ ov03_func_020f1fd4: @ 0x020f1fd4
 	strh r0, [r7, #4]
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02021350
+	bl ParticleSystem_FadeParticle
 	adds r0, r5, #0
 	adds r0, #0xb4
 	ldr r0, [r0]
@@ -2575,7 +2575,7 @@ ov03_func_020f1fd4: @ 0x020f1fd4
 	bne .Lov03_020f2060
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02020b40
+	bl ParticleSystem_KillParticle
 	adds r0, r5, #0
 	adds r0, #0xba
 	ldrh r2, [r0]
@@ -2616,7 +2616,7 @@ Obj15B_Dtor: @ 0x020f2070
 	adds r0, #0xc8
 	bl ModelInstance_Release
 	adds r0, r4, #0
-	bl MeshObject_DtorBase
+	bl ParticleSystem_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2637,7 +2637,7 @@ Obj15B_DeletingDtor: @ 0x020f2098
 	adds r0, #0xc8
 	bl ModelInstance_Release
 	adds r0, r4, #0
-	bl MeshObject_DtorBase
+	bl ParticleSystem_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -3302,6 +3302,6 @@ ov03_data_020f31bc: @ 0x020f31bc
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov03_data_020f31e8: @ 0x020f31e8
 	.word thunk_Obj15B_Callback1, thunk_Object_GetSegments_5, ov03_func_020f1ea0, ov03_func_020f1fd4
-	.word MeshObject_Vfunc3C, MeshObject_Vfunc40, Obj15B_Callback1, 0x00000000
+	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, Obj15B_Callback1, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000

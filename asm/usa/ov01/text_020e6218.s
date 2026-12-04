@@ -2551,7 +2551,7 @@ Obj05E_Init: @ 0x020e7444
 	adds r1, #0x28
 	ldr r1, [r4, r1]
 	ldr r2, ov01_data_020e766c @ =0x020211a5
-	bl func_02021294
+	bl PathFinder_Build
 	movs r1, #0xd5
 	lsls r1, r1, #2
 	movs r2, #0
@@ -2642,7 +2642,7 @@ ov01_data_020e7664: @ 0x020e7664
 ov01_data_020e7668: @ 0x020e7668
 	.word 0x027e0bc0
 ov01_data_020e766c: @ 0x020e766c
-	.word func_020211a4
+	.word Placement_Distance
 ov01_data_020e7670: @ 0x020e7670
 	.word 0x00000957
 ov01_data_020e7674: @ 0x020e7674
@@ -2750,7 +2750,7 @@ Obj05E_Dtor: @ 0x020e76f8
 	movs r0, #0x33
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02021268
+	bl PathFinder_Dtor
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl func_0201e2d4
@@ -2798,7 +2798,7 @@ Obj05E_DeletingDtor: @ 0x020e7760
 	movs r0, #0x33
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02021268
+	bl PathFinder_Dtor
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl func_0201e2d4
@@ -3143,7 +3143,7 @@ ov01_func_020e7a6c: @ 0x020e7a6c
 	adds r2, #0x2c
 	ldr r1, [r5, r1]
 	ldr r2, [r5, r2]
-	bl func_02021384
+	bl PathFinder_FindPath
 	adds r4, r0, #0
 	movs r0, #0xd5
 	lsls r0, r0, #2
@@ -3255,7 +3255,7 @@ ov01_func_020e7a6c: @ 0x020e7a6c
 	movs r0, #0x33
 	lsls r0, r0, #4
 	adds r0, r5, r0
-	bl func_0202157c
+	bl PathFinder_FreePath
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
@@ -5776,7 +5776,7 @@ Obj108_Init: @ 0x020e8e50
 	adds r0, #0x54
 	adds r2, r1, #0
 	str r3, [sp]
-	bl func_02043424
+	bl PaintCanvas_Init
 	adds r0, r4, #0
 	adds r0, #0x48
 	str r0, [sp]
@@ -5787,11 +5787,11 @@ Obj108_Init: @ 0x020e8e50
 	adds r0, #0x54
 	movs r2, #0x20
 	movs r3, #0
-	bl func_020434dc
+	bl PaintCanvas_CreateSprites
 	adds r0, r4, #0
 	adds r0, #0x54
 	movs r1, #0
-	bl func_02043608
+	bl PaintCanvas_Fill
 	ldr r0, ov01_data_020e8e9c @ =0x020e8dc9
 	adds r4, #0x98
 	str r0, [r4]
@@ -5846,7 +5846,7 @@ Obj108_Update: @ 0x020e8ea4
 .Lov01_020e8ef0:
 	adds r0, r4, #0
 	adds r0, #0x54
-	bl func_020435b8
+	bl PaintCanvas_Flush
 	adds r4, #0x48
 	adds r0, r4, #0
 	bl SpriteList_Update
@@ -6688,7 +6688,7 @@ ov01_func_020e94b8: @ 0x020e94b8
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
 	adds3 r1, r1, 5
-	bl func_02026c9c
+	bl Obj116_Emit
 	add sp, #8
 	pop {r3, r4, r5, pc}
 ov01_data_020e956c: @ 0x020e956c
@@ -6796,7 +6796,7 @@ ov01_func_020e9630: @ 0x020e9630
 	push {r3, r4, r5, r6, r7, lr}
 	str r0, [sp]
 	adds r6, r1, #0
-	bl func_02020fcc
+	bl ParticleSystem_MoveParticle
 	ldr r0, [sp]
 	adds r7, r6, #0
 	adds r0, #0x94
@@ -6820,7 +6820,7 @@ ov01_func_020e9630: @ 0x020e9630
 	strh r0, [r5, #4]
 	ldr r0, [sp]
 	adds r1, r6, #0
-	bl func_02026ea0
+	bl Obj116_AgeParticle
 	pop {r3, r4, r5, r6, r7, pc}
 ov01_data_020e9674: @ 0x020e9674
 	.word 0x00000fd7
@@ -6829,7 +6829,7 @@ ov01_data_020e9674: @ 0x020e9674
 Obj115_Dtor: @ 0x020e9678
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_DtorBase
+	bl ParticleSystem_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -6837,7 +6837,7 @@ Obj115_Dtor: @ 0x020e9678
 Obj115_DeletingDtor: @ 0x020e9684
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_DtorBase
+	bl ParticleSystem_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -7652,7 +7652,7 @@ Obj0AF_State4: @ 0x020e9b90
 	movs r0, #0xfd
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl func_0204d9a4
+	bl Obj0F0_ClearCanvas
 	add sp, #0x18
 	pop {r4, pc}
 ov01_data_020e9cf0: @ 0x020e9cf0
@@ -8137,7 +8137,7 @@ Obj061_Init: @ 0x020ea048
 	adds r0, r4, r0
 	adds r2, r1, #0
 	str r3, [sp]
-	bl func_02043424
+	bl PaintCanvas_Init
 	movs r0, #0x65
 	lsls r0, r0, #2
 	movs r1, #0x40
@@ -8145,7 +8145,7 @@ Obj061_Init: @ 0x020ea048
 	adds r0, r4, r0
 	adds r2, r1, #0
 	str r3, [sp]
-	bl func_02043424
+	bl PaintCanvas_Init
 	movs r0, #0x77
 	lsls r0, r0, #2
 	movs r1, #0x40
@@ -8153,7 +8153,7 @@ Obj061_Init: @ 0x020ea048
 	adds r0, r4, r0
 	adds r2, r1, #0
 	str r3, [sp]
-	bl func_02043424
+	bl PaintCanvas_Init
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xcc

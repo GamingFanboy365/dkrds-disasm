@@ -6482,8 +6482,8 @@ ObjectManager_Remove: @ 0x0200ef74
 data_0200ef88: @ 0x0200ef88
 	.word ObjList_Remove
 
-	thumb_func_start ObjectManager_FindByHandle
-ObjectManager_FindByHandle: @ 0x0200ef8c
+	thumb_func_start ObjectManager_FindByType
+ObjectManager_FindByType: @ 0x0200ef8c
 	str r1, [r0, #0x10]
 	ldr r3, [r0]
 	str r3, [r0, #0xc]
@@ -6504,8 +6504,8 @@ ObjectManager_FindByHandle: @ 0x0200ef8c
 	movs r0, #0
 	bx lr
 
-	thumb_func_start ObjectManager_FindByType
-ObjectManager_FindByType: @ 0x0200efac
+	thumb_func_start ObjectManager_FindByHandle
+ObjectManager_FindByHandle: @ 0x0200efac
 	cmp r1, #8
 	bhs .L0200efb8
 	lsls r1, r1, #2

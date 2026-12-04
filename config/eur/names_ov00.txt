@@ -250,7 +250,7 @@
 0x020eb3b4 Obj03A_Update
 0x020eb418 Obj03A_Dtor
 0x020eb424 Obj03A_DeletingDtor
-0x020eb438 thunk_MeshObject_Vfunc44_2
+0x020eb438 thunk_ParticleSystem_Draw_2
 0x020eb4c8 Obj14D_Vfunc48
 0x020eb7c8 Obj14E_Vfunc14
 0x020ec354 thunk_Missile_Vfunc40_2

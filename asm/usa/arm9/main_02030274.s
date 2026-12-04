@@ -1065,10 +1065,10 @@ Obj0F9_Vfunc84: @ 0x02030a8c
 	adds r4, r0, #0
 	ldr r0, data_02030aa8 @ =0x000008d8
 	adds r0, r4, r0
-	bl func_020270d4
+	bl TrailStrip_Break
 	ldr r0, data_02030aac @ =0x00000aa4
 	adds r0, r4, r0
-	bl func_020270d4
+	bl TrailStrip_Break
 	adds r0, r4, #0
 	bl Racer_Vfunc84
 	pop {r4, pc}
@@ -1144,11 +1144,11 @@ Obj0F9_Draw: @ 0x02030ad0
 	ldr r0, data_02030c38 @ =0x000008d8
 	add r1, sp, #8
 	adds r0, r5, r0
-	bl func_02027160
+	bl TrailStrip_Draw
 	ldr r0, data_02030c3c @ =0x00000aa4
 	add r1, sp, #8
 	adds r0, r5, r0
-	bl func_02027160
+	bl TrailStrip_Draw
 	ldr r0, data_02030c2c @ =0x000007d4
 	ldrb r0, [r5, r0]
 	cmp r0, #0
@@ -4962,10 +4962,10 @@ Obj0F9_UpdateWingTrails: @ 0x02032804
 .L02032840:
 	ldr r0, data_020328b8 @ =0x000008d8
 	adds r0, r5, r0
-	bl func_020270d4
+	bl TrailStrip_Break
 	ldr r0, data_020328bc @ =0x00000aa4
 	adds r0, r5, r0
-	bl func_020270d4
+	bl TrailStrip_Break
 .L02032850:
 	movs r0, #1
 	lsls r0, r0, #0xc
@@ -6178,16 +6178,16 @@ data_0203311c: @ 0x0203311c
 SkidTrail_Ctor: @ 0x02033120
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020270b0
+	bl TrailStrip_Clear
 	adds r0, r4, #0
-	bl func_020270d4
+	bl TrailStrip_Break
 	adds r0, r4, #0
 	movs r1, #0x14
-	bl func_020270d0
+	bl TrailStrip_SetColor
 	adds r0, r4, #0
 	movs r1, #0x1e
 	movs r2, #0x19
-	bl func_020270b8
+	bl TrailStrip_SetFade
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -6269,7 +6269,7 @@ SkidTrail_AddPoint: @ 0x02033144
 	cmp r0, r1
 	ble .L020331fc
 	adds r0, r5, #0
-	bl func_02027144
+	bl TrailStrip_GetLastSegment
 	movs r3, #0x6b
 	lsls r3, r3, #2
 	adds r1, r0, #0
@@ -6282,7 +6282,7 @@ SkidTrail_AddPoint: @ 0x02033144
 	pop {r3, r4, r5, r6, r7, pc}
 .L020331fc:
 	adds r0, r5, #0
-	bl func_020270dc
+	bl TrailStrip_AddSegment
 	movs r3, #0x6b
 	lsls r3, r3, #2
 	adds r1, r0, #0
@@ -7789,7 +7789,7 @@ MineB_State2: @ 0x02033d4c
 	str r1, [sp]
 	ldr r1, data_02033e48 @ =0x0203d8f9
 	add r2, sp, #0
-	bl func_0203d9e8
+	bl TargetScan_FindBestRacer
 	adds r4, r0, #0
 	beq .L02033db0
 	adds r3, r5, #0
@@ -7896,7 +7896,7 @@ MineB_State2: @ 0x02033d4c
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 data_02033e48: @ 0x02033e48
-	.word func_0203d8f8
+	.word TargetScan_ObjectInRadius
 data_02033e4c: @ 0x02033e4c
 	.word 0x00000333
 data_02033e50: @ 0x02033e50

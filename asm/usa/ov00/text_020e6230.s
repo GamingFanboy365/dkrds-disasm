@@ -1832,7 +1832,7 @@ RaceDeps_Collect: @ 0x020e6f8c
 	ldr r6, [r0, r1]
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl func_02042750
+	bl Vehicle_DeclareAssets
 	movs r4, #0
 .Lov00_020e6fc0:
 	adds r0, r5, #0
@@ -2113,10 +2113,10 @@ RaceDeps_Collect: @ 0x020e6f8c
 	beq .Lov00_020e7216
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl func_02042860
+	bl BgTable_DeclareAssets
 .Lov00_020e7216:
 	adds r0, r5, #0
-	bl func_020428c4
+	bl AssetDeps_EmptyHook
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 ov00_data_020e7220: @ 0x020e7220
@@ -3154,7 +3154,7 @@ Obj052_Vfunc14: @ 0x020e7974
 	ldr r0, ov00_data_020e7aa4 @ =0x027e0bb4
 	movs r1, #0xda
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	cmp r0, #0
 	beq .Lov00_020e7a2a
 	bl ov00_func_020e7de8
@@ -5129,15 +5129,15 @@ Obj03A_Init: @ 0x020e8934
 	movs r1, #0x86
 	movs r2, #0x64
 	adds r4, r0, #0
-	bl func_020203e8
+	bl ParticleSystem_InitParticles
 	ldr r1, ov00_data_020e8978 @ =0x00000666
 	adds r0, r4, #0
-	bl func_02020958
+	bl ParticleSystem_SetFieldBC
 	ldr r0, ov00_data_020e897c @ =0x000008da
 	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_02020658
+	bl ParticleSystem_SetModel
 	movs r2, #3
 	adds r1, r4, #0
 	movs r3, #5
@@ -5163,7 +5163,7 @@ Obj03A_Update: @ 0x020e8980
 	ldr r3, ov00_data_020e8984 @ =0x020203c1
 	bx r3
 ov00_data_020e8984: @ 0x020e8984
-	.word MeshObject_Update
+	.word ParticleSystem_Update
 
 	thumb_func_start ov00_func_020e8988
 ov00_func_020e8988: @ 0x020e8988
@@ -5173,7 +5173,7 @@ ov00_func_020e8988: @ 0x020e8988
 	adds r5, r0, #0
 	adds r4, r1, #0
 	str r2, [sp]
-	bl func_02020968
+	bl ParticleSystem_SetParticleOffset
 	movs r0, #0x29
 	movs r2, #0x7b
 	str r0, [sp]
@@ -5181,7 +5181,7 @@ ov00_func_020e8988: @ 0x020e8988
 	adds r1, r4, #0
 	lsls r2, r2, #2
 	movs r3, #0xcd
-	bl func_02020bd8
+	bl ParticleSystem_RandomizeParticleVelocityUp
 	pop {r3, r4, r5, pc}
 
 	thumb_func_start ov00_func_020e89ac
@@ -5191,10 +5191,10 @@ ov00_func_020e89ac: @ 0x020e89ac
 	adds r5, r0, #0
 	adds r4, r1, #0
 	mvns r2, r2
-	bl func_02020f7c
+	bl ParticleSystem_AddParticleVelocityY
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02020f94
+	bl ParticleSystem_MoveParticleOffset
 	adds r0, r5, #0
 	adds r0, #0x90
 	ldr r1, [r0]
@@ -5218,7 +5218,7 @@ ov00_func_020e89ac: @ 0x020e89ac
 Obj03A_Dtor: @ 0x020e89e4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_DtorBase
+	bl ParticleSystem_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -5226,15 +5226,15 @@ Obj03A_Dtor: @ 0x020e89e4
 Obj03A_DeletingDtor: @ 0x020e89f0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_DtorBase
+	bl ParticleSystem_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start thunk_MeshObject_Vfunc44_2
-thunk_MeshObject_Vfunc44_2: @ 0x020e8a04
+	thumb_func_start thunk_ParticleSystem_Draw_2
+thunk_ParticleSystem_Draw_2: @ 0x020e8a04
 	push {r2}
 	ldr r2, ov00_data_020e8a18 @ =0xffffffb8
 	adds r0, r2, r0
@@ -5248,7 +5248,7 @@ thunk_MeshObject_Vfunc44_2: @ 0x020e8a04
 ov00_data_020e8a18: @ 0x020e8a18
 	.word 0xffffffb8
 ov00_data_020e8a1c: @ 0x020e8a1c
-	.word MeshObject_Vfunc44
+	.word ParticleSystem_Draw
 
 	thumb_func_start ov00_func_020e8a20
 ov00_func_020e8a20: @ 0x020e8a20
@@ -5564,7 +5564,7 @@ ov00_func_020e8c6c: @ 0x020e8c6c
 	str r1, [r0]
 	ldr r0, [r4, r2]
 	movs r1, #6
-	bl func_02026c9c
+	bl Obj116_Emit
 .Lov00_020e8cb6:
 	add sp, #0xc
 	pop {r3, r4, pc}
@@ -5746,7 +5746,7 @@ Obj14E_Vfunc14: @ 0x020e8d94
 	ldr r2, [sp, #0xc]
 	ldr r3, [sp, #8]
 	add r0, sp, #0x14
-	bl func_0203d9bc
+	bl Vec_DirFromRotation
 	adds r1, r5, #0
 	add r0, sp, #0x14
 	adds r1, #0xf0
@@ -5765,13 +5765,13 @@ Obj14E_Vfunc14: @ 0x020e8d94
 	bl operator_new
 	adds r6, r0, #0
 	beq .Lov00_020e8e38
-	bl func_0203da84
+	bl RacerEffect_Ctor
 	ldr r0, ov00_data_020e8ec4 @ =0x020f8080
 	str r0, [r6]
 .Lov00_020e8e38:
 	ldr r1, [r4, #0x10]
 	adds r0, r6, #0
-	bl func_0203dab4
+	bl RacerEffect_Start
 	adds r0, r4, #0
 	adds r1, r6, #0
 	bl Racer_SetEffect800
@@ -6302,7 +6302,7 @@ ov00_func_020e9220: @ 0x020e9220
 	blx r3
 .Lov00_020e9284:
 	adds r0, r4, #0
-	bl func_0203dac0
+	bl RacerEffect_Update
 	add sp, #0x10
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -6844,13 +6844,13 @@ ov00_func_020e9694: @ 0x020e9694
 	bl func_0203f8bc
 	cmp r0, #0
 	beq .Lov00_020e96b4
-	bl func_0205061c
+	bl Obj0EC_GetInstance
 	cmp r0, #0
 	beq .Lov00_020e96b4
 	movs r1, #0
 	ldr r2, ov00_data_020e9748 @ =0x00000333
 	adds r3, r1, #0
-	bl func_0204fc70
+	bl Obj0EC_SetSavedFade
 .Lov00_020e96b4:
 	adds r0, r5, #0
 	bl ov00_func_020e9788

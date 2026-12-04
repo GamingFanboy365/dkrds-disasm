@@ -1137,14 +1137,14 @@ ov02_func_020f2d00: @ 0x020f2d00
 	adds r5, r0, #0
 	adds r0, r6, #0
 	adds r1, r2, #0
-	bl func_02059d60
+	bl HexGrid_GetDirection
 	adds r4, r0, #0
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl func_02059d60
+	bl HexGrid_GetDirection
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_02059af8
+	bl TrackLayout_GetPieceType
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
@@ -1785,7 +1785,7 @@ TrackEditorScene_Load: @ 0x020f309c
 	str r2, [sp, #0xc]
 	ldr r1, ov02_data_020f33c4 @ =0x06848000
 	adds r2, #0xe8
-	bl func_0205a008
+	bl TrackCanvas_Init
 .Lov02_020f327c:
 	ldr r1, ov02_data_020f33c8 @ =0x00001438
 	str r0, [r5, r1]
@@ -2682,12 +2682,12 @@ TrackEditorScene_StateMain: @ 0x020f373c
 .Lov02_020f3972:
 	cmp r5, #0
 	bne .Lov02_020f3994
-	bl func_0205a4ac
+	bl TrackEditor_GetActivePlayer
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
 	beq .Lov02_020f3994
-	bl func_0205a4ac
+	bl TrackEditor_GetActivePlayer
 	bl Net_IsPlayerConnected
 	cmp r0, #0
 	bne .Lov02_020f3992
@@ -2944,7 +2944,7 @@ ov02_func_020f3b38: @ 0x020f3b38
 	ldrb r0, [r5, r0]
 	cmp r0, #0
 	beq .Lov02_020f3b8a
-	bl func_0205a518
+	bl TrackEditor_GetRaceCount
 	cmp r0, #0
 	bne .Lov02_020f3b84
 	ldr r0, ov02_data_020f3c28 @ =0x020feabc
@@ -4461,7 +4461,7 @@ ov02_func_020f4628: @ 0x020f4628
 	ldr r0, [r4, r1]
 	movs r1, #0x64
 	movs r2, #8
-	bl func_02051c94
+	bl Obj0EE_SetRect
 	ldr r1, ov02_data_020f4704 @ =0x00000d88
 	movs r2, #0
 	ldr r0, [r4, r1]
@@ -4473,7 +4473,7 @@ ov02_func_020f4628: @ 0x020f4628
 	ldr r0, [r4, r1]
 	adds3 r1, r1, 4
 	ldrsh r1, [r4, r1]
-	bl func_02051adc
+	bl Obj0EE_ShowText
 	ldr r0, ov02_data_020f4704 @ =0x00000d88
 	movs r2, #1
 	ldr r1, [r4, r0]
@@ -4484,7 +4484,7 @@ ov02_func_020f4628: @ 0x020f4628
 	cmp r1, #0
 	bne .Lov02_020f46fa
 	ldr r0, [r4, r0]
-	bl func_02051ccc
+	bl Obj0EE_ReleaseInput
 	add sp, #8
 	pop {r4, pc}
 .Lov02_020f46ce:
@@ -4494,20 +4494,20 @@ ov02_func_020f4628: @ 0x020f4628
 	ldrsh r2, [r0, r2]
 	cmp r1, r2
 	beq .Lov02_020f46fa
-	bl func_02051adc
+	bl Obj0EE_ShowText
 	ldr r0, ov02_data_020f470c @ =0x00000d8e
 	ldrb r1, [r4, r0]
 	cmp r1, #0
 	beq .Lov02_020f46f2
 	subs3 r0, r0, 6
 	ldr r0, [r4, r0]
-	bl func_02051cdc
+	bl Obj0EE_CaptureInput
 	add sp, #8
 	pop {r4, pc}
 .Lov02_020f46f2:
 	subs3 r0, r0, 6
 	ldr r0, [r4, r0]
-	bl func_02051ccc
+	bl Obj0EE_ReleaseInput
 .Lov02_020f46fa:
 	add sp, #8
 	pop {r4, pc}
@@ -4528,7 +4528,7 @@ ov02_func_020f4710: @ 0x020f4710
 	ldr r0, [r0, r1]
 	cmp r0, #0
 	beq .Lov02_020f4720
-	bl func_02051cf0
+	bl Obj0EE_IsTypingDone
 	pop {r3, pc}
 .Lov02_020f4720:
 	movs r0, #0
@@ -4598,7 +4598,7 @@ TrackEditorScene_State2: @ 0x020f4778
 	cmp r0, #0
 	beq .Lov02_020f47d0
 	bl Net_GetLocalPlayerId
-	bl func_0205a4b8
+	bl TrackEditor_IsActivePlayer
 	ldr r1, ov02_data_020f4900 @ =0x00001444
 	strb r0, [r4, r1]
 	ldrb r0, [r4, r1]
@@ -4819,28 +4819,28 @@ TrackEditorScene_State3: @ 0x020f4934
 	bne .Lov02_020f4964
 	movs r0, #0
 	mvns r0, r0
-	bl func_0205a4cc
+	bl TrackEditor_SetActivePlayer
 	b .Lov02_020f499c
 .Lov02_020f4964:
-	bl func_0205a4ac
+	bl TrackEditor_GetActivePlayer
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
 	bne .Lov02_020f497a
 	bl Net_GetConnectedMask
-	bl func_0205a4cc
+	bl TrackEditor_SetActivePlayer
 	b .Lov02_020f499c
 .Lov02_020f497a:
 	movs r4, #0
 	movs r6, #7
 .Lov02_020f497e:
-	bl func_0205a4ac
+	bl TrackEditor_GetActivePlayer
 	adds3 r0, r0, 1
 	adds r1, r4, #0
 	adds r2, r6, #0
 	blx Math_Wrap
-	bl func_0205a4cc
-	bl func_0205a4ac
+	bl TrackEditor_SetActivePlayer
+	bl TrackEditor_GetActivePlayer
 	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .Lov02_020f497e
@@ -4863,7 +4863,7 @@ TrackEditorScene_State3: @ 0x020f4934
 	bl func_0200d420
 	cmp r0, #0
 	beq .Lov02_020f4a16
-	bl func_0205a4ac
+	bl TrackEditor_GetActivePlayer
 	movs r1, #0x28
 	add r2, sp, #0
 	strb r1, [r2]
@@ -4884,7 +4884,7 @@ TrackEditorScene_State3: @ 0x020f4934
 	bl TrackEditorScene_SetState
 	b .Lov02_020f4a16
 .Lov02_020f49f2:
-	bl func_0205a4ac
+	bl TrackEditor_GetActivePlayer
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
@@ -5467,7 +5467,7 @@ TrackEditorScene_State6: @ 0x020f4d38
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020f4e9a
-	bl func_0205a4e8
+	bl TrackEditor_NextRaceScene
 	bl Game_RequestScene
 	b .Lov02_020f4f16
 .Lov02_020f4e9a:
@@ -5639,10 +5639,10 @@ ov02_func_020f4fc4: @ 0x020f4fc4
 	ldr r1, ov02_data_020f5058 @ =0x00000e04
 	adds r0, r7, #0
 	adds r1, r4, r1
-	bl func_02059fa8
+	bl TrackLayout_DecodeCells
 	adds r0, r7, #0
 	add r1, sp, #0
-	bl func_02059f34
+	bl TrackLayout_DecodePieceTypes
 	ldr r6, ov02_data_020f5058 @ =0x00000e04
 	ldrb r1, [r7]
 	ldr r0, ov02_data_020f505c @ =0x000010b4
@@ -6822,7 +6822,7 @@ ov02_func_020f5944: @ 0x020f5944
 	subs r0, r5, r0
 	movs r2, #1
 	adds r3, r4, r3
-	bl func_02059bd4
+	bl HexGrid_PointToCell
 	ldr r0, ov02_data_020f5a28 @ =0x00000dfc
 	add r1, sp, #4
 	adds r0, r4, r0
@@ -7151,7 +7151,7 @@ TrackEditorScene_State16: @ 0x020f5be8
 	cmp r0, #0
 	beq .Lov02_020f5c24
 	bl Net_GetLocalPlayerId
-	bl func_0205a4b8
+	bl TrackEditor_IsActivePlayer
 	cmp r0, #0
 	beq .Lov02_020f5c30
 .Lov02_020f5c24:
@@ -7265,7 +7265,7 @@ TrackEditorScene_State17: @ 0x020f5ce0
 	cmp r0, #0
 	beq .Lov02_020f5d0a
 	bl Net_GetLocalPlayerId
-	bl func_0205a4b8
+	bl TrackEditor_IsActivePlayer
 	cmp r0, #0
 	beq .Lov02_020f5d16
 .Lov02_020f5d0a:

@@ -2207,8 +2207,8 @@ func_02041520: @ 0x02041520
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02041530
-func_02041530: @ 0x02041530
+	thumb_func_start PlayTimer_Init
+PlayTimer_Init: @ 0x02041530
 	movs r2, #0
 	adds r3, r0, #0
 	subs r1, r2, #1
@@ -2223,8 +2223,8 @@ func_02041530: @ 0x02041530
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02041548
-func_02041548: @ 0x02041548
+	thumb_func_start PlayTimer_Start
+PlayTimer_Start: @ 0x02041548
 	lsls r3, r1, #2
 	movs r1, #0
 	ldr r2, [r0, r3]
@@ -2237,8 +2237,8 @@ func_02041548: @ 0x02041548
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204155c
-func_0204155c: @ 0x0204155c
+	thumb_func_start PlayTimer_Stop
+PlayTimer_Stop: @ 0x0204155c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r1, #0
 	adds r5, r0, #0
@@ -2320,8 +2320,8 @@ data_020415f4: @ 0x020415f4
 data_020415f8: @ 0x020415f8
 	.word 0x020d3bcc
 
-	thumb_func_start func_020415fc
-func_020415fc: @ 0x020415fc
+	thumb_func_start PlayTimer_Flush
+PlayTimer_Flush: @ 0x020415fc
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	movs r0, #0
@@ -2340,7 +2340,7 @@ func_020415fc: @ 0x020415fc
 	cmp r0, #0
 	beq .L02041620
 	adds r0, r6, #0
-	bl func_02041678
+	bl PlayTimer_Resume
 .L02041620:
 	movs r4, #0
 	adds r5, r6, #0
@@ -2357,10 +2357,10 @@ func_020415fc: @ 0x020415fc
 	adds r7, r0, #0
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl func_0204155c
+	bl PlayTimer_Stop
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl func_02041548
+	bl PlayTimer_Start
 	ldr r0, [r5]
 	subs r0, r0, r7
 	str r0, [r5]
@@ -2373,13 +2373,13 @@ func_020415fc: @ 0x020415fc
 	cmp r0, #0
 	beq .L02041664
 	adds r0, r6, #0
-	bl func_02041668
+	bl PlayTimer_Pause
 .L02041664:
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02041668
-func_02041668: @ 0x02041668
+	thumb_func_start PlayTimer_Pause
+PlayTimer_Pause: @ 0x02041668
 	movs r1, #0
 	ldr r2, [r0, #0x1c]
 	mvns r1, r1
@@ -2390,8 +2390,8 @@ func_02041668: @ 0x02041668
 .L02041676:
 	bx lr
 
-	thumb_func_start func_02041678
-func_02041678: @ 0x02041678
+	thumb_func_start PlayTimer_Resume
+PlayTimer_Resume: @ 0x02041678
 	push {r4, r5}
 	movs r1, #0
 	ldr r2, [r0, #0x1c]
@@ -2424,11 +2424,11 @@ func_02041678: @ 0x02041678
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020416b0
-func_020416b0: @ 0x020416b0
+	thumb_func_start PlayTimer_StopAll
+PlayTimer_StopAll: @ 0x020416b0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
-	bl func_02041678
+	bl PlayTimer_Resume
 	movs r4, #0
 	adds r5, r6, #0
 	subs r7, r4, #1
@@ -2440,7 +2440,7 @@ func_020416b0: @ 0x020416b0
 	beq .L020416d0
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl func_0204155c
+	bl PlayTimer_Stop
 .L020416d0:
 	adds3 r4, r4, 1
 	adds3 r5, r5, 4
@@ -2449,8 +2449,8 @@ func_020416b0: @ 0x020416b0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020416dc
-func_020416dc: @ 0x020416dc
+	thumb_func_start Track_IsVehicleAllowed
+Track_IsVehicleAllowed: @ 0x020416dc
 	movs r3, #1
 	adds r2, r3, #0
 	lsls r2, r1
@@ -2467,8 +2467,8 @@ func_020416dc: @ 0x020416dc
 data_020416f4: @ 0x020416f4
 	.word 0x0208e6dd
 
-	thumb_func_start func_020416f8
-func_020416f8: @ 0x020416f8
+	thumb_func_start Track_GetDefaultVehicle
+Track_GetDefaultVehicle: @ 0x020416f8
 	lsls r1, r0, #1
 	ldr r0, data_02041700 @ =0x0208e6dc
 	ldrb r0, [r0, r1]
@@ -2476,8 +2476,8 @@ func_020416f8: @ 0x020416f8
 data_02041700: @ 0x02041700
 	.word data_0208e6dc
 
-	thumb_func_start func_02041704
-func_02041704: @ 0x02041704
+	thumb_func_start Vehicle_GetBodyPartIndex
+Vehicle_GetBodyPartIndex: @ 0x02041704
 	cmp r0, #0
 	beq .L02041712
 	cmp r0, #1
@@ -2511,16 +2511,16 @@ data_02041734: @ 0x02041734
 data_02041738: @ 0x02041738
 	.word data_0209a6d4
 
-	thumb_func_start func_0204173c
-func_0204173c: @ 0x0204173c
+	thumb_func_start VehicleLook_Ctor
+VehicleLook_Ctor: @ 0x0204173c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02041748
+	bl VehicleLook_Reset
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_02041748
-func_02041748: @ 0x02041748
+	thumb_func_start VehicleLook_Reset
+VehicleLook_Reset: @ 0x02041748
 	movs r1, #1
 	lsls r1, r1, #0xc
 	strh r1, [r0]
@@ -2547,7 +2547,7 @@ SceneBase_Ctor: @ 0x0204175c
 	strh r1, [r4, #0x1e]
 	subs r1, r2, #1
 	str r1, [r4, #0x24]
-	blx func_020418c4
+	blx SceneBase_StopWipe
 	bl Racer_EmptyHook
 	adds r0, r4, #0
 	pop {r4, pc}
@@ -2563,7 +2563,7 @@ SceneBase_Dtor: @ 0x0204178c
 	ldr r1, data_0204179c @ =0x0209a714
 	adds r4, r0, #0
 	str r1, [r4]
-	blx func_020418c4
+	blx SceneBase_StopWipe
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0204179c: @ 0x0204179c
@@ -2575,7 +2575,7 @@ SceneBase_DeletingDtor: @ 0x020417a0
 	ldr r1, data_020417b8 @ =0x0209a714
 	adds r4, r0, #0
 	str r1, [r4]
-	blx func_020418c4
+	blx SceneBase_StopWipe
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -2584,13 +2584,13 @@ SceneBase_DeletingDtor: @ 0x020417a0
 data_020417b8: @ 0x020417b8
 	.word data_0209a714
 
-	thumb_func_start func_020417bc
-func_020417bc: @ 0x020417bc
+	thumb_func_start SceneBase_DtorBase
+SceneBase_DtorBase: @ 0x020417bc
 	push {r4, lr}
 	ldr r1, data_020417cc @ =0x0209a714
 	adds r4, r0, #0
 	str r1, [r4]
-	blx func_020418c4
+	blx SceneBase_StopWipe
 	adds r0, r4, #0
 	pop {r4, pc}
 data_020417cc: @ 0x020417cc
@@ -2610,8 +2610,8 @@ SceneBase_Shutdown: @ 0x020417d4
 SceneBase_OnVCount: @ 0x020417d8
 	bx lr
 
-	arm_func_start func_020417dc
-func_020417dc: @ 0x020417dc
+	arm_func_start SceneBase_StartWipe
+SceneBase_StartWipe: @ 0x020417dc
 	push {r3, r4, r5, r6, r7, lr}
 	movs r5, r2
 	mov r7, r0
@@ -2644,8 +2644,8 @@ data_02041840: @ 0x02041840
 data_02041844: @ 0x02041844
 	.word 0xfffffe66
 
-	arm_func_start func_02041848
-func_02041848: @ 0x02041848
+	arm_func_start SceneBase_UpdateWipe
+SceneBase_UpdateWipe: @ 0x02041848
 	push {r4, lr}
 	mov r4, r0
 	ldrsh r3, [r4, #8]
@@ -2663,7 +2663,7 @@ func_02041848: @ 0x02041848
 	bgt .L0204188c
 .L02041880:
 	mov r0, r4
-	bl func_020418c4
+	bl SceneBase_StopWipe
 	pop {r4, pc}
 .L0204188c:
 	ldr r2, [r4, #0xc]
@@ -2677,16 +2677,16 @@ func_02041848: @ 0x02041848
 data_020418ac: @ 0x020418ac
 	.word 0xfffffe66
 
-	arm_func_start func_020418b0
-func_020418b0: @ 0x020418b0
+	arm_func_start SceneBase_IsWipeActive
+SceneBase_IsWipeActive: @ 0x020418b0
 	ldrsh r0, [r0, #8]
 	cmp r0, #0
 	movne r0, #1
 	moveq r0, #0
 	bx lr
 
-	arm_func_start func_020418c4
-func_020418c4: @ 0x020418c4
+	arm_func_start SceneBase_StopWipe
+SceneBase_StopWipe: @ 0x020418c4
 	push {r4, lr}
 	mov r4, r0
 	ldr r0, [r4, #4]
@@ -3148,16 +3148,16 @@ List_Remove: @ 0x02041d48
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02041d8c
-func_02041d8c: @ 0x02041d8c
+	thumb_func_start List_Dtor
+List_Dtor: @ 0x02041d8c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02041d98
+	bl List_Clear
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_02041d98
-func_02041d98: @ 0x02041d98
+	thumb_func_start List_Clear
+List_Clear: @ 0x02041d98
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4]
@@ -3172,8 +3172,8 @@ func_02041d98: @ 0x02041d98
 .L02041dae:
 	pop {r4, pc}
 
-	thumb_func_start func_02041db0
-func_02041db0: @ 0x02041db0
+	thumb_func_start Character_DeclareObjectTypes
+Character_DeclareObjectTypes: @ 0x02041db0
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r2, #0
@@ -3248,7 +3248,7 @@ Character_DeclareAssets: @ 0x02041e34
 	tst r2, r5
 	beq .L02041e9c
 	movs r2, #3
-	bl func_02041db0
+	bl Character_DeclareObjectTypes
 	ldr r0, [sp]
 	movs r1, #0xa
 	adds r7, r0, #0
@@ -3285,7 +3285,7 @@ Character_DeclareAssets: @ 0x02041e34
 	ldr r1, [sp]
 	adds r0, r4, #0
 	movs r2, #2
-	bl func_02041db0
+	bl Character_DeclareObjectTypes
 .L02041eaa:
 	ldr r0, [sp]
 	cmp r0, #0xc
@@ -4843,8 +4843,8 @@ data_02042c00: @ 0x02042c00
 data_02042c04: @ 0x02042c04
 	.word 0x00000f27
 
-	thumb_func_start func_02042c08
-func_02042c08: @ 0x02042c08
+	thumb_func_start Vehicle_DeclareAssets
+Vehicle_DeclareAssets: @ 0x02042c08
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #2
@@ -4969,8 +4969,8 @@ data_02042d10: @ 0x02042d10
 data_02042d14: @ 0x02042d14
 	.word 0x00000df4
 
-	thumb_func_start func_02042d18
-func_02042d18: @ 0x02042d18
+	thumb_func_start BgTable_DeclareAssets
+BgTable_DeclareAssets: @ 0x02042d18
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r0, r1, #0
@@ -5364,16 +5364,16 @@ Obj11D_Init: @ 0x02043070
 	ldr r1, data_020430b4 @ =0x000001b6
 	movs r2, #6
 	adds r4, r0, #0
-	bl func_02020714
+	bl ParticleSystem_InitParticles
 	movs r1, #1
 	adds r0, r4, #0
 	lsls r1, r1, #0xe
-	bl func_02020c84
+	bl ParticleSystem_SetFieldBC
 	ldr r0, data_020430b8 @ =0x000009ee
 	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_02020984
+	bl ParticleSystem_SetModel
 	movs r2, #1
 	lsls r2, r2, #0xe
 	adds r1, r4, #0
@@ -5425,13 +5425,13 @@ Obj11D_Update: @ 0x020430bc
 	add sp, #4
 	pop {r3, r4, pc}
 
-	thumb_func_start func_020430f8
-func_020430f8: @ 0x020430f8
+	thumb_func_start Obj11D_EmitBurst
+Obj11D_EmitBurst: @ 0x020430f8
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	movs r1, #6
 	adds r5, r0, #0
-	bl func_02020a30
+	bl ParticleSystem_EmitParticles
 	cmp r4, #0
 	bne .L02043112
 	adds r0, r5, #0
@@ -5458,17 +5458,17 @@ func_020430f8: @ 0x020430f8
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02043134
-func_02043134: @ 0x02043134
+	thumb_func_start Obj11D_InitParticle
+Obj11D_InitParticle: @ 0x02043134
 	push {r4, r5, r6, lr}
 	ldr r2, data_020431dc @ =0x0000099a
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl func_02020cd0
+	bl ParticleSystem_RandomizeParticleOffset
 	adds r0, r5, #0
 	adds r1, r4, #0
 	movs r2, #0x52
-	bl func_0202102c
+	bl ParticleSystem_RandomizeParticleVelocity
 	adds r2, r5, #0
 	adds r2, #0xcc
 	movs r0, #6
@@ -5547,16 +5547,16 @@ data_020431e0: @ 0x020431e0
 data_020431e4: @ 0x020431e4
 	.word 0x027e0c10
 
-	thumb_func_start func_020431e8
-func_020431e8: @ 0x020431e8
+	thumb_func_start Obj11D_UpdateParticle
+Obj11D_UpdateParticle: @ 0x020431e8
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
-	bl func_020212c0
+	bl ParticleSystem_MoveParticleOffset
 	ldr r2, data_02043254 @ =0x000010cd
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl func_02021334
+	bl ParticleSystem_ScaleParticle
 	adds r0, r6, #0
 	adds r0, #0xa4
 	ldr r3, [r0]
@@ -5587,7 +5587,7 @@ func_020431e8: @ 0x020431e8
 	strh r0, [r7, #4]
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl func_02021350
+	bl ParticleSystem_FadeParticle
 	adds r0, r6, #0
 	adds r0, #0xb4
 	ldr r0, [r0]
@@ -5596,7 +5596,7 @@ func_020431e8: @ 0x020431e8
 	bne .L02043252
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl func_02020b40
+	bl ParticleSystem_KillParticle
 .L02043252:
 	pop {r3, r4, r5, r6, r7, pc}
 data_02043254: @ 0x02043254
@@ -5608,7 +5608,7 @@ data_02043258: @ 0x02043258
 Obj11D_Dtor: @ 0x0204325c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_DtorBase
+	bl ParticleSystem_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -5616,7 +5616,7 @@ Obj11D_Dtor: @ 0x0204325c
 Obj11D_DeletingDtor: @ 0x02043268
 	push {r4, lr}
 	adds r4, r0, #0
-	bl MeshObject_DtorBase
+	bl ParticleSystem_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -5732,8 +5732,8 @@ data_02043354: @ 0x02043354
 data_02043358: @ 0x02043358
 	.word 0x000004cd
 
-	thumb_func_start func_0204335c
-func_0204335c: @ 0x0204335c
+	thumb_func_start Obj111_SetTarget
+Obj111_SetTarget: @ 0x0204335c
 	push {r3, r4}
 	adds r4, r1, #0
 	movs r2, #0x62
@@ -5751,8 +5751,8 @@ func_0204335c: @ 0x0204335c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204337c
-func_0204337c: @ 0x0204337c
+	thumb_func_start Obj111_StartShrink
+Obj111_StartShrink: @ 0x0204337c
 	movs r1, #0x65
 	movs r2, #0xf
 	lsls r1, r1, #2
@@ -5815,7 +5815,7 @@ KeyPickup_Init: @ 0x020433dc
 	adds r0, #0x8c
 	str r1, [r0]
 	adds r0, r4, #0
-	bl func_02043634
+	bl KeyPickup_UpdateBounds
 	ldr r0, data_02043458 @ =0x3df99785
 	movs r1, #0
 	bl Texture_Find
@@ -5907,7 +5907,7 @@ KeyPickup_Update: @ 0x02043460
 	cmp r0, r1
 	bge .L020434b0
 	adds r0, r4, #0
-	bl func_020435ac
+	bl KeyPickup_Collect
 .L020434b0:
 	adds r0, r4, #0
 	adds r0, #0xb8
@@ -5951,7 +5951,7 @@ KeyPickup_Update: @ 0x02043460
 	adds r0, r1, r0
 	str r0, [r4, #0x28]
 	adds r0, r4, #0
-	bl func_02043634
+	bl KeyPickup_UpdateBounds
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -6032,8 +6032,8 @@ data_020435a4: @ 0x020435a4
 data_020435a8: @ 0x020435a8
 	.word 0x027e0bbc
 
-	thumb_func_start func_020435ac
-func_020435ac: @ 0x020435ac
+	thumb_func_start KeyPickup_Collect
+KeyPickup_Collect: @ 0x020435ac
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -6076,7 +6076,7 @@ func_020435ac: @ 0x020435ac
 	ldr r0, data_0204362c @ =0x027e0ba4
 	movs r1, #0x73
 	ldr r0, [r0]
-	bl ObjectManager_FindByHandle
+	bl ObjectManager_FindByType
 	cmp r0, #0
 	beq .L02043620
 	movs r1, #0xfd
@@ -6094,8 +6094,8 @@ data_0204362c: @ 0x0204362c
 data_02043630: @ 0x02043630
 	.word 0x020d3de8
 
-	thumb_func_start func_02043634
-func_02043634: @ 0x02043634
+	thumb_func_start KeyPickup_UpdateBounds
+KeyPickup_UpdateBounds: @ 0x02043634
 	push {r3, r4, r5, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -6363,8 +6363,8 @@ data_02043838: @ 0x02043838
 data_0204383c: @ 0x0204383c
 	.word Obj05C_Draw
 
-	thumb_func_start func_02043840
-func_02043840: @ 0x02043840
+	thumb_func_start Character_GetInfo
+Character_GetInfo: @ 0x02043840
 	movs r1, #0x34
 	ldr r2, data_0204384c @ =0x0209a858
 	muls r1, r0, r1
@@ -6374,8 +6374,8 @@ func_02043840: @ 0x02043840
 data_0204384c: @ 0x0204384c
 	.word data_0209a858
 
-	thumb_func_start func_02043850
-func_02043850: @ 0x02043850
+	thumb_func_start Tiled4bpp_GetPixel
+Tiled4bpp_GetPixel: @ 0x02043850
 	push {r4, r5}
 	asrs r4, r1, #3
 	lsls r1, r1, #0x1d
@@ -6414,8 +6414,8 @@ func_02043850: @ 0x02043850
 	pop {r4, r5}
 	bx lr
 
-	thumb_func_start func_02043898
-func_02043898: @ 0x02043898
+	thumb_func_start Tiled4bpp_SetPixel
+Tiled4bpp_SetPixel: @ 0x02043898
 	push {r4, r5}
 	asrs r4, r1, #3
 	lsls r1, r1, #0x1d
@@ -6466,8 +6466,8 @@ func_02043898: @ 0x02043898
 data_020438f4: @ 0x020438f4
 	.word 0xfffffff8
 
-	thumb_func_start func_020438f8
-func_020438f8: @ 0x020438f8
+	thumb_func_start Tiled4bpp_SetPixelUnless
+Tiled4bpp_SetPixelUnless: @ 0x020438f8
 	push {r3, r4, r5, r6}
 	adds r4, r2, #0
 	asrs r2, r1, #3
@@ -6525,8 +6525,8 @@ func_020438f8: @ 0x020438f8
 	pop {r3, r4, r5, r6}
 	bx lr
 
-	thumb_func_start func_02043964
-func_02043964: @ 0x02043964
+	thumb_func_start Math_Pow2Shift
+Math_Pow2Shift: @ 0x02043964
 	push {r4, lr}
 	adds r4, r0, #0
 	blx Math_IsPowerOfTwo
@@ -6550,8 +6550,8 @@ func_02043964: @ 0x02043964
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204398c
-func_0204398c: @ 0x0204398c
+	thumb_func_start PaintTile_Ctor
+PaintTile_Ctor: @ 0x0204398c
 	movs r1, #0
 	str r1, [r0]
 	str r1, [r0, #4]
@@ -6559,13 +6559,13 @@ func_0204398c: @ 0x0204398c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02043998
-func_02043998: @ 0x02043998
+	thumb_func_start PaintTile_Dtor
+PaintTile_Dtor: @ 0x02043998
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204399c
-func_0204399c: @ 0x0204399c
+	thumb_func_start PaintTile_FreeSprite
+PaintTile_FreeSprite: @ 0x0204399c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4]
@@ -6580,8 +6580,8 @@ func_0204399c: @ 0x0204399c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020439b4
-func_020439b4: @ 0x020439b4
+	thumb_func_start PaintTile_Init
+PaintTile_Init: @ 0x020439b4
 	push {r4, r5, lr}
 	sub sp, #0x14
 	ldr r5, [sp, #0x20]
@@ -6592,7 +6592,7 @@ func_020439b4: @ 0x020439b4
 	str r5, [sp, #8]
 	str r5, [sp, #0xc]
 	str r5, [sp, #0x10]
-	bl func_020439e4
+	bl PaintTile_Setup
 	ldr r0, [r4, #0x14]
 	ldr r1, [r4, #0x1c]
 	blx Math_DivHW
@@ -6604,8 +6604,8 @@ func_020439b4: @ 0x020439b4
 	add sp, #0x14
 	pop {r4, r5, pc}
 
-	thumb_func_start func_020439e4
-func_020439e4: @ 0x020439e4
+	thumb_func_start PaintTile_Setup
+PaintTile_Setup: @ 0x020439e4
 	str r1, [r0, #0x14]
 	ldr r1, [sp, #4]
 	str r2, [r0, #0x18]
@@ -6627,8 +6627,8 @@ func_020439e4: @ 0x020439e4
 	str r1, [r0, #0x30]
 	bx lr
 
-	thumb_func_start func_02043a0c
-func_02043a0c: @ 0x02043a0c
+	thumb_func_start PaintTile_CreateSprite
+PaintTile_CreateSprite: @ 0x02043a0c
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -6663,8 +6663,8 @@ func_02043a0c: @ 0x02043a0c
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02043a54
-func_02043a54: @ 0x02043a54
+	thumb_func_start PaintTile_Fill
+PaintTile_Fill: @ 0x02043a54
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0xf
@@ -6685,8 +6685,8 @@ func_02043a54: @ 0x02043a54
 	strb r0, [r4]
 	pop {r4, pc}
 
-	thumb_func_start func_02043a7c
-func_02043a7c: @ 0x02043a7c
+	thumb_func_start PaintTile_Flush
+PaintTile_Flush: @ 0x02043a7c
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x3c
@@ -6709,8 +6709,8 @@ func_02043a7c: @ 0x02043a7c
 .L02043aa6:
 	pop {r4, pc}
 
-	thumb_func_start func_02043aa8
-func_02043aa8: @ 0x02043aa8
+	thumb_func_start PaintTile_FillCell
+PaintTile_FillCell: @ 0x02043aa8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -6763,7 +6763,7 @@ func_02043aa8: @ 0x02043aa8
 	adds r0, r5, #0
 	adds r1, r1, r6
 	adds r2, r7, r4
-	bl func_02043b20
+	bl PaintTile_SetPixel
 	ldr r1, [r5, #0x28]
 	adds3 r4, r4, 1
 	cmp r4, r1
@@ -6777,8 +6777,8 @@ func_02043aa8: @ 0x02043aa8
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02043b20
-func_02043b20: @ 0x02043b20
+	thumb_func_start PaintTile_SetPixel
+PaintTile_SetPixel: @ 0x02043b20
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -6791,7 +6791,7 @@ func_02043b20: @ 0x02043b20
 	lsrs r0, r0, #0x10
 	lsrs r1, r1, #0x10
 	lsrs r3, r3, #0x10
-	bl func_02043898
+	bl Tiled4bpp_SetPixel
 	movs r0, #1
 	adds r4, #0x3c
 	strb r0, [r4]
@@ -6799,8 +6799,8 @@ func_02043b20: @ 0x02043b20
 	pop {r3, r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02043b48
-func_02043b48: @ 0x02043b48
+	thumb_func_start PaintTile_SetPixelUnless
+PaintTile_SetPixelUnless: @ 0x02043b48
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -6816,15 +6816,15 @@ func_02043b48: @ 0x02043b48
 	lsrs r0, r0, #0x10
 	lsrs r1, r1, #0x10
 	lsrs r3, r3, #0x10
-	bl func_020438f8
+	bl Tiled4bpp_SetPixelUnless
 	movs r0, #1
 	adds r4, #0x3c
 	strb r0, [r4]
 	add sp, #8
 	pop {r4, pc}
 
-	thumb_func_start func_02043b74
-func_02043b74: @ 0x02043b74
+	thumb_func_start PaintCanvas_BrushCallback
+PaintCanvas_BrushCallback: @ 0x02043b74
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r3, r1, #0
@@ -6835,8 +6835,8 @@ func_02043b74: @ 0x02043b74
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02043b88
-func_02043b88: @ 0x02043b88
+	thumb_func_start PaintCanvas_Ctor
+PaintCanvas_Ctor: @ 0x02043b88
 	movs r2, #0
 	str r2, [r0]
 	str r2, [r0, #0x3c]
@@ -6856,10 +6856,10 @@ func_02043b88: @ 0x02043b88
 	str r1, [r0, #0x44]
 	bx lr
 data_02043bac: @ 0x02043bac
-	.word func_02043b74
+	.word PaintCanvas_BrushCallback
 
-	thumb_func_start func_02043bb0
-func_02043bb0: @ 0x02043bb0
+	thumb_func_start PaintCanvas_Dtor
+PaintCanvas_Dtor: @ 0x02043bb0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4]
@@ -6873,10 +6873,10 @@ func_02043bb0: @ 0x02043bb0
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02043bc8: @ 0x02043bc8
-	.word func_02043998
+	.word PaintTile_Dtor
 
-	thumb_func_start func_02043bcc
-func_02043bcc: @ 0x02043bcc
+	thumb_func_start PaintCanvas_Init
+PaintCanvas_Init: @ 0x02043bcc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	adds r5, r0, #0
@@ -6896,10 +6896,10 @@ func_02043bcc: @ 0x02043bcc
 	blx Math_DivHW
 	str r0, [r5, #0x28]
 	ldr r0, [r5, #0x24]
-	bl func_02043964
+	bl Math_Pow2Shift
 	str r0, [sp, #0x20]
 	ldr r0, [r5, #0x28]
-	bl func_02043964
+	bl Math_Pow2Shift
 	str r0, [sp, #0x1c]
 	ldr r1, [r5, #0x24]
 	movs r0, #0x40
@@ -6952,7 +6952,7 @@ func_02043bcc: @ 0x02043bcc
 	str r0, [sp, #0x10]
 	ldr r0, [r5]
 	adds r0, r0, r4
-	bl func_020439e4
+	bl PaintTile_Setup
 	adds3 r6, r6, 1
 	adds r4, #0x40
 	cmp r6, r7
@@ -6962,10 +6962,10 @@ func_02043bcc: @ 0x02043bcc
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 data_02043c80: @ 0x02043c80
-	.word func_0204398c
+	.word PaintTile_Ctor
 
-	thumb_func_start func_02043c84
-func_02043c84: @ 0x02043c84
+	thumb_func_start PaintCanvas_CreateSprites
+PaintCanvas_CreateSprites: @ 0x02043c84
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r5, r0, #0
@@ -7014,11 +7014,11 @@ func_02043c84: @ 0x02043c84
 	ldr r0, [r5]
 	adds r1, #0x20
 	adds r0, r0, r7
-	bl func_02043a0c
+	bl PaintTile_CreateSprite
 	ldr r0, [r5]
 	movs r1, #1
 	adds r0, r0, r7
-	bl func_02043a54
+	bl PaintTile_Fill
 	ldr r1, [r5, #0xc]
 	adds3 r4, r4, 1
 	adds r6, #0x40
@@ -7039,8 +7039,8 @@ func_02043c84: @ 0x02043c84
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02043d10
-func_02043d10: @ 0x02043d10
+	thumb_func_start PaintCanvas_CreateSpritesEx
+PaintCanvas_CreateSpritesEx: @ 0x02043d10
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	ldr r4, [sp, #0x20]
@@ -7052,7 +7052,7 @@ func_02043d10: @ 0x02043d10
 	str r0, [sp, #8]
 	ldr r6, [sp, #0x28]
 	str r4, [sp, #4]
-	bl func_02043c84
+	bl PaintCanvas_CreateSprites
 	ldr r0, [sp, #8]
 	movs r4, #0
 	ldr r1, [r0, #0xc]
@@ -7081,8 +7081,8 @@ func_02043d10: @ 0x02043d10
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02043d60
-func_02043d60: @ 0x02043d60
+	thumb_func_start PaintCanvas_Flush
+PaintCanvas_Flush: @ 0x02043d60
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldr r1, [r7, #0xc]
@@ -7096,7 +7096,7 @@ func_02043d60: @ 0x02043d60
 .L02043d74:
 	ldr r0, [r7]
 	adds r0, r0, r5
-	bl func_02043a7c
+	bl PaintTile_Flush
 	adds3 r4, r4, 1
 	adds r5, #0x40
 	cmp r4, r6
@@ -7105,8 +7105,8 @@ func_02043d60: @ 0x02043d60
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02043d88
-func_02043d88: @ 0x02043d88
+	thumb_func_start PaintCanvas_FreeSprites
+PaintCanvas_FreeSprites: @ 0x02043d88
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldr r1, [r7, #0xc]
@@ -7120,7 +7120,7 @@ func_02043d88: @ 0x02043d88
 .L02043d9c:
 	ldr r0, [r7]
 	adds r0, r0, r5
-	bl func_0204399c
+	bl PaintTile_FreeSprite
 	adds3 r4, r4, 1
 	adds r5, #0x40
 	cmp r4, r6
@@ -7129,8 +7129,8 @@ func_02043d88: @ 0x02043d88
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02043db0
-func_02043db0: @ 0x02043db0
+	thumb_func_start PaintCanvas_Fill
+PaintCanvas_Fill: @ 0x02043db0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	str r1, [sp]
@@ -7146,7 +7146,7 @@ func_02043db0: @ 0x02043db0
 	ldr r0, [r6]
 	ldr r1, [sp]
 	adds r0, r0, r5
-	bl func_02043a54
+	bl PaintTile_Fill
 	adds3 r4, r4, 1
 	adds r5, #0x40
 	cmp r4, r7
@@ -7155,8 +7155,8 @@ func_02043db0: @ 0x02043db0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02043ddc
-func_02043ddc: @ 0x02043ddc
+	thumb_func_start PaintCanvas_Contains
+PaintCanvas_Contains: @ 0x02043ddc
 	push {r3, r4}
 	ldr r4, [r0, #4]
 	cmp r1, r4
@@ -7181,8 +7181,8 @@ func_02043ddc: @ 0x02043ddc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02043e08
-func_02043e08: @ 0x02043e08
+	thumb_func_start PaintCanvas_ToLocal
+PaintCanvas_ToLocal: @ 0x02043e08
 	push {r3, r4}
 	ldr r4, [r0, #4]
 	subs r1, r1, r4
@@ -7194,8 +7194,8 @@ func_02043e08: @ 0x02043e08
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start func_02043e1c
-func_02043e1c: @ 0x02043e1c
+	thumb_func_start PaintCanvas_GetTileAt
+PaintCanvas_GetTileAt: @ 0x02043e1c
 	push {r4, r5}
 	cmp r1, #0
 	blt .L02043e4c
@@ -7226,8 +7226,8 @@ func_02043e1c: @ 0x02043e1c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02043e54
-func_02043e54: @ 0x02043e54
+	thumb_func_start PaintCanvas_FillCell
+PaintCanvas_FillCell: @ 0x02043e54
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0xc
 	add r3, sp, #8
@@ -7236,7 +7236,7 @@ func_02043e54: @ 0x02043e54
 	adds r5, r0, #0
 	adds r4, r1, #0
 	adds r6, r2, #0
-	bl func_02043e1c
+	bl PaintCanvas_GetTileAt
 	cmp r0, #0
 	beq .L02043e7e
 	ldr r1, [sp, #4]
@@ -7246,14 +7246,14 @@ func_02043e54: @ 0x02043e54
 	ldrh r3, [r5, #0x38]
 	subs r1, r4, r1
 	subs r2, r6, r2
-	bl func_02043aa8
+	bl PaintTile_FillCell
 .L02043e7e:
 	add sp, #0xc
 	pop {r3, r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02043e84
-func_02043e84: @ 0x02043e84
+	thumb_func_start PaintCanvas_GetPixel
+PaintCanvas_GetPixel: @ 0x02043e84
 	push {r4, r5, lr}
 	sub sp, #0xc
 	add r3, sp, #8
@@ -7261,7 +7261,7 @@ func_02043e84: @ 0x02043e84
 	add r3, sp, #4
 	adds r5, r1, #0
 	adds r4, r2, #0
-	bl func_02043e1c
+	bl PaintCanvas_GetTileAt
 	adds r3, r0, #0
 	ldr r0, [sp, #4]
 	ldr r1, [sp, #8]
@@ -7277,12 +7277,12 @@ func_02043e84: @ 0x02043e84
 	lsrs r0, r0, #0x10
 	lsrs r1, r1, #0x10
 	lsrs r3, r3, #0x10
-	bl func_02043850
+	bl Tiled4bpp_GetPixel
 	add sp, #0xc
 	pop {r4, r5, pc}
 
-	thumb_func_start func_02043ebc
-func_02043ebc: @ 0x02043ebc
+	thumb_func_start PaintCanvas_PlotPixel
+PaintCanvas_PlotPixel: @ 0x02043ebc
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0xc
 	add r3, sp, #8
@@ -7291,7 +7291,7 @@ func_02043ebc: @ 0x02043ebc
 	add r3, sp, #4
 	adds r4, r1, #0
 	adds r6, r2, #0
-	bl func_02043e1c
+	bl PaintCanvas_GetTileAt
 	adds r3, r5, #0
 	adds r3, #0x42
 	ldr r1, [sp, #4]
@@ -7306,14 +7306,14 @@ func_02043ebc: @ 0x02043ebc
 	subs r2, r6, r2
 	str r3, [sp]
 	ldrh r3, [r5, #0x38]
-	bl func_02043b48
+	bl PaintTile_SetPixelUnless
 	add sp, #0xc
 	pop {r3, r4, r5, r6, pc}
 .L02043ef4:
 	ldrh r3, [r5, #0x38]
 	subs r1, r4, r1
 	subs r2, r6, r2
-	bl func_02043b20
+	bl PaintTile_SetPixel
 	add sp, #0xc
 	pop {r3, r4, r5, r6, pc}
 	.byte 0x00, 0x00
@@ -7333,75 +7333,75 @@ func_02043f04: @ 0x02043f04
 	beq .L02043f4e
 	pop {r4, r5, r6, pc}
 .L02043f1c:
-	bl func_02043e54
+	bl PaintCanvas_FillCell
 	pop {r4, r5, r6, pc}
 .L02043f22:
-	bl func_02043e54
+	bl PaintCanvas_FillCell
 	ldr r1, [r5, #0x24]
 	adds r0, r5, #0
 	adds r1, r4, r1
 	adds r2, r6, #0
-	bl func_02043e54
+	bl PaintCanvas_FillCell
 	ldr r2, [r5, #0x28]
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, r2
-	bl func_02043e54
+	bl PaintCanvas_FillCell
 	ldr r1, [r5, #0x24]
 	ldr r2, [r5, #0x28]
 	adds r0, r5, #0
 	adds r1, r4, r1
 	adds r2, r6, r2
-	bl func_02043e54
+	bl PaintCanvas_FillCell
 	pop {r4, r5, r6, pc}
 .L02043f4e:
 	ldr r1, [r5, #0x24]
 	ldr r2, [r5, #0x28]
 	subs r1, r4, r1
 	subs r2, r6, r2
-	bl func_02043e54
+	bl PaintCanvas_FillCell
 	ldr r2, [r5, #0x28]
 	adds r0, r5, #0
 	adds r1, r4, #0
 	subs r2, r6, r2
-	bl func_02043e54
+	bl PaintCanvas_FillCell
 	ldr r1, [r5, #0x24]
 	ldr r2, [r5, #0x28]
 	adds r0, r5, #0
 	adds r1, r4, r1
 	subs r2, r6, r2
-	bl func_02043e54
+	bl PaintCanvas_FillCell
 	ldr r1, [r5, #0x24]
 	adds r0, r5, #0
 	subs r1, r4, r1
 	adds r2, r6, #0
-	bl func_02043e54
+	bl PaintCanvas_FillCell
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl func_02043e54
+	bl PaintCanvas_FillCell
 	ldr r1, [r5, #0x24]
 	adds r0, r5, #0
 	adds r1, r4, r1
 	adds r2, r6, #0
-	bl func_02043e54
+	bl PaintCanvas_FillCell
 	ldr r1, [r5, #0x24]
 	ldr r2, [r5, #0x28]
 	adds r0, r5, #0
 	subs r1, r4, r1
 	adds r2, r6, r2
-	bl func_02043e54
+	bl PaintCanvas_FillCell
 	ldr r2, [r5, #0x28]
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, r2
-	bl func_02043e54
+	bl PaintCanvas_FillCell
 	ldr r1, [r5, #0x24]
 	ldr r2, [r5, #0x28]
 	adds r0, r5, #0
 	adds r1, r4, r1
 	adds r2, r6, r2
-	bl func_02043e54
+	bl PaintCanvas_FillCell
 	pop {r4, r5, r6, pc}
 
 	thumb_func_start func_02043fc0
@@ -7414,7 +7414,7 @@ func_02043fc0: @ 0x02043fc0
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
 	adds r5, r0, #0
-	bl func_02043e84
+	bl PaintCanvas_GetPixel
 	adds r6, r0, #0
 	ldrh r0, [r5, #0x38]
 	cmp r6, r0
@@ -7459,7 +7459,7 @@ func_02043fc0: @ 0x02043fc0
 	adds r0, r5, #0
 	adds r1, r7, #0
 	adds r2, r4, #0
-	bl func_02043e84
+	bl PaintCanvas_GetPixel
 	cmp r6, r0
 	beq .L0204401a
 .L0204402e:
@@ -7480,7 +7480,7 @@ func_02043fc0: @ 0x02043fc0
 	adds r0, r5, #0
 	adds r1, r7, #0
 	adds r2, r4, #0
-	bl func_02043ebc
+	bl PaintCanvas_PlotPixel
 	cmp r7, #0
 	beq .L0204409a
 	ldr r0, [sp, #0x14]
@@ -7489,7 +7489,7 @@ func_02043fc0: @ 0x02043fc0
 	ldr r1, [sp, #0xc]
 	adds r0, r5, #0
 	adds r2, r4, #0
-	bl func_02043e84
+	bl PaintCanvas_GetPixel
 	cmp r6, r0
 	bne .L02044082
 	ldr r1, [sp, #8]
@@ -7510,7 +7510,7 @@ func_02043fc0: @ 0x02043fc0
 	ldr r1, [sp, #0xc]
 	adds r0, r5, #0
 	adds r2, r4, #0
-	bl func_02043e84
+	bl PaintCanvas_GetPixel
 	cmp r6, r0
 	beq .L0204409a
 	movs r0, #0
@@ -7526,7 +7526,7 @@ func_02043fc0: @ 0x02043fc0
 	ldr r1, [sp, #4]
 	adds r0, r5, #0
 	adds r2, r4, #0
-	bl func_02043e84
+	bl PaintCanvas_GetPixel
 	cmp r6, r0
 	bne .L020440ce
 	ldr r1, [sp]
@@ -7547,7 +7547,7 @@ func_02043fc0: @ 0x02043fc0
 	ldr r1, [sp, #4]
 	adds r0, r5, #0
 	adds r2, r4, #0
-	bl func_02043e84
+	bl PaintCanvas_GetPixel
 	cmp r6, r0
 	beq .L020440e6
 	movs r0, #0
@@ -7561,7 +7561,7 @@ func_02043fc0: @ 0x02043fc0
 	adds r0, r5, #0
 	adds r1, r7, #0
 	adds r2, r4, #0
-	bl func_02043e84
+	bl PaintCanvas_GetPixel
 	cmp r6, r0
 	beq .L02044048
 .L020440fc:
@@ -7600,7 +7600,7 @@ func_02044114: @ 0x02044114
 	subs r4, r0, r1
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl func_02043ddc
+	bl PaintCanvas_Contains
 	cmp r0, #0
 	beq .L02044178
 	adds r0, r5, #0
@@ -7694,7 +7694,7 @@ func_020441bc: @ 0x020441bc
 	subs r4, r0, r1
 	ldr r1, [sp, #8]
 	adds r0, r5, #0
-	bl func_02043ddc
+	bl PaintCanvas_Contains
 	cmp r0, #0
 	beq .L02044254
 	adds r0, r5, #0
@@ -7813,7 +7813,7 @@ func_020442cc: @ 0x020442cc
 	adds r5, r0, #0
 	adds r4, r1, #0
 	adds r6, r2, #0
-	bl func_02043ddc
+	bl PaintCanvas_Contains
 	cmp r0, #0
 	beq .L020442fc
 	add r0, sp, #8
@@ -7822,7 +7822,7 @@ func_020442cc: @ 0x020442cc
 	adds r1, r4, #0
 	adds r2, r6, #0
 	add r3, sp, #4
-	bl func_02043e08
+	bl PaintCanvas_ToLocal
 	adds r0, r5, #0
 	add r1, sp, #4
 	bl func_02043fc0
@@ -7843,7 +7843,7 @@ func_02044304: @ 0x02044304
 	adds r6, r1, #0
 	adds r7, r2, #0
 	adds r4, r3, #0
-	bl func_02043ddc
+	bl PaintCanvas_Contains
 	cmp r0, #0
 	beq .L0204433a
 	add r0, sp, #8
@@ -7852,11 +7852,11 @@ func_02044304: @ 0x02044304
 	adds r1, r6, #0
 	adds r2, r7, #0
 	add r3, sp, #4
-	bl func_02043e08
+	bl PaintCanvas_ToLocal
 	ldr r1, [sp, #4]
 	ldr r2, [sp, #8]
 	adds r0, r5, #0
-	bl func_02043e84
+	bl PaintCanvas_GetPixel
 	strh r0, [r4]
 	add sp, #0xc
 	movs r0, #1
@@ -7895,14 +7895,14 @@ func_02044340: @ 0x02044340
 	ldr r3, [sp, #8]
 	lsrs r0, r0, #0x10
 	adds r1, r7, #0
-	bl func_02043850
+	bl Tiled4bpp_GetPixel
 	strh r0, [r5, #0x38]
 	ldr r1, [r5, #0x24]
 	ldr r2, [r5, #0x28]
 	adds r0, r5, #0
 	muls r1, r4, r1
 	muls r2, r6, r2
-	bl func_02043e54
+	bl PaintCanvas_FillCell
 	ldr r0, [r5, #0x1c]
 	adds3 r4, r4, 1
 	cmp r4, r0
@@ -7955,7 +7955,7 @@ func_020443a0: @ 0x020443a0
 	ldr r2, [sp, #4]
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl func_02043e54
+	bl PaintCanvas_FillCell
 	asrs r1, r6, #4
 	movs r0, #0xf
 	ands r0, r1
@@ -7964,7 +7964,7 @@ func_020443a0: @ 0x020443a0
 	ldr r2, [sp, #4]
 	adds r0, r5, #0
 	adds r1, r7, r1
-	bl func_02043e54
+	bl PaintCanvas_FillCell
 	ldr r0, [r5, #0x1c]
 	adds3 r4, r4, 2
 	cmp r4, r0
@@ -8012,7 +8012,7 @@ func_02044414: @ 0x02044414
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r7, #0
-	bl func_02043e84
+	bl PaintCanvas_GetPixel
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	str r0, [sp, #4]
@@ -8020,7 +8020,7 @@ func_02044414: @ 0x02044414
 	adds r0, r5, #0
 	adds r1, r4, r1
 	adds r2, r7, #0
-	bl func_02043e84
+	bl PaintCanvas_GetPixel
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	lsls r0, r0, #0x1c
@@ -8089,14 +8089,14 @@ func_02044490: @ 0x02044490
 	muls r1, r4, r1
 	muls r2, r7, r2
 	adds3 r6, r6, 1
-	bl func_02043e84
+	bl PaintCanvas_GetPixel
 	str r0, [sp]
 	lsls r0, r4, #0x10
 	ldr r1, [sp, #8]
 	ldr r2, [sp, #4]
 	ldr r3, [sp, #0xc]
 	lsrs r0, r0, #0x10
-	bl func_02043898
+	bl Tiled4bpp_SetPixel
 	ldr r0, [r5, #0x1c]
 	adds3 r4, r4, 1
 	cmp r4, r0
@@ -8183,7 +8183,7 @@ WishesScene_NameEntryEnter: @ 0x02044544
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	ldr r1, data_020445a0 @ =0x020d3b92
-	bl func_0204f3d4
+	bl Obj0ED_SetName
 	movs r0, #0x53
 	movs r1, #0
 	lsls r0, r0, #4
@@ -8240,7 +8240,7 @@ WishesScene_NameEntryUpdate: @ 0x020445a4
 	bl Sound_PlayButton3
 	ldr r0, data_02044848 @ =0x00000534
 	ldr r0, [r5, r0]
-	bl func_0204ee50
+	bl Obj0ED_Close
 	movs r0, #0x53
 	movs r1, #1
 	lsls r0, r0, #4
@@ -8462,7 +8462,7 @@ WishesScene_NameEntryUpdate: @ 0x020445a4
 	ldrb r1, [r5, r1]
 	cmp r1, #0
 	bne .L020447d6
-	bl func_0204f3dc
+	bl Obj0ED_GetName
 	ldr r1, data_02044860 @ =0x020d3b92
 	bl WStr_Copy
 	bl func_02040d1c

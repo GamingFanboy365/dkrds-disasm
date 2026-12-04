@@ -138,7 +138,7 @@
 	.thumb_set Track_FromScene, 0x02041301
 	.thumb_set func_02041364, 0x02041365
 	.thumb_set SceneBase_Ctor, 0x0204175d
-	.thumb_set func_020417bc, 0x020417bd
+	.thumb_set SceneBase_DtorBase, 0x020417bd
 	.thumb_set SceneBase_Start, 0x020417d1
 	.thumb_set SceneBase_Shutdown, 0x020417d5
 	.set SceneBase_OnVCount, 0x020417d8
@@ -162,17 +162,17 @@
 	.thumb_set Scene_Find, 0x02041cdd
 	.thumb_set Scene_GetDef, 0x02041d01
 	.thumb_set Character_DeclareAssets, 0x02041e35
-	.thumb_set func_02042c08, 0x02042c09
+	.thumb_set Vehicle_DeclareAssets, 0x02042c09
 	.thumb_set func_02042d7c, 0x02042d7d
 	.thumb_set func_02048a54, 0x02048a55
 	.thumb_set func_02048c40, 0x02048c41
-	.thumb_set func_0204e33c, 0x0204e33d
-	.thumb_set func_0204e5ec, 0x0204e5ed
-	.thumb_set func_0204e6b4, 0x0204e6b5
-	.thumb_set func_02052998, 0x02052999
-	.thumb_set func_02052b64, 0x02052b65
-	.thumb_set func_02052b9c, 0x02052b9d
-	.thumb_set func_02052bc0, 0x02052bc1
+	.thumb_set ProgressPanel_Init, 0x0204e33d
+	.thumb_set ProgressPanel_Dtor, 0x0204e5ed
+	.thumb_set ProgressPanel_SetBalloonCount, 0x0204e6b5
+	.thumb_set Obj0EE_SetText, 0x02052999
+	.thumb_set Obj0EE_SetRect, 0x02052b65
+	.thumb_set Obj0EE_ReleaseInput, 0x02052b9d
+	.thumb_set Obj0EE_IsTypingDone, 0x02052bc1
 	.set MTX_Identity43_, 0x020701f4
 	.type MTX_Identity43_, %function
 	.thumb_set MTX_RotY43_, 0x02070369

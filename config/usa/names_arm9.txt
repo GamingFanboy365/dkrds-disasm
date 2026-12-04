@@ -3465,8 +3465,8 @@
 0x01fff800 Obj0F8_Callback1
 0x02021188 thunk_ParticleSystem_Draw
 0x02021c04 thunk_Obj094_Vfunc14
-0x020252bc Obj14F_Callback1
-0x020252c4 Obj14F_Callback2
+0x020252bc Obj14FEffect_StateEnd
+0x020252c4 Obj14FEffect_ClearActive
 0x02025518 thunk_Missile_Vfunc40
 0x0202b8f4 thunk_Obj068_Vfunc14
 0x0202b964 thunk_Obj10A_Vfunc3C
@@ -4244,3 +4244,129 @@
 0x0205a4e8 TrackEditor_NextRaceScene  # returns Wish Race scene 0x8B/0x8D/0x8C/0x8E (0x0208DAA8) by index, index wraps 0-3, count+1
 0x0205a518 TrackEditor_GetRaceCount  # s16 at 0x020D2EE8
 0x0205d6ec Obj152Base_Vfunc24  # returns 0; only reference is offset 0x24 of the Obj152Base vtable 0x0209D584
+0x020227e4 Obj113_SetMode  # (this, on): byte +0x100; on: model +0xF0/+0xF4 (asset 0xFEB), colour 0x7FFF; off: kills all, 0x9EE, 0x2108
+0x02022958 Obj113_InitParticle  # vtable slot 0x34 (i): odd i from point +0xD8, even from +0xCC; vel +0xE4.. + 0x3D*sin/cos(yaw); life 31
+0x02022a04 Obj113_UpdateParticle  # slot 0x38 (i): integrate, spin unless mode +0x100, scale *1.05 capped 0x199A/0x1333, drag 0xF5C
+0x02022dcc Obj11A_InitParticle  # slot 0x34 (i): at object position, velocity from table +0xF8[i % +0xF4], life 31, scale 0xBD7
+0x02022e30 Obj11A_UpdateParticle  # slot 0x38 (i): gravity -0x52, integrate, scale *1.1, released when life +0xB4[i] runs out
+0x02022f8c Obj0BA_LoadTexture  # (this, kind 1/2): texture asset 0x44D or 0x47C into +0x7C, wing/body sizes +0xE0..+0x100; Obj0B8_Init
+0x02023034 Obj0BA_PlaceAroundSpawner  # random point within radius +0x48 of spawner +0x78 (Obj0B8), height band +0x4C, random yaw
+0x0202346c Obj0BA_AdvanceFlapFrame  # +0xC4 = (+0xC4 + 1) & 15; called by the three Obj0BA states
+0x02023484 Obj0BA_Draw  # secondary (+0x48) vtable slot 0 via thunk: flap offsets from tables 0x02096404/0x020963F0 by +0xC4
+0x02023510 Obj0BA_DrawWingStrip  # (this, geom, tex, dy, dz): 8-vertex textured quad strip (body + 2 wings), tips offset by dy/dz
+0x02023744 thunk_Obj0BA_Draw  # this -= 0x48, then Obj0BA_Draw; slot 0 of vtable 0x02096474
+0x02023760 Obj118_SetCapacity  # (this, n): ParticleSystem buffers (flags 0x186) for n particles; Racer_UpdateSurfaceEffect
+0x020237d0 Obj118_SetKind  # (this, kind 1-3): +0xC8; sizes +0xE8/+0xEA, colour, texture asset 0xBD9 / 0x9EE / 0xC39
+0x02023880 Obj118_SetBrightness  # (this, fx): colour +0xBE = per-kind RGB (1: 31,31,31; 2: 29,28,18; 3: 26,28,31) * fx
+0x02023944 Obj118_Emit  # (this, speed, alt): size target +0xEC from +0xE8/+0xEA, LOD chance, recycles oldest (+0xE4) when full
+0x02023a48 Obj118_InitParticle  # slot 0x34 (i): odd i from point +0xD8 (if +0xF4) else +0xCC; random spread, velocity from yaw
+0x02023bf0 Obj118_UpdateParticle  # slot 0x38 (i): integrate local offset, life countdown, release at 1
+0x02023f30 Obj044_SetVelocity  # (this, vec): +0xE4 = vec; State1 adds it to the position every frame; Obj045/Obj057 after spawn
+0x02023ff4 Obj044_OrientAlong  # (this, dir): matrix +0x9C from direction, rows scaled by +0x2C..+0x34, translation = position
+0x02024148 Obj044_UpdateBounds  # Object_SetBounds(position, 1.0)
+0x0202415c Obj044_InitCollider  # collider +0xF4 (id 0x1A in boss scenes, else 0x1B, radius 0x99A, mask 4/5/6), list 0x027E0BE4
+0x020241cc Obj044_CheckWallHit  # sweeps a 0.5 sphere from +0x100 to +0x10C through the world; hit -> state 0x0209652C (explode)
+0x02024218 Obj044_RemoveCollider  # LinkedList_RemoveCounted(0x027E0BE4, +0xF4); Obj044_State2
+0x02024274 ObjectCollider_CallOwnerVfunc14  # collider vtable slot 3 (0x0209653C etc.): owner +0x40 -> object vfunc 0x14 (on hit)
+0x02024280 ObjectCollider_CallOwnerVfunc10  # collider vtable slot 4: owner +0x40 -> object vfunc 0x10(this collider, other)
+0x02024588 Obj0D8_UpdateSpin  # racer +0x2FC on it (+0x2C2): tangential part of its velocity +0x300 -> spin +0x314, clamp +-3.5
+0x02024a78 Obj14F_StateFly  # Missile slot 0x34: target via TargetScan_RacerInRangeBand -> +0x170 (aura, SE_ding_01), steer
+0x02024d0c Obj14F_Explode  # Missile slot 0x38: object 0x11A unless +0x191, SE_wall_debris, removes collider/trail/minimap/HUD 0x22
+0x02024e1c Obj14F_StartExplode  # +0x191 = 0 (explosion object wanted), state Explode (0x02096658); from Obj14F effect deactivation
+0x02024e38 Obj14F_Blast  # lifetime over: racers within dist^2 0x24000 hit (vfunc 0x60), spawns 0x11E, screen flash, SE_dino_step
+0x02024f9c Obj14F_LockOnTarget  # if target +0x170: packet 0x24 (missile, target), state slot 0x48; returns 1, else 0
+0x02025008 Obj14F_UpdateHud  # time left (+0x134 - +0x130) -> +0x184 and HUD 0x22, HUD on minimap marker, pulsing marker + beep
+0x0202514c Obj14F_SteerAlongTrack  # +0x174 = 0x31000, then Obj144Base_SteerAlongTrack (no target)
+0x02025160 Obj14F_SteerToTarget  # direction +0x120 += 0xB33 * normalize(target +0x170 pos + 1.8 up - pos); returns distance^2
+0x020251c4 Obj14FEffect_Start  # vtable 0x02096668 slot 0 (RacerEffect subclass): +0x2C = 0, +0x18 = 2, next state slot 4, active
+0x020251e0 RacerEffect_SetActive  # vtable 0x0209815C slot 3: byte +0x15 = 1 (counterpart of RacerEffect_ClearActive)
+0x020251e8 Obj14FEffect_SetMissile  # +0x28 = handle of the Obj14F that owns this controller; from Obj14F_Vfunc44
+0x020251ec Obj14FEffect_StateBegin  # slot 4: unless RaceScene_GetField8DC, marks the missile on the minimap; RaceScene_SetFlag8E0(1)
+0x0202524c Obj14FEffect_StateWaitTouch  # slot 5: missile gone -> end state; touch -> Obj14F_LockOnTarget, SE_success / SE_fail
+0x020253d4 Obj11E_InitParticle  # slot 0x34 (i): at object position, outward velocity 0x1EC at angle +0xC8 (+= +0xCC), life 31
+0x02025458 Obj11E_UpdateParticle  # slot 0x38 (i): integrate, scale *1.05; if +0xD0 bit 0: life countdown, release at 1
+0x0202558c Obj14B_SetOriginAndDirection  # (this, pos, dir): +0x168 = pos, Missile_SetDirection(dir); HomingMissile launch/update
+0x02025608 Obj14B_LaunchAtTarget  # (this, racer): Obj150 marker +0x160 (local owner), target +0x158, SE_fire_missile, trail, state 0x48
+0x020256d8 Obj14B_Explode  # Missile slot 0x38: Obj143_Explode, then SeekerMissile_StopLoopSound
+0x02025934 HomingMissile_GetLaunchPoint  # (this, angle, out, mtx): position + mtx * (0x99A * sin/cos(angle) offset), from 0x0208DE00
+0x020259a4 HomingMissile_Fire  # from Racer_FireMissile: owner +0xF0, spawns the Obj14B fan (handles +0x70..), homing strength 1.0
+0x02025ad0 HomingMissile_AssignTargets  # hittable racers in range and in a missile's cone, line clear -> Obj14B_LaunchAtTarget
+0x02025ca0 HomingMissile_GetOwnerHandle  # returns (+0xF0)->+0x10; from Racer_VfuncF8
+0x02025ffc Obj0A7_UpdateLoopSound  # volume by camera distance: > 0x143 plays/updates looped SE 0x44 (+0x1A8), else stops it
+0x02026078 Obj0A7_UpdateScale  # scale +0x19C grows by 0x3D toward +0x1A0; derived sizes +0x13C..+0x154, bounds
+0x02026144 Obj0A7_UpdateYaw  # yaw +0x3C from Math_Atan2(+0x128, +0x120) (path direction)
+0x02026164 Obj0A7_InitPath  # path follower +0x7C from placement list 0x027E0BC0 (type 0xA, id from spawn params +0x1C)
+0x020262a8 Obj041_InitParticle  # slot 0x34 (i): random offset within 0x1333, random velocity 0x4CD
+0x020262cc Obj041_UpdateParticle  # slot 0x38 (i): gravity -0x29, integrate, floor at y -1.5, released at random (1 in 20 per frame)
+0x02026638 Obj057_UpdateBounds  # Object_SetBounds(position, 3.0, 10.0)
+0x020268f0 Obj057_InitPath  # path follower +0xCC from placement list 0x027E0BC0 (type 5, id from spawn params +0x14)
+0x0202690c Obj057_FollowPath  # path +0xCC -> position +0x20, +0x2C, matrix +0x9C -> rotation +0x38
+0x020269b0 Obj057_Draw  # secondary (+0x48) vtable slot 0 via thunk: animated model, ground shadow, DL cache
+0x02026a5c thunk_Obj057_Draw  # this -= 0x48, then Obj057_Draw; slot 0 of vtable 0x020968D8
+0x02026b34 Obj038_InitParticle  # slot 0x34 (i): random offset within 0xCCD, random velocity 0x19A; shared by Obj11C
+0x02026b58 Obj038_UpdateParticle  # slot 0x38 (i): gravity -0x29, integrate, released at random (1 in 6 per frame); shared by Obj11C
+0x02026c9c Obj116_Emit  # (this, n): n scaled by camera-distance LOD, recycles oldest (+0xF2) when full; racer crash/scrape/drag
+0x02026d38 Obj116_InitParticle  # slot 0x34 (i): random direction * +0xD8 (+0xF1: normalised), y * +0xDC, at position, colour
+0x02026e44 Obj116_UpdateParticle  # slot 0x38 (i): gravity +0xEC, integrate, drag 0xFD7, then Obj116_AgeParticle
+0x02026ea0 Obj116_AgeParticle  # (this, i): age +0xAC[i]++, released after 40 frames, recycle cursor +0xF2 = i + 1
+0x02026f4c Obj116_DrawStreaks  # per particle a line from position back along velocity, head/tail colours; from Obj116_Draw
+0x020270b0 TrailStrip_Clear  # head +6 = tail +8 = 0 (ring of 20 x 0x14-byte segments at +0x10)
+0x020270b8 TrailStrip_SetFade  # (this, delay, duration): +2, +4, alpha step +0xC = 12 / duration
+0x020270d0 TrailStrip_SetColor  # (this, c): +0 = c (stamped into new segments)
+0x020270d4 TrailStrip_Break  # +0xA = -1: the next segments start a new, unconnected strip
+0x020270dc TrailStrip_AddSegment  # returns the head segment, advances head (wrap 20), pushes tail when full; bit 0 = no quad (after Break)
+0x02027144 TrailStrip_GetLastSegment  # segment at head - 1 (wrapped)
+0x02027160 TrailStrip_Draw  # (this, geom): quads between segments, alpha by age vs frame 0x027E0BA4, expired ones drop tail
+0x020273f0 Obj101Base_RemoveSprites  # vtable slot 0x28: SpriteList_RemoveAll, clears prompt +0xBC and the 18 meter sprites +0x54
+0x0202747c Obj101Base_ReadInput  # Input_Read(0x027E0C48, +0xC4)
+0x02027490 Obj101Base_UpdateSprites  # SpriteList_Update, or remove all if func_0203f8a8()
+0x020274b4 Obj101Base_Start  # +0xD8 = 1, fades the screen (or the paused fade via Obj0EC); from RaceIntro_Update
+0x020274fc Obj101Base_SetPromptText  # +0xC2 = text id (0x1183 "SPIN", 0x1182 "BLOW")
+0x02027504 Obj101Base_UpdatePrompt  # vtable slot 0x20: creates the prompt text sprite +0xBC at (0x80, 0x60), blinks it while +0xC0
+0x020275e0 Obj101Base_CreateMeter  # (this, y): 18 meter sprites (0x43A) at +0x54.. if missing
+0x02027630 Obj101Base_UpdateMeter  # vtable slot 0x24: meter sprite i visible when power +0xB8 > threshold 0x0208C9E0[i]
+0x02027668 Obj101Base_UpdateSound  # (this, se, a, b): starts loop sound +0xDC, then volume/pitch by power level, +0xE0 lerps a -> b
+0x02027700 Obj101Base_GetPowerLevelFrom  # (this, thresholds): level from table 0x0208CA06 for power +0xB8, capped at 1.0
+0x02027738 Obj101Base_GetPowerLevel  # Obj101Base_GetPowerLevelFrom(this, 0x0208C9E0); RaceIntro_Update adds it during frames 0x55-0x5E
+0x0202779c Obj101_RemoveSprites  # vtable slot 0x28: Obj101Base_RemoveSprites, +0xE4 = +0xE8 = 0
+0x02027944 Obj101_UpdateSwipe  # touch: tracks start/lowest y (+0xF8/+0xFC); on release power +0xB8 += 13 * stroke length
+0x020279d8 Obj101_UpdatePrompt  # vtable slot 0x20: Obj101Base_UpdatePrompt, then prompt sprite centre (0x73, 0x64)
+0x02027a30 Obj102_RemoveSprites  # vtable slot 0x28: Obj101Base_RemoveSprites, +0xE4 = 0
+0x02027bbc Obj102_UpdateSpin  # touch quadrant advancing in order within 7 frames: power +0xB8 += 0x2EE (< 3 frames) or 0x177
+0x02027c8c Obj102_GetTouchQuadrant  # (this, x, y): 0-3 by side of the centre of sprite +0xE4 (+0x30, +0x34)
+0x02027d4c Obj103_RemoveSprites  # vtable slot 0x28: Obj101Base_RemoveSprites, +0xE4 = 0
+0x02027e1c Mic_GetSpectrumCentroid  # (start bin): sum(i * v[i]) / sum(v[i]) over the mic analysis buffer (func_0201bb04)
+0x02027e68 Obj103_UpdateBlow  # mic centroid from bin 50: > 0x6E and rising -> power +0xB8 += 0.15 * c * 32; power *= 0.96
+0x02027eb8 Obj103_UpdateMeter  # vtable slot 0x24: Obj101Base_UpdateMeter, then moves the 18 meter sprites to (0x24, 0xA9)
+0x02027f1c Obj03BBase_InitEmitter  # ParticleSystem_AllocBuffers(0x86), emit timer +0xD0 = 0, lifetime +0xD2 = 200, bounds
+0x02027f58 Obj03BBase_InitCount  # (this, n): n scaled by camera-distance LOD -> particle count (destroys itself if 0); returns it
+0x02027fc8 Obj03BBase_UpdateEmitter  # emits one particle every +0xCE frames (timer +0xD0); from Obj03B_Update
+0x02027ff4 Obj03BBase_InitParticle  # base slot 0x34 (i): random x/z offset +-0.5 at height +0xC8, zero velocity; Obj03E/Obj03D too
+0x020280c4 Obj03E_UpdateParticle  # slot 0x38 (i): gravity +0xCC, integrate, bounces at y 0x266 (stops when slow)
+0x020281fc Obj03B_InitParticle  # slot 0x34 (i): random x/z offset +-1.0 at height +0xC8, base x kept for the sway, zero velocity
+0x02028294 Obj03B_UpdateParticle  # slot 0x38 (i): x sways by sine phase +0xD4 * amplitude +0xE4, gravity +0xCC, stops at y 0
+0x02028390 Obj03C_InitParticle  # slot 0x34 (i): random x/z offset +-2.0 at height +0xC8, random velocity
+0x0202846c Obj03C_UpdateParticle  # slot 0x38 (i): gravity +0xCC, integrate, stops at y 0 (velocity zeroed)
+0x020284bc Obj03D_UpdateParticle  # slot 0x38: empty
+0x02028560 Weapon_GetNameText  # (weapon 1-20): text id 0x12B3 "Missile" .. 0x12C6 "Magna Msl."; Obj0EC_ShowStatistics
+0x020287d0 BubbleTrap_SetFloatHeight  # (this, flag): Trap_CheckGround; height +0x110 = y or ground + size +0x114 / 2
+0x0202886c BubbleTrap_CaptureRacer  # (this, racer i): unless invulnerable/+0xC1/shield: racer +0x284 |= 0x20, +0x28C, state 4
+0x0203d598 Obj150_SetMinimapMode  # +0x48 = mode (0 object icon, 1 racer icon); from Obj14F_Vfunc44
+0x0203d59c Obj150_SetTarget  # (this, obj): +0x4C = obj; adds/removes the minimap icon (0x32, 0x67) by mode +0x48
+0x0203d600 Obj150_ClearTarget  # Obj150_SetTarget(this, 0); from the destructors
+0x0203d624 TargetScan_RacerInCone  # (self, racer, cone): hittable, in front of plane, dist^2 < +0x14, dot > +0x10, line clear
+0x0203d6c8 TargetScan_ObjectInCone  # (self, obj, cone): same as TargetScan_RacerInCone without the racer checks (target y +1.25)
+0x0203d758 TargetScan_RacerInRange  # (self, racer, p): +0x8C == 0, hittable, in front, dist^2 < +0x10, line clear -> dist^2 or -1
+0x0203d7dc TargetScan_RacerInRangeBand  # (self, racer, p): not handle +0x18, hittable, in front, +0x14 < dist^2 < +0x10, line clear
+0x0203d864 TargetScan_ObjectOnSide  # (self, obj, p): plane side == +0x18, dist^2 < +0x14, cone +0x10 unless side 1, line clear
+0x0203d8f8 TargetScan_ObjectInRadius  # (self, obj, p): dist^2 if < p[0], else -1; MineB_State2
+0x0203d934 TargetScan_DirToNearerSide  # (self, racer, dir, out): unit vector to the nearer of the points 1.1 left/right of racer
+0x0203d9bc Vec_DirFromRotation  # (out, rx, ry, rz): -(row 2) of Mtx_FromRotation(order 3); missile/weapon directions
+0x0203d9e8 TargetScan_FindBestRacer  # (self, pred, params): the racer with the lowest positive pred(self, racer, params)
+0x0203da30 TargetScan_FindBoss  # (mgr, self, pred, params): first object of type 0xE3/E2/E4/E5/DE/DF (0x0208CDCC) passing pred
+0x0203da84 RacerEffect_Ctor  # vtable 0x0209815C; state +4 and next state +0xC from 0x0209313C, +0x14 = 1, +0x15 = 0, +0x1C = -1
+0x0203dab4 RacerEffect_Start  # (this, handle): +0x1C = handle, then vtable slot 0; Obj14F_Vfunc44, Obj14E_Vfunc14
+0x0203dac0 RacerEffect_Update  # slot 1: if active +0x15: takes the next state +0xC (sets +0x14), calls the state member pointer
+# thunks and address-taken handlers (tools/classnames.py)
+0x02056550 HudPosition_Callback1
+#

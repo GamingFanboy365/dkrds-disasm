@@ -107,12 +107,12 @@
 	.thumb_set func_020414fc, 0x020414fd
 	.set SceneBase_OnVCount, 0x020417d8
 	.type SceneBase_OnVCount, %function
-	.set func_020417dc, 0x020417dc
-	.type func_020417dc, %function
-	.set func_02041848, 0x02041848
-	.type func_02041848, %function
-	.set func_020418b0, 0x020418b0
-	.type func_020418b0, %function
+	.set SceneBase_StartWipe, 0x020417dc
+	.type SceneBase_StartWipe, %function
+	.set SceneBase_UpdateWipe, 0x02041848
+	.type SceneBase_UpdateWipe, %function
+	.set SceneBase_IsWipeActive, 0x020418b0
+	.type SceneBase_IsWipeActive, %function
 	.set Fader_IsFading, 0x0204194c
 	.type Fader_IsFading, %function
 	.set Fader_Update, 0x02041970
@@ -125,7 +125,7 @@
 	.type Fader_FadeOutSub, %function
 	.thumb_set Scene_Ctor, 0x02041c8d
 	.thumb_set Scene_Dtor, 0x02041ca9
-	.thumb_set func_02043840, 0x02043841
+	.thumb_set Character_GetInfo, 0x02043841
 	.thumb_set WishesScene_NameEntryEnter, 0x02044545
 	.thumb_set WishesScene_NameEntryUpdate, 0x020445a5
 	.thumb_set WishesScene_NameEntryLeave, 0x02044869
@@ -199,22 +199,22 @@
 	.thumb_set func_0204dff0, 0x0204dff1
 	.thumb_set func_0204e030, 0x0204e031
 	.thumb_set func_0204e178, 0x0204e179
-	.thumb_set func_02051798, 0x02051799
+	.thumb_set Obj0F3_IsInState10, 0x02051799
 	.thumb_set func_020517dc, 0x020517dd
 	.thumb_set func_020517ec, 0x020517ed
-	.thumb_set func_02051990, 0x02051991
-	.thumb_set func_0205225c, 0x0205225d
-	.thumb_set func_020522a0, 0x020522a1
-	.thumb_set func_020522e4, 0x020522e5
-	.thumb_set func_0205265c, 0x0205265d
-	.thumb_set func_020537a4, 0x020537a5
-	.thumb_set func_0205455c, 0x0205455d
-	.thumb_set func_02054664, 0x02054665
-	.thumb_set func_020546bc, 0x020546bd
-	.thumb_set func_020549e8, 0x020549e9
-	.thumb_set func_020549fc, 0x020549fd
-	.thumb_set func_02054a98, 0x02054a99
-	.thumb_set func_02054b0c, 0x02054b0d
+	.thumb_set Obj0F3_RequestExit, 0x02051991
+	.thumb_set Obj0F3_IsInState5, 0x0205225d
+	.thumb_set Obj0F3_IsInState1, 0x020522a1
+	.thumb_set Obj0F3_IsInState8, 0x020522e5
+	.thumb_set Obj0F3_CopyRecording, 0x0205265d
+	.thumb_set Obj0F4_Back, 0x020537a5
+	.thumb_set YesNoPrompt_Ctor, 0x0205455d
+	.thumb_set YesNoPrompt_Dtor, 0x02054665
+	.thumb_set YesNoPrompt_Update, 0x020546bd
+	.thumb_set YesNoPrompt_Cancel, 0x020549e9
+	.thumb_set YesNoPrompt_SetMessage, 0x020549fd
+	.thumb_set YesNoPrompt_SetOkOnly, 0x02054a99
+	.thumb_set YesNoPrompt_Close, 0x02054b0d
 	.thumb_set Hud_Exists, 0x02056e7d
 	.thumb_set Hud_Init, 0x02056e91
 	.thumb_set Hud_Shutdown, 0x02056ec1

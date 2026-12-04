@@ -7777,17 +7777,17 @@ func_0201fbec: @ 0x0201fbec
 	str r1, [r2, #0x10]
 	adds r2, r4, #0
 	adds r3, r6, #0
-	bl func_02020204
+	bl Heap_InitRegion
 	ldr r1, data_0201fc64 @ =0x020d3410
 	str r0, [r1]
 	str r0, [r1, #0xc]
 	str r0, [r1, #8]
 	ldr r0, data_0201fc68 @ =0x020d3428
 	bl OS_InitMutex
-	bl func_02020594
+	bl HeapRegistry_Clear
 	ldr r0, data_0201fc64 @ =0x020d3410
 	ldr r0, [r0]
-	bl func_020205a8
+	bl HeapRegistry_Add
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
 data_0201fc64: @ 0x0201fc64
@@ -7802,7 +7802,7 @@ func_0201fc6c: @ 0x0201fc6c
 	ldr r0, data_0201fc84 @ =0x020d3428
 	bl OS_LockMutex
 	adds r0, r4, #0
-	bl func_02020518
+	bl Heap_FreeUnlockedBlocks
 	ldr r0, data_0201fc84 @ =0x020d3428
 	bl OS_UnlockMutex
 	pop {r4, pc}
@@ -7839,7 +7839,7 @@ Heap_AllocLocked: @ 0x0201fca4
 	adds r1, r5, #0
 	adds r2, r6, #0
 	adds r3, r4, #0
-	bl func_020204ac
+	bl Heap_AllocInHeap
 	cmp r0, #0
 	bne .L0201fcce
 	ldr r0, data_0201fd70 @ =0x020d3410
@@ -7847,7 +7847,7 @@ Heap_AllocLocked: @ 0x0201fca4
 	ldr r0, [r0, #8]
 	adds r2, r6, #0
 	adds r3, r4, #0
-	bl func_020204ac
+	bl Heap_AllocInHeap
 .L0201fcce:
 	cmp r0, #0
 	bne .L0201fd6c
@@ -7870,7 +7870,7 @@ Heap_AllocLocked: @ 0x0201fca4
 	ldr r1, data_0201fd7c @ =0x02020495
 	adds r0, r7, #0
 	add r2, sp, #4
-	bl func_02020458
+	bl Heap_ForEachBlock
 	cmp r0, #0
 	ldr r3, data_0201fd78 @ =0x00007fff
 	bne .L0201fd16
@@ -7929,7 +7929,7 @@ data_0201fd74: @ 0x0201fd74
 data_0201fd78: @ 0x0201fd78
 	.word 0x00007fff
 data_0201fd7c: @ 0x0201fd7c
-	.word func_02020494
+	.word Heap_MaxFreeBlockCallback
 data_0201fd80: @ 0x0201fd80
 	.word data_020979d8
 data_0201fd84: @ 0x0201fd84
@@ -7982,7 +7982,7 @@ func_0201fdc0: @ 0x0201fdc0
 	ldr r2, [sp]
 	ldr r3, [sp, #4]
 	adds r1, r7, #0
-	bl func_020204ac
+	bl Heap_AllocInHeap
 	str r0, [sp, #8]
 	cmp r0, #0
 	bne .L0201fdf4
@@ -8006,7 +8006,7 @@ Heap_Free: @ 0x0201fe04
 	ldr r0, data_0201fe1c @ =0x020d3428
 	bl OS_LockMutex
 	adds r0, r4, #0
-	bl func_020204f4
+	bl Heap_FreeLocked
 	ldr r0, data_0201fe1c @ =0x020d3428
 	bl OS_UnlockMutex
 	pop {r4, pc}
@@ -8034,7 +8034,7 @@ func_0201fe20: @ 0x0201fe20
 	bhs .L0201fe4e
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_020203d0
+	bl HeapBlock_Shrink
 	adds r6, r5, #0
 	b .L0201fe86
 .L0201fe4e:
@@ -8043,7 +8043,7 @@ func_0201fe20: @ 0x0201fe20
 	adds r0, r6, #0
 	adds r1, r4, #0
 	movs r2, #4
-	bl func_020204ac
+	bl Heap_AllocInHeap
 	adds r6, r0, #0
 	adds r0, r5, #0
 	adds r1, r6, #0
@@ -8063,7 +8063,7 @@ func_0201fe20: @ 0x0201fe20
 	strh r2, [r1]
 .L0201fe80:
 	adds r0, r5, #0
-	bl func_020204f4
+	bl Heap_FreeLocked
 .L0201fe86:
 	ldr r0, data_0201fe90 @ =0x020d3428
 	bl OS_UnlockMutex
@@ -8156,9 +8156,9 @@ func_0201fe94: @ 0x0201fe94
 	str r0, [r3]
 	adds r1, r0, r1
 	adds r3, r2, #0
-	bl func_02020204
+	bl Heap_InitRegion
 	adds r4, r0, #0
-	bl func_020205a8
+	bl HeapRegistry_Add
 	ldr r0, data_0201ff40 @ =0x020d3428
 	bl OS_UnlockMutex
 	adds r0, r4, #0
@@ -8231,7 +8231,7 @@ func_0201ff4c: @ 0x0201ff4c
 	subs r3, #0xc
 	str r0, [r3]
 	adds r0, r4, #0
-	bl func_020205c8
+	bl HeapRegistry_Remove
 	ldr r0, data_0201ffc8 @ =0x020d3428
 	bl OS_UnlockMutex
 	movs r0, #1
@@ -8292,7 +8292,7 @@ func_02020010: @ 0x02020010
 	cmp r0, #0
 	beq .L02020028
 	adds r1, r0, r1
-	bl func_02020204
+	bl Heap_InitRegion
 	movs r1, #0xf
 	lsls r1, r1, #0x1c
 	adds r4, r0, #0
@@ -8321,7 +8321,7 @@ func_02020038: @ 0x02020038
 	ldr r1, data_02020064 @ =0x02020495
 	adds r0, r4, #0
 	add r2, sp, #0
-	bl func_02020458
+	bl Heap_ForEachBlock
 	ldr r0, data_02020060 @ =0x020d3428
 	bl OS_UnlockMutex
 	ldr r0, [sp]
@@ -8331,7 +8331,7 @@ func_02020038: @ 0x02020038
 data_02020060: @ 0x02020060
 	.word 0x020d3428
 data_02020064: @ 0x02020064
-	.word func_02020494
+	.word Heap_MaxFreeBlockCallback
 
 	thumb_func_start func_02020068
 func_02020068: @ 0x02020068
@@ -8348,7 +8348,7 @@ func_02020068: @ 0x02020068
 	ldr r0, [sp, #0x20]
 	ldr r1, data_020200b8 @ =0x02020495
 	add r2, sp, #4
-	bl func_02020458
+	bl Heap_ForEachBlock
 	ldr r0, [sp, #4]
 	adds r1, r4, r6
 	movs r7, #0
@@ -8374,7 +8374,7 @@ func_02020068: @ 0x02020068
 data_020200b4: @ 0x020200b4
 	.word 0x020d3428
 data_020200b8: @ 0x020200b8
-	.word func_02020494
+	.word Heap_MaxFreeBlockCallback
 
 	thumb_func_start func_020200bc
 func_020200bc: @ 0x020200bc
