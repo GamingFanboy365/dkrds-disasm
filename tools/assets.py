@@ -353,6 +353,46 @@ def parse_placements(body, sizes=None):
     return recs, body[p:]
 
 
+def parse_placement_list(body, sizes=None):
+    """Object placement list -> {"records": [...], "unused_tail": [(off, bytes)]}.
+
+    sizes: Placement_GetRecordSize's 352-entry table (PLACEMENT_SIZES).
+    Each record: index, offset (from the records base = body+4), type,
+    vis (+4: 1 = never spawned by the list, 2 = always visible), group (+6),
+    pos (x, y, z fx32), extra (bytes from +0x14), prev/next (record indices;
+    None for a link that does not land on a record start)."""
+    sizes = sizes or PLACEMENT_SIZES
+    n = struct.unpack_from("<I", body, 0)[0]
+    p, recs, by_off = 4, [], {}
+    for i in range(n):
+        t, lo, vis, grp = struct.unpack_from("<4h", body, p)
+        sz = sizes[t]
+        recs.append({"index": i, "offset": p - 4, "type": t, "link_block": lo,
+                     "vis": vis, "group": grp,
+                     "pos": struct.unpack_from("<3i", body, p + 8),
+                     "extra": bytes(body[p + 0x14:p + sz]), "prev": [], "next": []})
+        by_off[p - 4] = i
+        p += sz
+    used = set()
+    for r in recs:
+        if not r["link_block"]:
+            continue
+        b = 4 + r["link_block"]
+        np_, nn = struct.unpack_from("<hh", body, b)
+        offs = struct.unpack_from(f"<{np_ + nn}I", body, b + 4)
+        used.update(range(b, b + 4 + 4 * (np_ + nn)))
+        r["prev"] = [by_off.get(o) for o in offs[:np_]]
+        r["next"] = [by_off.get(o) for o in offs[np_:]]
+    tail, start = [], None
+    for q in range(p, len(body) + 1):
+        if q < len(body) and q not in used:
+            start = q if start is None else start
+        elif start is not None:
+            tail.append((start, bytes(body[start:q])))
+            start = None
+    return {"records": recs, "unused_tail": tail}
+
+
 # --- ghosts (docs/formats.md "Ghost records") ---
 def _strip(stream):
     n = len(stream)

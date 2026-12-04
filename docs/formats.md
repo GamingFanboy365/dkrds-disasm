@@ -1337,30 +1337,223 @@ A missing ID gives a fixed fallback string (or NULL if the caller asks).
 
 ### Object placements
 
-How each level's objects are laid out. The race, boss and DK Island
-scene definitions name the asset at `+0x14` (Ancient Lake `0x0362`,
-Fossil Canyon `0x01DE`, Jungle Falls `0x01E1`, ...; bosses
-`0x02DD`-`0x02F8`; DK Island `0x0E0C`-`0x0E12`); 65 assets in USA.
+The layout of a level: AI path nodes, checkpoints, cameras, start positions,
+trigger zones and every placed object (balloons, bananas, trees, zippers,
+bosses, hub doors ...). 65 type-`0x00` assets in USA (12,854 records, 151
+record types, plus the unused list `0x0061`, see below).
+
+**Who loads them.** `PlacementList_Init(list, asset)` (`0x0200E8A0`) is
+called by every scene class that has a world, each taking the asset ID from
+a different place:
+
+| loader (USA) | asset ID from | lists |
+|---|---|---|
+| `RaceScene_Ctor` (ov00 `0x020E2200`) | scene def `+0x14` | the 24 `forward_*` tracks (scenes `0x15`-`0x28`, `0x3D`-`0x50`, `0xC0`-`0xC3`, `0xC8`-`0xCB`); Wish Races build their list at run time (`WishTrack_Build`) |
+| `TokenTussleScene_Ctor` (ov00 `0x020EC98C`) | scene def `+0x18` | battles `0x80`-`0x83` (`battle_*`), and the same `forward_*` lists for scenes `0x51`-`0x64`, `0xC4`-`0xC7` (built by `TokenTussleScene_StaticInit` `0x020F7298` with the same vtable as the battles) |
+| `BalloonChallengeScene_Ctor` (ov00 `0x020EFFC0`) | scene def `+0x10` | the 20 `btc_*` lists |
+| `HubScene_Ctor` (ov01 `0x020E2200`) | scene def `+0x10` (`-1` = none) | `dino_domain`, `snowflake_mountain`, `central_hub`, `sherbet_island`, `future_fun_land`, `dragon_forest`, `Taj_tent` |
+| `FrontEndScene_Ctor` (ov02 `0x020FC95C`) | fixed `0x05FD` | `Front_end_car` |
+| `BossScene_Ctor` (ov03 `0x020E2204`) | scene def `+0x14` | the six `boss_*` lists |
+| `CutsceneScene_LoadWorld` (ov04 `0x020E2DF8`) | the race/boss scene the cutscene plays in | reuses the lists above; spawns nothing, only reads the camera with ID 666 (below) |
+
+Nothing loads `0x045F` (`Character_Select`), `0x0516` (`ARTUROTESTLEVEL`)
+or `0x0061` (`LEVEL_DL_MINIGAMES`). The active list is also published in
+the global `0x027E0BC0`, which most readers below use.
+
+**Asset layout:**
 
 | offset | type | meaning |
 |---|---|---|
 | `+0x00` | u32 | `n`, number of records |
-| `+0x04` | records | `n` variable-size records |
-| ... | | a trailing section (not decoded yet) |
+| `+0x04` | records | `n` records of variable size; offsets inside the file are relative to here (the **records base**, `PlacementList_GetFirst`) |
+| after the records | link blocks | one block per linked record, in record order (below) |
 
-Each record starts with the **object type as `s16`** -- the same type
-space as the object factory `Object_CreateByType` (351 types) -- and its
-size comes from a 352-entry `s16` table (`Placement_GetRecordSize`,
-table at `0x0208DAB8` USA; most types 20 bytes, some 24, 36, 56 ...).
-`+0x04` (`s16`): records with value 1 are skipped when the spawn list is
-built; `+0x06` (`s16`): selects which of two spawn lists the record goes
-into; the position follows as three `fx32`. The loader
-(`PlacementList_Init`) gives each live record a 20-byte spawn slot with
-an ID of `0x100 + index`. The most common types in the race tracks are
-`109`, `112`, `55`, `146` and `1`.
+#### Record header (all types)
 
-`tools/assets.py` parses these with `parse_placements()` and text tables
-with `parse_text()`.
+The record size comes from the object type: `Placement_GetRecordSize`
+(`0x0205D744`) reads the 352-entry `s16` table at `0x0208DAB8` (20 to 56
+bytes; EUR has the same table). Every record starts with:
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x00` | s16 | object type (same type space as `Object_CreateByType`) |
+| `+0x02` | s16 | offset of this record's **link block** from the records base; 0 = no links |
+| `+0x04` | s16 | **visibility mode**, an index into the test table `0x0209D5D8` (`VisTest_Dispatch`): 0 and 3 `VisTest_Stub` (visible unless x = 0), 1 `VisTest_Never`, 2 `VisTest_Always`. Records with mode 1 get no spawn slot: they are data that code looks up itself. Copied into the object's byte `+0x45`, which `Object_IsVisible` passes to the same table |
+| `+0x06` | s16 | **spawn group**: 0 = spawned as soon as visible (`PlacementList_SpawnVisible`); otherwise spawned only when the scene asks for that group (`PlacementList_SpawnGroup`, below) |
+| `+0x08` | fx32[3] | position x, y, z (`ObjectManager_SpawnFromPlacement` passes it to `Object_SetPosition` unchanged) |
+| `+0x14` | ... | per-type fields (below) |
+
+Only modes 1 and 2 occur in the data (8,045 and 4,809 records). With every
+live record on `VisTest_Always`, `PlacementList_DespawnHidden` never removes
+anything: the visibility-based streaming exists in code but is not used.
+
+Angles in the per-type fields use the `Math_Sin` unit: `0x100000` (1,048,576)
+is a full turn, so `0x40000` = 90 degrees. Sizes and radii are fx32 (4096 =
+1.0).
+
+#### Link blocks (the trailing section)
+
+Everything after the last record is a pool of link blocks, read by
+`Placement_GetPrevLinkCount` / `GetNextLinkCount` / `GetPrevLink` /
+`GetNextLink` (`0x0201EDB4`-`0x0201EE14`):
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x00` | s16 | `p`, number of previous links |
+| `+0x02` | s16 | `q`, number of next links |
+| `+0x04` | u32[p] | previous records, as offsets from the records base |
+| `+0x04+4p` | u32[q] | next records |
+
+Links form the graphs the game walks: checkpoint -> next checkpoint and its
+AI nodes (`TrackPath_Load`), spline paths (`SplinePath_*`), the Taj race
+course, hub warps -> autopilot node / exit start point, and so on. Most
+common pairs (USA): 0x37 -> 0x6D (2,386), 0x37 -> 0x70 (1,640), 0x01 -> 0x01
+(1,538), 0x37 -> 0x37 (1,452), 0x0C -> 0x01, 0xC3 -> 0xC3, 0xBE -> 0xBE,
+0x67 -> 0x67 / 0xA5, 0x65 -> 0xC1 / 0x6D / doors, 0x47 -> 0x73 / 0x9D / 0xE1 /
+0xB2.
+
+#### Runtime
+
+`PlacementList_Init` counts the records whose mode is not 1, allocates one
+20-byte spawn slot per such record (`+0x00`/`+0x04` list links, `+0x08`
+object or 0, `+0x0C` record pointer, `+0x10` s16 handle `0x100` + slot
+index) and puts it in the waiting list `+0x28` (group 0) or the group list
+`+0x34`. The list object: `+0x00` count, `+0x04` live count, `+0x08` records
+base, `+0x0C` slots, `+0x14` iteration cursor, `+0x18` total record bytes,
+`+0x1C` / `+0x28` / `+0x34` spawned / waiting / group lists.
+`ObjectManager_SpawnFromPlacement` (`0x0200EE70`) calls the factory with the
+record type; if it returns an object it sets type, handle and priority 4,
+stores the record pointer at object `+0x14` and the mode at `+0x45`
+(`Object_SetPlacement`), sets position, scale 1.0, rotation 0, and calls
+vtable slot 0 (`*_Init`), which reads the per-type fields through `+0x14`.
+
+Spawn groups the scenes ask for:
+
+| group | asked for by | condition | placed (USA) |
+|---|---|---|---|
+| 1 / 2 | `RaceScene_Ctor` | offline / online | none |
+| 200 / 201 / 202 | `RaceScene_Ctor` | vehicle `0x027E0BD0` = car / hovercraft / plane | 202 only: 68 zippers `0x8A` in 14 tracks (plane-only zippers) |
+| 103, 7 | `RaceScene_Ctor` | offline: option byte `0x027E0B90` = 0; online: race-options byte `0x020D19EC` != 0 | 103: 491 records, mostly weapon balloons (`0x93`, `0x9A`-`0x9C`, `0xB6`), also `0x47`, `0x9D`, `0x9E`, `0xD8`, `0xA7`, `0x45`, `0x57`; 7: 131 `TrackItem` records of types `0x94`-`0x99`, about one of each per track |
+| 5 | `RaceScene_Ctor` | game mode `0x020D0C2C` = 0 or 2 (Adventure) and offline | 357 bananas `0x92` (12-30 per track) plus one `0xA1`-`0xA4` key in four tracks |
+| 6 | `RaceScene_Ctor` | byte `0x020D0C05` = 1 (the flag that also picks the alternate scene in `TrackPicker_GetSceneId`) | exactly 8 `0x68` (`Banana` class, other model) on each of the 24 tracks: probably the silver coins |
+| 101, 103 | `TokenTussleScene_Ctor` | 101: scene byte `+0x7A8`; 103: race-options byte or scenes `0x81`/`0x82` | 101: 17 weapon balloons in Fossil Canyon, Jungle Falls, Ancient Lake (10 `0x75` tokens in Whale Bay also carry 101 but have mode 1, so the group is moot) |
+| 104 / 105 / 106 | `BossScene_Ctor` | scene `+0x70`: 0 -> 106; 1 -> 106 + 104; 2 -> 104 + 105 (tentative: the boss attempt/variant) | Tricky trees `0x8D`; Bluey `0x47`, `0xE1`, `0xC2`, `0x8F`, `0xAC`, `0xB5`, balloons |
+| 555 | nobody | - | one `ActivationZone` (`0x47`) in Spaceport Alpha: never spawned |
+
+#### Per-type fields
+
+The most placed types (counts over the 64 live lists). Types of 20 bytes have
+no fields beyond the header.
+
+| type | size | count | what | per-type fields (from `+0x14`) |
+|---|---|---|---|---|
+| `0x6D` | 36 | 2,430 | ground AI path node (read by `TrackPath_Load` `0x02054B9C`, copied into a 0x20-byte node) | `+0x14` s32 lane ID (0-2; cars and hovercraft pick IDs 0-99, `Racer_Vfunc74/78`); `+0x18` fx32 size (2.0, twice 1.0; no reader found for ground nodes); `+0x1C` s32 node kind (0 follow the same lane, 1 branch: `Racer_AIPickNextNode` picks a random kind-1 node of the next checkpoint, 2-5 switch to lane `lo + kind - 2`); `+0x20` u8 car speed cap, `+0x21` u8 hovercraft speed cap (255 = none; above `cap * 16 * scale` the AI brakes, `CarRacer_AISteerToward` / `HovercraftRacer_AISteerToward`); `+0x22` 0 |
+| `0x01` | 20 | 1,699 | spline path control point, chained by links after a `0x0C` path header (`SplinePath_ResetWindow`) | none |
+| `0x70` | 36 | 1,640 | air AI path node (planes use IDs 100-200) | `+0x14` lane ID (100-102); `+0x18` fx32 height band (`PlaneRacer_Vfunc34` keeps the plane within y +/- size/2); `+0x1C` node kind as for `0x6D`; `+0x20` s32 plane speed cap (255 = none) |
+| `0x37` | 28 | 1,452 | track checkpoint (`TrackPath_Load`); next links = following checkpoint + its AI nodes | `+0x14` s32 angle of the checkpoint plane; `+0x18` s32 1 = start (path is built from here until it returns to it), 2 = end (`TrackPath_CountToEndCheckpoint`, Tricky and Bluey boss lists only), else 0 |
+| `0x56` | 20 | 1,050 | `TouchBalloon` (50 per Balloon Touch Challenge) | none |
+| `0x92` | 20 | 357 | `Banana` (group 5) | none |
+| `0x6A` | 28 | 299 | race camera spot (`TrackCamera_FindSpotForSegment` `0x02048610`, `RaceFinish_SetupCamera`): position only; optional prev links to `0x6D`/`0x70` nodes restrict it to racers on those lanes | `+0x14` 0 (3 x 666), `+0x18` 0: unknown, no reader found |
+| `0x75` | 24 | 294 | `TussleToken` | `+0x14` token index (`TokenTussleScene_SpawnToken` spawns the record with the wanted index; -1 x 10) |
+| `0xC1` | 28 | 265 | start position (`RaceScene_FindPlacement`, `BossScene_FindStartPlacement`, `TokenTussleScene_FindStartPlacement`, `HubScene_FindStartPoint`) | `+0x14` slot / ID (0-7 grid slots; hubs use 500 and Central Hub also 100-102, 501, 502, chosen by the scene you came from); `+0x18` yaw angle (copied into the racer's spawn record) |
+| `0x58` | 20 | 241 | `TouchBanana` | none |
+| `0x93`, `0xB6`, `0x9A`, `0x9C`, `0x9B` | 20 | 234, 129, 115, 42, 34 | `WeaponBalloon` (colour by type) | none |
+| `0x8D`, `0xAC`, `0xB1`, `0xA9`, ... | 20 | 198, 77, 54, 53, ... | `ShakeTree` (16 types) | none |
+| `0x68` | 20 | 192 | `Banana` class, group 6, 8 per track | none |
+| `0x0C` | 24 | 178 | spline path header (`SplinePath_InitById` `0x0201E324`); next links = control points | `+0x14` s32 path ID (0, 1 TT, 10 Taj, 20, 50-52 Taj rival courses, 100-105, 200-201, 700); objects name their path ID in their own record (e.g. `Brontosaurus`/`Pterodactyl`/`BlueySnowball` `+0x1C`, `SwimmingWhale`/`Monorail` `+0x18`) |
+| `0x88`, `0x8A`, `0x89` | 24 | 126, 68, 17 | `Zipper` (`Zipper_Init` `0x0203DE5C`) | `+0x14` yaw angle (object `+0x3C`) |
+| `0xB7` | 32 | 102 | ceiling box (`Racer_FindCeilingBox` `0x0203C8E8`) | `+0x14`/`+0x18`/`+0x1C` fx32 box size x/y/z, centred on the position. The reader steps with `PlacementList_NextIfType`, so all `0xB7` records of a list must be consecutive (true in all 20 lists) |
+| `0xC3` | 32 | 100 | Taj race course gate (`TajRaceChallenge_Vfunc3C`, Central Hub only), chained by next links | `+0x14` course ID on the first gate of a course (50-52), else 0 (the chain stops at the next non-zero); `+0x18` and `+0x1C` fx32 radii, squared into the object's `+0xB4`/`+0xB8` (4.0/8.0 and 20.0) |
+| `0x6B` | 36 | 84 | minimap calibration (`Minimap_Load` `0x02059250` reads the first two) | `+0x14`/`+0x18` pixel x/y up to 2,520 x 3,017 (the scrolling full-course map), `+0x1C`/`+0x20` pixel x/y within 256 x 192; with world x/z from the position. Two per list (four in `boss_wizpig2`, two of them unread) |
+| `0xBE` | 24 | 70 | boss path node (Bubbler, Smokey, Wizpig), chained | `+0x14` 0/1 (1: e.g. Smokey throws at 12.0 instead of 16.0, `SmokeyBoss_GetProjectileSpeed`) |
+| `0x24` | 36 | 67 | placed camera (`PlacedCamera_Ctor` `0x02008ED8`) | `+0x14` camera ID (cutscenes use 666, one per track/boss list; menus and hub mini-games 0-17); `+0x18`/`+0x1C`/`+0x20` rotation angles x/y/z |
+| `0x53` | 24 | 43 | `BillboardProp` | `+0x14` fx32 sprite scale (1.0 or 2.0) |
+| `0x65` | 28 | 41 | hub warp/door zone (`HubScene_SetupPlacements`, `HubScene_AddWarpZone`, `HubDoor_CreateZones`); next links to the autopilot node `0x6D`, the exit `0xC1` and the door object | `+0x14` track-table index (`TrackTable_GetSceneAt`); `+0x18` fx32 trigger radius |
+| `0x5B` | 28 | 41 | `BlowOutTorch` | `+0x14` fx32 scale; `+0x18` yaw |
+| `0x66` | 24 | 39 | hub door zone, prev link of the door object (`HubDoor_Init`) | `+0x14` fx32 zone radius (`HubDoor_CreateZones`) |
+| `0x43` | 56 | 31 | water wave simulation (`WaveSimList_Init` / `WaveSim_Ctor` `0x0201F0B4`) | `+0x14`, `+0x16`, `+0x18` s16 wave coefficients (fx); `+0x1A`/`+0x1B` u8 grid width/depth in 4-cell units; `+0x24`/`+0x28` fx32 extent x/z of the water rectangle around the position (`WaveSimList_IsSegmentInRecord`); `+0x37` u8 texture frame period; `+0x20` fx32 (the rect test halves it and then discards the result), `+0x1C`, `+0x2C`, `+0x30`, `+0x34`-`+0x36` unknown |
+| `0x47` | 24 | 30 | `ActivationZone`; next links = the objects it wakes | `+0x14` fx32 radius |
+| `0xD8` | 28 | 30 | `FloatingLog` | `+0x14` yaw; `+0x18` fx32 scale |
+| `0x64` | 28 | 26 | music zone (`MusicZone_CreateFromPlacements` `0x0201D178`) | `+0x14` track mask; `+0x18` fx32 radius |
+| `0xB8` | 36 | 25 | `FishSchool` (`FishSchool_Init` `0x02022E94`) | `+0x14` fx32 (object `+0x4C`, unknown); `+0x18` fx32 radius (`+0x48`, squared into `+0x50`); `+0x1C` fish texture (0 = alternate); `+0x20` number of `JumpingFish` (0xBA) spawned |
+| `0xCE` | 28 | 20 | Balloon Touch Challenge gate (`BalloonChallengeScene_SetupLevel`) | `+0x14` angle; `+0x18` fx32 width (end points at +/- width/2) |
+| `0xE6` | 32 | 18 | `ElectricHazard` | `+0x14` yaw; `+0x18` fx32 scale; `+0x1C` flag |
+| `0x59` | 40 | 15 | `AmbientSoundEmitter` | `+0x14` u16 at object `+0x58` (60-70, probably a sound ID); `+0x18` fx32 radius; `+0x1C`, `+0x20` u16 parameters (unknown); `+0x24` flag |
+| `0x69` | 24 | 8 | Token Tussle team base (`TokenTussleScene_CollectBases`); its index is the `+0x14` of the linked `0xC1` | `+0x14` fx32 (3.1/3.5; unknown) |
+
+Hub doors (`0x29`, `0x62`, `0x63`, `0xAE`, `0xCF`-`0xD4`, `0xD6`, `0xD7`,
+all `HubDoor`, ov01) read `+0x14`-`+0x20` in `HubDoor_Init`
+(`0x020E3DF4`), with a meaning that depends on the door type (not decoded).
+
+#### Placements that spawn nothing
+
+`Object_CreateByType` returns NULL for types without a constructor and
+`ObjectManager_SpawnFromPlacement` then does nothing, so these records are
+harmless, but they are not mode 1 and so each still takes a spawn slot and
+a factory call. Records with mode != 1 whose type has no constructor:
+
+| type | count | what it is |
+|---|---|---|
+| `0x6A` | 299 | race camera spots (all of them) |
+| `0xC1` | 161 | start positions in the 20 N64 race tracks (8 each) and one in Dino Domain |
+| `0xB7` | 94 | ceiling boxes |
+| `0x0C` | 92 | spline path headers |
+| `0x01` | 87 | control points, only in `btc_ancient_lake`, `btc_jungle_falls`, `btc_hot_top_volcano` |
+| `0x24` | 60 | cameras |
+| `0x43` | 25 | wave simulations |
+| `0x64` | 14 | music zones (Boulder Canyon) |
+| `0x69` | 8 | Token Tussle bases |
+| `0x65` | 2 | hub warp zones (Central Hub) |
+| `0x04`, `0x0D`, `0x25` | 1 each | **unknown types**: no constructor and no reader found (`central_hub`, `dino_domain`, `Front_end_car`) |
+| `0xC4`-`0xCD`, `0xDC`, `0xDD` | 1 each | only in `Character_Select` (`0x045F`), which nothing loads; no constructor either |
+
+All constructors of placed types live in ARM9 or in the overlay of the
+scene that loads the list (checked for every record; `HubDoor`,
+`TouchBalloon`, `TouchBanana` ... are overlay addresses that would be wrong
+in another overlay). Types with a constructor but always mode 1 are
+created by code instead: `Taj` `0x73`, `TT` `0xE0`, `TajToken` `0xA5`,
+`TajRaceCheckpoint` `0xC3`, `Lighthouse` `0x85`, `ScratchCardGame` `0x61`,
+four `ActivationZone`s, and 284 of the 294 `TussleToken`s.
+
+#### Checks and unused data
+
+- All 64 live lists parse to their exact size: the records end where the
+  first link block begins, every record with a non-zero `+0x02` points at a
+  block, the 7,827 blocks are unshared, lie in record order and tile the
+  trailing section exactly (93,452 bytes), every link lands on a record
+  start, and every link is mirrored (A next B <=> B prev A). Exceptions:
+  - **`0x0061` (`LEVEL_DL_MINIGAMES`, orphan)** is `btc_ancient_lake`
+    (`0x01DB`) with one byte changed: record 1 has type `0xD2` (32 bytes)
+    instead of the gate `0xCE` (28). Parsed with the game's size table,
+    the next record is then read 4 bytes late as a type-`0x02` record with
+    mode 827 and group -4 (the only out-of-range values anywhere), the
+    `0x0C` path header it overlaps loses its 12-byte link block (left
+    orphaned at the start of the tail), and two links of later control points
+    (to that header) now point into the middle of the `0xD2` record. Loaded by
+    `BalloonChallengeScene` it would also have no `0xCE` gate, which
+    `BalloonChallengeScene_SetupLevel` dereferences without a check.
+  - `Taj_tent` (`0x050F`): one extra 8-byte block `00 00 01 00 1C 00 00 00`
+    (a copy of the warp zone's block) that no record uses. EUR has it twice.
+  - `Front_end_car` (`0x05FD`): 8 stray bytes `00 00 FC FF 00 00 00 00`,
+    the same as the last 8 bytes of its camera records; EUR has them twice.
+    Both look like a leftover the export tool appended on each save.
+- Unused lists: `Character_Select` (`0x045F`; 21 records: the twelve
+  constructor-less types above, `0x30`/`0x31` props, a camera and a wave
+  simulation; the character select scene `0x0E` is in ov07, which never
+  builds a placement list) and `ARTUROTESTLEVEL` (`0x0516`, orphan: 19
+  control points, 3 paths, 5 cameras and one `0xC5`).
+- Unused records in used lists: the group-555 `ActivationZone` in Spaceport
+  Alpha; groups 1, 2, 200 and 201 are requested but empty; the two extra
+  minimap references in `boss_wizpig2`; and the 845 constructor-less
+  mode-2 records listed above, which get a spawn slot but never an object.
+- EUR: same size table; of 13 lists compared, 10 are identical, Dino
+  Domain moves two doors and changes a few field values, and `Taj_tent` /
+  `Front_end_car` grow by the 8 bytes noted above.
+
+`tools/assets.py` parses these with `parse_placement_list()` (header, links and
+unused tail bytes; the older `parse_placements()` only splits records) and
+text tables with `parse_text()`. (Run over all 65 USA lists: 12,970 records; unused tail bytes only in
+`0x0061`, `0x050F` and `0x05FD`, bad links only in `0x0061`.)
 
 ## `game/sound_data.sdat` -- standard
 
@@ -1438,24 +1631,362 @@ The two streams have identical timing and differ only in size (about
 trailer (one per screen or two quality levels). The frame data itself uses
 Actimagine's proprietary codec and is not documented here.
 
-## Prototype: embedded car/track data (partly documented)
+## Prototype: embedded car/track data
 
-The May 2004 build has no file system; its models are linked into the
-ARM9 binary in an exporter format that predates the retail `assets.bin`
-models (see also `versions.md`). Two scene graphs, presumably the car and
-the track, each start with a root node:
+The May 2004 "TEST CAR" build (`proto`) has no file system: the car and the
+test track are linked into the ARM9 image (0x5D994 bytes at `0x02004000`,
+file offset `0x200` in `baserom_proto.bin`, i.e. `file = addr - 0x02003E00`;
+identical to `build/proto/extract/arm9.bin`). Everything from `0x02012FA8` to
+the end of the image is data. `0x02012FA8-0x02031B38` is .rodata (tables,
+display lists, part tables, counts); `0x02031B38-0x02061994` is .data, copied
+in place by `INITi_CopyDataAndClearBss`. It holds nodes, materials, textures,
+palettes and collision. Two arrays of zeroes were placed in .bss (see below).
+
+The code that reads it:
+
+- `NitroMain` (`0x0200E810`) sets up and draws both scenes every frame.
+- `CarScene_SetupNodeMatrices` / `TrackScene_SetupNodeMatrices` (`0x02010998`
+  / `0x0200FA98`) build the node matrices.
+- `CarScene_DrawNodeMeshes` / `TrackScene_DrawNodeMeshes` (`0x02010C60` /
+  `0x0200F518`) draw the meshes.
+- `CarMaterial_Apply` / `TrackMaterial_Apply` (`0x02010D40` / `0x0200F5F8`)
+  set up the material for each part.
+- `Car/TrackTexture_SetImageParam` and `_SetPalette` write the texture
+  registers.
+- `CarTest_LoadTextures` (`0x0200F73C`) uploads textures and palettes.
+- `Track_GetGroundHeight` (`0x0200EFE0`) and its helpers read the collision
+  table.
+
+The car and the track use the same record formats. Each scene has its own
+tables and twin functions. There are no retail-style model headers: this is
+an older exporter format.
+
+Contents, all checked by script against the data:
+
+| | car | track |
+|---|---|---|
+| nodes | 1 (`world_root`) | 1 (`world_root`) |
+| mesh parts | 14 | 23 |
+| display lists | 14 (670 vertices, 310 triangles) | 23 (2674 vertices, 1560 triangles) |
+| materials | 14 (`DidBack` ... `carRob_Mat2`) | 23 (`ApeEye` ... `water1`) |
+| textures | 13 | 21 |
+| palettes | 13 | 19 |
+| matrix shift (`ShiftRotLeft` n) | 0 (`0x02017118`) | 4 (`0x0201C20C`) |
+| collision | - | 1464 triangles |
+
+### Scene node (0x6C bytes)
+
+Indexed as `table + 0x6C * i`. The code walks a first-child/next-sibling tree,
+but both scenes hold only their root node. The exporter put every mesh into
+`world_root`. The "14 / 23 children" in the old notes are really the root's
+mesh-part counts.
 
 | offset | type | meaning |
 |---|---|---|
-| `+0x00` | char[64] | node name (`world_root`) |
-| `+0x40` | 24-bit | parent index, `0xFFFFFF` = none |
-| `+0x44` | u32 | 1 (node kind?) |
-| `+0x48` | u32 | child count (14 at `0x0203225C`, 23 at `0x0204E83C`) |
-| `+0x4C` | fx32[3] | scale (1.0, 1.0, 1.0) |
-| `+0x58` | 5 words | zero for the roots (rotation/translation?) |
+| `+0x00` | char[64] | name (`world_root`); never read by code |
+| `+0x40` | s8 | parent index, -1 = none; never read by code |
+| `+0x41` | s8 | first child, -1 = none; both walkers recurse into it first |
+| `+0x42` | s8 | next sibling, -1 = none; recursed with the *parent's* matrices |
+| `+0x43` | u8 | padding (0) |
+| `+0x44` | u32 | node kind; meshes are drawn only when it is 1 (both roots: 1) |
+| `+0x48` | s8 | mesh-part count (car 14, track 23) |
+| `+0x49` | s8 | first entry in the scene's part table (0) |
+| `+0x4A` | u8[2] | padding (0) |
+| `+0x4C` | fx32[3] | scale X, Y, Z (applied only when not all 1.0) |
+| `+0x58` | u16[3] | rotation X, Y, Z (0x10000 = full turn; `>>4` indexes the sin/cos table) |
+| `+0x5E` | u16 | padding |
+| `+0x60` | fx32[3] | translation X, Y, Z (applied only when not all 0) |
 
-A 16-colour palette sits just before each root and 4bpp pixel data
-follows it directly; the 81-byte material records (`DidBack` ...
-`carRob_Mat2`) are stored elsewhere. The child nodes do not use the
-root's unit-scale layout, so their record format is still open.
+Mtx43_Concat(a, b, out) computes b·a in row-vector form. Applied in the code's
+order (translate, rotZ, rotY, rotX, scale), a vertex is therefore scaled, then
+rotated about X, then Y, then Z, then translated, then given the parent
+transform. A second, rotation-only matrix is built alongside it.
 
+After a node's first child is processed, `0x0201C204` / `0x02017120` is
+searched for the node's index. That list holds `[0]`, count 1 at
+`0x0201C210` / `0x02017124`. For list position k, the code loads the
+rotation-only matrix (MTX_MODE 2) and `MTX_STORE`s it to slot k. It then
+loads the full matrix (MTX_MODE 1), shifted left by the scene's shift, and
+stores that to slot k as well. Every display list starts with `MTX_RESTORE`
+of its slot, which binds DLs to nodes. With shift 4, track vertex units are
+1/16 of world units. The car is drawn unshifted on top of a camera matrix
+that `NitroMain` has translated to the car position and rotated by its yaw.
+
+### Part table (2 bytes per part)
+
+The car part table is at `0x0201712C` (14 entries) and the track part table is
+at `0x0201C218` (23 entries, then 2 bytes of padding). Each entry is
+`s8 material, s8 display list`. Parts are listed in material order (the
+materials are sorted by name), and part i always uses material i. For each
+part the draw function calls Material_Apply. If that returns 1, it DMAs the
+display list to GXFIFO with `MI_SendGXCommand(3, ptr, size)`.
+
+### Display-list table (0x24 bytes)
+
+The car table is at `0x02032DF4` (14 entries) and the track table is at
+`0x0204FB0C` (23 entries).
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x00` | ptr | display list (all in .rodata) |
+| `+0x04` | u32 | size in bytes |
+| `+0x08` | s32[3] | bounding-box max X, Y, Z (model units) -- never read |
+| `+0x14` | s32[3] | bounding-box min X, Y, Z -- never read |
+| `+0x20` | s32 | bounding radius from the model origin, max \|v\| (±1) -- never read |
+
+The bounding-box fields match the VTX_16 extents exactly for all 37 lists. The
+radius matches within 1, presumably because it was computed before
+quantising.
+
+**Display-list format.** The lists are standard packed GXFIFO command
+streams, but every command word carries a single command plus three NOPs (for
+example `0x00000040` then its parameter). This doubles the size; the retail
+format packs four commands per word. All 37 lists parse to exactly their size
+with the standard parameter counts. Commands used:
+
+- `BEGIN_VTXS` (`0x40`): strips (car 53, track 449), separate triangles
+  (7 / 19), quads (car 4) and quad strip (car 1).
+- `MTX_RESTORE 0` (`0x14`): once per list, right after the first
+  `BEGIN_VTXS`.
+- `TEXCOORD` (`0x22`): s.12.4 texels; the ranges match the material's
+  texture size.
+- `DIF_AMB` (`0x30`): ambient 0 and bit 15 clear. Per-vertex diffuse is
+  grey on the car and coloured on the track: baked vertex colour fed into
+  the lighting.
+- `NORMAL` (`0x21`).
+- `VTX_16` (`0x23`).
+- `END_VTXS` (`0x41`).
+
+Before each `VTX_16`, `TEXCOORD`, `DIF_AMB` and `NORMAL` are emitted in that
+order, and only when their value changed. Positions are s16 model units
+(fx 4.12).
+
+### Material (81 = 0x51 bytes, not aligned)
+
+The car materials are at `0x02033BEC` (14 entries) and the track materials are
+at `0x02052248` (23 entries). The fields are signed bytes.
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x00` | char[64] | name (`DidBack`, `carRob_Mat2`, `Cliff1`, `lambert4`, ...); never read by code |
+| `+0x40` | s8 | lit: 1 -> POLYGON_ATTR light mask (car: light 0, track: lights 0+1), else none. All 1 |
+| `+0x41` | s8 | faces: 0 -> both, 1 -> back, 2 -> front (POLYGON_ATTR bits 6-7). All 2 |
+| `+0x42` | s8 | alpha 0-31 (31 except `Rainbow` 24, `Waterfall1` / `water1` 23) |
+| `+0x43` | s8 | 1 = wireframe (alpha forced 0). The part is skipped when `+0x43` and `+0x42` are both 0. All 0 |
+| `+0x44` | s8 | palette index, -1 = none (no PLTT_BASE write) |
+| `+0x45` | s8 | texture index, -1 = untextured (TEXIMAGE_PARAM 0) |
+| `+0x46` | s8 | S wrap: 0 clamp, nonzero repeat, 2 repeat+flip |
+| `+0x47` | s8 | T wrap: as `+0x46` (all 1/1 when textured, 0/0 when not) |
+| `+0x48` | s8[3] | diffuse R, G, B (5-bit) -> DIF_AMB, with bit 15 "set vertex colour" (25, 25, 25; `lambert1` 12) |
+| `+0x4B` | s8[3] | ambient R, G, B -> DIF_AMB high half (all 0) |
+| `+0x4E` | s8[3] | specular R, G, B -> SPE_EMI low half (16 or 0); emission is always 0 |
+
+POLYGON_ATTR is `light | faces<<6 | 0x800 | alpha<<16`, with polygon ID 0 and
+modulation mode. A per-vertex `DIF_AMB` in a display list overrides the
+material's diffuse from that vertex on.
+
+### Texture record (0x20 bytes)
+
+The car records are at `0x02032C54` (count `0x0201711C` = 13) and the track
+records are at `0x0204F86C` (count `0x0201C208` = 21).
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x00` | s8 | exporter format 0-5 -> GX format 2-7 (`TexFormat_ToGx`): 0 4-colour, 1 16-colour, 2 256-colour, 3 4x4-compressed, 4 A5I3, 5 direct |
+| `+0x01` | u8 | 0 (unknown / padding) |
+| `+0x02` | s16 | width (8-512 -> TEXIMAGE_PARAM size S) |
+| `+0x04` | s16 | height (size T) |
+| `+0x06` | u16 | 0 (padding?) |
+| `+0x08` | ptr | texel data |
+| `+0x0C` | u32 | texel size in bytes (VRAM cursor step) |
+| `+0x10` | ptr | 4x4 palette-index data: uploaded to slot-1 VRAM at `vram/2 + 0x20000` for format 3 only. All 0 |
+| `+0x14` | u32 | its size (0) |
+| `+0x18` | u32 | VRAM offset, filled in by `CarTest_LoadTextures` (0 in the image) |
+| `+0x1C` | u32 | 0 -> colour 0 transparent (TEXIMAGE_PARAM bit 29), 1 -> opaque |
+
+Formats used:
+
+- car: 256-colour ×7, 16-colour ×3, 4-colour ×3.
+- track: 256-colour ×16, 16-colour ×2, direct ×3.
+
+Formats 3 and 4 are never used.
+
+Sizes agree with width × height × bpp for every texture except one. Pixel
+indices stay below the palette's colour count for every paletted texture
+(highest index vs colours: for example `Cliff1` 242/248, `DidEyes` 156/160).
+
+Textures are uploaded in table order from VRAM offset `0x1000`: car first,
+then track. The image ends at `0x13AC0`.
+
+### Palette record (0xC bytes)
+
+The car records are at `0x02032448` (count `0x02017128` = 13) and the track
+records are at `0x0204EC68` (count `0x0201C214` = 19).
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x00` | ptr | BGR555 colours |
+| `+0x04` | u32 | size in bytes. Trimmed to the colours used, so not 2^n: 0x50, 0x1F0, ... Sizes 4 and 8 are padded to 16 in VRAM |
+| `+0x08` | u32 | palette VRAM offset, filled in at load. `SetPalette` writes it `>>4`, or `>>3` for 4-colour textures, to PLTT_BASE |
+
+Palettes are uploaded from offset `0x1000`, car then track, ending at
+`0x2160`.
+
+### Collision triangle (0x48 bytes)
+
+The table is at `0x0203405C`: 0x5B8 = 1464 entries, ending at `0x0204DC1C`.
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x00` | s32[3] | vertex 0 (model units, same as track VTX_16; the code shifts them `<<4`) |
+| `+0x0C` | s32[3] | vertex 1 |
+| `+0x18` | s32[3] | vertex 2 |
+| `+0x24` | fx32[3] | unit face normal; never read |
+| `+0x30` | s32[3] | bounding-box centre. X and Z are read by `CollTri_IsNearXZ`; Y is never read |
+| `+0x3C` | s32 | plane distance, -n·v; never read |
+| `+0x40` | s32 | max(X, Z) half-extent; `CollTri_IsNearXZ` does a square test with `|dx|, |dz| < r<<4` |
+| `+0x44` | s32 | 0 (padding) |
+
+`Track_GetGroundHeight(pos)` handles the ground test:
+
+- It casts a ray from `(x, y+0x400, z)` towards `(x, y-0x10, z)` against each
+  triangle that passes the XZ test, using double-sided Möller-Trumbore in
+  `Ray_IntersectTriangle`.
+- It returns `y + 0x400 - t` for the *first* hit in table order and stores the
+  index at `0x0206224C`.
+- If nothing is hit, it prints `Intersection not found` and returns `y`.
+
+Debug overlay in `NitroMain`:
+
+- SELECT toggles it.
+- It draws all 1464 triangles with `CollTri_DrawDebug`: red, alpha 24, both
+  faces, and the hit triangle green.
+
+Checks:
+
+- **Mesh match:** all 1464 triangles are, as vertex sets, triangles of track
+  display lists 2-21, in DL order with every triangle included. Only DL 0
+  (`SkySimple`, 40 triangles), DL 1 (`lambert4`, 2) and DL 22 (`water1`, 54)
+  have no collision.
+- **Centre and radius:** match within ±1 for all 1464.
+- **Normal:** matches the normalised (v1-v0)×(v2-v0) for 1336 triangles. The
+  other 128 hold a placeholder (0, 4096, 0). Winding is not consistent: about
+  half the true normals point down. The ray test does not care.
+- **Plane distance:** matches -n·v within ±3 for 1318 of the 1336.
+
+### Other tables
+
+| address | size | meaning (reader) |
+|---|---|---|
+| `0x02012FA8` | 0x10 | SDK texture-palette VRAM address table (`GX_BeginLoadTexPltt`) |
+| `0x02012FB8` | 0x60 | SDK texture VRAM table, 16 × 6 bytes (`GX_BeginLoadTex`) |
+| `0x02013018` | 0x4000 | 4096 × (s16 sin, s16 cos), 1.0 = 4096. Exactly `round(4096·sin/cos(2πi/4096))` for all entries (`Mtx43_Rot*`, camera in `NitroMain`) |
+| `0x02017018` | 0x100 | MSL ctype table (`printf_parse_format`) |
+| `0x0201C1BC` | 0x14 | vehicle params passed to `Car_Init`: char[16] `"TEST CAR"`, then a pointer to the tuning block |
+| `0x0201C1D0` | 0x34 | vehicle tuning, 13 s32: 28672, 8192, 360448, 163840, 675, 509, 90, 158, 0, 16384, 25600, 0, 16384. Copied each step by `Vehicle_CopyTuning`; `+0x2C` bit 0 selects physics model 1 in `Vehicle_Init`. Field meanings not decoded |
+| `0x02031FF8` | 4+4 | START latch, clear-colour index (5) (`CarTest_UpdateClearColor`) |
+| `0x02032000` | 12 | clear colours u16[6]: black, grey `0x294A`, white, red, green, blue `0x7C00` |
+| `0x0203200C` | 12+12 | camera look-at target (0, 0, 1.0), overwritten every frame; camera up (0, 1.0, 0) |
+| `0x02032024` | 0xA0 | `Intersection not found` and the four `End addr for car/track image (palette) %x` strings |
+| `0x0204DC1C` | 0xA00 | physics sine table: 1280 s16, 1024 steps per turn, 1.0 = 0x4000 (max error 1). Index `angle>>16`; `0x0204DE1C` (+256 entries) is used as cosine (`Vehicle_SimulateModel0/1`) |
+| `0x02061990` | 4 | static-initialiser table (just the NULL terminator) |
+
+### Region map `0x02012FA8-0x02061994`
+
+The map was built by a script from the tables above. It covers every byte;
+the only gaps are 2+2+1 alignment zero bytes.
+
+| range | content |
+|---|---|
+| `02012FA8-02013018` | SDK VRAM tables |
+| `02013018-02017018` | sin/cos table |
+| `02017018-02017118` | MSL ctype |
+| `02017118-0201712C` | car scalars: shift, tex count, slot list [0], slot count, palette count |
+| `0201712C-02017148` | car part table |
+| `02017148-0201C1BC` | car display lists 0-13 (stored by size: DL 8, 11, 9, 6, 0, 1, 3, 4, 13, 2, 12, 7, 5, 10) |
+| `0201C1BC-0201C204` | vehicle params + tuning |
+| `0201C204-0201C218` | track scalars: slot list [0], tex count, shift, slot count, palette count |
+| `0201C218-0201C248` | track part table (+2 pad) |
+| `0201C248-02031B38` | track display lists 0-22 (by size, DL 2 first ... DL 14 last) |
+| `02031B38-02031FF8` | SDK/MSL .data: IRQ table, exception strings, 3 FILEs, locale, printf strings, `__two_exp` digits |
+| `02031FF8-020320C4` | clear colours, camera vectors, debug strings |
+| `020320C4-0203225C` | car palettes 2, 6, 1, 7, 12, 9, 4, 5; car tex 1 texels; palettes 0, 8 |
+| `0203225C-020322C8` | car node `world_root` |
+| `020322C8-02032448` | car tex 9, 7, 12 texels |
+| `02032448-020324E4` | car palette table |
+| `020324E4-020328E4` | car tex 4, 5, 10, 11 texels |
+| `020328E4-02032C54` | car palettes 10, 11, 3 |
+| `02032C54-02032DF4` | car texture table |
+| `02032DF4-02032FEC` | car DL table |
+| `02032FEC-02033BEC` | car tex 0, 3, 8 texels |
+| `02033BEC-0203405A` | car materials (+2 pad) |
+| `0203405C-0204DC1C` | collision triangles |
+| `0204DC1C-0204E61C` | physics sine table |
+| `0204E61C-0204E83C` | track palettes 7, 13, 14, 12, 15, 6, 17, 1, 8 |
+| `0204E83C-0204E8A8` | track node `world_root` |
+| `0204E8A8-0204EC68` | track palettes 5, 11; tex 7 texels; palettes 16, 10, 18 |
+| `0204EC68-0204ED4C` | track palette table |
+| `0204ED4C-0204F46C` | track palettes 0, 3, 4, 9, 2 |
+| `0204F46C-0204F86C` | track tex 1, 15 texels |
+| `0204F86C-0204FB0C` | track texture table |
+| `0204FB0C-0204FE48` | track DL table |
+| `0204FE48-02052248` | track tex 8, 9, 12, 14, 16, 17, 20, 0, 5 texels |
+| `02052248-02052990` | track materials (+1 pad) |
+| `02052990-02061990` | track tex 2, 4, 10, 13, 18, 19, 3, 11, 6 texels (6: grass 128×128 ends the area) |
+| `02061990-02061994` | static-init table |
+
+Within each object file, the objects appear in order of increasing size:
+- car .data at `020320C4-0203405A`;
+- track .data at `0204E61C-02061990`;
+- both display-list blocks.
+
+This suggests separate car, collision and track source files. The ordering is
+tentative as an explanation, but it is reliable for locating objects.
+
+The labels `data_02024C6C`, `data_02030406`, `data_02041D04`,
+`data_02060708` and `data_0206090C` in the asm are false pointers inside
+display-list, collision and texel data. Nothing points there.
+
+### Unused and odd
+
+- **Unused data blocks:** none. Every display list, material, texture,
+  palette and collision triangle is reached from the code.
+- **Fields the code never reads:**
+  - node names and parent indices;
+  - material names;
+  - DL bounding boxes and radii;
+  - texture `+0x01`, `+0x06`, and the 4x4 second-part fields (always 0);
+  - the collision normal, centre Y, plane distance and `+0x44`.
+- **Dead options:**
+  - material `+0x41` values 0 and 1 (all 2), `+0x43` (wireframe, all 0) and
+    the S/T flip value 2;
+  - texture formats 3 and 4 (so the 4x4 two-part upload never runs);
+  - 4-byte palettes.
+- **Tree support:** the tree walk and the matrix-slot list exist, but each
+  scene has a single node and a single slot.
+- **Clear colours:** colours 0-4 are unreachable. `CarTest_UpdateClearColor`
+  resets the index when it is above 5 but never increments it, so the
+  background is always entry 5, blue `0x7C00`.
+- **Model 1 tuning bit:** `+0x2C` bit 0 of the tuning block is 0, and
+  `NitroMain` forces `Vehicle_SetModel(0)` anyway.
+- **All-zero textures in .bss:** car textures 2 (`Didcarblue`) and 6
+  (`DidRed`) are 16×16 4-colour arrays of zeroes. The linker placed them in
+  .bss at `0x020622B0` / `0x02062270`, so the image holds no texels for them.
+  They render as palette colour 0 (blue `0x6C00`, red `0x001F`).
+- **`lambert4` texture mismatch (tentative):** track texture 17 (`lambert4`,
+  32×32) is tagged format 5 (direct, 16-bit), but holds only 0x400 bytes and
+  has a 32-colour palette (15). The bytes look like A3I5: alpha and index
+  rise together towards the centre, like a glow. As direct colour, the
+  hardware would read 0x400 bytes of the next texture. The exporter's table
+  has no A3I5 code, which probably explains the mismatch. `lambert4` is DL 1:
+  one quad high above the track at y ≈ 2700-10300, with no collision.
+- **`lambert1` (DL 2):** a single untextured triangle. It is the same
+  triangle as collision entry 0.
+- **`Mat2` (DL 8, 7 triangles):** the other untextured track material.
+
+### Parser
+
+`tools/proto_models.py` decodes all of the above from the prototype ARM9
+image (`python3 tools/proto_models.py build/proto/extract/arm9.bin`): car 1
+node, 14 parts, 310 triangles; track 1 node, 23 parts, 1560 triangles; 1464
+collision triangles.

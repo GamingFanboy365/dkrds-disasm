@@ -179,6 +179,29 @@ later replaced.
   sheet has 37 cells; the apostrophe artwork in cell 36 is never used
   (latent bug; the EUR sheet has 62 cells).
 
+### Object placements (see `formats.md`)
+
+- **`0x0061` (`LEVEL_DL_MINIGAMES` placement list)**: a copy of
+  `btc_ancient_lake` with one byte changed (record 1's gate type `0xCE`
+  became `0xD2`), which misaligns the next record and orphans a link
+  block. Nothing loads it; loaded as a balloon challenge it would crash
+  `BalloonChallengeScene_SetupLevel`, which uses the missing gate without a
+  check.
+- **`Character_Select` (`0x045F`)**: 21 records, among them object types
+  `0xC4`-`0xCD`, `0xDC` and `0xDD`, which have no constructor anywhere.
+  The character select scene (ov07) never builds a placement list.
+- **`ARTUROTESTLEVEL` (`0x0516`)**: an orphan test list (19 control
+  points, 3 paths, 5 cameras and one `0xC5`).
+- **Group 555**: one `ActivationZone` in Spaceport Alpha is in a spawn
+  group nothing requests, so it never appears. Groups 1, 2, 200 and 201
+  are requested but no record uses them.
+- **Types `0x04`, `0x0D`, `0x25`**: one record each (`central_hub`,
+  `dino_domain`, `Front_end_car`) with no constructor and no code that
+  reads them.
+- **Stray tail bytes**: `Taj_tent` and `Front_end_car` end with 8 bytes
+  no record uses (EUR has them twice), probably appended by the export
+  tool on each save.
+
 ## Unused language tables
 
 The ARM9 binary of **both** versions lists six text tables (see
@@ -347,3 +370,18 @@ Nothing calls or points to these, so the decoder first left them as
 See [`versions.md`](versions.md#may-2004-prototype-nitrodefaultbin): the
 whole May 2004 build is content that never shipped (Diddy Kong kart model
 test with `world_root` scene graph and `carRob_Mat2` material).
+
+Inside the prototype itself (see `formats.md`, "Prototype: embedded
+car/track data"):
+
+- **Background colours 0-4**: `CarTest_UpdateClearColor` resets its index
+  when it is above 5 but never increments it, so only entry 5 (blue) is
+  ever shown.
+- **Two blank car textures**: `Didcarblue` and `DidRed` are all-zero arrays
+  the linker put in .bss (`0x020622B0`, `0x02062270`), so the image has no
+  pixels for them.
+- **`lambert1`**: one stray untextured triangle in the track, identical to
+  collision triangle 0.
+- **Dead renderer options**: wireframe, cull modes 0/1, the flip wrap mode
+  and texture formats 3/4 (4x4-compressed and A5I3) are supported by the
+  code but used by no material or texture.
