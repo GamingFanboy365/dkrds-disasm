@@ -32,6 +32,16 @@ Needs `make extract` first (reads build/<ver>/extract/). Writes to
                              side by side; <id>_<n>.png per cell; index.csv says
                              which palette was used and whether it came from
                              the code or is a guess
+  metasprites/<id>.json      each sprite set as meta-sprites: every frame's
+                             OBJs (hardware sprite pieces) with position,
+                             shape/size and tile range, plus the frame's
+                             bounding box
+  metasprites/<id>/NN.png    each frame on one canvas shared by all frames
+                             of the set, so they line up; the cross-hair
+                             position is in the JSON (origin)
+  metasprites/<id>.gif       the frames in order (the code steps them; the
+                             data holds no timing: 100 ms per frame here)
+  metasprites/<id>_layout.png  every frame at 4x with each OBJ outlined
   backgrounds/screenNN_bgL.png  every background layer of the game's BG
                              table (menus, T.T.'s screens, track overview
                              maps, title/ESRB, and the full scrolling map of
@@ -101,6 +111,78 @@ def render_sprite_cell(objs, bpp, pal):
         m = rgba[..., 3] > 0
         sub[m] = rgba[m]
     return Image.fromarray(out, "RGBA"), (-x0, -y0)
+
+
+SHAPES = {(8, 8): (0, 0), (16, 16): (0, 1), (32, 32): (0, 2), (64, 64): (0, 3),
+          (16, 8): (1, 0), (32, 8): (1, 1), (32, 16): (1, 2), (64, 32): (1, 3),
+          (8, 16): (2, 0), (8, 32): (2, 1), (16, 32): (2, 2), (32, 64): (2, 3)}
+
+
+def export_metasprites(aid, sc, pal, palinfo, out):
+    """One sprite set as meta-sprites: JSON layout, aligned frames, GIF and
+    an outlined 4x layout sheet."""
+    frames = [c["objs"] for c in sc["cells"]]
+    allobjs = [o for f in frames for o in f]
+    if not allobjs:
+        return
+    X0 = min(o[0] for o in allobjs)
+    Y0 = min(o[1] for o in allobjs)
+    X1 = max(o[0] + o[2] for o in allobjs)
+    Y1 = max(o[1] + o[3] for o in allobjs)
+    W, H = X1 - X0, Y1 - Y0
+    meta = {"id": f"0x{aid:04X}", "bpp": sc["bpp"], "palette": palinfo, "frame_count": len(frames),
+            "canvas": {"width": W, "height": H, "origin": [-X0, -Y0]}, "frames": []}
+    d = os.path.join(out, f"{aid:04x}")
+    os.makedirs(d, exist_ok=True)
+    canv, sheets = [], []
+    for k, objs in enumerate(frames):
+        tile, olist = 0, []
+        for x, y, w, h, data in objs:
+            shape, size = SHAPES.get((w, h), (None, None))
+            ntiles = w * h // 64
+            olist.append({"x": x, "y": y, "w": w, "h": h, "shape": shape, "size": size,
+                          "first_tile": tile, "tiles": ntiles})
+            tile += ntiles
+        fr = {"index": k, "objs": olist}
+        img, org = render_sprite_cell(objs, sc["bpp"], pal)
+        c = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        if img is not None:
+            fx, fy = min(o[0] for o in objs), min(o[1] for o in objs)
+            fr["bbox"] = [fx, fy, fx + img.width, fy + img.height]
+            c.paste(img, (fx - X0, fy - Y0))
+        meta["frames"].append(fr)
+        c.save(os.path.join(d, f"{k:02d}.png"))
+        canv.append(c)
+        big = c.resize((W * 4, H * 4), Image.NEAREST)
+        bg = Image.new("RGBA", big.size, (64, 64, 64, 255))
+        bg.alpha_composite(big)
+        dr = ImageDraw.Draw(bg)
+        for o in olist:
+            x, y = (o["x"] - X0) * 4, (o["y"] - Y0) * 4
+            dr.rectangle([x, y, x + o["w"] * 4 - 1, y + o["h"] * 4 - 1], outline=(255, 64, 64, 255))
+        ox, oy = -X0 * 4, -Y0 * 4
+        dr.line([ox - 6, oy, ox + 6, oy], fill=(64, 255, 64, 255))
+        dr.line([ox, oy - 6, ox, oy + 6], fill=(64, 255, 64, 255))
+        dr.text((2, 1), str(k), fill=(255, 255, 255, 255))
+        sheets.append(bg)
+    sw = sum(b.width + 4 for b in sheets)
+    sheet = Image.new("RGBA", (sw, H * 4), (24, 24, 24, 255))
+    x = 0
+    for b in sheets:
+        sheet.paste(b, (x, 0))
+        x += b.width + 4
+    sheet.save(os.path.join(out, f"{aid:04x}_layout.png"))
+    if len(canv) > 1:
+        bgc = (255, 0, 255, 0)
+        gif = []
+        for c in canv:
+            f = Image.new("RGBA", c.size, bgc)
+            f.alpha_composite(c)
+            gif.append(f)
+        gif[0].save(os.path.join(out, f"{aid:04x}.gif"), save_all=True, append_images=gif[1:],
+                    duration=100, loop=0, disposal=2)
+    with open(os.path.join(out, f"{aid:04x}.json"), "w") as f:
+        json.dump(meta, f, indent=1)
 
 
 def background_chains(kinds, use):
@@ -881,7 +963,7 @@ def main():
     want = lambda k: only is None or k in only  # noqa: E731
     a = A.Assets(f"build/{ver}/extract/files/game/assets.bin")
     use = manifests(ver)
-    for sub in ("raw", "textures", "models", "worlds", "text", "placements", "palettes", "tiles", "previews", "sprites", "backgrounds"):
+    for sub in ("raw", "textures", "models", "worlds", "text", "placements", "palettes", "tiles", "previews", "sprites", "metasprites", "backgrounds"):
         os.makedirs(os.path.join(out, sub), exist_ok=True)
     store = TexStore(os.path.join(out, "textures"))
     entries = []
@@ -968,6 +1050,9 @@ def main():
                             if len(imgs) > 1:
                                 im.save(os.path.join(out, "sprites", f"{aid:04x}_{k}.png"))
                         sheet.save(os.path.join(out, "sprites", f"{aid:04x}.png"))
+                    if want("metasprites"):
+                        export_metasprites(aid, sc, pal, {"id": f"0x{pid:04X}" if pid is not None else None,
+                                                          "source": how}, os.path.join(out, "metasprites"))
                     sprite_rows.append((f"0x{aid:04X}", sc["bpp"], len(sc["cells"]),
                                         f"0x{pid:04X}" if pid is not None else "", how))
                 elif kind == "text" and want("text"):
