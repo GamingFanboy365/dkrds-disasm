@@ -3996,13 +3996,13 @@ data_02021e1c: @ 0x02021e1c
 data_02021e20: @ 0x02021e20
 	.word 0x027e0c48
 
-	thumb_func_start func_02021e24
-func_02021e24: @ 0x02021e24
+	thumb_func_start Obj093_State1
+Obj093_State1: @ 0x02021e24
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02021e28
-func_02021e28: @ 0x02021e28
+	thumb_func_start Obj093_State2
+Obj093_State2: @ 0x02021e28
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -4034,8 +4034,8 @@ func_02021e28: @ 0x02021e28
 data_02021e60: @ 0x02021e60
 	.word data_02097ad8
 
-	thumb_func_start func_02021e64
-func_02021e64: @ 0x02021e64
+	thumb_func_start Obj093_State3
+Obj093_State3: @ 0x02021e64
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -5766,8 +5766,8 @@ data_02022b8c: @ 0x02022b8c
 data_02022b90: @ 0x02022b90
 	.word 0x00002108
 
-	thumb_func_start func_02022b94
-func_02022b94: @ 0x02022b94
+	thumb_func_start Obj113_State1
+Obj113_State1: @ 0x02022b94
 	push {r3, lr}
 	ldr r1, [r0]
 	ldr r1, [r1, #0x3c]
@@ -5775,8 +5775,8 @@ func_02022b94: @ 0x02022b94
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02022ba0
-func_02022ba0: @ 0x02022ba0
+	thumb_func_start Obj113_State2
+Obj113_State2: @ 0x02022ba0
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	movs r5, #0

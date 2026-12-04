@@ -3317,8 +3317,8 @@ ov01_func_020efbec: @ 0x020efbec
 ov01_data_020efcc8: @ 0x020efcc8
 	.word 0x027e0c10
 
-	thumb_func_start ov01_func_020efccc
-ov01_func_020efccc: @ 0x020efccc
+	thumb_func_start Obj0B4_State1
+Obj0B4_State1: @ 0x020efccc
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -3384,8 +3384,8 @@ ov01_data_020efd50: @ 0x020efd50
 ov01_data_020efd54: @ 0x020efd54
 	.word ov01_data_020f6be4
 
-	thumb_func_start ov01_func_020efd58
-ov01_func_020efd58: @ 0x020efd58
+	thumb_func_start Obj0B4_State2
+Obj0B4_State2: @ 0x020efd58
 	ldr r3, ov01_data_020efd60 @ =0x0200f811
 	movs r1, #0
 	bx r3
@@ -4517,8 +4517,8 @@ ov01_data_020f062c: @ 0x020f062c
 ov01_data_020f0630: @ 0x020f0630
 	.word ov01_data_020f6cf0
 
-	thumb_func_start ov01_func_020f0634
-ov01_func_020f0634: @ 0x020f0634
+	thumb_func_start Obj04E_State1
+Obj04E_State1: @ 0x020f0634
 	bx lr
 	.byte 0x00, 0x00
 
@@ -8129,8 +8129,8 @@ ov01_func_020f2250: @ 0x020f2250
 .Lov01_020f227a:
 	pop {r4, pc}
 
-	thumb_func_start ov01_func_020f227c
-ov01_func_020f227c: @ 0x020f227c
+	thumb_func_start Obj073_State1
+Obj073_State1: @ 0x020f227c
 	push {r4, lr}
 	sub sp, #8
 	ldr r1, ov01_data_020f235c @ =0x027e0bc8

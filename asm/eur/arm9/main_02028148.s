@@ -2109,8 +2109,8 @@ data_02029138: @ 0x02029138
 data_0202913c: @ 0x0202913c
 	.word BubbleTrap_Update
 
-	thumb_func_start thunk_Obj148_Init
-thunk_Obj148_Init: @ 0x02029140
+	thumb_func_start func_02029140
+func_02029140: @ 0x02029140
 	push {r2}
 	ldr r2, data_02029154 @ =0xffffff5c
 	adds r0, r2, r0
@@ -7323,13 +7323,13 @@ data_0202b8e4: @ 0x0202b8e4
 data_0202b8e8: @ 0x0202b8e8
 	.word 0x020d3de8
 
-	thumb_func_start func_0202b8ec
-func_0202b8ec: @ 0x0202b8ec
+	thumb_func_start Obj068_State1
+Obj068_State1: @ 0x0202b8ec
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0202b8f0
-func_0202b8f0: @ 0x0202b8f0
+	thumb_func_start Obj068_State2
+Obj068_State2: @ 0x0202b8f0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -7518,8 +7518,8 @@ func_0202ba54: @ 0x0202ba54
 	str r2, [r0, r3]
 	bx lr
 
-	thumb_func_start func_0202ba60
-func_0202ba60: @ 0x0202ba60
+	thumb_func_start Obj068_State3
+Obj068_State3: @ 0x0202ba60
 	push {r4, lr}
 	sub sp, #0x20
 	adds r4, r0, #0
@@ -7628,8 +7628,8 @@ data_0202bb34: @ 0x0202bb34
 data_0202bb38: @ 0x0202bb38
 	.word 0x027e0bbc
 
-	thumb_func_start func_0202bb3c
-func_0202bb3c: @ 0x0202bb3c
+	thumb_func_start Obj068_State4
+Obj068_State4: @ 0x0202bb3c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered

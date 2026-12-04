@@ -6811,13 +6811,13 @@ data_0202b5b8: @ 0x0202b5b8
 data_0202b5bc: @ 0x0202b5bc
 	.word 0x020d14bc
 
-	thumb_func_start func_0202b5c0
-func_0202b5c0: @ 0x0202b5c0
+	thumb_func_start Obj068_State1
+Obj068_State1: @ 0x0202b5c0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0202b5c4
-func_0202b5c4: @ 0x0202b5c4
+	thumb_func_start Obj068_State2
+Obj068_State2: @ 0x0202b5c4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -7006,8 +7006,8 @@ func_0202b728: @ 0x0202b728
 	str r2, [r0, r3]
 	bx lr
 
-	thumb_func_start func_0202b734
-func_0202b734: @ 0x0202b734
+	thumb_func_start Obj068_State3
+Obj068_State3: @ 0x0202b734
 	push {r4, lr}
 	sub sp, #0x20
 	adds r4, r0, #0
@@ -7116,8 +7116,8 @@ data_0202b808: @ 0x0202b808
 data_0202b80c: @ 0x0202b80c
 	.word 0x027e0bec
 
-	thumb_func_start func_0202b810
-func_0202b810: @ 0x0202b810
+	thumb_func_start Obj068_State4
+Obj068_State4: @ 0x0202b810
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered

@@ -111,8 +111,8 @@ func_02024280: @ 0x02024280
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02024294
-func_02024294: @ 0x02024294
+	thumb_func_start thunk_Obj044_Callback1
+thunk_Obj044_Callback1: @ 0x02024294
 	push {r2}
 	ldr r2, data_020242a8 @ =0xffffffb8
 	adds r0, r2, r0
@@ -126,7 +126,7 @@ func_02024294: @ 0x02024294
 data_020242a8: @ 0x020242a8
 	.word 0xffffffb8
 data_020242ac: @ 0x020242ac
-	.word func_020240d8
+	.word Obj044_Callback1
 
 	thumb_func_start Obj045_Init
 Obj045_Init: @ 0x020242b0

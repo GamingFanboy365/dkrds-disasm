@@ -663,7 +663,7 @@ ov02_data_020f93e0: @ 0x020f93e0
 ov02_data_020f93e4: @ 0x020f93e4
 	.word 0x000005b4
 ov02_data_020f93e8: @ 0x020f93e8
-	.word TrackEditorScene_State1
+	.word TrackEditorScene_State13
 ov02_data_020f93ec: @ 0x020f93ec
 	.word 0x000005ac
 
@@ -820,8 +820,8 @@ ov02_data_020f9518: @ 0x020f9518
 ov02_data_020f951c: @ 0x020f951c
 	.word 0x0000019a
 
-	thumb_func_start ov02_func_020f9520
-ov02_func_020f9520: @ 0x020f9520
+	thumb_func_start TrackEditorScene_PreUpdate
+TrackEditorScene_PreUpdate: @ 0x020f9520
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	adds r5, r0, #0
@@ -1744,8 +1744,8 @@ ov02_data_020f9c18: @ 0x020f9c18
 ov02_data_020f9c1c: @ 0x020f9c1c
 	.word 0x00001438
 
-	thumb_func_start TrackEditorScene_State2
-TrackEditorScene_State2: @ 0x020f9c20
+	thumb_func_start TrackEditorScene_State18
+TrackEditorScene_State18: @ 0x020f9c20
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r0, #0
@@ -1798,8 +1798,8 @@ ov02_data_020f9c78: @ 0x020f9c78
 ov02_data_020f9c7c: @ 0x020f9c7c
 	.word 0x00001450
 
-	thumb_func_start TrackEditorScene_State3
-TrackEditorScene_State3: @ 0x020f9c80
+	thumb_func_start TrackEditorScene_State19
+TrackEditorScene_State19: @ 0x020f9c80
 	ldr r3, ov02_data_020f9c88 @ =0x0205b7a9
 	ldrb r0, [r1, #1]
 	bx r3
@@ -1807,8 +1807,8 @@ TrackEditorScene_State3: @ 0x020f9c80
 ov02_data_020f9c88: @ 0x020f9c88
 	.word func_0205b7a8
 
-	thumb_func_start TrackEditorScene_State4
-TrackEditorScene_State4: @ 0x020f9c8c
+	thumb_func_start TrackEditorScene_State20
+TrackEditorScene_State20: @ 0x020f9c8c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	movs r7, #0
@@ -1910,7 +1910,7 @@ ov02_data_020f9d44: @ 0x020f9d44
 ov02_data_020f9d48: @ 0x020f9d48
 	.word 0x00001454
 ov02_data_020f9d4c: @ 0x020f9d4c
-	.word TrackEditorScene_State1
+	.word TrackEditorScene_State13
 ov02_data_020f9d50: @ 0x020f9d50
 	.word 0x00000de8
 ov02_data_020f9d54: @ 0x020f9d54

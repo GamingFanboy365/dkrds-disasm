@@ -1334,8 +1334,8 @@ ov00_data_020eaca8: @ 0x020eaca8
 ov00_data_020eacac: @ 0x020eacac
 	.word 0x027e0bac
 
-	thumb_func_start ov00_func_020eacb0
-ov00_func_020eacb0: @ 0x020eacb0
+	thumb_func_start Obj074_State1
+Obj074_State1: @ 0x020eacb0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -1385,8 +1385,8 @@ ov00_func_020eacb0: @ 0x020eacb0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov00_func_020ead10
-ov00_func_020ead10: @ 0x020ead10
+	thumb_func_start Obj074_State2
+Obj074_State2: @ 0x020ead10
 	push {r3, r4, r5, lr}
 	sub sp, #0x18
 	adds r5, r0, #0
@@ -1528,8 +1528,8 @@ ov00_data_020eae30: @ 0x020eae30
 ov00_data_020eae34: @ 0x020eae34
 	.word 0x0000099a
 
-	thumb_func_start ov00_func_020eae38
-ov00_func_020eae38: @ 0x020eae38
+	thumb_func_start Obj074_Callback1
+Obj074_Callback1: @ 0x020eae38
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x38
 	adds r4, r0, #0
@@ -2317,8 +2317,8 @@ ov00_data_020eb470: @ 0x020eb470
 ov00_data_020eb474: @ 0x020eb474
 	.word ov00_data_020f82fc
 
-	thumb_func_start ov00_func_020eb478
-ov00_func_020eb478: @ 0x020eb478
+	thumb_func_start Obj09E_State1
+Obj09E_State1: @ 0x020eb478
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x41
@@ -2339,8 +2339,8 @@ ov00_func_020eb478: @ 0x020eb478
 	blx func_02003ee0
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start ov00_func_020eb4a4
-ov00_func_020eb4a4: @ 0x020eb4a4
+	thumb_func_start Obj09E_State2
+Obj09E_State2: @ 0x020eb4a4
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x41
@@ -2360,8 +2360,8 @@ ov00_func_020eb4a4: @ 0x020eb4a4
 ov00_data_020eb4c8: @ 0x020eb4c8
 	.word 0x000004cd
 
-	thumb_func_start ov00_func_020eb4cc
-ov00_func_020eb4cc: @ 0x020eb4cc
+	thumb_func_start Obj09E_State3
+Obj09E_State3: @ 0x020eb4cc
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x41
@@ -4134,8 +4134,8 @@ ov00_data_020ec288: @ 0x020ec288
 ov00_data_020ec28c: @ 0x020ec28c
 	.word ov00_data_020f8394
 
-	thumb_func_start ov00_func_020ec290
-ov00_func_020ec290: @ 0x020ec290
+	thumb_func_start Obj075_Callback1
+Obj075_Callback1: @ 0x020ec290
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	ldr r3, ov00_data_020ec390 @ =0x027e0c10
@@ -4341,8 +4341,8 @@ ov00_func_020ec410: @ 0x020ec410
 ov00_data_020ec42c: @ 0x020ec42c
 	.word ov00_func_020ec1ec
 
-	thumb_func_start ov00_func_020ec430
-ov00_func_020ec430: @ 0x020ec430
+	thumb_func_start Obj075_State1
+Obj075_State1: @ 0x020ec430
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -4380,8 +4380,8 @@ ov00_func_020ec430: @ 0x020ec430
 ov00_data_020ec47c: @ 0x020ec47c
 	.word 0x00000e91
 
-	thumb_func_start ov00_func_020ec480
-ov00_func_020ec480: @ 0x020ec480
+	thumb_func_start Obj075_State2
+Obj075_State2: @ 0x020ec480
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -4557,8 +4557,8 @@ ov00_data_020ec5d4: @ 0x020ec5d4
 ov00_data_020ec5d8: @ 0x020ec5d8
 	.word 0x00000708
 
-	thumb_func_start ov00_func_020ec5dc
-ov00_func_020ec5dc: @ 0x020ec5dc
+	thumb_func_start Obj075_State3
+Obj075_State3: @ 0x020ec5dc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -4617,8 +4617,8 @@ ov00_data_020ec64c: @ 0x020ec64c
 ov00_data_020ec650: @ 0x020ec650
 	.word 0x00000666
 
-	thumb_func_start ov00_func_020ec654
-ov00_func_020ec654: @ 0x020ec654
+	thumb_func_start Obj075_State4
+Obj075_State4: @ 0x020ec654
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x34
 	adds r5, r0, #0
@@ -4860,8 +4860,8 @@ ov00_data_020ec83c: @ 0x020ec83c
 ov00_data_020ec840: @ 0x020ec840
 	.word ov00_data_020f837c
 
-	thumb_func_start ov00_func_020ec844
-ov00_func_020ec844: @ 0x020ec844
+	thumb_func_start Obj075_Callback2
+Obj075_Callback2: @ 0x020ec844
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	bl Object_StateJustEntered
@@ -4941,8 +4941,8 @@ ov00_data_020ec8dc: @ 0x020ec8dc
 ov00_data_020ec8e0: @ 0x020ec8e0
 	.word ov00_data_020f8374
 
-	thumb_func_start ov00_func_020ec8e4
-ov00_func_020ec8e4: @ 0x020ec8e4
+	thumb_func_start Obj075_State5
+Obj075_State5: @ 0x020ec8e4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -5018,8 +5018,8 @@ ov00_data_020ec968: @ 0x020ec968
 ov00_data_020ec96c: @ 0x020ec96c
 	.word ov00_func_020ec3a8
 
-	thumb_func_start ov00_func_020ec970
-ov00_func_020ec970: @ 0x020ec970
+	thumb_func_start thunk_Obj075_Callback1
+thunk_Obj075_Callback1: @ 0x020ec970
 	push {r2}
 	ldr r2, ov00_data_020ec984 @ =0xffffff5c
 	adds r0, r2, r0
@@ -5033,7 +5033,7 @@ ov00_func_020ec970: @ 0x020ec970
 ov00_data_020ec984: @ 0x020ec984
 	.word 0xffffff5c
 ov00_data_020ec988: @ 0x020ec988
-	.word ov00_func_020ec290
+	.word Obj075_Callback1
 
 	thumb_func_start TokenTussleScene_Ctor
 TokenTussleScene_Ctor: @ 0x020ec98c
@@ -5811,19 +5811,19 @@ ov00_data_020ed004: @ 0x020ed004
 ov00_data_020ed008: @ 0x020ed008
 	.word 0x027e0bbc
 ov00_data_020ed00c: @ 0x020ed00c
-	.word TokenTussleScene_Callback1
-ov00_data_020ed010: @ 0x020ed010
-	.word TokenTussleScene_Callback2
-ov00_data_020ed014: @ 0x020ed014
-	.word TokenTussleScene_Callback3
-ov00_data_020ed018: @ 0x020ed018
-	.word TokenTussleScene_Callback4
-ov00_data_020ed01c: @ 0x020ed01c
-	.word TokenTussleScene_Callback5
-ov00_data_020ed020: @ 0x020ed020
 	.word TokenTussleScene_Callback6
-ov00_data_020ed024: @ 0x020ed024
+ov00_data_020ed010: @ 0x020ed010
 	.word TokenTussleScene_Callback7
+ov00_data_020ed014: @ 0x020ed014
+	.word TokenTussleScene_Callback8
+ov00_data_020ed018: @ 0x020ed018
+	.word TokenTussleScene_Callback9
+ov00_data_020ed01c: @ 0x020ed01c
+	.word TokenTussleScene_Callback10
+ov00_data_020ed020: @ 0x020ed020
+	.word TokenTussleScene_Callback11
+ov00_data_020ed024: @ 0x020ed024
+	.word TokenTussleScene_Callback12
 ov00_data_020ed028: @ 0x020ed028
 	.word 0x020d0f90
 ov00_data_020ed02c: @ 0x020ed02c
@@ -6441,8 +6441,8 @@ ov00_data_020ed4e4: @ 0x020ed4e4
 ov00_data_020ed4e8: @ 0x020ed4e8
 	.word 0x00000614
 
-	thumb_func_start ov00_func_020ed4ec
-ov00_func_020ed4ec: @ 0x020ed4ec
+	thumb_func_start TokenTussleScene_Callback1
+TokenTussleScene_Callback1: @ 0x020ed4ec
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x61
@@ -6501,8 +6501,8 @@ ov00_data_020ed55c: @ 0x020ed55c
 ov00_data_020ed560: @ 0x020ed560
 	.word ov00_data_020f84a0
 
-	thumb_func_start ov00_func_020ed564
-ov00_func_020ed564: @ 0x020ed564
+	thumb_func_start TokenTussleScene_Callback2
+TokenTussleScene_Callback2: @ 0x020ed564
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x7c
 	movs r1, #0
@@ -7277,8 +7277,8 @@ ov00_data_020edb48: @ 0x020edb48
 ov00_data_020edb4c: @ 0x020edb4c
 	.word 0x027e0ba4
 
-	thumb_func_start ov00_func_020edb50
-ov00_func_020edb50: @ 0x020edb50
+	thumb_func_start TokenTussleScene_Callback3
+TokenTussleScene_Callback3: @ 0x020edb50
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -7667,8 +7667,8 @@ ov00_data_020ede68: @ 0x020ede68
 ov00_data_020ede6c: @ 0x020ede6c
 	.word 0x020d14bc
 
-	thumb_func_start ov00_func_020ede70
-ov00_func_020ede70: @ 0x020ede70
+	thumb_func_start TokenTussleScene_Callback4
+TokenTussleScene_Callback4: @ 0x020ede70
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7726,8 +7726,8 @@ ov00_data_020edee0: @ 0x020edee0
 ov00_data_020edee4: @ 0x020edee4
 	.word ov00_data_020f8490
 
-	thumb_func_start ov00_func_020edee8
-ov00_func_020edee8: @ 0x020edee8
+	thumb_func_start TokenTussleScene_Callback5
+TokenTussleScene_Callback5: @ 0x020edee8
 	push {r4, lr}
 	adds r4, r0, #0
 	blx func_020413f8

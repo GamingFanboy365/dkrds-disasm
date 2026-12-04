@@ -8163,7 +8163,7 @@ WishesScene_SoundRecorderUpdate: @ 0x02104da8
 	movs r1, #1
 	movs r2, #0
 	adds r3, r4, r3
-	bl func_0204acb4
+	bl DataBrowser_Ctor
 .Lov07_02105108:
 	ldr r1, ov07_data_0210515c @ =0x000005a8
 	str r0, [r4, r1]
@@ -8261,7 +8261,7 @@ ov07_data_0210515c: @ 0x0210515c
 	beq .Lov07_02105220
 	ldr r0, ov07_data_02105270 @ =0x000005a8
 	ldr r0, [r4, r0]
-	bl func_0204bab8
+	bl DataBrowser_IsBusy
 	cmp r0, #0
 	bne .Lov07_02105220
 	movs r1, #1
@@ -8275,7 +8275,7 @@ ov07_data_0210515c: @ 0x0210515c
 	cmp r5, #0
 	beq .Lov07_021051f8
 	adds r0, r5, #0
-	bl func_0204b388
+	bl DataBrowser_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov07_021051f8:
@@ -8304,7 +8304,7 @@ ov07_data_0210515c: @ 0x0210515c
 	beq .Lov07_0210525e
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x10]
-	bl func_0204b608
+	bl DataBrowser_Update
 	add sp, #0x18
 	pop {r4, r5, r6, pc}
 .Lov07_02105234:

@@ -6,7 +6,7 @@ func_0204c640: @ 0x0204c640
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl func_0204b534
+	bl DataBrowser_FreePreview
 	ldr r0, [r5, #0x74]
 	cmp r0, #0
 	beq .L0204c658
@@ -33,7 +33,7 @@ func_0204c640: @ 0x0204c640
 	adds r1, #0x8c
 	str r0, [r1]
 	adds r0, r5, #0
-	bl func_0204c294
+	bl DataBrowser_ShowEntry
 	adds r0, r5, #0
 	bl func_0204c6b0
 .L0204c68a:
@@ -51,7 +51,7 @@ func_0204c640: @ 0x0204c640
 	strb r1, [r0]
 .L0204c6a8:
 	adds r0, r5, #0
-	bl func_0204beb8
+	bl DataBrowser_RefreshButtons
 	pop {r3, r4, r5, pc}
 
 	thumb_func_start func_0204c6b0
@@ -671,8 +671,8 @@ func_0204caf4: @ 0x0204caf4
 .L0204cb4a:
 	pop {r4, pc}
 
-	thumb_func_start func_0204cb4c
-func_0204cb4c: @ 0x0204cb4c
+	thumb_func_start DataBrowser_Callback1
+DataBrowser_Callback1: @ 0x0204cb4c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -743,8 +743,8 @@ data_0204cbc8: @ 0x0204cbc8
 data_0204cbcc: @ 0x0204cbcc
 	.word 0x020d25ac
 
-	thumb_func_start func_0204cbd0
-func_0204cbd0: @ 0x0204cbd0
+	thumb_func_start DataBrowser_Callback2
+DataBrowser_Callback2: @ 0x0204cbd0
 	push {r4, lr}
 	ldr r2, [r1, #4]
 	adds r4, r0, #0
@@ -791,8 +791,8 @@ func_0204cbd0: @ 0x0204cbd0
 	strb r1, [r4, r0]
 	pop {r4, pc}
 
-	thumb_func_start func_0204cc24
-func_0204cc24: @ 0x0204cc24
+	thumb_func_start DataBrowser_Callback3
+DataBrowser_Callback3: @ 0x0204cc24
 	push {r3, lr}
 	ldr r0, data_0204cc38 @ =0x020d25ac
 	str r1, [r0, #4]
@@ -1757,8 +1757,8 @@ data_0204d390: @ 0x0204d390
 data_0204d394: @ 0x0204d394
 	.word data_02099b34
 
-	thumb_func_start func_0204d398
-func_0204d398: @ 0x0204d398
+	thumb_func_start Obj0F2_State1
+Obj0F2_State1: @ 0x0204d398
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -3831,8 +3831,8 @@ func_0204e310: @ 0x0204e310
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204e35c
-func_0204e35c: @ 0x0204e35c
+	thumb_func_start Obj0ED_State1
+Obj0ED_State1: @ 0x0204e35c
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r1, data_0204e45c @ =0x027e0bc8
@@ -3964,8 +3964,8 @@ data_0204e46c: @ 0x0204e46c
 data_0204e470: @ 0x0204e470
 	.word data_02099c38
 
-	thumb_func_start func_0204e474
-func_0204e474: @ 0x0204e474
+	thumb_func_start Obj0ED_State2
+Obj0ED_State2: @ 0x0204e474
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	bl Touch_JustTouched
@@ -7195,8 +7195,8 @@ func_0204fc80: @ 0x0204fc80
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204fc84
-func_0204fc84: @ 0x0204fc84
+	thumb_func_start Obj0EC_State1
+Obj0EC_State1: @ 0x0204fc84
 	push {r3, lr}
 	adds r1, r0, #0
 	adds r1, #0x50
@@ -7283,8 +7283,8 @@ data_0204fd20: @ 0x0204fd20
 data_0204fd24: @ 0x0204fd24
 	.word 0x0000011e
 
-	thumb_func_start func_0204fd28
-func_0204fd28: @ 0x0204fd28
+	thumb_func_start Obj0EC_State2
+Obj0EC_State2: @ 0x0204fd28
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	bl Object_StateJustEntered
@@ -7429,8 +7429,8 @@ data_0204fe5c: @ 0x0204fe5c
 data_0204fe60: @ 0x0204fe60
 	.word data_02099f18
 
-	thumb_func_start func_0204fe64
-func_0204fe64: @ 0x0204fe64
+	thumb_func_start Obj0EC_State3
+Obj0EC_State3: @ 0x0204fe64
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -7647,8 +7647,8 @@ data_02050018: @ 0x02050018
 data_0205001c: @ 0x0205001c
 	.word data_02099f48
 
-	thumb_func_start func_02050020
-func_02050020: @ 0x02050020
+	thumb_func_start Obj0EC_State4
+Obj0EC_State4: @ 0x02050020
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -7728,8 +7728,8 @@ func_02050020: @ 0x02050020
 data_020500bc: @ 0x020500bc
 	.word data_02099ef8
 
-	thumb_func_start func_020500c0
-func_020500c0: @ 0x020500c0
+	thumb_func_start Obj0EC_State7
+Obj0EC_State7: @ 0x020500c0
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -7852,8 +7852,8 @@ data_020501c0: @ 0x020501c0
 data_020501c4: @ 0x020501c4
 	.word data_02099ee0
 
-	thumb_func_start func_020501c8
-func_020501c8: @ 0x020501c8
+	thumb_func_start Obj0EC_State5
+Obj0EC_State5: @ 0x020501c8
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -8267,8 +8267,8 @@ data_02050508: @ 0x02050508
 data_0205050c: @ 0x0205050c
 	.word data_02099f80
 
-	thumb_func_start func_02050510
-func_02050510: @ 0x02050510
+	thumb_func_start Obj0EC_State6
+Obj0EC_State6: @ 0x02050510
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered

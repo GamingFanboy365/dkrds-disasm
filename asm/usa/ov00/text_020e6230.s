@@ -4829,8 +4829,8 @@ ov00_func_020e86c4: @ 0x020e86c4
 	add sp, #0xc
 	pop {r3, r4, pc}
 
-	thumb_func_start ov00_func_020e8708
-ov00_func_020e8708: @ 0x020e8708
+	thumb_func_start Obj0A0_State1
+Obj0A0_State1: @ 0x020e8708
 	bx lr
 	.byte 0x00, 0x00
 
@@ -5594,8 +5594,8 @@ Obj14E_Update: @ 0x020e8cbc
 	bl ov00_func_020e8c6c
 	pop {r4, pc}
 
-	thumb_func_start ov00_func_020e8ce4
-ov00_func_020e8ce4: @ 0x020e8ce4
+	thumb_func_start Obj14E_State1
+Obj14E_State1: @ 0x020e8ce4
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x11
@@ -5628,8 +5628,8 @@ ov00_data_020e8d1c: @ 0x020e8d1c
 ov00_data_020e8d20: @ 0x020e8d20
 	.word 0x00000119
 
-	thumb_func_start ov00_func_020e8d24
-ov00_func_020e8d24: @ 0x020e8d24
+	thumb_func_start Obj14E_State2
+Obj14E_State2: @ 0x020e8d24
 	push {r4, lr}
 	movs r1, #0x45
 	adds r4, r0, #0
@@ -5653,8 +5653,8 @@ ov00_data_020e8d48: @ 0x020e8d48
 ov00_data_020e8d4c: @ 0x020e8d4c
 	.word 0x00000119
 
-	thumb_func_start ov00_func_020e8d50
-ov00_func_020e8d50: @ 0x020e8d50
+	thumb_func_start Obj14E_State3
+Obj14E_State3: @ 0x020e8d50
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x11
@@ -7556,8 +7556,8 @@ ov00_func_020e9b70: @ 0x020e9b70
 	add sp, #4
 	pop {r3, r4, pc}
 
-	thumb_func_start ov00_func_020e9bb0
-ov00_func_020e9bb0: @ 0x020e9bb0
+	thumb_func_start Obj151_State1
+Obj151_State1: @ 0x020e9bb0
 	ldr r3, ov00_data_020e9bb8 @ =0x020f8188
 	ldm r3!, {r1, r2}
 	ldr r3, ov00_data_020e9bbc @ =0x0200e569
@@ -7567,8 +7567,8 @@ ov00_data_020e9bb8: @ 0x020e9bb8
 ov00_data_020e9bbc: @ 0x020e9bbc
 	.word Object_SetState
 
-	thumb_func_start ov00_func_020e9bc0
-ov00_func_020e9bc0: @ 0x020e9bc0
+	thumb_func_start Obj151_State2
+Obj151_State2: @ 0x020e9bc0
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -7604,8 +7604,8 @@ ov00_func_020e9bc0: @ 0x020e9bc0
 ov00_data_020e9c00: @ 0x020e9c00
 	.word 0x027e0c28
 
-	thumb_func_start ov00_func_020e9c04
-ov00_func_020e9c04: @ 0x020e9c04
+	thumb_func_start Obj151_Callback1
+Obj151_Callback1: @ 0x020e9c04
 	push {r3, r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -7703,8 +7703,8 @@ ov00_data_020e9cbc: @ 0x020e9cbc
 ov00_data_020e9cc0: @ 0x020e9cc0
 	.word ModelObject_Draw
 
-	thumb_func_start ov00_func_020e9cc4
-ov00_func_020e9cc4: @ 0x020e9cc4
+	thumb_func_start thunk_Obj151_State1
+thunk_Obj151_State1: @ 0x020e9cc4
 	push {r2}
 	ldr r2, ov00_data_020e9cd8 @ =0xffffff5c
 	adds r0, r2, r0
@@ -7718,7 +7718,7 @@ ov00_func_020e9cc4: @ 0x020e9cc4
 ov00_data_020e9cd8: @ 0x020e9cd8
 	.word 0xffffff5c
 ov00_data_020e9cdc: @ 0x020e9cdc
-	.word ov00_func_020e9bb0
+	.word Obj151_State1
 
 	thumb_func_start ov00_func_020e9ce0
 ov00_func_020e9ce0: @ 0x020e9ce0

@@ -8262,7 +8262,7 @@ ov07_data_021084d4: @ 0x021084d4
 	movs r1, #1
 	movs r2, #0
 	adds r3, r4, r3
-	bl func_0204b640
+	bl DataBrowser_Ctor
 .Lov07_02108546:
 	ldr r1, ov07_data_02108660 @ =0x000005a8
 	str r0, [r4, r1]
@@ -8326,7 +8326,7 @@ ov07_data_021084d4: @ 0x021084d4
 	beq .Lov07_0210861c
 	ldr r0, ov07_data_02108660 @ =0x000005a8
 	ldr r0, [r4, r0]
-	bl func_0204c444
+	bl DataBrowser_IsBusy
 	cmp r0, #0
 	bne .Lov07_0210861c
 	movs r1, #1
@@ -8340,7 +8340,7 @@ ov07_data_021084d4: @ 0x021084d4
 	cmp r5, #0
 	beq .Lov07_021085f4
 	adds r0, r5, #0
-	bl func_0204bd14
+	bl DataBrowser_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov07_021085f4:
@@ -8369,7 +8369,7 @@ ov07_data_021084d4: @ 0x021084d4
 	beq .Lov07_0210865a
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x10]
-	bl func_0204bf94
+	bl DataBrowser_Update
 	add sp, #0x18
 	pop {r4, r5, r6, pc}
 .Lov07_02108630:

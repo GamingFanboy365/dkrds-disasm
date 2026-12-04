@@ -1471,7 +1471,7 @@ data_02001720: @ 0x02001720
 data_02001724: @ 0x02001724
 	.word MpHostPage_Callback1
 data_02001728: @ 0x02001728
-	.word MpHostPage_Callback2
+	.word func_02002024
 data_0200172c: @ 0x0200172c
 	.word 0x000010d5
 data_02001730: @ 0x02001730
@@ -1535,7 +1535,7 @@ data_020017a8: @ 0x020017a8
 data_020017ac: @ 0x020017ac
 	.word MpHostPage_Callback1
 data_020017b0: @ 0x020017b0
-	.word MpHostPage_Callback2
+	.word func_02002024
 
 	thumb_func_start MpHostPage_SetupDisplay
 MpHostPage_SetupDisplay: @ 0x020017b4
@@ -2596,8 +2596,8 @@ data_0200201c: @ 0x0200201c
 data_02002020: @ 0x02002020
 	.word 0x027e0b9c
 
-	thumb_func_start MpHostPage_Callback2
-MpHostPage_Callback2: @ 0x02002024
+	thumb_func_start func_02002024
+func_02002024: @ 0x02002024
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	adds r5, r0, #0

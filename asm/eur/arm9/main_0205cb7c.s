@@ -4054,8 +4054,8 @@ func_0205e9dc: @ 0x0205e9dc
 	blx r2
 	pop {r3, pc}
 
-	thumb_func_start func_0205e9e8
-func_0205e9e8: @ 0x0205e9e8
+	thumb_func_start Obj047_Callback1
+Obj047_Callback1: @ 0x0205e9e8
 	push {r3, lr}
 	adds r3, r0, #0
 	ldr r0, [r3, #0x44]
@@ -4089,8 +4089,8 @@ func_0205ea08: @ 0x0205ea08
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205ea1c
-func_0205ea1c: @ 0x0205ea1c
+	thumb_func_start Obj0E0_Callback1
+Obj0E0_Callback1: @ 0x0205ea1c
 	push {r3, lr}
 	movs r0, #0xd0
 	bl operator_new

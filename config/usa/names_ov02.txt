@@ -1,6 +1,6 @@
 # <address> <name>
-0x020e68e4 TrackSelectScene_Ctor  # scene 0x12
-0x020ea3f4 ResultsScene_Ctor      # scene 0x13
+0x020e68e4 TrackSelectScene_DescriptorCtor  # scene 0x12
+0x020ea3f4 ResultsScene_DescriptorCtor      # scene 0x13
 # front-end menu framework
 0x020f2bac MultiplayerMenuScene_CreatePage    # switch: operator_new(page size 0x4920-0x59B8) + page constructor
 0x020f4584 TrackEditorScene_SetState      # (scene, state member-function pointer): previous state kept at +0xDC4, new at +0xDCC, entered flag +0xDD4
@@ -306,14 +306,15 @@
 0x020f2a1c MultiplayerMenuScene_StateMain  # updates the page; switches page (page+4) or scene (page+8) on request
 0x020f2b90 MultiplayerMenuScene_PreUpdate
 0x020fefa8 TrackSelectScene_StaticInit  # constructs the global object and registers its destructor
-0x020e68f8 TrackSelectScene_Dtor
+0x020e68f8 TrackSelectScene_DescriptorDtor
 0x020fefd0 ResultsScene_StaticInit
-0x020ea408 ResultsScene_Dtor
+0x020ea408 ResultsScene_DescriptorDtor
 0x020feff8 MultiplayerMenuScene_StaticInit  # registers the five scene descriptors (lobby, single-card, Wi-Fi, track select)
 0x020ff0f0 WifiStates_StaticInit  # sets the vtables of the static Wi-Fi menu states and registers their destructors
 # thunks and address-taken handlers (tools/classnames.py)
 0x020ea6a8 thunk_Object_GetSegments_4
 0x020ea830 Obj0C0_Callback1
+0x020eb7d4 Obj13D_Callback1
 0x020ece84 MpJoinPage_Callback1
 0x020ececc MpJoinPage_Callback2
 0x020ecf78 MpJoinPage_Callback3
@@ -322,8 +323,144 @@
 0x020ee1b8 MpTrackPage_Callback2
 0x020eead4 MpVehiclePage_Callback1
 0x020eeae0 MpVehiclePage_Callback2
-0x020f5a40 TrackEditorScene_State1
-0x020f6ca4 TrackEditorScene_State2
-0x020f6d04 TrackEditorScene_State3
-0x020f6d10 TrackEditorScene_State4
+0x020f45d0 TrackEditorScene_State1
+0x020f4778 TrackEditorScene_State2
+0x020f4934 TrackEditorScene_State3
+0x020f4a50 TrackEditorScene_State4
+0x020f4c04 TrackEditorScene_State5
+0x020f4d38 TrackEditorScene_State6
+0x020f4f7c TrackEditorScene_State7
+0x020f4fc0 TrackEditorScene_State8
+0x020f5068 TrackEditorScene_State9
+0x020f5130 TrackEditorScene_State10
+0x020f5530 TrackEditorScene_State11
+0x020f57a8 TrackEditorScene_State12
+0x020f5a40 TrackEditorScene_State13
+0x020f5a54 TrackEditorScene_State14
+0x020f5bb4 TrackEditorScene_State15
+0x020f5be8 TrackEditorScene_State16
+0x020f5ce0 TrackEditorScene_State17
+0x020f6ca4 TrackEditorScene_State18
+0x020f6d04 TrackEditorScene_State19
+0x020f6d10 TrackEditorScene_State20
 0x020f8d54 WifiMatchmakingState_Callback1
+0x020fcd30 FrontEndScene_MainUpdate  # page 0: the main menu wheel
+0x020fcfd8 FrontEndScene_MainLeave
+#
+0x020e2240 EsrbScene_StateMain
+0x020e241c FrontEndScene_OptionsEnter  # page 1: Game Settings (Rumble Pak, plane controls, music and effects volume)
+0x020e245c FrontEndScene_CreateCursor  # also used by the multiplayer options page
+0x020e24fc FrontEndScene_OptionsMoveCursor
+0x020e254c FrontEndScene_OptionsCreateLabel
+0x020e25e0 FrontEndScene_OptionsCreateValue
+0x020e27d0 FrontEndScene_OptionsUpdate
+0x020e292c FrontEndScene_OptionsLeave
+0x020e29c0 FrontEndScene_OptionsHandleInput
+0x020e2c88 FrontEndScene_OptionsRefreshValue
+0x020e2d6c FrontEnd_GetOnOffTextId  # 0x125C "ON" / 0x125D "OFF"
+0x020e2da0 FrontEndScene_DataBrowserEnter  # page 0xF: the saved-data browser (DataBrowser widget at +0x624)
+0x020e2dd4 FrontEndScene_DataBrowserUpdate
+0x020e2e6c FrontEndScene_DataBrowserLeave
+0x020e2e90 SharePlayerEntry_Init
+0x020e2fb4 SharePlayerEntry_Dtor
+0x020e2fdc SharePlayerEntry_DeletingDtor
+0x020e300c FrontEndScene_DataShareEnter  # page 0x11: "SEND DATA TO YOUR FRIENDS" / single-card play
+0x020e30a0 FrontEndScene_DataShareUpdate
+0x020e37e8 FrontEndScene_DataShareHitTest
+0x020e3830 FrontEndScene_DataShareCreateLabels
+0x020e3a14 FrontEndScene_DataShareListPlayers
+0x020e3c54 FrontEndScene_DataShareLeave
+0x020e3cf8 FrontEndScene_SaveDataEnter  # page 0x10: erase a save game / restore factory defaults
+0x020e3dc4 FrontEndScene_SaveDataUpdate
+0x020e4000 FrontEndScene_SaveDataLeave
+0x020e4048 FrontEndScene_SaveDataHandleInput
+0x020e4580 FrontEndScene_SaveDataCreateLabel
+0x020e4850 FrontEndScene_SaveDataCreateIcons
+0x020e4d58 FrontEndScene_SaveDataUpdateCursor
+0x020e4e10 TrackSelectScene_Ctor  # vtable 0x020FF4D0 (PagedMenuScene): pages 0x12 track select, 0x13 track info
+0x020e4e5c TrackSelectScene_Dtor
+0x020e4eb4 TrackSelectScene_DeletingDtor
+0x020e4f10 TrackSelectScene_SetupDisplay
+0x020e4f74 TrackSelectScene_LoadBackground
+0x020e4fdc TrackSelectScene_Load
+0x020e4ff4 TrackSelectScene_EnterPage
+0x020e5064 TrackSelectScene_StateFadeIn
+0x020e5078 TrackSelectScene_StateSlideIn
+0x020e50ac TrackSelectScene_StatePageFadeIn
+0x020e50c0 TrackSelectScene_PreUpdate
+0x020e50e0 TrackSelectScene_StatePageFadeOut
+0x020e50f4 TrackSelectScene_StateSlideOut
+0x020e5108 TrackSelectScene_StateFadeOut
+0x020e511c TrackSelectScene_TrackPageUpdate
+0x020e514c TrackSelectScene_TrackPageLeave
+0x020e515c TrackSelectScene_OnTrackChosen  # vtable +0x4C, also reached from the TrackPicker through a thunk
+0x020e521c TrackPicker_GetEntry  # (picker, index): 0x2C-byte track table entry of the picker's mode
+0x020e5230 TrackPicker_SetDirty
+0x020e5328 TrackPicker_Ctor  # track / trophy grid shared by the track select scene and the multiplayer track page
+0x020e53d0 TrackPicker_Ctor2
+0x020e5478 TrackPicker_Dtor
+0x020e5494 TrackPicker_Dtor2
+0x020e54b0 TrackPicker_Create
+0x020e56bc TrackPicker_Update
+0x020e5700 TrackPicker_UpdatePassive
+0x020e5778 TrackPicker_Destroy
+0x020e5878 TrackPicker_BuildList  # which tracks are unlocked (progress flags)
+0x020e5cdc TrackPicker_ShowInfo  # track name and best times ("??:??:??" when none)
+0x020e6158 TrackPicker_Select
+0x020e61b0 TrackPicker_UpdateCursor
+0x020e6248 TrackPicker_UpdateScroll
+0x020e62cc TrackPicker_RefreshIcons
+0x020e6564 TrackPicker_HandleInput
+0x020e67c4 TrackPicker_GetSlotState
+0x020e67cc TrackPicker_GetSceneId  # scene of the selected track; the mirrored one when 0x020D0C05 is set
+0x020e67f8 TrackTable_GetEntry  # (mode, index)
+0x020e680c TrackTable_GetCount  # (mode)
+0x020e6818 TrackPicker_Init
+0x020e6904 TrackSelectScene_Create
+0x020e6934 ResultsScene_Dtor  # vtable 0x020FFC6C: LEVEL_RESULTS
+0x020e69e8 ResultsScene_DeletingDtor
+0x020e6ad0 ResultsScene_Load
+0x020e6ff0 ResultsScene_StateFadeIn
+0x020e7064 ResultsScene_CreateRows
+0x020e7d10 ResultsScene_Cleanup
+0x020e80f8 ResultsScene_SetupDisplay
+0x020e8274 ResultsScene_Shutdown
+0x020e8298 ResultsScene_StateSlideIn
+0x020e86b8 ResultsScene_StateMain
+0x020e9540 ResultsScene_DrawStats
+0x020ea414 ResultsScene_Create
+0x020eeb54 TrackSelectScene_InfoPageEnter  # page 0x13: best times, vehicle choice, START GAME
+0x020eecd0 TrackSelectScene_InfoPageUpdate
+0x020eefec TrackSelectScene_InfoPageLeave
+0x020ef0dc TrackSelectScene_InfoPageHitTest
+0x020ef1b8 TrackSelectScene_InfoPageShowRecords
+0x020f2294 FrontEndScene_MpOptionsEnter  # page 4: weapons, AI players, mirrored tracks
+0x020f22f4 FrontEndScene_MpOptionsMoveCursor
+0x020f2340 FrontEndScene_MpOptionsUpdate
+0x020f23cc FrontEndScene_MpOptionsLeave
+0x020f2428 FrontEndScene_MpOptionsHandleInput
+0x020f2604 FrontEndScene_MpOptionsRefreshValue
+0x020f2618 FrontEndScene_MpOptionsCreateLabel
+0x020f269c FrontEndScene_MpOptionsCreateValue
+0x020f373c TrackEditorScene_StateMain
+0x020f65a4 TrackEditorScene_PreUpdate
+0x020fc5e4 MenuWheel_GetItemPos
+0x020fc604 MenuWheel_CalcPos  # items on a circle (Math_Cos / Math_Sin)
+0x020fc640 FrontEndScene_CreateMainIcon
+0x020fc7c4 FrontEndScene_SelectMainIcon
+0x020fcff4 FrontEndScene_ShowMainCaption  # ADVENTURE / CONTINUE ADVENTURE / "THIS OPTION IS LOCKED" ...
+0x020fd524 FrontEndScene_CreateMainIcons
+0x020fd64c FrontEndScene_MainHandleInput
+0x020fd84c FrontEndScene_GoBack
+0x020fdf40 FrontEndScene_EnterPage  # pages 0 main, 1 options, 4 multiplayer options, 0xF data browser, 0x10 save data, 0x11 data sharing
+0x020fe0e8 FrontEndScene_UpdateFade
+0x020fe144 FrontEndScene_StopSound
+0x020fe16c FrontEndScene_SpawnHelpLabel
+# thunks and address-taken handlers (tools/classnames.py)
+0x020e3c44 FrontEndScene_State1
+0x020e6918 thunk_TrackSelectScene_OnTrackChosen
+0x020e8d8c ResultsScene_State1
+0x020e90ec ResultsScene_State2
+0x020e9104 ResultsScene_State3
+0x020ea360 ResultsScene_Callback1
+#

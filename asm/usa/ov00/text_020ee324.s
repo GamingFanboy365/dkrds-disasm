@@ -1375,19 +1375,19 @@ ov00_data_020eedb4: @ 0x020eedb4
 ov00_data_020eedb8: @ 0x020eedb8
 	.word 0x027e0bbc
 ov00_data_020eedbc: @ 0x020eedbc
-	.word TokenTussleScene_Callback1
-ov00_data_020eedc0: @ 0x020eedc0
-	.word TokenTussleScene_Callback2
-ov00_data_020eedc4: @ 0x020eedc4
-	.word TokenTussleScene_Callback3
-ov00_data_020eedc8: @ 0x020eedc8
-	.word TokenTussleScene_Callback4
-ov00_data_020eedcc: @ 0x020eedcc
-	.word TokenTussleScene_Callback5
-ov00_data_020eedd0: @ 0x020eedd0
 	.word TokenTussleScene_Callback6
-ov00_data_020eedd4: @ 0x020eedd4
+ov00_data_020eedc0: @ 0x020eedc0
 	.word TokenTussleScene_Callback7
+ov00_data_020eedc4: @ 0x020eedc4
+	.word TokenTussleScene_Callback8
+ov00_data_020eedc8: @ 0x020eedc8
+	.word TokenTussleScene_Callback9
+ov00_data_020eedcc: @ 0x020eedcc
+	.word TokenTussleScene_Callback10
+ov00_data_020eedd0: @ 0x020eedd0
+	.word TokenTussleScene_Callback11
+ov00_data_020eedd4: @ 0x020eedd4
+	.word TokenTussleScene_Callback12
 ov00_data_020eedd8: @ 0x020eedd8
 	.word 0x0000079c
 ov00_data_020eeddc: @ 0x020eeddc
@@ -1567,19 +1567,19 @@ ov00_data_020eef70: @ 0x020eef70
 ov00_data_020eef74: @ 0x020eef74
 	.word 0x027e0bbc
 ov00_data_020eef78: @ 0x020eef78
-	.word TokenTussleScene_Callback1
-ov00_data_020eef7c: @ 0x020eef7c
-	.word TokenTussleScene_Callback2
-ov00_data_020eef80: @ 0x020eef80
-	.word TokenTussleScene_Callback3
-ov00_data_020eef84: @ 0x020eef84
-	.word TokenTussleScene_Callback4
-ov00_data_020eef88: @ 0x020eef88
-	.word TokenTussleScene_Callback5
-ov00_data_020eef8c: @ 0x020eef8c
 	.word TokenTussleScene_Callback6
-ov00_data_020eef90: @ 0x020eef90
+ov00_data_020eef7c: @ 0x020eef7c
 	.word TokenTussleScene_Callback7
+ov00_data_020eef80: @ 0x020eef80
+	.word TokenTussleScene_Callback8
+ov00_data_020eef84: @ 0x020eef84
+	.word TokenTussleScene_Callback9
+ov00_data_020eef88: @ 0x020eef88
+	.word TokenTussleScene_Callback10
+ov00_data_020eef8c: @ 0x020eef8c
+	.word TokenTussleScene_Callback11
+ov00_data_020eef90: @ 0x020eef90
+	.word TokenTussleScene_Callback12
 ov00_data_020eef94: @ 0x020eef94
 	.word 0x0000079c
 ov00_data_020eef98: @ 0x020eef98
@@ -1761,8 +1761,8 @@ ov00_data_020ef104: @ 0x020ef104
 ov00_data_020ef108: @ 0x020ef108
 	.word 0x0000ffff
 
-	thumb_func_start TokenTussleScene_Callback1
-TokenTussleScene_Callback1: @ 0x020ef10c
+	thumb_func_start TokenTussleScene_Callback6
+TokenTussleScene_Callback6: @ 0x020ef10c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	adds r7, r1, #0
@@ -1856,8 +1856,8 @@ ov00_data_020ef1c4: @ 0x020ef1c4
 ov00_data_020ef1c8: @ 0x020ef1c8
 	.word 0x027e0c28
 
-	thumb_func_start TokenTussleScene_Callback2
-TokenTussleScene_Callback2: @ 0x020ef1cc
+	thumb_func_start TokenTussleScene_Callback7
+TokenTussleScene_Callback7: @ 0x020ef1cc
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, ov00_data_020ef228 @ =0x027e0bcc
@@ -1907,8 +1907,8 @@ ov00_data_020ef228: @ 0x020ef228
 ov00_data_020ef22c: @ 0x020ef22c
 	.word 0x027e0c28
 
-	thumb_func_start TokenTussleScene_Callback3
-TokenTussleScene_Callback3: @ 0x020ef230
+	thumb_func_start TokenTussleScene_Callback8
+TokenTussleScene_Callback8: @ 0x020ef230
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r6, r0, #0
@@ -2011,8 +2011,8 @@ ov00_data_020ef300: @ 0x020ef300
 ov00_data_020ef304: @ 0x020ef304
 	.word 0x0000077e
 
-	thumb_func_start TokenTussleScene_Callback4
-TokenTussleScene_Callback4: @ 0x020ef308
+	thumb_func_start TokenTussleScene_Callback9
+TokenTussleScene_Callback9: @ 0x020ef308
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, ov00_data_020ef354 @ =0x020d1a00
@@ -2050,8 +2050,8 @@ TokenTussleScene_Callback4: @ 0x020ef308
 ov00_data_020ef354: @ 0x020ef354
 	.word 0x020d1a00
 
-	thumb_func_start TokenTussleScene_Callback5
-TokenTussleScene_Callback5: @ 0x020ef358
+	thumb_func_start TokenTussleScene_Callback10
+TokenTussleScene_Callback10: @ 0x020ef358
 	ldr r3, ov00_data_020ef360 @ =0x020ef395
 	adds r0, r1, #0
 	ldr r1, [r1, #4]
@@ -2059,8 +2059,8 @@ TokenTussleScene_Callback5: @ 0x020ef358
 ov00_data_020ef360: @ 0x020ef360
 	.word ov00_func_020ef394
 
-	thumb_func_start TokenTussleScene_Callback6
-TokenTussleScene_Callback6: @ 0x020ef364
+	thumb_func_start TokenTussleScene_Callback11
+TokenTussleScene_Callback11: @ 0x020ef364
 	push {r4, lr}
 	adds r4, r1, #0
 	movs r1, #0
@@ -2074,8 +2074,8 @@ TokenTussleScene_Callback6: @ 0x020ef364
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start TokenTussleScene_Callback7
-TokenTussleScene_Callback7: @ 0x020ef380
+	thumb_func_start TokenTussleScene_Callback12
+TokenTussleScene_Callback12: @ 0x020ef380
 	ldrb r1, [r1, #1]
 	cmp r1, #5
 	bne .Lov00_020ef38c
@@ -5107,8 +5107,8 @@ ov00_data_020f0b24: @ 0x020f0b24
 ov00_data_020f0b28: @ 0x020f0b28
 	.word 0x0000071c
 
-	thumb_func_start ov00_func_020f0b2c
-ov00_func_020f0b2c: @ 0x020f0b2c
+	thumb_func_start BalloonChallengeScene_Callback1
+BalloonChallengeScene_Callback1: @ 0x020f0b2c
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r1, ov00_data_020f0b90 @ =0x000006bc
@@ -5165,8 +5165,8 @@ ov00_data_020f0b98: @ 0x020f0b98
 ov00_data_020f0b9c: @ 0x020f0b9c
 	.word ov00_data_020f885c
 
-	thumb_func_start ov00_func_020f0ba0
-ov00_func_020f0ba0: @ 0x020f0ba0
+	thumb_func_start BalloonChallengeScene_Callback2
+BalloonChallengeScene_Callback2: @ 0x020f0ba0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, ov00_data_020f0c3c @ =0x000006bc
@@ -5260,8 +5260,8 @@ ov00_data_020f0c4c: @ 0x020f0c4c
 ov00_data_020f0c50: @ 0x020f0c50
 	.word ov00_data_020f8874
 
-	thumb_func_start ov00_func_020f0c54
-ov00_func_020f0c54: @ 0x020f0c54
+	thumb_func_start BalloonChallengeScene_Callback3
+BalloonChallengeScene_Callback3: @ 0x020f0c54
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	ldr r1, ov00_data_020f0f58 @ =0x000006fc
@@ -5676,8 +5676,8 @@ ov00_data_020f0f94: @ 0x020f0f94
 ov00_data_020f0f98: @ 0x020f0f98
 	.word 0x00000688
 
-	thumb_func_start ov00_func_020f0f9c
-ov00_func_020f0f9c: @ 0x020f0f9c
+	thumb_func_start BalloonChallengeScene_Callback4
+BalloonChallengeScene_Callback4: @ 0x020f0f9c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, ov00_data_020f11d0 @ =0x000006bc
@@ -5973,8 +5973,8 @@ ov00_data_020f11f8: @ 0x020f11f8
 ov00_data_020f11fc: @ 0x020f11fc
 	.word ov00_data_020f887c
 
-	thumb_func_start ov00_func_020f1200
-ov00_func_020f1200: @ 0x020f1200
+	thumb_func_start BalloonChallengeScene_Callback5
+BalloonChallengeScene_Callback5: @ 0x020f1200
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7667,8 +7667,8 @@ ov00_data_020f1f5c: @ 0x020f1f5c
 ov00_data_020f1f60: @ 0x020f1f60
 	.word 0x027e0bb0
 
-	thumb_func_start ov00_func_020f1f64
-ov00_func_020f1f64: @ 0x020f1f64
+	thumb_func_start Obj056_State1
+Obj056_State1: @ 0x020f1f64
 	ldr r3, ov00_data_020f1f6c @ =0x0200f811
 	movs r1, #0
 	bx r3

@@ -499,11 +499,11 @@
 	.thumb_set func_0204a56c, 0x0204a56d
 	.thumb_set func_0204a6f4, 0x0204a6f5
 	.thumb_set func_0204a70c, 0x0204a70d
-	.thumb_set func_0204acb4, 0x0204acb5
-	.thumb_set func_0204b388, 0x0204b389
-	.thumb_set func_0204b608, 0x0204b609
-	.thumb_set func_0204bab8, 0x0204bab9
-	.thumb_set func_0204bea8, 0x0204bea9
+	.thumb_set DataBrowser_Ctor, 0x0204acb5
+	.thumb_set DataBrowser_Dtor, 0x0204b389
+	.thumb_set DataBrowser_Update, 0x0204b609
+	.thumb_set DataBrowser_IsBusy, 0x0204bab9
+	.thumb_set DataBrowser_SetMode, 0x0204bea9
 	.thumb_set func_0204e758, 0x0204e759
 	.thumb_set func_0204e760, 0x0204e761
 	.thumb_set func_02051aa0, 0x02051aa1

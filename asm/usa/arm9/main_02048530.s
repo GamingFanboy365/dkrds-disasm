@@ -5272,8 +5272,8 @@ func_0204ac7c: @ 0x0204ac7c
 	strb r1, [r0]
 	pop {r3, pc}
 
-	thumb_func_start func_0204acb4
-func_0204acb4: @ 0x0204acb4
+	thumb_func_start DataBrowser_Ctor
+DataBrowser_Ctor: @ 0x0204acb4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	adds r5, r0, #0
@@ -5717,9 +5717,9 @@ func_0204acb4: @ 0x0204acb4
 data_0204b090: @ 0x0204b090
 	.word 0x027e0bbc
 data_0204b094: @ 0x0204b094
-	.word func_0204cbd0
+	.word DataBrowser_Callback2
 data_0204b098: @ 0x0204b098
-	.word func_0204cb4c
+	.word DataBrowser_Callback1
 data_0204b09c: @ 0x0204b09c
 	.word 0x027e0bb4
 data_0204b0a0: @ 0x0204b0a0
@@ -6017,7 +6017,7 @@ data_0204b0d8: @ 0x0204b0d8
 .L0204b328:
 	adds r0, r5, #0
 	str r1, [r5, #0x7c]
-	bl func_0204c18c
+	bl DataBrowser_ChangeEntry
 .L0204b330:
 	movs r1, #0
 	adds r0, r5, #0
@@ -6025,7 +6025,7 @@ data_0204b0d8: @ 0x0204b0d8
 	adds r0, #0x5c
 	strb r1, [r0]
 	adds r0, r5, #0
-	bl func_0204beb8
+	bl DataBrowser_RefreshButtons
 	adds r0, r5, #0
 	adds r0, #0xd8
 	ldr r0, [r0]
@@ -6063,8 +6063,8 @@ data_0204b380: @ 0x0204b380
 data_0204b384: @ 0x0204b384
 	.word 0x027e0c48
 
-	thumb_func_start func_0204b388
-func_0204b388: @ 0x0204b388
+	thumb_func_start DataBrowser_Dtor
+DataBrowser_Dtor: @ 0x0204b388
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xd8
@@ -6093,7 +6093,7 @@ func_0204b388: @ 0x0204b388
 	adds r1, #0xdc
 	bl Input_RemoveHandler
 	adds r0, r4, #0
-	bl func_0204b534
+	bl DataBrowser_FreePreview
 	ldr r0, [r4, #0x64]
 	cmp r0, #0
 	beq .L0204b3d4
@@ -6271,14 +6271,14 @@ func_0204b388: @ 0x0204b388
 data_0204b524: @ 0x0204b524
 	.word 0x027e0bbc
 data_0204b528: @ 0x0204b528
-	.word func_0204cbd0
+	.word DataBrowser_Callback2
 data_0204b52c: @ 0x0204b52c
-	.word func_0204cb4c
+	.word DataBrowser_Callback1
 data_0204b530: @ 0x0204b530
 	.word 0x027e0c48
 
-	thumb_func_start func_0204b534
-func_0204b534: @ 0x0204b534
+	thumb_func_start DataBrowser_FreePreview
+DataBrowser_FreePreview: @ 0x0204b534
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xf4
@@ -6384,8 +6384,8 @@ func_0204b534: @ 0x0204b534
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204b608
-func_0204b608: @ 0x0204b608
+	thumb_func_start DataBrowser_Update
+DataBrowser_Update: @ 0x0204b608
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r4, r0, #0
@@ -6455,7 +6455,7 @@ func_0204b608: @ 0x0204b608
 	adds r0, r4, #0
 	adds r1, r5, #0
 	adds r2, r7, #0
-	bl func_0204bac8
+	bl DataBrowser_HandleTouch
 	b .L0204ba74
 .L0204b694:
 	ldr r0, [r4, #8]
@@ -6542,7 +6542,7 @@ func_0204b608: @ 0x0204b608
 	ldr r5, [r0]
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_0204c18c
+	bl DataBrowser_ChangeEntry
 	adds r0, r4, #0
 	adds r0, #0x8c
 	str r5, [r0]
@@ -6630,7 +6630,7 @@ func_0204b608: @ 0x0204b608
 	ldr r5, [r0]
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_0204c18c
+	bl DataBrowser_ChangeEntry
 	adds r0, r4, #0
 	adds r0, #0x8c
 	str r5, [r0]
@@ -6695,7 +6695,7 @@ func_0204b608: @ 0x0204b608
 	movs r0, #1
 	str r0, [r4]
 	adds r0, r4, #0
-	bl func_0204beb8
+	bl DataBrowser_RefreshButtons
 	b .L0204b8a6
 .L0204b878:
 	ldr r1, [r4, #0x7c]
@@ -6846,7 +6846,7 @@ data_0204b998: @ 0x0204b998
 data_0204b99c: @ 0x0204b99c
 	.word 0x0000ffff
 data_0204b9a0: @ 0x0204b9a0
-	.word func_0204cc24
+	.word DataBrowser_Callback3
 data_0204b9a4: @ 0x0204b9a4
 	.word 0x020d25ac
 .L0204b9a8:
@@ -6944,7 +6944,7 @@ data_0204b9a4: @ 0x0204b9a4
 	adds r0, r4, #0
 	bl func_0204c930
 	adds r0, r4, #0
-	bl func_0204b534
+	bl DataBrowser_FreePreview
 	b .L0204ba70
 .L0204ba68:
 	adds r0, r4, #0
@@ -6993,8 +6993,8 @@ func_0204baa0: @ 0x0204baa0
 .L0204bab6:
 	bx lr
 
-	thumb_func_start func_0204bab8
-func_0204bab8: @ 0x0204bab8
+	thumb_func_start DataBrowser_IsBusy
+DataBrowser_IsBusy: @ 0x0204bab8
 	ldr r0, [r0]
 	cmp r0, #1
 	beq .L0204bac2
@@ -7005,8 +7005,8 @@ func_0204bab8: @ 0x0204bab8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204bac8
-func_0204bac8: @ 0x0204bac8
+	thumb_func_start DataBrowser_HandleTouch
+DataBrowser_HandleTouch: @ 0x0204bac8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -7063,7 +7063,7 @@ func_0204bac8: @ 0x0204bac8
 	adds r0, #0x5c
 	strb r1, [r0]
 	adds r0, r5, #0
-	bl func_0204beb8
+	bl DataBrowser_RefreshButtons
 .L0204bb3e:
 	ldr r3, [r5, #0x58]
 	movs r0, #0x10
@@ -7087,7 +7087,7 @@ func_0204bac8: @ 0x0204bac8
 	adds r0, #0x5c
 	strb r1, [r0]
 	adds r0, r5, #0
-	bl func_0204beb8
+	bl DataBrowser_RefreshButtons
 	b .L0204bdb4
 .L0204bb72:
 	adds r0, r5, #0
@@ -7110,7 +7110,7 @@ func_0204bac8: @ 0x0204bac8
 	beq .L0204bba4
 	adds r0, r5, #0
 	movs r1, #1
-	bl func_0204c18c
+	bl DataBrowser_ChangeEntry
 	bl Sound_PlayPress
 .L0204bba4:
 	ldr r3, [r5, #0x40]
@@ -7129,7 +7129,7 @@ func_0204bac8: @ 0x0204bac8
 	movs r1, #0
 	adds r0, r5, #0
 	mvns r1, r1
-	bl func_0204c18c
+	bl DataBrowser_ChangeEntry
 	bl Sound_PlayPress
 .L0204bbce:
 	adds r0, r5, #0
@@ -7271,7 +7271,7 @@ func_0204bac8: @ 0x0204bac8
 	cmp r0, #0
 	beq .L0204bd08
 	adds r0, r5, #0
-	bl func_0204bdb8
+	bl DataBrowser_SendSelected
 	bl Sound_PlaySelect
 .L0204bd08:
 	ldr r3, [r5, #0x20]
@@ -7310,7 +7310,7 @@ func_0204bac8: @ 0x0204bac8
 	beq .L0204bd5c
 	adds r0, r5, #0
 	movs r1, #1
-	bl func_0204c18c
+	bl DataBrowser_ChangeEntry
 	bl Sound_PlayPress
 .L0204bd5c:
 	adds r0, r5, #0
@@ -7321,7 +7321,7 @@ func_0204bac8: @ 0x0204bac8
 	beq .L0204bd74
 	adds r0, r5, #0
 	subs r1, #0x11
-	bl func_0204c18c
+	bl DataBrowser_ChangeEntry
 	bl Sound_PlayPress
 .L0204bd74:
 	adds r0, r5, #0
@@ -7357,8 +7357,8 @@ func_0204bac8: @ 0x0204bac8
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0204bdb8
-func_0204bdb8: @ 0x0204bdb8
+	thumb_func_start DataBrowser_SendSelected
+DataBrowser_SendSelected: @ 0x0204bdb8
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7451,7 +7451,7 @@ func_0204be50: @ 0x0204be50
 	adds r0, #0x5c
 	strb r1, [r0]
 	adds r0, r4, #0
-	bl func_0204beb8
+	bl DataBrowser_RefreshButtons
 .L0204be6e:
 	pop {r4, pc}
 
@@ -7483,8 +7483,8 @@ func_0204be70: @ 0x0204be70
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204bea8
-func_0204bea8: @ 0x0204bea8
+	thumb_func_start DataBrowser_SetMode
+DataBrowser_SetMode: @ 0x0204bea8
 	adds r2, r0, #0
 	adds r2, #0x5c
 	ldr r3, data_0204beb4 @ =0x0204beb9
@@ -7492,10 +7492,10 @@ func_0204bea8: @ 0x0204bea8
 	bx r3
 	.byte 0xc0, 0x46
 data_0204beb4: @ 0x0204beb4
-	.word func_0204beb8
+	.word DataBrowser_RefreshButtons
 
-	thumb_func_start func_0204beb8
-func_0204beb8: @ 0x0204beb8
+	thumb_func_start DataBrowser_RefreshButtons
+DataBrowser_RefreshButtons: @ 0x0204beb8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -7793,8 +7793,8 @@ func_0204beb8: @ 0x0204beb8
 data_0204c0e4: @ 0x0204c0e4
 	.word data_0208d098
 
-	thumb_func_start func_0204c0e8
-func_0204c0e8: @ 0x0204c0e8
+	thumb_func_start DataBrowser_SetCaption
+DataBrowser_SetCaption: @ 0x0204c0e8
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -7874,13 +7874,13 @@ func_0204c15c: @ 0x0204c15c
 .L0204c17e:
 	movs r1, #0
 	str r2, [r0, #0x7c]
-	bl func_0204c18c
+	bl DataBrowser_ChangeEntry
 	pop {r4, r5, r6, pc}
 data_0204c188: @ 0x0204c188
 	.word data_0208d098
 
-	thumb_func_start func_0204c18c
-func_0204c18c: @ 0x0204c18c
+	thumb_func_start DataBrowser_ChangeEntry
+DataBrowser_ChangeEntry: @ 0x0204c18c
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r6, data_0204c22c @ =0x0208d098
 	adds r5, r0, #0
@@ -7953,9 +7953,9 @@ func_0204c18c: @ 0x0204c18c
 	movs r1, #1
 	bl func_0204c640
 	adds r0, r5, #0
-	bl func_0204c0e8
+	bl DataBrowser_SetCaption
 	adds r0, r5, #0
-	bl func_0204beb8
+	bl DataBrowser_RefreshButtons
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 data_0204c22c: @ 0x0204c22c
@@ -8018,8 +8018,8 @@ data_0204c28c: @ 0x0204c28c
 data_0204c290: @ 0x0204c290
 	.word 0x0208d09f
 
-	thumb_func_start func_0204c294
-func_0204c294: @ 0x0204c294
+	thumb_func_start DataBrowser_ShowEntry
+DataBrowser_ShowEntry: @ 0x0204c294
 	push {r4, r5, lr}
 	sub sp, #0x24
 	adds r4, r0, #0

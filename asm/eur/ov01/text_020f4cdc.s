@@ -38,8 +38,8 @@ ov01_func_020f4cf0: @ 0x020f4cf0
 .Lov01_020f4d1a:
 	pop {r4, pc}
 
-	thumb_func_start ov01_func_020f4d1c
-ov01_func_020f4d1c: @ 0x020f4d1c
+	thumb_func_start Obj073_State1
+Obj073_State1: @ 0x020f4d1c
 	push {r4, lr}
 	sub sp, #8
 	ldr r1, ov01_data_020f4dfc @ =0x027e0be0
@@ -160,8 +160,8 @@ ov01_data_020f4e04: @ 0x020f4e04
 ov01_data_020f4e08: @ 0x020f4e08
 	.word 0x027e0c48
 
-	thumb_func_start Obj0B3_State1
-Obj0B3_State1: @ 0x020f4e0c
+	thumb_func_start Obj073_State15
+Obj073_State15: @ 0x020f4e0c
 	push {r4, r5, lr}
 	sub sp, #0x44
 	adds r4, r0, #0
@@ -287,8 +287,8 @@ ov01_data_020f4f0c: @ 0x020f4f0c
 ov01_data_020f4f10: @ 0x020f4f10
 	.word ov01_data_020f9988
 
-	thumb_func_start Obj0B3_State2
-Obj0B3_State2: @ 0x020f4f14
+	thumb_func_start Obj073_State16
+Obj073_State16: @ 0x020f4f14
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -349,8 +349,8 @@ ov01_data_020f4f88: @ 0x020f4f88
 ov01_data_020f4f8c: @ 0x020f4f8c
 	.word ov01_data_020f9978
 
-	thumb_func_start Obj0B3_State3
-Obj0B3_State3: @ 0x020f4f90
+	thumb_func_start Obj073_State2
+Obj073_State2: @ 0x020f4f90
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x30
 	adds r5, r0, #0
@@ -501,8 +501,8 @@ ov01_data_020f50b8: @ 0x020f50b8
 ov01_data_020f50bc: @ 0x020f50bc
 	.word ov01_data_020f9a20
 
-	thumb_func_start ov01_func_020f50c0
-ov01_func_020f50c0: @ 0x020f50c0
+	thumb_func_start Obj073_State3
+Obj073_State3: @ 0x020f50c0
 	push {r4, r5, r6, lr}
 	sub sp, #0x20
 	movs r6, #0
@@ -1399,8 +1399,8 @@ ov01_data_020f578c: @ 0x020f578c
 ov01_data_020f5790: @ 0x020f5790
 	.word ov01_data_020f9948
 
-	thumb_func_start ov01_func_020f5794
-ov01_func_020f5794: @ 0x020f5794
+	thumb_func_start Obj073_State4
+Obj073_State4: @ 0x020f5794
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x48
 	adds r5, r0, #0
@@ -3066,8 +3066,8 @@ ov01_data_020f6460: @ 0x020f6460
 ov01_data_020f6464: @ 0x020f6464
 	.word ov01_data_020f9920
 
-	thumb_func_start Obj0B3_State4
-Obj0B3_State4: @ 0x020f6468
+	thumb_func_start Obj073_State5
+Obj073_State5: @ 0x020f6468
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -3132,8 +3132,8 @@ ov01_data_020f64dc: @ 0x020f64dc
 ov01_data_020f64e0: @ 0x020f64e0
 	.word ov01_data_020f9970
 
-	thumb_func_start Obj0B3_State5
-Obj0B3_State5: @ 0x020f64e4
+	thumb_func_start Obj073_State6
+Obj073_State6: @ 0x020f64e4
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	movs r0, #1
@@ -3222,8 +3222,8 @@ ov01_data_020f6590: @ 0x020f6590
 ov01_data_020f6594: @ 0x020f6594
 	.word ov01_data_020f9908
 
-	thumb_func_start Obj0B3_State6
-Obj0B3_State6: @ 0x020f6598
+	thumb_func_start Obj073_State7
+Obj073_State7: @ 0x020f6598
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -3281,8 +3281,8 @@ ov01_data_020f660c: @ 0x020f660c
 ov01_data_020f6610: @ 0x020f6610
 	.word ov01_data_020f9900
 
-	thumb_func_start Obj0B3_State7
-Obj0B3_State7: @ 0x020f6614
+	thumb_func_start Obj073_State17
+Obj073_State17: @ 0x020f6614
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	adds r5, r0, #0
@@ -3368,8 +3368,8 @@ ov01_data_020f66bc: @ 0x020f66bc
 ov01_data_020f66c0: @ 0x020f66c0
 	.word ov01_data_020f98f8
 
-	thumb_func_start Obj0B3_State8
-Obj0B3_State8: @ 0x020f66c4
+	thumb_func_start Obj073_State8
+Obj073_State8: @ 0x020f66c4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -3547,8 +3547,8 @@ ov01_data_020f682c: @ 0x020f682c
 ov01_data_020f6830: @ 0x020f6830
 	.word ov01_data_020f98f0
 
-	thumb_func_start Obj0B3_State9
-Obj0B3_State9: @ 0x020f6834
+	thumb_func_start Obj073_State9
+Obj073_State9: @ 0x020f6834
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -3690,8 +3690,8 @@ ov01_data_020f694c: @ 0x020f694c
 ov01_data_020f6950: @ 0x020f6950
 	.word 0x0000010f
 
-	thumb_func_start ov01_func_020f6954
-ov01_func_020f6954: @ 0x020f6954
+	thumb_func_start Obj073_State10
+Obj073_State10: @ 0x020f6954
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -3775,8 +3775,8 @@ ov01_data_020f69f8: @ 0x020f69f8
 ov01_data_020f69fc: @ 0x020f69fc
 	.word ov01_data_020f9910
 
-	thumb_func_start Obj0B3_State10
-Obj0B3_State10: @ 0x020f6a00
+	thumb_func_start Obj073_State11
+Obj073_State11: @ 0x020f6a00
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -3954,8 +3954,8 @@ ov01_data_020f6b68: @ 0x020f6b68
 ov01_data_020f6b6c: @ 0x020f6b6c
 	.word 0x027e0be0
 
-	thumb_func_start Obj0B3_State11
-Obj0B3_State11: @ 0x020f6b70
+	thumb_func_start Obj073_State12
+Obj073_State12: @ 0x020f6b70
 	push {r3, lr}
 	bl Object_StateJustEntered
 	cmp r0, #0
@@ -3970,8 +3970,8 @@ Obj0B3_State11: @ 0x020f6b70
 ov01_data_020f6b88: @ 0x020f6b88
 	.word 0x027e0be0
 
-	thumb_func_start Obj0B3_State12
-Obj0B3_State12: @ 0x020f6b8c
+	thumb_func_start Obj073_State13
+Obj073_State13: @ 0x020f6b8c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -4316,13 +4316,13 @@ ov01_data_020f6e48: @ 0x020f6e48
 ov01_data_020f6e4c: @ 0x020f6e4c
 	.word ov01_data_020f98d8
 
-	thumb_func_start Obj0B3_State13
-Obj0B3_State13: @ 0x020f6e50
+	thumb_func_start Obj073_State18
+Obj073_State18: @ 0x020f6e50
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0B3_State14
-Obj0B3_State14: @ 0x020f6e54
+	thumb_func_start Obj073_State14
+Obj073_State14: @ 0x020f6e54
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -6752,8 +6752,8 @@ ov01_data_020f8124: @ 0x020f8124
 ov01_data_020f8128: @ 0x020f8128
 	.word 0x00001d48
 
-	thumb_func_start ov01_func_020f812c
-ov01_func_020f812c: @ 0x020f812c
+	thumb_func_start Obj0BC_State1
+Obj0BC_State1: @ 0x020f812c
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -6859,8 +6859,8 @@ ov01_data_020f81f0: @ 0x020f81f0
 ov01_data_020f81f4: @ 0x020f81f4
 	.word 0x0000069d
 
-	thumb_func_start ov01_func_020f81f8
-ov01_func_020f81f8: @ 0x020f81f8
+	thumb_func_start Obj0BC_State2
+Obj0BC_State2: @ 0x020f81f8
 	push {r4, r5, lr}
 	sub sp, #0x44
 	adds r4, r0, #0
@@ -6948,8 +6948,8 @@ ov01_data_020f82ac: @ 0x020f82ac
 ov01_data_020f82b0: @ 0x020f82b0
 	.word 0xbe60c000
 
-	thumb_func_start ov01_func_020f82b4
-ov01_func_020f82b4: @ 0x020f82b4
+	thumb_func_start Obj0BC_State3
+Obj0BC_State3: @ 0x020f82b4
 	push {r3, r4, r5, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -7137,8 +7137,8 @@ ov01_data_020f842c: @ 0x020f842c
 ov01_data_020f8430: @ 0x020f8430
 	.word ov01_data_020f9ba8
 
-	thumb_func_start ov01_func_020f8434
-ov01_func_020f8434: @ 0x020f8434
+	thumb_func_start Obj0BC_State4
+Obj0BC_State4: @ 0x020f8434
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x7c
 	adds r4, r0, #0
@@ -7479,8 +7479,8 @@ ov01_data_020f86f8: @ 0x020f86f8
 ov01_data_020f86fc: @ 0x020f86fc
 	.word 0x00001d48
 
-	thumb_func_start ov01_func_020f8700
-ov01_func_020f8700: @ 0x020f8700
+	thumb_func_start Obj0BC_State5
+Obj0BC_State5: @ 0x020f8700
 	push {r4, r5, lr}
 	sub sp, #0x44
 	adds r5, r0, #0
@@ -7621,8 +7621,8 @@ ov01_data_020f881c: @ 0x020f881c
 ov01_data_020f8820: @ 0x020f8820
 	.word 0x00007fff
 
-	thumb_func_start Obj0BC_State1
-Obj0BC_State1: @ 0x020f8824
+	thumb_func_start ov01_func_020f8824
+ov01_func_020f8824: @ 0x020f8824
 	push {r4, r5, lr}
 	sub sp, #0x24
 	adds r5, r1, #0
@@ -7736,13 +7736,13 @@ ov01_data_020f89ec: @ 0x020f89ec
 	.word 0x00000dc3, 0x00000f0a, 0x00000000, 0x00000000
 	.word 0x00000000
 ov01_data_020f8a20: @ 0x020f8a20
-	.word ov01_func_020e53d8, 0x00000000
+	.word HubScene_Callback1, 0x00000000
 ov01_data_020f8a28: @ 0x020f8a28
 	.word ov01_func_020e5424, 0x00000000
 ov01_data_020f8a30: @ 0x020f8a30
 	.word ov01_func_020e5464, 0x00000000
 ov01_data_020f8a38: @ 0x020f8a38
-	.word ov01_func_020e53fc, 0x00000000, 0x00000000, 0x00000000
+	.word HubScene_Callback2, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f8a48: @ 0x020f8a48
 	.word ov01_func_020e5d5c, 0x00000000, 0x00000000
 ov01_data_020f8a54: @ 0x020f8a54
@@ -7802,63 +7802,63 @@ ov01_data_020f8c0c: @ 0x020f8c0c
 	.word thunk_Object_GetSegments_3, ov01_func_020e8864, ov01_func_020e88c0, func_02020a94
 	.word func_02020b4c, func_02021364
 ov01_data_020f8c74: @ 0x020f8c74
-	.word ov01_func_020e9ab4, 0x00000000
+	.word Obj0BF_State2, 0x00000000
 ov01_data_020f8c7c: @ 0x020f8c7c
-	.word ov01_func_020e98a8, 0x00000000
+	.word Obj0BF_State10, 0x00000000
 ov01_data_020f8c84: @ 0x020f8c84
-	.word ov01_func_020e9968, 0x00000000
+	.word Obj0BF_State11, 0x00000000
 ov01_data_020f8c8c: @ 0x020f8c8c
-	.word ov01_func_020e98a8, 0x00000000
+	.word Obj0BF_State10, 0x00000000
 ov01_data_020f8c94: @ 0x020f8c94
 	.word func_0204b608, 0x00000000
 ov01_data_020f8c9c: @ 0x020f8c9c
-	.word ov01_func_020e9694, 0x00000000
+	.word Obj0BF_State7, 0x00000000
 ov01_data_020f8ca4: @ 0x020f8ca4
-	.word ov01_func_020e9968, 0x00000000
+	.word Obj0BF_State11, 0x00000000
 ov01_data_020f8cac: @ 0x020f8cac
-	.word ov01_func_020e96f0, 0x00000000
+	.word Obj0BF_State8, 0x00000000
 ov01_data_020f8cb4: @ 0x020f8cb4
-	.word ov01_func_020e9694, 0x00000000
+	.word Obj0BF_State7, 0x00000000
 ov01_data_020f8cbc: @ 0x020f8cbc
-	.word ov01_func_020e9ab4, 0x00000000
+	.word Obj0BF_State2, 0x00000000
 ov01_data_020f8cc4: @ 0x020f8cc4
-	.word ov01_func_020e95fc, 0x00000000
+	.word Obj0BF_State6, 0x00000000
 ov01_data_020f8ccc: @ 0x020f8ccc
-	.word ov01_func_020e98a8, 0x00000000
+	.word Obj0BF_State10, 0x00000000
 ov01_data_020f8cd4: @ 0x020f8cd4
-	.word ov01_func_020e9ba4, 0x00000000
+	.word Obj0BF_State3, 0x00000000
 ov01_data_020f8cdc: @ 0x020f8cdc
-	.word ov01_func_020e94e0, 0x00000000
+	.word Obj0BF_State1, 0x00000000
 ov01_data_020f8ce4: @ 0x020f8ce4
-	.word ov01_func_020e9ab4, 0x00000000
+	.word Obj0BF_State2, 0x00000000
 ov01_data_020f8cec: @ 0x020f8cec
-	.word ov01_func_020e96f0, 0x00000000
+	.word Obj0BF_State8, 0x00000000
 ov01_data_020f8cf4: @ 0x020f8cf4
-	.word ov01_func_020e9694, 0x00000000
+	.word Obj0BF_State7, 0x00000000
 ov01_data_020f8cfc: @ 0x020f8cfc
-	.word ov01_func_020e9694, 0x00000000
+	.word Obj0BF_State7, 0x00000000
 ov01_data_020f8d04: @ 0x020f8d04
-	.word ov01_func_020e9ab8, 0x00000000
+	.word Obj0BF_State12, 0x00000000
 ov01_data_020f8d0c: @ 0x020f8d0c
-	.word ov01_func_020e96f0, 0x00000000
+	.word Obj0BF_State8, 0x00000000
 ov01_data_020f8d14: @ 0x020f8d14
-	.word ov01_func_020e9694, 0x00000000
+	.word Obj0BF_State7, 0x00000000
 ov01_data_020f8d1c: @ 0x020f8d1c
-	.word ov01_func_020e9ba4, 0x00000000
+	.word Obj0BF_State3, 0x00000000
 ov01_data_020f8d24: @ 0x020f8d24
-	.word ov01_func_020e980c, 0x00000000
+	.word Obj0BF_State9, 0x00000000
 ov01_data_020f8d2c: @ 0x020f8d2c
-	.word ov01_func_020e9694, 0x00000000
+	.word Obj0BF_State7, 0x00000000
 ov01_data_020f8d34: @ 0x020f8d34
-	.word ov01_func_020e95fc, 0x00000000
+	.word Obj0BF_State6, 0x00000000
 ov01_data_020f8d3c: @ 0x020f8d3c
-	.word ov01_func_020e9560, 0x00000000
+	.word Obj0BF_State5, 0x00000000
 ov01_data_020f8d44: @ 0x020f8d44
-	.word ov01_func_020e94e0, 0x00000000
+	.word Obj0BF_State1, 0x00000000
 ov01_data_020f8d4c: @ 0x020f8d4c
-	.word ov01_func_020e94e0, 0x00000000
+	.word Obj0BF_State1, 0x00000000
 ov01_data_020f8d54: @ 0x020f8d54
-	.word ov01_func_020e9c00, 0x00000000, 0x00000000, 0x00000000
+	.word Obj0BF_State4, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f8d64: @ 0x020f8d64
 	.word Obj0BF_Init, Obj0BF_Update, Obj0BF_Dtor, Obj0BF_DeletingDtor
 	.word func_0200e660, ov01_func_020e934c, func_0200e6a0, func_0200e6a4
@@ -7873,11 +7873,11 @@ ov01_data_020f8d90: @ 0x020f8d90
 ov01_data_020f8df0: @ 0x020f8df0
 	.word 0xffffffff
 ov01_data_020f8df4: @ 0x020f8df4
-	.word ov01_func_020ea700, 0x00000000
+	.word Obj05E_State2, 0x00000000
 ov01_data_020f8dfc: @ 0x020f8dfc
-	.word ov01_func_020ea67c, 0x00000000
+	.word Obj05E_State1, 0x00000000
 ov01_data_020f8e04: @ 0x020f8e04
-	.word ov01_func_020ea8a0, 0x00000000, 0x00000000, 0x00000000
+	.word Obj05E_State3, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f8e14: @ 0x020f8e14
 	.word Obj05E_Init, Obj05E_Update, Obj05E_Dtor, Obj05E_DeletingDtor
 	.word func_0200e660, ov01_func_020ea074, func_0200e6a0, func_0200e6a4
@@ -7894,9 +7894,9 @@ ov01_data_020f8e80: @ 0x020f8e80
 ov01_data_020f8e8c: @ 0x020f8e8c
 	.word func_0204b608, 0x00000000
 ov01_data_020f8e94: @ 0x020f8e94
-	.word ov01_func_020eb328, 0x00000000
+	.word Obj05F_State1, 0x00000000
 ov01_data_020f8e9c: @ 0x020f8e9c
-	.word ov01_func_020eb328, 0x00000000
+	.word Obj05F_State1, 0x00000000
 ov01_data_020f8ea4: @ 0x020f8ea4
 	.word ov01_func_020eb454, 0x00000000
 ov01_data_020f8eac: @ 0x020f8eac
@@ -7904,7 +7904,7 @@ ov01_data_020f8eac: @ 0x020f8eac
 ov01_data_020f8eb4: @ 0x020f8eb4
 	.word ov01_func_020eb6c0, 0x00000000
 ov01_data_020f8ebc: @ 0x020f8ebc
-	.word ov01_func_020eb328, 0x00000000
+	.word Obj05F_State1, 0x00000000
 ov01_data_020f8ec4: @ 0x020f8ec4
 	.word ov01_func_020eb3dc, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f8ed4: @ 0x020f8ed4
@@ -7947,27 +7947,27 @@ ov01_data_020f8fbc: @ 0x020f8fbc
 ov01_data_020f9018: @ 0x020f9018
 	.word func_0204b608, 0x00000000
 ov01_data_020f9020: @ 0x020f9020
-	.word ov01_func_020ec6f8, 0x00000000
+	.word Obj0AF_State5, 0x00000000
 ov01_data_020f9028: @ 0x020f9028
-	.word ov01_func_020ec8f8, 0x00000000
+	.word Obj0AF_State2, 0x00000000
 ov01_data_020f9030: @ 0x020f9030
-	.word ov01_func_020ec84c, 0x00000000
+	.word Obj0AF_State7, 0x00000000
 ov01_data_020f9038: @ 0x020f9038
-	.word ov01_func_020ec7d4, 0x00000000
+	.word Obj0AF_State6, 0x00000000
 ov01_data_020f9040: @ 0x020f9040
-	.word ov01_func_020ec4e4, 0x00000000
+	.word Obj0AF_State1, 0x00000000
 ov01_data_020f9048: @ 0x020f9048
-	.word ov01_func_020ec84c, 0x00000000
+	.word Obj0AF_State7, 0x00000000
 ov01_data_020f9050: @ 0x020f9050
-	.word ov01_func_020ec584, 0x00000000
+	.word Obj0AF_State4, 0x00000000
 ov01_data_020f9058: @ 0x020f9058
-	.word ov01_func_020ec8f8, 0x00000000
+	.word Obj0AF_State2, 0x00000000
 ov01_data_020f9060: @ 0x020f9060
-	.word ov01_func_020ec518, 0x00000000
+	.word Obj0AF_State3, 0x00000000
 ov01_data_020f9068: @ 0x020f9068
-	.word ov01_func_020ec4e4, 0x00000000
+	.word Obj0AF_State1, 0x00000000
 ov01_data_020f9070: @ 0x020f9070
-	.word ov01_func_020ec8f8, 0x00000000, 0x00000000, 0x00000000
+	.word Obj0AF_State2, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f9080: @ 0x020f9080
 	.word Obj036_Init, Obj036_Update, Obj036_Dtor, Obj036_DeletingDtor
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
@@ -7983,29 +7983,29 @@ ov01_data_020f90f0: @ 0x020f90f0
 	.word thunk_Obj0AF_Draw, thunk_Object_GetSegments_3, func_0200f4bc, Obj0AF_Draw
 	.word func_0200fa98, func_0200f898, ov01_func_020ec2d0, func_0200f95c
 ov01_data_020f9110: @ 0x020f9110
-	.word ov01_func_020ed3cc, 0x00000000
+	.word Obj061_State2, 0x00000000
 ov01_data_020f9118: @ 0x020f9118
-	.word ov01_func_020ed3cc, 0x00000000
+	.word Obj061_State2, 0x00000000
 ov01_data_020f9120: @ 0x020f9120
-	.word ov01_func_020ece7c, 0x00000000
+	.word Obj061_State1, 0x00000000
 ov01_data_020f9128: @ 0x020f9128
-	.word ov01_func_020ed92c, 0x00000000
+	.word Obj061_State5, 0x00000000
 ov01_data_020f9130: @ 0x020f9130
-	.word ov01_func_020ed528, 0x00000000
+	.word Obj061_State3, 0x00000000
 ov01_data_020f9138: @ 0x020f9138
-	.word ov01_func_020ed3cc, 0x00000000
+	.word Obj061_State2, 0x00000000
 ov01_data_020f9140: @ 0x020f9140
-	.word ov01_func_020ed83c, 0x00000000
+	.word Obj061_State4, 0x00000000
 ov01_data_020f9148: @ 0x020f9148
-	.word ov01_func_020ed0d8, 0x00000000
+	.word Obj061_State7, 0x00000000
 ov01_data_020f9150: @ 0x020f9150
-	.word ov01_func_020eced8, 0x00000000
+	.word Obj061_State6, 0x00000000
 ov01_data_020f9158: @ 0x020f9158
-	.word ov01_func_020ed83c, 0x00000000
+	.word Obj061_State4, 0x00000000
 ov01_data_020f9160: @ 0x020f9160
-	.word ov01_func_020ece7c, 0x00000000
+	.word Obj061_State1, 0x00000000
 ov01_data_020f9168: @ 0x020f9168
-	.word ov01_func_020ece7c, 0x00000000
+	.word Obj061_State1, 0x00000000
 ov01_data_020f9170: @ 0x020f9170
 	.word func_0204f528, 0x00000000
 ov01_data_020f9178: @ 0x020f9178
@@ -8043,27 +8043,27 @@ ov01_data_020f9288: @ 0x020f9288
 ov01_data_020f9290: @ 0x020f9290
 	.word ov01_func_020eed7c, 0x00000000
 ov01_data_020f9298: @ 0x020f9298
-	.word ov01_func_020ee5a4, 0x00000000
+	.word Obj107_State1, 0x00000000
 ov01_data_020f92a0: @ 0x020f92a0
 	.word func_0204b608, 0x00000000
 ov01_data_020f92a8: @ 0x020f92a8
-	.word ov01_func_020ee904, 0x00000000
+	.word Obj048_State1, 0x00000000
 ov01_data_020f92b0: @ 0x020f92b0
 	.word ov01_func_020ef0a8, 0x00000000
 ov01_data_020f92b8: @ 0x020f92b8
 	.word ov01_func_020eefb0, 0x00000000
 ov01_data_020f92c0: @ 0x020f92c0
-	.word ov01_func_020ee6e0, 0x00000000
+	.word Obj107_State2, 0x00000000
 ov01_data_020f92c8: @ 0x020f92c8
-	.word ov01_func_020eed68, 0x00000000
+	.word Obj0AD_State1, 0x00000000
 ov01_data_020f92d0: @ 0x020f92d0
 	.word ov01_func_020eefb0, 0x00000000
 ov01_data_020f92d8: @ 0x020f92d8
 	.word ov01_func_020ee908, 0x00000000
 ov01_data_020f92e0: @ 0x020f92e0
-	.word ov01_func_020eed68, 0x00000000
+	.word Obj0AD_State1, 0x00000000
 ov01_data_020f92e8: @ 0x020f92e8
-	.word ov01_func_020ee6e0, 0x00000000
+	.word Obj107_State2, 0x00000000
 ov01_data_020f92f0: @ 0x020f92f0
 	.word 0x00000000, 0x00001000, 0x00000000, 0x00000000
 	.word 0x00000000
@@ -8168,7 +8168,7 @@ ov01_data_020f9624: @ 0x020f9624
 ov01_data_020f9664: @ 0x020f9664
 	.word func_0204b608, 0x00000000
 ov01_data_020f966c: @ 0x020f966c
-	.word ov01_func_020f27f8, 0x00000000
+	.word Obj0B4_State2, 0x00000000
 ov01_data_020f9674: @ 0x020f9674
 	.word ov01_func_020f2b88, 0x00000000
 ov01_data_020f967c: @ 0x020f967c
@@ -8182,13 +8182,13 @@ ov01_data_020f9694: @ 0x020f9694
 ov01_data_020f969c: @ 0x020f969c
 	.word ov01_func_020f2870, 0x00000000
 ov01_data_020f96a4: @ 0x020f96a4
-	.word ov01_func_020f27f8, 0x00000000
+	.word Obj0B4_State2, 0x00000000
 ov01_data_020f96ac: @ 0x020f96ac
 	.word ov01_func_020f2804, 0x00000000
 ov01_data_020f96b4: @ 0x020f96b4
-	.word ov01_func_020f27f8, 0x00000000
+	.word Obj0B4_State2, 0x00000000
 ov01_data_020f96bc: @ 0x020f96bc
-	.word ov01_func_020f276c, 0x00000000, 0x00000000, 0x00000000
+	.word Obj0B4_State1, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f96cc: @ 0x020f96cc
 	.word Obj112_Init, Obj112_Update, Obj112_Dtor, Obj112_DeletingDtor
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
@@ -8206,13 +8206,13 @@ ov01_data_020f9720: @ 0x020f9720
 	.word 0x00000000, ov01_func_020e8938, thunk_Object_GetSegments_3, ov01_func_020f2c60
 	.word ov01_func_020f2ca8, func_02020a94, func_02020b4c, func_02021364
 ov01_data_020f9790: @ 0x020f9790
-	.word ov01_func_020f30d4, 0x00000000
+	.word Obj04E_State1, 0x00000000
 ov01_data_020f9798: @ 0x020f9798
 	.word ov01_func_020f370c, 0x00000000
 ov01_data_020f97a0: @ 0x020f97a0
 	.word ov01_func_020f3710, 0x00000000
 ov01_data_020f97a8: @ 0x020f97a8
-	.word ov01_func_020f30d4, 0x00000000
+	.word Obj04E_State1, 0x00000000
 ov01_data_020f97b0: @ 0x020f97b0
 	.word ov01_func_020f30d8, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f97c0: @ 0x020f97c0
@@ -8243,89 +8243,89 @@ ov01_data_020f98c4: @ 0x020f98c4
 ov01_data_020f98d0: @ 0x020f98d0
 	.word func_0204b608, 0x00000000
 ov01_data_020f98d8: @ 0x020f98d8
-	.word Obj0B3_State4, 0x00000000
+	.word Obj073_State5, 0x00000000
 ov01_data_020f98e0: @ 0x020f98e0
-	.word Obj0B3_State8, 0x00000000
+	.word Obj073_State8, 0x00000000
 ov01_data_020f98e8: @ 0x020f98e8
 	.word ov01_func_020f0740, 0x00000000
 ov01_data_020f98f0: @ 0x020f98f0
-	.word Obj0B3_State9, 0x00000000
+	.word Obj073_State9, 0x00000000
 ov01_data_020f98f8: @ 0x020f98f8
-	.word Obj0B3_State1, 0x00000000
+	.word Obj073_State15, 0x00000000
 ov01_data_020f9900: @ 0x020f9900
-	.word ov01_func_020f4d1c, 0x00000000
+	.word Obj073_State1, 0x00000000
 ov01_data_020f9908: @ 0x020f9908
-	.word Obj0B3_State14, 0x00000000
+	.word Obj073_State14, 0x00000000
 ov01_data_020f9910: @ 0x020f9910
-	.word Obj0B3_State3, 0x00000000
+	.word Obj073_State2, 0x00000000
 ov01_data_020f9918: @ 0x020f9918
-	.word Obj0B3_State3, 0x00000000
+	.word Obj073_State2, 0x00000000
 ov01_data_020f9920: @ 0x020f9920
-	.word Obj0B3_State4, 0x00000000
+	.word Obj073_State5, 0x00000000
 ov01_data_020f9928: @ 0x020f9928
-	.word Obj0B3_State11, 0x00000000
+	.word Obj073_State12, 0x00000000
 ov01_data_020f9930: @ 0x020f9930
-	.word ov01_func_020f50c0, 0x00000000
+	.word Obj073_State3, 0x00000000
 ov01_data_020f9938: @ 0x020f9938
-	.word Obj0B3_State4, 0x00000000
+	.word Obj073_State5, 0x00000000
 ov01_data_020f9940: @ 0x020f9940
-	.word Obj0B3_State12, 0x00000000
+	.word Obj073_State13, 0x00000000
 ov01_data_020f9948: @ 0x020f9948
-	.word Obj0B3_State4, 0x00000000
+	.word Obj073_State5, 0x00000000
 ov01_data_020f9950: @ 0x020f9950
-	.word Obj0B3_State8, 0x00000000
+	.word Obj073_State8, 0x00000000
 ov01_data_020f9958: @ 0x020f9958
-	.word Obj0B3_State12, 0x00000000
+	.word Obj073_State13, 0x00000000
 ov01_data_020f9960: @ 0x020f9960
-	.word Obj0B3_State10, 0x00000000
+	.word Obj073_State11, 0x00000000
 ov01_data_020f9968: @ 0x020f9968
-	.word Obj0B3_State6, 0x00000000
+	.word Obj073_State7, 0x00000000
 ov01_data_020f9970: @ 0x020f9970
-	.word Obj0B3_State5, 0x00000000
+	.word Obj073_State6, 0x00000000
 ov01_data_020f9978: @ 0x020f9978
-	.word Obj0B3_State3, 0x00000000
+	.word Obj073_State2, 0x00000000
 ov01_data_020f9980: @ 0x020f9980
-	.word ov01_func_020f4d1c, 0x00000000
+	.word Obj073_State1, 0x00000000
 ov01_data_020f9988: @ 0x020f9988
-	.word Obj0B3_State2, 0x00000000
+	.word Obj073_State16, 0x00000000
 ov01_data_020f9990: @ 0x020f9990
-	.word Obj0B3_State6, 0x00000000
+	.word Obj073_State7, 0x00000000
 ov01_data_020f9998: @ 0x020f9998
-	.word Obj0B3_State14, 0x00000000
+	.word Obj073_State14, 0x00000000
 ov01_data_020f99a0: @ 0x020f99a0
-	.word Obj0B3_State13, 0x00000000
+	.word Obj073_State18, 0x00000000
 ov01_data_020f99a8: @ 0x020f99a8
-	.word Obj0B3_State7, 0x00000000
+	.word Obj073_State17, 0x00000000
 ov01_data_020f99b0: @ 0x020f99b0
-	.word Obj0B3_State1, 0x00000000
+	.word Obj073_State15, 0x00000000
 ov01_data_020f99b8: @ 0x020f99b8
-	.word ov01_func_020f4d1c, 0x00000000
+	.word Obj073_State1, 0x00000000
 ov01_data_020f99c0: @ 0x020f99c0
-	.word Obj0B3_State13, 0x00000000
+	.word Obj073_State18, 0x00000000
 ov01_data_020f99c8: @ 0x020f99c8
-	.word Obj0B3_State7, 0x00000000
+	.word Obj073_State17, 0x00000000
 ov01_data_020f99d0: @ 0x020f99d0
-	.word Obj0B3_State8, 0x00000000
+	.word Obj073_State8, 0x00000000
 ov01_data_020f99d8: @ 0x020f99d8
-	.word Obj0B3_State12, 0x00000000
+	.word Obj073_State13, 0x00000000
 ov01_data_020f99e0: @ 0x020f99e0
-	.word Obj0B3_State3, 0x00000000
+	.word Obj073_State2, 0x00000000
 ov01_data_020f99e8: @ 0x020f99e8
-	.word ov01_func_020f6954, 0x00000000
+	.word Obj073_State10, 0x00000000
 ov01_data_020f99f0: @ 0x020f99f0
-	.word ov01_func_020f5794, 0x00000000
+	.word Obj073_State4, 0x00000000
 ov01_data_020f99f8: @ 0x020f99f8
-	.word ov01_func_020f50c0, 0x00000000
+	.word Obj073_State3, 0x00000000
 ov01_data_020f9a00: @ 0x020f9a00
-	.word Obj0B3_State13, 0x00000000
+	.word Obj073_State18, 0x00000000
 ov01_data_020f9a08: @ 0x020f9a08
-	.word ov01_func_020f4d1c, 0x00000000
+	.word Obj073_State1, 0x00000000
 ov01_data_020f9a10: @ 0x020f9a10
-	.word ov01_func_020f6954, 0x00000000
+	.word Obj073_State10, 0x00000000
 ov01_data_020f9a18: @ 0x020f9a18
-	.word ov01_func_020f5794, 0x00000000
+	.word Obj073_State4, 0x00000000
 ov01_data_020f9a20: @ 0x020f9a20
-	.word ov01_func_020f50c0, 0x00000000
+	.word Obj073_State3, 0x00000000
 ov01_data_020f9a28: @ 0x020f9a28
 	.word 0x09de09e3, 0x00000080, 0x00000060, 0x09df09e4
 	.word 0x00000030, 0x00000060, 0x09e009e5, 0x000000d0
@@ -8371,34 +8371,34 @@ ov01_data_020f9b68: @ 0x020f9b68
 	.word ov01_func_020ef1c0, thunk_Object_GetSegments_3, func_0200f4bc, func_0200faac
 	.word func_0200fa98, func_0200f898, ov01_func_020f71b4, func_0200f95c
 ov01_data_020f9b88: @ 0x020f9b88
-	.word ov01_func_020f82b4, 0x00000000
+	.word Obj0BC_State3, 0x00000000
 ov01_data_020f9b90: @ 0x020f9b90
-	.word ov01_func_020f81f8, 0x00000000
+	.word Obj0BC_State2, 0x00000000
 ov01_data_020f9b98: @ 0x020f9b98
-	.word ov01_func_020f812c, 0x00000000
+	.word Obj0BC_State1, 0x00000000
 ov01_data_020f9ba0: @ 0x020f9ba0
-	.word ov01_func_020f812c, 0x00000000
+	.word Obj0BC_State1, 0x00000000
 ov01_data_020f9ba8: @ 0x020f9ba8
-	.word ov01_func_020f8434, 0x00000000
+	.word Obj0BC_State4, 0x00000000
 ov01_data_020f9bb0: @ 0x020f9bb0
-	.word ov01_func_020f812c, 0x00000000
+	.word Obj0BC_State1, 0x00000000
 ov01_data_020f9bb8: @ 0x020f9bb8
-	.word ov01_func_020f8700, 0x00000000
+	.word Obj0BC_State5, 0x00000000
 ov01_data_020f9bc0: @ 0x020f9bc0
-	.word ov01_func_020f812c, 0x00000000
+	.word Obj0BC_State1, 0x00000000
 ov01_data_020f9bc8: @ 0x020f9bc8
-	.word ov01_func_020f812c, 0x00000000
+	.word Obj0BC_State1, 0x00000000
 ov01_data_020f9bd0: @ 0x020f9bd0
-	.word ov01_func_020f812c, 0x00000000
+	.word Obj0BC_State1, 0x00000000
 ov01_data_020f9bd8: @ 0x020f9bd8
-	.word ov01_func_020f812c, 0x00000000
+	.word Obj0BC_State1, 0x00000000
 ov01_data_020f9be0: @ 0x020f9be0
-	.word ov01_func_020f8434, 0x00000000
+	.word Obj0BC_State4, 0x00000000
 ov01_data_020f9be8: @ 0x020f9be8
 	.word 0x00000000, 0x00001000, 0x00000000, 0x00000000
 	.word 0x00000000
 ov01_data_020f9bfc: @ 0x020f9bfc
-	.word Obj0BC_State1, 0x00000000, 0x00000000
+	.word ov01_func_020f8824, 0x00000000, 0x00000000
 ov01_data_020f9c08: @ 0x020f9c08
 	.word Obj0BC_Init, Obj0BC_Update, Obj0BC_Dtor, Obj0BC_DeletingDtor
 	.word func_0200e660, ov01_func_020f7e08, func_0200e6a0, func_0200e6a4

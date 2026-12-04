@@ -3447,13 +3447,13 @@ data_02021af0: @ 0x02021af0
 data_02021af4: @ 0x02021af4
 	.word 0x027e0c28
 
-	thumb_func_start func_02021af8
-func_02021af8: @ 0x02021af8
+	thumb_func_start Obj093_State1
+Obj093_State1: @ 0x02021af8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02021afc
-func_02021afc: @ 0x02021afc
+	thumb_func_start Obj093_State2
+Obj093_State2: @ 0x02021afc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -3485,8 +3485,8 @@ func_02021afc: @ 0x02021afc
 data_02021b34: @ 0x02021b34
 	.word data_020960fc
 
-	thumb_func_start func_02021b38
-func_02021b38: @ 0x02021b38
+	thumb_func_start Obj093_State3
+Obj093_State3: @ 0x02021b38
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -5217,8 +5217,8 @@ data_02022860: @ 0x02022860
 data_02022864: @ 0x02022864
 	.word 0x00002108
 
-	thumb_func_start func_02022868
-func_02022868: @ 0x02022868
+	thumb_func_start Obj113_State1
+Obj113_State1: @ 0x02022868
 	push {r3, lr}
 	ldr r1, [r0]
 	ldr r1, [r1, #0x3c]
@@ -5226,8 +5226,8 @@ func_02022868: @ 0x02022868
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02022874
-func_02022874: @ 0x02022874
+	thumb_func_start Obj113_State2
+Obj113_State2: @ 0x02022874
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	movs r5, #0
@@ -8165,8 +8165,8 @@ func_02023f30: @ 0x02023f30
 	str r1, [r0]
 	bx lr
 
-	thumb_func_start func_02023f48
-func_02023f48: @ 0x02023f48
+	thumb_func_start Obj044_State1
+Obj044_State1: @ 0x02023f48
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #1
@@ -8226,8 +8226,8 @@ func_02023f48: @ 0x02023f48
 data_02023fc0: @ 0x02023fc0
 	.word data_0209651c
 
-	thumb_func_start func_02023fc4
-func_02023fc4: @ 0x02023fc4
+	thumb_func_start Obj044_State2
+Obj044_State2: @ 0x02023fc4
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -8360,8 +8360,8 @@ func_02023ff4: @ 0x02023ff4
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020240d8
-func_020240d8: @ 0x020240d8
+	thumb_func_start Obj044_Callback1
+Obj044_Callback1: @ 0x020240d8
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r4, r0, #0

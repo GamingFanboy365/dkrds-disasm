@@ -8315,7 +8315,7 @@ data_02094d04: @ 0x02094d04
 	.word NetSession_GetPlayerCount, NetSession_GetPlayerName, NetSession_IsPlayerConnected, func_0200bd98
 	.word func_0200be00, func_0200be0c, func_0200be18, func_0200b998
 	.word func_0200bd2c, func_0200bafc, func_0200bb08, func_0200c588
-	.word func_0200ba40, func_0200bd58, func_0200be24, 0x00000000
+	.word func_0200ba40, func_0200bd58, NetSession_Callback2, 0x00000000
 	.word 0x00000000
 data_02094d78: @ 0x02094d78
 	.word func_02009b90, func_02009b94, func_02009c34, func_02009dd4
@@ -8324,7 +8324,7 @@ data_02094d78: @ 0x02094d78
 	.word WifiSession_GetPlayerCount, WifiSession_GetPlayerName, WifiSession_IsPlayerConnected, func_02009fa0
 	.word func_0200a6c8, func_0200a6d4, func_0200a6e0, func_0200a16c
 	.word func_0200a268, func_0200a724, func_0200a760, func_0200a7a8
-	.word func_0200a234, func_0200a7b8, func_0200a6ec, 0x00000000
+	.word func_0200a234, func_0200a7b8, WifiSession_Callback1, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
@@ -8364,7 +8364,7 @@ data_02094ef0: @ 0x02094ef0
 	.word func_0200b138, func_0200b1a8, func_0200b160, func_0200bd98
 	.word func_0200be00, func_0200be0c, func_0200be18, func_0200b998
 	.word func_0200bd2c, func_0200bafc, func_0200bb08, func_0200c588
-	.word func_0200ba40, func_0200bd58, func_0200be24, 0x00000000
+	.word func_0200ba40, func_0200bd58, NetSession_Callback2, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
@@ -8380,7 +8380,7 @@ data_02094fd8: @ 0x02094fd8
 	.word NetSession_GetPlayerCount, NetSession_GetPlayerName, NetSession_IsPlayerConnected, func_0200bd98
 	.word func_0200be00, func_0200be0c, func_0200be18, func_0200b998
 	.word func_0200bd2c, func_0200bafc, func_0200bb08, func_0200c588
-	.word func_0200ba40, func_0200bd58, func_0200be24
+	.word func_0200ba40, func_0200bd58, NetSession_Callback2
 data_02095044: @ 0x02095044
 	.word 0x021a0202, 0x02030c00, 0x04100f02, 0x0303040f
 	.word 0x0f120208, 0x02140503, 0x09130214, 0x0a090410
@@ -8470,7 +8470,7 @@ data_02095318: @ 0x02095318
 data_02095334: @ 0x02095334
 	.word func_02014f64, func_02014fe8, func_020154ac, func_020151a0
 	.word Sprite_Remove, func_0201529c, func_02015478, func_020154c4
-	.word func_02015510, 0x00000000, 0x00000000
+	.word TextSprite_Callback1, 0x00000000, 0x00000000
 data_02095360: @ 0x02095360
 	.word func_0201568c, func_02015670, func_02015654, func_02015638
 data_02095370: @ 0x02095370
@@ -9191,17 +9191,17 @@ data_02097a98: @ 0x02097a98
 data_02097ac4: @ 0x02097ac4
 	.word thunk_Obj0A6_Draw, thunk_Object_GetSegments, Obj0A6_Draw
 data_02097ad0: @ 0x02097ad0
-	.word func_02021e24, 0x00000000
+	.word Obj093_State1, 0x00000000
 data_02097ad8: @ 0x02097ad8
-	.word func_02021e64, 0x00000000
+	.word Obj093_State3, 0x00000000
 data_02097ae0: @ 0x02097ae0
-	.word func_02021e28, 0x00000000
+	.word Obj093_State2, 0x00000000
 data_02097ae8: @ 0x02097ae8
-	.word func_02021e64, 0x00000000
+	.word Obj093_State3, 0x00000000
 data_02097af0: @ 0x02097af0
-	.word func_02021e24, 0x00000000
+	.word Obj093_State1, 0x00000000
 data_02097af8: @ 0x02097af8
-	.word func_02021e24, 0x00000000, 0x00000000, 0x00000000
+	.word Obj093_State1, 0x00000000, 0x00000000, 0x00000000
 data_02097b08: @ 0x02097b08
 	.word func_02021bd4, Obj093_Update, Obj093_Dtor, Obj093_DeletingDtor
 	.word func_0200e660, func_020305d0, func_0200e6a0, func_0203072c
@@ -9244,13 +9244,13 @@ data_02097cc8: @ 0x02097cc8
 	.word func_020214b4, thunk_Object_GetSegments, func_02022768, func_02022840
 	.word func_02020a94, func_02020b4c, func_02021364
 data_02097ce4: @ 0x02097ce4
-	.word func_02022b94, 0x00000000
+	.word Obj113_State1, 0x00000000
 data_02097cec: @ 0x02097cec
-	.word func_02022ba0, 0x00000000
+	.word Obj113_State2, 0x00000000
 data_02097cf4: @ 0x02097cf4
-	.word func_02022ba0, 0x00000000
+	.word Obj113_State2, 0x00000000
 data_02097cfc: @ 0x02097cfc
-	.word func_02022b94, 0x00000000, 0x00000000, 0x00000000
+	.word Obj113_State1, 0x00000000, 0x00000000, 0x00000000
 data_02097d0c: @ 0x02097d0c
 	.word Obj113_Init, Obj113_Update, Obj113_Dtor, Obj113_DeletingDtor
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
@@ -9308,13 +9308,13 @@ data_02097eb4: @ 0x02097eb4
 data_02097ee0: @ 0x02097ee0
 	.word thunk_Obj002_Draw, thunk_Object_GetSegments, func_0200f4bc, Obj002_Draw
 data_02097ef0: @ 0x02097ef0
-	.word func_02024274, 0x00000000
+	.word Obj044_State1, 0x00000000
 data_02097ef8: @ 0x02097ef8
-	.word func_020242f0, 0x00000000
+	.word Obj044_State2, 0x00000000
 data_02097f00: @ 0x02097f00
-	.word func_020242f0, 0x00000000
+	.word Obj044_State2, 0x00000000
 data_02097f08: @ 0x02097f08
-	.word func_020242f0, 0x00000000, 0x00000000, 0x00000000
+	.word Obj044_State2, 0x00000000, 0x00000000, 0x00000000
 data_02097f18: @ 0x02097f18
 	.word func_0201968c, func_020196a0, func_0201960c, func_020245a0
 	.word func_020245ac, 0x00000000, 0x00000000
@@ -9326,7 +9326,7 @@ data_02097f50: @ 0x02097f50
 	.word func_0200e660, func_02024558, func_0200e6a0, func_0200e6a4
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02097f7c: @ 0x02097f7c
-	.word func_020245c0, thunk_Object_GetSegments, func_02024404, 0x00000000
+	.word thunk_Obj044_Callback1, thunk_Object_GetSegments, Obj044_Callback1, 0x00000000
 	.word 0x00000000
 data_02097f90: @ 0x02097f90
 	.word Obj045_Init, Obj045_Update, Obj045_Dtor, Obj045_DeletingDtor
@@ -9534,7 +9534,7 @@ data_020986b8: @ 0x020986b8
 	.word func_02021f14, thunk_Object_GetSegments, func_02030494, func_0203052c
 	.word func_02028c04, 0x00000000, 0x00000000
 data_020986d4: @ 0x020986d4
-	.word BubbleTrap_Init, thunk_Obj148_Init, thunk_BubbleTrap_Update, func_02021f4c
+	.word BubbleTrap_Init, func_02029140, thunk_BubbleTrap_Update, func_02021f4c
 	.word func_02021f30, func_02028f44
 data_020986ec: @ 0x020986ec
 	.word 0x00000000, 0x00000001, 0x00000002, 0x00000003
@@ -9566,15 +9566,15 @@ data_02098754: @ 0x02098754
 	.word func_0202a670, func_02029794, func_02038a78, func_0203623c
 	.word func_02029178
 data_02098828: @ 0x02098828
-	.word func_0202bb3c, 0x00000000
+	.word Obj068_State4, 0x00000000
 data_02098830: @ 0x02098830
-	.word func_0202b8f0, 0x00000000
+	.word Obj068_State2, 0x00000000
 data_02098838: @ 0x02098838
-	.word func_0202ba60, 0x00000000
+	.word Obj068_State3, 0x00000000
 data_02098840: @ 0x02098840
-	.word func_0202b8f0, 0x00000000
+	.word Obj068_State2, 0x00000000
 data_02098848: @ 0x02098848
-	.word func_0202b8ec, 0x00000000, 0x00000000, 0x00000000
+	.word Obj068_State1, 0x00000000, 0x00000000, 0x00000000
 data_02098858: @ 0x02098858
 	.word func_0202b948, Obj068_Update, func_0202bb7c, func_0202bba0
 	.word func_0200e660, func_0202b850, func_0200e6a0, func_0203072c
@@ -9690,7 +9690,7 @@ data_02098cc8: @ 0x02098cc8
 	.word func_02021f14, thunk_Object_GetSegments, func_02030494, func_0203052c
 	.word func_0202ea28, 0x00000000, 0x00000000
 data_02098ce4: @ 0x02098ce4
-	.word Mine_Init, thunk_Obj147_Init, thunk_Mine_Update, func_02021f4c
+	.word Mine_Init, func_0202eb0c, thunk_Mine_Update, func_02021f4c
 	.word func_02021f30, func_0202ea74
 data_02098cfc: @ 0x02098cfc
 	.word 0x00000034, 0x00000001
@@ -9741,7 +9741,7 @@ data_02098e60: @ 0x02098e60
 	.word func_02021f14, thunk_Object_GetSegments, func_02030494, func_0203052c
 	.word func_0202f9a8, 0x00000000, 0x00000000
 data_02098e7c: @ 0x02098e7c
-	.word OilSlickB_Init, thunk_Obj146_Init, thunk_OilSlickB_Update, func_02021f4c
+	.word OilSlickB_Init, func_0202fb38, thunk_OilSlickB_Update, func_02021f4c
 	.word func_02021f30, func_0202fa20, 0x00000000, 0x00000000
 data_02098e9c: @ 0x02098e9c
 	.word Obj145_Init, OilSlick_Update, OilSlick_Dtor, OilSlick_DeletingDtor
@@ -9751,7 +9751,7 @@ data_02098ec8: @ 0x02098ec8
 	.word thunk_OilSlick_Draw, thunk_Object_GetSegments, OilSlick_Draw, func_0203052c
 	.word func_0202f7f4, 0x00000000, 0x00000000
 data_02098ee4: @ 0x02098ee4
-	.word OilSlick_Init, thunk_Obj145_Init, thunk_OilSlick_Update, thunk_OilSlick_Draw_2
+	.word OilSlick_Init, func_0202fae4, thunk_OilSlick_Update, thunk_OilSlick_Draw_2
 	.word func_02021f30, func_0202f8a8, 0x00000000, 0x00000000
 data_02098f04: @ 0x02098f04
 	.word func_0202fbd8, func_0202fb70, func_0202fba8, 0x00000000
@@ -9805,11 +9805,11 @@ data_02099038: @ 0x02099038
 	.word func_02032c54, func_020310d4, func_02038a78, func_0203623c
 	.word func_02030f78, func_02032fb4, func_02032fa8
 data_02099114: @ 0x02099114
-	.word func_0203342c, 0x00000000
+	.word Obj14A_State1, 0x00000000
 data_0209911c: @ 0x0209911c
-	.word func_020333e4, 0x00000000
+	.word Obj14A_Callback2, 0x00000000
 data_02099124: @ 0x02099124
-	.word func_02033390, 0x00000000, 0x00000000, 0x00000000
+	.word Obj14A_Callback1, 0x00000000, 0x00000000, 0x00000000
 data_02099134: @ 0x02099134
 	.word func_0203309c, Obj14A_Update, Obj14A_Dtor, Obj14A_DeletingDtor
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
@@ -9839,9 +9839,9 @@ data_020991d8: @ 0x020991d8
 	.word func_0200fb44, func_0200f898, func_020338dc, func_0200f95c
 	.word func_02033c40
 data_020991fc: @ 0x020991fc
-	.word func_02034078, 0x00000000
+	.word MineB_State2, 0x00000000
 data_02099204: @ 0x02099204
-	.word func_02034028, 0x00000000, 0x00000000, 0x00000000
+	.word MineB_State1, 0x00000000, 0x00000000, 0x00000000
 data_02099214: @ 0x02099214
 	.word Obj149_Init, MineB_Update, MineB_Dtor, MineB_DeletingDtor
 	.word func_0200e660, func_020305d0, func_0200e6a0, func_0203072c
@@ -9850,7 +9850,7 @@ data_02099240: @ 0x02099240
 	.word thunk_MineB_Draw, thunk_Object_GetSegments, MineB_Draw, func_0203052c
 	.word func_02034184, 0x00000000, 0x00000000
 data_0209925c: @ 0x0209925c
-	.word MineB_Init, thunk_Obj149_Init, thunk_MineB_Update, thunk_MineB_Draw_2
+	.word MineB_Init, func_02034310, thunk_MineB_Update, thunk_MineB_Draw_2
 	.word func_02021f30, func_020341d0
 data_02099274: @ 0x02099274
 	.word 0x0000000b, 0x00000010, 0x00000007, 0x0000001a
@@ -10453,7 +10453,7 @@ data_0209aca8: @ 0x0209aca8
 data_0209acfc: @ 0x0209acfc
 	.word func_02046d80, 0x00000000, 0x00000000, 0x00000000
 data_0209ad0c: @ 0x0209ad0c
-	.word func_020470a8, 0x00000000
+	.word Obj12D_State1, 0x00000000
 data_0209ad14: @ 0x0209ad14
 	.word data_0209afdc, 0x00000006
 data_0209ad1c: @ 0x0209ad1c
@@ -10461,29 +10461,29 @@ data_0209ad1c: @ 0x0209ad1c
 data_0209ad24: @ 0x0209ad24
 	.word data_0209b054, 0x00000006
 data_0209ad2c: @ 0x0209ad2c
-	.word func_020470cc, 0x00000000
+	.word Obj12D_State2, 0x00000000
 data_0209ad34: @ 0x0209ad34
 	.word data_0209af64, 0x00000006
 data_0209ad3c: @ 0x0209ad3c
-	.word func_020470a8, 0x00000000
+	.word Obj12D_State1, 0x00000000
 data_0209ad44: @ 0x0209ad44
-	.word func_020470cc, 0x00000000
+	.word Obj12D_State2, 0x00000000
 data_0209ad4c: @ 0x0209ad4c
 	.word 0x00000044, 0x00000001
 data_0209ad54: @ 0x0209ad54
 	.word data_0209b144, 0x00000006
 data_0209ad5c: @ 0x0209ad5c
-	.word func_020471e0, 0x00000000
+	.word Obj12D_State3, 0x00000000
 data_0209ad64: @ 0x0209ad64
-	.word data_0209ae74, 0x00000006, func_020470a8, 0x00000000
+	.word data_0209ae74, 0x00000006, Obj12D_State1, 0x00000000
 data_0209ad74: @ 0x0209ad74
 	.word data_0209aeec, 0x00000006
 data_0209ad7c: @ 0x0209ad7c
-	.word data_0209b234, 0x00000006, func_020470cc, 0x00000000
+	.word data_0209b234, 0x00000006, Obj12D_State2, 0x00000000
 data_0209ad8c: @ 0x0209ad8c
 	.word data_0209b1bc, 0x00000006
 data_0209ad94: @ 0x0209ad94
-	.word func_020470e0, 0x00000000
+	.word Obj12D_Callback1, 0x00000000
 data_0209ad9c: @ 0x0209ad9c
 	.word data_0209b0cc, 0x00000006
 data_0209ada4: @ 0x0209ada4
@@ -10713,7 +10713,7 @@ data_0209b6a4: @ 0x0209b6a4
 data_0209b6c4: @ 0x0209b6c4
 	.word 0x0000002f
 data_0209b6c8: @ 0x0209b6c8
-	.word func_0204dd24, 0x00000000
+	.word Obj0F2_State1, 0x00000000
 data_0209b6d0: @ 0x0209b6d0
 	.word 0x000000f1
 data_0209b6d4: @ 0x0209b6d4
@@ -10839,55 +10839,55 @@ data_0209bc78: @ 0x0209bc78
 	.word 0xffffffec, 0x0000000a, 0x0000000a, 0xfffffff6
 	.word 0x0000000a
 data_0209bcac: @ 0x0209bcac
-	.word func_02050ac4, 0x00000000
+	.word Obj0EC_State2, 0x00000000
 data_0209bcb4: @ 0x0209bcb4
-	.word func_0205129c, 0x00000000
+	.word Obj0EC_State6, 0x00000000
 data_0209bcbc: @ 0x0209bcbc
-	.word func_02050e94, 0x00000000
+	.word Obj0EC_State7, 0x00000000
 data_0209bcc4: @ 0x0209bcc4
-	.word func_02050f9c, 0x00000000
+	.word Obj0EC_State5, 0x00000000
 data_0209bccc: @ 0x0209bccc
-	.word func_02050dbc, 0x00000000
+	.word Obj0EC_State4, 0x00000000
 data_0209bcd4: @ 0x0209bcd4
-	.word func_02050dbc, 0x00000000
+	.word Obj0EC_State4, 0x00000000
 data_0209bcdc: @ 0x0209bcdc
-	.word func_02050dbc, 0x00000000
+	.word Obj0EC_State4, 0x00000000
 data_0209bce4: @ 0x0209bce4
-	.word func_02050c00, 0x00000000
+	.word Obj0EC_State3, 0x00000000
 data_0209bcec: @ 0x0209bcec
-	.word func_020509a4, 0x00000000
+	.word Obj0EC_State1, 0x00000000
 data_0209bcf4: @ 0x0209bcf4
-	.word func_02050e94, 0x00000000
+	.word Obj0EC_State7, 0x00000000
 data_0209bcfc: @ 0x0209bcfc
 	.word func_020509a0, 0x00000000
 data_0209bd04: @ 0x0209bd04
-	.word func_02050dbc, 0x00000000
+	.word Obj0EC_State4, 0x00000000
 data_0209bd0c: @ 0x0209bd0c
-	.word func_02050dbc, 0x00000000
+	.word Obj0EC_State4, 0x00000000
 data_0209bd14: @ 0x0209bd14
-	.word func_02050dbc, 0x00000000
+	.word Obj0EC_State4, 0x00000000
 data_0209bd1c: @ 0x0209bd1c
-	.word func_02050dbc, 0x00000000
+	.word Obj0EC_State4, 0x00000000
 data_0209bd24: @ 0x0209bd24
-	.word func_02050dbc, 0x00000000
+	.word Obj0EC_State4, 0x00000000
 data_0209bd2c: @ 0x0209bd2c
-	.word func_02050dbc, 0x00000000
+	.word Obj0EC_State4, 0x00000000
 data_0209bd34: @ 0x0209bd34
-	.word func_02050dbc, 0x00000000
+	.word Obj0EC_State4, 0x00000000
 data_0209bd3c: @ 0x0209bd3c
-	.word func_02050dbc, 0x00000000
+	.word Obj0EC_State4, 0x00000000
 data_0209bd44: @ 0x0209bd44
 	.word func_020509a0, 0x00000000
 data_0209bd4c: @ 0x0209bd4c
-	.word func_020509a4, 0x00000000
+	.word Obj0EC_State1, 0x00000000
 data_0209bd54: @ 0x0209bd54
 	.word func_020509a0, 0x00000000
 data_0209bd5c: @ 0x0209bd5c
-	.word func_020509a4, 0x00000000
+	.word Obj0EC_State1, 0x00000000
 data_0209bd64: @ 0x0209bd64
-	.word func_020509a4, 0x00000000
+	.word Obj0EC_State1, 0x00000000
 data_0209bd6c: @ 0x0209bd6c
-	.word func_020509a4, 0x00000000
+	.word Obj0EC_State1, 0x00000000
 data_0209bd74: @ 0x0209bd74
 	.word 0x0d280d27, 0x0d2a0d29, 0x0d2c0d2b, 0x0d2e0d2d
 	.word 0x0d300d2f, 0x00000000, 0x00000000
@@ -10904,17 +10904,17 @@ data_0209bddc: @ 0x0209bddc
 data_0209bde4: @ 0x0209bde4
 	.word 0x1520151f, 0x15221521
 data_0209bdec: @ 0x0209bdec
-	.word func_020524c4, 0x00000000
+	.word Obj0F3_State8, 0x00000000
 data_0209bdf4: @ 0x0209bdf4
-	.word func_020524c4, 0x00000000
+	.word Obj0F3_State8, 0x00000000
 data_0209bdfc: @ 0x0209bdfc
-	.word func_020524c4, 0x00000000
+	.word Obj0F3_State8, 0x00000000
 data_0209be04: @ 0x0209be04
-	.word func_02052500, 0x00000000
+	.word Obj0F3_State9, 0x00000000
 data_0209be0c: @ 0x0209be0c
-	.word func_02052488, 0x00000000
+	.word Obj0F3_State7, 0x00000000
 data_0209be14: @ 0x0209be14
-	.word func_02052628, 0x00000000
+	.word Obj0F3_State10, 0x00000000
 data_0209be1c: @ 0x0209be1c
 	.word func_02051ae4, 0x00000000
 data_0209be24: @ 0x0209be24
@@ -10934,7 +10934,7 @@ data_0209be54: @ 0x0209be54
 data_0209be5c: @ 0x0209be5c
 	.word func_02051d30, 0x00000000
 data_0209be64: @ 0x0209be64
-	.word func_020524c4, 0x00000000
+	.word Obj0F3_State8, 0x00000000
 data_0209be6c: @ 0x0209be6c
 	.word func_02052328, 0x00000000
 data_0209be74: @ 0x0209be74
@@ -10942,11 +10942,11 @@ data_0209be74: @ 0x0209be74
 data_0209be7c: @ 0x0209be7c
 	.word func_02051ef0, 0x00000000
 data_0209be84: @ 0x0209be84
-	.word func_020524c4, 0x00000000
+	.word Obj0F3_State8, 0x00000000
 data_0209be8c: @ 0x0209be8c
-	.word func_02052628, 0x00000000
+	.word Obj0F3_State10, 0x00000000
 data_0209be94: @ 0x0209be94
-	.word func_02052628, 0x00000000
+	.word Obj0F3_State10, 0x00000000
 data_0209be9c: @ 0x0209be9c
 	.word func_02051ae4, 0x00000000, 0x00000000, 0x00000000
 data_0209beac: @ 0x0209beac
@@ -10995,17 +10995,17 @@ data_0209bfb8: @ 0x0209bfb8
 data_0209bfd8: @ 0x0209bfd8
 	.word func_02054160, 0x00000000
 data_0209bfe0: @ 0x0209bfe0
-	.word func_02053fc0, 0x00000000
+	.word Obj0F4_State2, 0x00000000
 data_0209bfe8: @ 0x0209bfe8
 	.word func_02054160, 0x00000000
 data_0209bff0: @ 0x0209bff0
-	.word func_02053fc0, 0x00000000
+	.word Obj0F4_State2, 0x00000000
 data_0209bff8: @ 0x0209bff8
-	.word func_02053f64, 0x00000000
+	.word Obj0F4_State1, 0x00000000
 data_0209c000: @ 0x0209c000
 	.word func_020544d4, 0x00000000
 data_0209c008: @ 0x0209c008
-	.word func_02053fc0, 0x00000000
+	.word Obj0F4_State2, 0x00000000
 data_0209c010: @ 0x0209c010
 	.word 0x12f912f8, 0x0bc00bc3, 0x12ff12fe, 0x12fd12fc
 	.word 0x12fb12fa, 0x00000000, 0x00000000
@@ -11155,7 +11155,7 @@ data_0209c594: @ 0x0209c594
 data_0209c5a0: @ 0x0209c5a0
 	.word 0x00000020, 0x00000000, 0x00000000
 data_0209c5ac: @ 0x0209c5ac
-	.word 0x00000000, 0x00000000, func_02056928, 0x00000000
+	.word 0x00000000, 0x00000000, HudElement_Callback1, 0x00000000
 	.word func_020564ec, func_020564f0, 0x00000000, func_02056614
 	.word func_02056510, func_0205652c
 data_0209c5d4: @ 0x0209c5d4
@@ -11628,27 +11628,27 @@ data_0209df34: @ 0x0209df34
 	.word 0x0000002e, 0x00000000, data_0209dc94, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 data_0209e134: @ 0x0209e134
-	.word func_02057258, 0x00000000, 0x00000000
+	.word HudManager_Callback11, 0x00000000, 0x00000000
 data_0209e140: @ 0x0209e140
-	.word func_020571d4, 0x00000000, 0x00000000
+	.word HudManager_Callback6, 0x00000000, 0x00000000
 data_0209e14c: @ 0x0209e14c
-	.word func_02057220, 0x00000000, 0x00000000
+	.word HudManager_Callback9, 0x00000000, 0x00000000
 data_0209e158: @ 0x0209e158
-	.word func_02057204, 0x00000000, 0x00000000
+	.word HudManager_Callback8, 0x00000000, 0x00000000
 data_0209e164: @ 0x0209e164
-	.word func_020571f0, 0x00000000, 0x00000000
+	.word HudManager_Callback7, 0x00000000, 0x00000000
 data_0209e170: @ 0x0209e170
-	.word func_0205723c, 0x00000000, 0x00000000
+	.word HudManager_Callback10, 0x00000000, 0x00000000
 data_0209e17c: @ 0x0209e17c
-	.word func_020571b8, 0x00000000, 0x00000000
+	.word HudManager_Callback5, 0x00000000, 0x00000000
 data_0209e188: @ 0x0209e188
-	.word func_0205719c, 0x00000000, 0x00000000
+	.word HudManager_Callback4, 0x00000000, 0x00000000
 data_0209e194: @ 0x0209e194
-	.word func_02057178, 0x00000000, 0x00000000
+	.word HudManager_Callback3, 0x00000000, 0x00000000
 data_0209e1a0: @ 0x0209e1a0
-	.word func_0205715c, 0x00000000, 0x00000000
+	.word HudManager_Callback2, 0x00000000, 0x00000000
 data_0209e1ac: @ 0x0209e1ac
-	.word func_02057140, 0x00000000, 0x00000000
+	.word HudManager_Callback1, 0x00000000, 0x00000000
 data_0209e1b8: @ 0x0209e1b8
 	.word 0x00000000, 0x00000000, 0x00000000, func_0200f240
 	.word 0x00000000, 0x00000000
@@ -11677,24 +11677,24 @@ data_0209e200: @ 0x0209e200
 data_0209e284: @ 0x0209e284
 	.word func_020577b4, func_0205785c, func_02057b68, func_020576b8
 	.word func_02057608, func_02057624, func_02057664, func_02056614
-	.word func_020576f0, func_0205652c, func_0205778c, 0x00000000
+	.word func_020576f0, func_0205652c, HudManager_Callback12, 0x00000000
 	.word 0x00000000
 data_0209e2b8: @ 0x0209e2b8
 	.word func_02057c5c, func_02057d08, func_02057b68, func_02057bf8
 	.word func_02057bb8, func_02057bd4, func_02057c44, func_02056614
-	.word func_020576f0, func_0205652c, func_0205778c
+	.word func_020576f0, func_0205652c, HudManager_Callback12
 data_0209e2e4: @ 0x0209e2e4
 	.word 0x0000002f, 0x00000000, 0x00000000
 data_0209e2f0: @ 0x0209e2f0
-	.word func_020581d8, func_02058094, func_02056928, func_02058010
+	.word func_020581d8, func_02058094, HudElement_Callback1, func_02058010
 	.word func_02057fd0, func_02057fec, func_02058048, func_02056614
 	.word func_02058064, func_0205652c, 0x00000000, 0x00000000
 data_0209e320: @ 0x0209e320
-	.word func_02058580, func_02058438, func_02056928, func_02058380
+	.word func_02058580, func_02058438, HudElement_Callback1, func_02058380
 	.word func_02058340, func_0205835c, func_020583a0, func_02056614
 	.word func_020583bc, func_0205652c, 0x00000000, 0x00000000
 data_0209e350: @ 0x0209e350
-	.word func_02058768, func_02058650, func_02056928, func_020585e8
+	.word func_02058768, func_02058650, HudElement_Callback1, func_020585e8
 	.word func_020585a8, func_020585c4, func_02058608, func_02056614
 	.word func_02058620, func_0205652c
 data_0209e378: @ 0x0209e378
@@ -11723,7 +11723,7 @@ data_0209e404: @ 0x0209e404
 data_0209e414: @ 0x0209e414
 	.word func_020591fc, func_020592ac, func_02057b68, func_020591b8
 	.word func_02059198, func_020591a4, func_020591c0, func_02056614
-	.word func_02059204, func_0205652c, func_0205778c, 0x00000000
+	.word func_02059204, func_0205652c, HudManager_Callback12, 0x00000000
 	.word 0x00000000
 data_0209e448: @ 0x0209e448
 	.word func_020594f4, func_02059514, func_020594fc, func_0205949c
@@ -11747,8 +11747,8 @@ data_0209e4d2: @ 0x0209e4d2
 	.word 0x096e095f, 0x096f0960, 0x09700961, 0x09710962
 	.word 0x09720963, 0x09730964, 0x09740965, 0x09750966
 data_0209e524: @ 0x0209e524
-	.word func_0205a050, 0x00000000, func_0205a050, 0x00000000
-	.word func_0205a000, 0x00000000
+	.word Minimap_Callback2, 0x00000000, Minimap_Callback2, 0x00000000
+	.word Minimap_Callback1, 0x00000000
 data_0209e53c: @ 0x0209e53c
 	.word 0x0000ffff
 data_0209e540: @ 0x0209e540
@@ -12147,15 +12147,15 @@ data_0209e540: @ 0x0209e540
 data_0209fdb8: @ 0x0209fdb8
 	.word 0x00000000, 0x00000000, 0x00000000
 data_0209fdc4: @ 0x0209fdc4
-	.word func_0205ea1c, 0x00000000, 0x00000000
+	.word Obj0E0_Callback1, 0x00000000, 0x00000000
 data_0209fdd0: @ 0x0209fdd0
 	.word func_02019418, func_0201942c, func_0201934c, func_0205e9fc
 	.word func_0205ea08, 0x00000000, 0x00000000, func_0205354c
-	.word func_02053560, func_020534f0, func_0205e9dc, func_0205e9e8
+	.word func_02053560, func_020534f0, func_0205e9dc, Obj047_Callback1
 	.word 0x00000000, 0x00000000
 data_0209fe08: @ 0x0209fe08
 	.word func_0205354c, func_02053560, func_020534f0, func_0205e9dc
-	.word func_0205e9e8, 0x00000000, 0x00000000, func_0201968c
+	.word Obj047_Callback1, 0x00000000, 0x00000000, func_0201968c
 	.word func_020196a0, func_0201960c, func_020245a0, func_020245ac
 	.word 0x00000000, 0x00000000, func_0201968c, func_020196a0
 	.word func_0201960c, func_020245a0, func_020245ac, 0x00000000

@@ -1020,8 +1020,8 @@ ov01_data_020e2a90: @ 0x020e2a90
 ov01_data_020e2a94: @ 0x020e2a94
 	.word 0x00000604
 
-	thumb_func_start ov01_func_020e2a98
-ov01_func_020e2a98: @ 0x020e2a98
+	thumb_func_start HubScene_Callback1
+HubScene_Callback1: @ 0x020e2a98
 	push {r3, r4, lr}
 	sub sp, #4
 	movs r1, #1
@@ -1039,8 +1039,8 @@ ov01_func_020e2a98: @ 0x020e2a98
 ov01_data_020e2ab8: @ 0x020e2ab8
 	.word ov01_data_020f5f78
 
-	thumb_func_start ov01_func_020e2abc
-ov01_func_020e2abc: @ 0x020e2abc
+	thumb_func_start HubScene_Callback2
+HubScene_Callback2: @ 0x020e2abc
 	push {r3, lr}
 	ldr r1, ov01_data_020e2adc @ =0x00000624
 	ldrb r0, [r0, r1]

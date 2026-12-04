@@ -4245,8 +4245,8 @@ WifiSetupUtilityState_DeletingDtor: @ 0x020fc5d8
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov02_func_020fc5e4
-ov02_func_020fc5e4: @ 0x020fc5e4
+	thumb_func_start MenuWheel_GetItemPos
+MenuWheel_GetItemPos: @ 0x020fc5e4
 	push {r4, lr}
 	sub sp, #0x10
 	movs r4, #0x7a
@@ -4259,12 +4259,12 @@ ov02_func_020fc5e4: @ 0x020fc5e4
 	lsls r4, r4, #6
 	ldrb r4, [r0, r4]
 	str r4, [sp, #0xc]
-	bl ov02_func_020fc604
+	bl MenuWheel_CalcPos
 	add sp, #0x10
 	pop {r4, pc}
 
-	thumb_func_start ov02_func_020fc604
-ov02_func_020fc604: @ 0x020fc604
+	thumb_func_start MenuWheel_CalcPos
+MenuWheel_CalcPos: @ 0x020fc604
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, [sp, #0x24]
 	adds r6, r2, #0
@@ -4294,8 +4294,8 @@ ov02_func_020fc604: @ 0x020fc604
 ov02_data_020fc63c: @ 0x020fc63c
 	.word ov02_data_02100cb0
 
-	thumb_func_start ov02_func_020fc640
-ov02_func_020fc640: @ 0x020fc640
+	thumb_func_start FrontEndScene_CreateMainIcon
+FrontEndScene_CreateMainIcon: @ 0x020fc640
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r5, r2, #0
@@ -4303,7 +4303,7 @@ ov02_func_020fc640: @ 0x020fc640
 	add r3, sp, #8
 	adds r6, r0, #0
 	adds r7, r1, #0
-	bl ov02_func_020fc5e4
+	bl MenuWheel_GetItemPos
 	ldr r4, ov02_data_020fc7ac @ =0x000011a5
 	cmp r5, #0x29
 	bhi .Lov02_020fc758
@@ -4527,8 +4527,8 @@ ov02_data_020fc7bc: @ 0x020fc7bc
 ov02_data_020fc7c0: @ 0x020fc7c0
 	.word 0x00000558
 
-	thumb_func_start ov02_func_020fc7c4
-ov02_func_020fc7c4: @ 0x020fc7c4
+	thumb_func_start FrontEndScene_SelectMainIcon
+FrontEndScene_SelectMainIcon: @ 0x020fc7c4
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -4553,7 +4553,7 @@ ov02_func_020fc7c4: @ 0x020fc7c4
 	adds r0, r4, #0
 	add r2, sp, #4
 	add r3, sp, #0
-	bl ov02_func_020fc5e4
+	bl MenuWheel_GetItemPos
 	ldr r0, ov02_data_020fc82c @ =0x0000056c
 	ldr r1, [sp, #4]
 	ldr r0, [r4, r0]
@@ -4576,7 +4576,7 @@ ov02_func_020fc7c4: @ 0x020fc7c4
 	bl Sprite_SetFlags
 .Lov02_020fc822:
 	adds r0, r4, #0
-	bl ov02_func_020fcff4
+	bl FrontEndScene_ShowMainCaption
 	add sp, #8
 	pop {r4, pc}
 ov02_data_020fc82c: @ 0x020fc82c
@@ -4623,7 +4623,7 @@ ov02_func_020fc854: @ 0x020fc854
 	adds r1, r4, #0
 	add r2, sp, #0x14
 	add r3, sp, #0x10
-	bl ov02_func_020fc5e4
+	bl MenuWheel_GetItemPos
 	ldr r1, [sp, #0x10]
 	ldr r0, [sp, #4]
 	subs r0, r0, r1
@@ -5119,7 +5119,7 @@ FrontEndScene_Update: @ 0x020fcc4c
 	adds r0, r4, r0
 	bl func_0200e9b0
 	adds r0, r4, #0
-	bl ov02_func_020fe0e8
+	bl FrontEndScene_UpdateFade
 	adds r0, r4, #0
 	bl MenuScene_Update
 	ldr r0, ov02_data_020fcca4 @ =0x0000054c
@@ -5223,8 +5223,8 @@ ov02_func_020fcd14: @ 0x020fcd14
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov02_func_020fcd30
-ov02_func_020fcd30: @ 0x020fcd30
+	thumb_func_start FrontEndScene_MainUpdate
+FrontEndScene_MainUpdate: @ 0x020fcd30
 	push {r4, lr}
 	movs r1, #0xf1
 	adds r4, r0, #0
@@ -5323,7 +5323,7 @@ ov02_func_020fcd30: @ 0x020fcd30
 	cmp r0, #0
 	bne .Lov02_020fce22
 	adds r0, r4, #0
-	bl ov02_func_020fd524
+	bl FrontEndScene_CreateMainIcons
 	ldr r0, ov02_data_020fcfac @ =0x00000578
 	ldr r1, [r4, r0]
 	adds3 r1, r1, 1
@@ -5334,7 +5334,7 @@ ov02_func_020fcd30: @ 0x020fcd30
 	cmp r1, r0
 	bge .Lov02_020fce1a
 	adds r0, r4, #0
-	bl ov02_func_020fd524
+	bl FrontEndScene_CreateMainIcons
 	ldr r0, ov02_data_020fcfac @ =0x00000578
 	ldr r1, [r4, r0]
 	adds3 r1, r1, 1
@@ -5366,7 +5366,7 @@ ov02_func_020fcd30: @ 0x020fcd30
 	bl ov02_func_020fc8f0
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl ov02_func_020fc7c4
+	bl FrontEndScene_SelectMainIcon
 .Lov02_020fce50:
 	ldr r0, ov02_data_020fcfb8 @ =0x00000574
 	movs r1, #1
@@ -5403,7 +5403,7 @@ ov02_func_020fcd30: @ 0x020fcd30
 	ldr r1, [r4, r2]
 	cmp r3, r1
 	bne .Lov02_020fce9a
-	bl ov02_func_020fd64c
+	bl FrontEndScene_MainHandleInput
 .Lov02_020fce9a:
 	ldr r1, ov02_data_020fcfc4 @ =0x0000054c
 	ldrb r0, [r4, r1]
@@ -5417,7 +5417,7 @@ ov02_func_020fcd30: @ 0x020fcd30
 	cmp r2, r0
 	beq .Lov02_020fcf9c
 	adds r0, r4, #0
-	bl ov02_func_020fe144
+	bl FrontEndScene_StopSound
 	movs r1, #0x35
 	ldr r0, ov02_data_020fcfc8 @ =0x027e0bcc
 	lsls r1, r1, #4
@@ -5487,7 +5487,7 @@ ov02_func_020fcd30: @ 0x020fcd30
 	strb r2, [r4, r1]
 .Lov02_020fcf40:
 	adds r0, r4, #0
-	bl ov02_func_020fcff4
+	bl FrontEndScene_ShowMainCaption
 	movs r0, #0xf1
 	movs r1, #0
 	lsls r0, r0, #2
@@ -5565,8 +5565,8 @@ ov02_data_020fcfd0: @ 0x020fcfd0
 ov02_data_020fcfd4: @ 0x020fcfd4
 	.word 0x020d0c10
 
-	thumb_func_start ov02_func_020fcfd8
-ov02_func_020fcfd8: @ 0x020fcfd8
+	thumb_func_start FrontEndScene_MainLeave
+FrontEndScene_MainLeave: @ 0x020fcfd8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020fcff0 @ =0x0000051c
@@ -5580,8 +5580,8 @@ ov02_func_020fcfd8: @ 0x020fcfd8
 ov02_data_020fcff0: @ 0x020fcff0
 	.word 0x0000051c
 
-	thumb_func_start ov02_func_020fcff4
-ov02_func_020fcff4: @ 0x020fcff4
+	thumb_func_start FrontEndScene_ShowMainCaption
+FrontEndScene_ShowMainCaption: @ 0x020fcff4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -5603,7 +5603,7 @@ ov02_func_020fcff4: @ 0x020fcff4
 	ldr r1, ov02_data_020fd338 @ =0x0000051c
 	str r0, [r4, r1]
 	adds r0, r4, #0
-	bl ov02_func_020fe16c
+	bl FrontEndScene_SpawnHelpLabel
 	ldr r0, ov02_data_020fd340 @ =0x00000528
 	ldr r2, [r4, r0]
 	cmp r2, #7
@@ -6200,8 +6200,8 @@ ov02_data_020fd51c: @ 0x020fd51c
 ov02_data_020fd520: @ 0x020fd520
 	.word 0x00000eff
 
-	thumb_func_start ov02_func_020fd524
-ov02_func_020fd524: @ 0x020fd524
+	thumb_func_start FrontEndScene_CreateMainIcons
+FrontEndScene_CreateMainIcons: @ 0x020fd524
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, ov02_data_020fd640 @ =0x00000528
@@ -6221,13 +6221,13 @@ ov02_func_020fd524: @ 0x020fd524
 	adds r0, r6, #0
 	adds r1, r5, #0
 	movs r2, #5
-	bl ov02_func_020fc640
+	bl FrontEndScene_CreateMainIcon
 	pop {r4, r5, r6, pc}
 .Lov02_020fd550:
 	adds r0, r6, #0
 	adds r1, r5, #0
 	movs r2, #6
-	bl ov02_func_020fc640
+	bl FrontEndScene_CreateMainIcon
 	pop {r4, r5, r6, pc}
 .Lov02_020fd55c:
 	adds r0, #0x18
@@ -6338,7 +6338,7 @@ ov02_func_020fd524: @ 0x020fd524
 	adds r0, r6, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl ov02_func_020fc640
+	bl FrontEndScene_CreateMainIcon
 .Lov02_020fd63e:
 	pop {r4, r5, r6, pc}
 ov02_data_020fd640: @ 0x020fd640
@@ -6348,8 +6348,8 @@ ov02_data_020fd644: @ 0x020fd644
 ov02_data_020fd648: @ 0x020fd648
 	.word 0x020d14bc
 
-	thumb_func_start ov02_func_020fd64c
-ov02_func_020fd64c: @ 0x020fd64c
+	thumb_func_start FrontEndScene_MainHandleInput
+FrontEndScene_MainHandleInput: @ 0x020fd64c
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -6391,7 +6391,7 @@ ov02_func_020fd64c: @ 0x020fd64c
 	blx Math_Wrap
 	adds r1, r0, #0
 	adds r0, r5, #0
-	bl ov02_func_020fc7c4
+	bl FrontEndScene_SelectMainIcon
 	bl Sound_PlayPress
 .Lov02_020fd6a6:
 	bl Touch_JustTouched
@@ -6476,7 +6476,7 @@ ov02_func_020fd64c: @ 0x020fd64c
 	beq .Lov02_020fd75c
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl ov02_func_020fc7c4
+	bl FrontEndScene_SelectMainIcon
 	bl Sound_PlayPress
 	add sp, #8
 	pop {r4, r5, r6, pc}
@@ -6562,7 +6562,7 @@ ov02_func_020fd64c: @ 0x020fd64c
 .Lov02_020fd7f6:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl ov02_func_020fc7c4
+	bl FrontEndScene_SelectMainIcon
 	bl Sound_PlayPress
 .Lov02_020fd802:
 	add sp, #8
@@ -6606,8 +6606,8 @@ ov02_data_020fd844: @ 0x020fd844
 ov02_data_020fd848: @ 0x020fd848
 	.word 0x020d0c3c
 
-	thumb_func_start ov02_func_020fd84c
-ov02_func_020fd84c: @ 0x020fd84c
+	thumb_func_start FrontEndScene_GoBack
+FrontEndScene_GoBack: @ 0x020fd84c
 	push {r3, lr}
 	movs r1, #0xf3
 	lsls r1, r1, #2
@@ -7516,8 +7516,8 @@ ov02_data_020fdf38: @ 0x020fdf38
 ov02_data_020fdf3c: @ 0x020fdf3c
 	.word 0x0000054c
 
-	thumb_func_start ov02_func_020fdf40
-ov02_func_020fdf40: @ 0x020fdf40
+	thumb_func_start FrontEndScene_EnterPage
+FrontEndScene_EnterPage: @ 0x020fdf40
 	push {r3, r4, r5, lr}
 	movs r1, #0xf3
 	adds r4, r0, #0
@@ -7559,7 +7559,7 @@ ov02_func_020fdf40: @ 0x020fdf40
 	bl PagedMenuScene_SetPageHandlers
 	b .Lov02_020fe02a
 .Lov02_020fdf8c:
-	bl ov02_func_020e241c
+	bl FrontEndScene_OptionsEnter
 	ldr r0, ov02_data_020fe044 @ =0x02100c28
 	mov r2, sp
 	ldr r1, [r0, #0x50]
@@ -7574,7 +7574,7 @@ ov02_func_020fdf40: @ 0x020fdf40
 	bl PagedMenuScene_SetPageHandlers
 	b .Lov02_020fe02a
 .Lov02_020fdfac:
-	bl ov02_func_020f2294
+	bl FrontEndScene_MpOptionsEnter
 	ldr r0, ov02_data_020fe044 @ =0x02100c28
 	mov r2, sp
 	ldr r1, [r0, #0x10]
@@ -7589,7 +7589,7 @@ ov02_func_020fdf40: @ 0x020fdf40
 	bl PagedMenuScene_SetPageHandlers
 	b .Lov02_020fe02a
 .Lov02_020fdfcc:
-	bl ov02_func_020e2da0
+	bl FrontEndScene_DataBrowserEnter
 	ldr r0, ov02_data_020fe044 @ =0x02100c28
 	mov r2, sp
 	ldr r1, [r0, #0x38]
@@ -7604,7 +7604,7 @@ ov02_func_020fdf40: @ 0x020fdf40
 	bl PagedMenuScene_SetPageHandlers
 	b .Lov02_020fe02a
 .Lov02_020fdfec:
-	bl ov02_func_020e3cf8
+	bl FrontEndScene_SaveDataEnter
 	ldr r0, ov02_data_020fe044 @ =0x02100c28
 	mov r2, sp
 	ldr r1, [r0, #0x20]
@@ -7619,7 +7619,7 @@ ov02_func_020fdf40: @ 0x020fdf40
 	bl PagedMenuScene_SetPageHandlers
 	b .Lov02_020fe02a
 .Lov02_020fe00c:
-	bl ov02_func_020e300c
+	bl FrontEndScene_DataShareEnter
 	ldr r0, ov02_data_020fe044 @ =0x02100c28
 	mov r2, sp
 	ldr r1, [r0, #0x48]
@@ -7730,8 +7730,8 @@ ov02_data_020fe0e0: @ 0x020fe0e0
 ov02_data_020fe0e4: @ 0x020fe0e4
 	.word 0x027e0ba8
 
-	thumb_func_start ov02_func_020fe0e8
-ov02_func_020fe0e8: @ 0x020fe0e8
+	thumb_func_start FrontEndScene_UpdateFade
+FrontEndScene_UpdateFade: @ 0x020fe0e8
 	push {r3, r4, r5, lr}
 	ldr r1, ov02_data_020fe13c @ =0x00000544
 	adds r5, r0, #0
@@ -7776,8 +7776,8 @@ ov02_data_020fe13c: @ 0x020fe13c
 ov02_data_020fe140: @ 0x020fe140
 	.word 0x04000050
 
-	thumb_func_start ov02_func_020fe144
-ov02_func_020fe144: @ 0x020fe144
+	thumb_func_start FrontEndScene_StopSound
+FrontEndScene_StopSound: @ 0x020fe144
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020fe168 @ =0x0000053c
@@ -7798,8 +7798,8 @@ ov02_func_020fe144: @ 0x020fe144
 ov02_data_020fe168: @ 0x020fe168
 	.word 0x0000053c
 
-	thumb_func_start ov02_func_020fe16c
-ov02_func_020fe16c: @ 0x020fe16c
+	thumb_func_start FrontEndScene_SpawnHelpLabel
+FrontEndScene_SpawnHelpLabel: @ 0x020fe16c
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0

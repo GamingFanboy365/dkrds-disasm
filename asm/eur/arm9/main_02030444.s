@@ -6247,8 +6247,8 @@ Obj14A_Draw: @ 0x02033330
 	add sp, #0x14
 	pop {r4, r5, pc}
 
-	thumb_func_start func_02033390
-func_02033390: @ 0x02033390
+	thumb_func_start Obj14A_Callback1
+Obj14A_Callback1: @ 0x02033390
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r2, r4, #0
@@ -6290,8 +6290,8 @@ func_02033390: @ 0x02033390
 data_020333e0: @ 0x020333e0
 	.word data_02099114
 
-	thumb_func_start func_020333e4
-func_020333e4: @ 0x020333e4
+	thumb_func_start Obj14A_Callback2
+Obj14A_Callback2: @ 0x020333e4
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r2, r4, #0
@@ -6327,8 +6327,8 @@ func_020333e4: @ 0x020333e4
 .L0203342a:
 	pop {r4, pc}
 
-	thumb_func_start func_0203342c
-func_0203342c: @ 0x0203342c
+	thumb_func_start Obj14A_State1
+Obj14A_State1: @ 0x0203342c
 	bx lr
 	.byte 0x00, 0x00
 
@@ -7906,8 +7906,8 @@ MineB_Update: @ 0x02033f80
 data_02034024: @ 0x02034024
 	.word 0x027e0c48
 
-	thumb_func_start func_02034028
-func_02034028: @ 0x02034028
+	thumb_func_start MineB_State1
+MineB_State1: @ 0x02034028
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0202bfc0
@@ -7949,8 +7949,8 @@ func_02034028: @ 0x02034028
 data_02034074: @ 0x02034074
 	.word data_020991fc
 
-	thumb_func_start func_02034078
-func_02034078: @ 0x02034078
+	thumb_func_start MineB_State2
+MineB_State2: @ 0x02034078
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x34
 	movs r1, #0x45
@@ -8287,8 +8287,8 @@ data_02034308: @ 0x02034308
 data_0203430c: @ 0x0203430c
 	.word MineB_Update
 
-	thumb_func_start thunk_Obj149_Init
-thunk_Obj149_Init: @ 0x02034310
+	thumb_func_start func_02034310
+func_02034310: @ 0x02034310
 	push {r2}
 	ldr r2, data_02034324 @ =0xffffff5c
 	adds r0, r2, r0

@@ -1364,8 +1364,8 @@ ov03_data_020e5628: @ 0x020e5628
 ov03_data_020e562c: @ 0x020e562c
 	.word 0x000005cc
 
-	thumb_func_start ov03_func_020e5630
-ov03_func_020e5630: @ 0x020e5630
+	thumb_func_start BossScene_Callback1
+BossScene_Callback1: @ 0x020e5630
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_020e56b0 @ =0x000005d4
@@ -1432,8 +1432,8 @@ ov03_data_020e56b8: @ 0x020e56b8
 ov03_data_020e56bc: @ 0x020e56bc
 	.word ov03_data_020f21c0
 
-	thumb_func_start ov03_func_020e56c0
-ov03_func_020e56c0: @ 0x020e56c0
+	thumb_func_start BossScene_Callback2
+BossScene_Callback2: @ 0x020e56c0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ov03_func_020e662c
@@ -1480,8 +1480,8 @@ ov03_data_020e5714: @ 0x020e5714
 ov03_data_020e5718: @ 0x020e5718
 	.word ov03_data_020f21e0
 
-	thumb_func_start ov03_func_020e571c
-ov03_func_020e571c: @ 0x020e571c
+	thumb_func_start BossScene_Callback3
+BossScene_Callback3: @ 0x020e571c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, ov03_data_020e591c @ =0x000005d4
@@ -2090,8 +2090,8 @@ ov03_data_020e5b5c: @ 0x020e5b5c
 ov03_data_020e5b60: @ 0x020e5b60
 	.word 0x020d3de8
 
-	thumb_func_start ov03_func_020e5b64
-ov03_func_020e5b64: @ 0x020e5b64
+	thumb_func_start BossScene_Callback4
+BossScene_Callback4: @ 0x020e5b64
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r1, ov03_data_020e5be4 @ =0x000005d4
@@ -7567,8 +7567,8 @@ ov03_data_020e8594: @ 0x020e8594
 ov03_data_020e8598: @ 0x020e8598
 	.word 0x027e0bf0
 
-	thumb_func_start ov03_func_020e859c
-ov03_func_020e859c: @ 0x020e859c
+	thumb_func_start Obj0E3_State2
+Obj0E3_State2: @ 0x020e859c
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7671,8 +7671,8 @@ ov03_data_020e8674: @ 0x020e8674
 ov03_data_020e8678: @ 0x020e8678
 	.word ov03_data_020f2340
 
-	thumb_func_start ov03_func_020e867c
-ov03_func_020e867c: @ 0x020e867c
+	thumb_func_start Obj0E3_State3
+Obj0E3_State3: @ 0x020e867c
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7783,8 +7783,8 @@ ov03_data_020e875c: @ 0x020e875c
 ov03_data_020e8760: @ 0x020e8760
 	.word ov03_data_020f2338
 
-	thumb_func_start ov03_func_020e8764
-ov03_func_020e8764: @ 0x020e8764
+	thumb_func_start Obj0E3_State4
+Obj0E3_State4: @ 0x020e8764
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7840,8 +7840,8 @@ ov03_data_020e87d0: @ 0x020e87d0
 ov03_data_020e87d4: @ 0x020e87d4
 	.word ov03_data_020f2330
 
-	thumb_func_start ov03_func_020e87d8
-ov03_func_020e87d8: @ 0x020e87d8
+	thumb_func_start Obj0E3_State1
+Obj0E3_State1: @ 0x020e87d8
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	bl ov03_func_020e7d60

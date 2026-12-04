@@ -2280,8 +2280,8 @@ HudElement_Message: @ 0x020558e0
 	blx r3
 	pop {r3, pc}
 
-	thumb_func_start func_02055900
-func_02055900: @ 0x02055900
+	thumb_func_start HudElement_Callback1
+HudElement_Callback1: @ 0x02055900
 	bx lr
 	.byte 0x00, 0x00
 
@@ -3264,8 +3264,8 @@ func_02055fb0: @ 0x02055fb0
 .L02055fd6:
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02055fd8
-func_02055fd8: @ 0x02055fd8
+	thumb_func_start HudManager_Callback1
+HudManager_Callback1: @ 0x02055fd8
 	push {r4, lr}
 	movs r0, #0xc4
 	bl operator_new
@@ -3280,8 +3280,8 @@ func_02055fd8: @ 0x02055fd8
 data_02055ff0: @ 0x02055ff0
 	.word data_0209b8e4
 
-	thumb_func_start func_02055ff4
-func_02055ff4: @ 0x02055ff4
+	thumb_func_start HudManager_Callback2
+HudManager_Callback2: @ 0x02055ff4
 	push {r4, lr}
 	movs r0, #0xa8
 	bl operator_new
@@ -3296,8 +3296,8 @@ func_02055ff4: @ 0x02055ff4
 data_0205600c: @ 0x0205600c
 	.word data_0209bb54
 
-	thumb_func_start func_02056010
-func_02056010: @ 0x02056010
+	thumb_func_start HudManager_Callback3
+HudManager_Callback3: @ 0x02056010
 	push {r4, lr}
 	movs r0, #0xd0
 	bl operator_new
@@ -3315,8 +3315,8 @@ func_02056010: @ 0x02056010
 data_02056030: @ 0x02056030
 	.word data_0209bad0
 
-	thumb_func_start func_02056034
-func_02056034: @ 0x02056034
+	thumb_func_start HudManager_Callback4
+HudManager_Callback4: @ 0x02056034
 	push {r4, lr}
 	movs r0, #0x94
 	bl operator_new
@@ -3331,8 +3331,8 @@ func_02056034: @ 0x02056034
 data_0205604c: @ 0x0205604c
 	.word data_0209bbb4
 
-	thumb_func_start func_02056050
-func_02056050: @ 0x02056050
+	thumb_func_start HudManager_Callback5
+HudManager_Callback5: @ 0x02056050
 	push {r4, lr}
 	movs r0, #0xac
 	bl operator_new
@@ -3347,8 +3347,8 @@ func_02056050: @ 0x02056050
 data_02056068: @ 0x02056068
 	.word data_0209bb20
 
-	thumb_func_start func_0205606c
-func_0205606c: @ 0x0205606c
+	thumb_func_start HudManager_Callback6
+HudManager_Callback6: @ 0x0205606c
 	push {r4, lr}
 	movs r0, #0x90
 	bl operator_new
@@ -3363,8 +3363,8 @@ func_0205606c: @ 0x0205606c
 data_02056084: @ 0x02056084
 	.word data_0209ba34
 
-	thumb_func_start func_02056088
-func_02056088: @ 0x02056088
+	thumb_func_start HudManager_Callback7
+HudManager_Callback7: @ 0x02056088
 	push {r3, lr}
 	movs r0, #0xbc
 	bl operator_new
@@ -3375,8 +3375,8 @@ func_02056088: @ 0x02056088
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205609c
-func_0205609c: @ 0x0205609c
+	thumb_func_start HudManager_Callback8
+HudManager_Callback8: @ 0x0205609c
 	push {r4, lr}
 	movs r0, #0x90
 	bl operator_new
@@ -3391,8 +3391,8 @@ func_0205609c: @ 0x0205609c
 data_020560b4: @ 0x020560b4
 	.word data_0209ba04
 
-	thumb_func_start func_020560b8
-func_020560b8: @ 0x020560b8
+	thumb_func_start HudManager_Callback9
+HudManager_Callback9: @ 0x020560b8
 	push {r4, lr}
 	movs r0, #0x8c
 	bl operator_new
@@ -3407,8 +3407,8 @@ func_020560b8: @ 0x020560b8
 data_020560d0: @ 0x020560d0
 	.word data_0209ba64
 
-	thumb_func_start func_020560d4
-func_020560d4: @ 0x020560d4
+	thumb_func_start HudManager_Callback10
+HudManager_Callback10: @ 0x020560d4
 	push {r4, lr}
 	movs r0, #0xa4
 	bl operator_new
@@ -3423,8 +3423,8 @@ func_020560d4: @ 0x020560d4
 data_020560ec: @ 0x020560ec
 	.word data_0209bb84
 
-	thumb_func_start func_020560f0
-func_020560f0: @ 0x020560f0
+	thumb_func_start HudManager_Callback11
+HudManager_Callback11: @ 0x020560f0
 	push {r4, lr}
 	movs r0, #0xac
 	bl operator_new
@@ -4139,8 +4139,8 @@ func_020565c4: @ 0x020565c4
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start func_02056624
-func_02056624: @ 0x02056624
+	thumb_func_start HudManager_Callback12
+HudManager_Callback12: @ 0x02056624
 	adds r3, r0, #0
 	adds r3, #0x9c
 	str r2, [r3]

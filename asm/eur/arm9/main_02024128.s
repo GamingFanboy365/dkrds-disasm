@@ -178,8 +178,8 @@ func_0202425c: @ 0x0202425c
 	str r1, [r0]
 	bx lr
 
-	thumb_func_start func_02024274
-func_02024274: @ 0x02024274
+	thumb_func_start Obj044_State1
+Obj044_State1: @ 0x02024274
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #1
@@ -239,8 +239,8 @@ func_02024274: @ 0x02024274
 data_020242ec: @ 0x020242ec
 	.word data_02097ef8
 
-	thumb_func_start func_020242f0
-func_020242f0: @ 0x020242f0
+	thumb_func_start Obj044_State2
+Obj044_State2: @ 0x020242f0
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -373,8 +373,8 @@ func_02024320: @ 0x02024320
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02024404
-func_02024404: @ 0x02024404
+	thumb_func_start Obj044_Callback1
+Obj044_Callback1: @ 0x02024404
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -601,8 +601,8 @@ func_020245ac: @ 0x020245ac
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020245c0
-func_020245c0: @ 0x020245c0
+	thumb_func_start thunk_Obj044_Callback1
+thunk_Obj044_Callback1: @ 0x020245c0
 	push {r2}
 	ldr r2, data_020245d4 @ =0xffffffb8
 	adds r0, r2, r0
@@ -616,7 +616,7 @@ func_020245c0: @ 0x020245c0
 data_020245d4: @ 0x020245d4
 	.word 0xffffffb8
 data_020245d8: @ 0x020245d8
-	.word func_02024404
+	.word Obj044_Callback1
 
 	thumb_func_start Obj045_Init
 Obj045_Init: @ 0x020245dc

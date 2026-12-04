@@ -510,8 +510,8 @@ ov02_data_020ed0c0: @ 0x020ed0c0
 ov02_data_020ed0c4: @ 0x020ed0c4
 	.word 0x0000119d
 
-	thumb_func_start ov02_func_020ed0c8
-ov02_func_020ed0c8: @ 0x020ed0c8
+	thumb_func_start ResultsScene_Callback1
+ResultsScene_Callback1: @ 0x020ed0c8
 	ldrb r2, [r1, #1]
 	ldr r1, ov02_data_020ed0d0 @ =0x000006fc
 	str r2, [r0, r1]
@@ -601,8 +601,8 @@ ov02_func_020ed118: @ 0x020ed118
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ResultsScene_Ctor
-ResultsScene_Ctor: @ 0x020ed15c
+	thumb_func_start ResultsScene_DescriptorCtor
+ResultsScene_DescriptorCtor: @ 0x020ed15c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Ctor
@@ -613,16 +613,16 @@ ResultsScene_Ctor: @ 0x020ed15c
 ov02_data_020ed16c: @ 0x020ed16c
 	.word ov02_data_02103008
 
-	thumb_func_start ResultsScene_Dtor
-ResultsScene_Dtor: @ 0x020ed170
+	thumb_func_start ResultsScene_DescriptorDtor
+ResultsScene_DescriptorDtor: @ 0x020ed170
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov02_func_020ed17c
-ov02_func_020ed17c: @ 0x020ed17c
+	thumb_func_start ResultsScene_Create
+ResultsScene_Create: @ 0x020ed17c
 	push {r4, lr}
 	ldr r0, ov02_data_020ed1d4 @ =0x00000758
 	bl operator_new
@@ -3179,8 +3179,8 @@ Obj13D_Update: @ 0x020ee52c
 	str r0, [r4, r1]
 	pop {r4, pc}
 
-	thumb_func_start ov02_func_020ee550
-ov02_func_020ee550: @ 0x020ee550
+	thumb_func_start Obj13D_Callback1
+Obj13D_Callback1: @ 0x020ee550
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ov02_func_020ee074
@@ -6784,7 +6784,7 @@ ov02_data_020f0184: @ 0x020f0184
 	thumb_func_start ov02_func_020f0188
 ov02_func_020f0188: @ 0x020f0188
 	push {r3, lr}
-	bl ov02_func_020e9378
+	bl TrackTable_GetEntry
 	ldr r1, ov02_data_020f01a0 @ =0x020d432c
 	ldr r1, [r1]
 	cmp r1, #4
@@ -6926,20 +6926,20 @@ MpTrackPage_Start: @ 0x020f01a4
 	bl operator_new
 	cmp r0, #0
 	beq .Lov02_020f02a2
-	bl ov02_func_020e7ef4
+	bl TrackPicker_Ctor2
 .Lov02_020f02a2:
 	ldr r1, ov02_data_020f034c @ =0x00004918
 	str r0, [r5, r1]
 	ldr r0, [r5, r1]
 	adds r1, #0x18
 	ldr r1, [r5, r1]
-	bl ov02_func_020e9398
+	bl TrackPicker_Init
 	ldr r0, ov02_data_020f034c @ =0x00004918
 	adds r1, r4, #0
 	ldr r0, [r5, r0]
 	movs r2, #1
 	movs r3, #0
-	bl ov02_func_020e7fd4
+	bl TrackPicker_Create
 	b .Lov02_020f02da
 .Lov02_020f02c0:
 	adds r0, r5, #0
@@ -7043,13 +7043,13 @@ MpTrackPage_Shutdown: @ 0x020f0360
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov02_020f03a2
-	bl ov02_func_020e829c
+	bl TrackPicker_Destroy
 	ldr r0, ov02_data_020f03dc @ =0x00004918
 	ldr r5, [r4, r0]
 	cmp r5, #0
 	beq .Lov02_020f03a2
 	adds r0, r5, #0
-	bl ov02_func_020e7f9c
+	bl TrackPicker_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov02_020f03a2:
@@ -7303,7 +7303,7 @@ MpTrackPage_Update: @ 0x020f0408
 	ldrb r1, [r1]
 	cmp r1, #0
 	beq .Lov02_020f05aa
-	bl ov02_func_020e8224
+	bl TrackPicker_UpdatePassive
 	ldr r0, ov02_data_020f075c @ =0x00004918
 	ldr r0, [r4, r0]
 	adds r1, r0, #0
@@ -7311,10 +7311,10 @@ MpTrackPage_Update: @ 0x020f0408
 	ldrb r1, [r1]
 	cmp r1, #0
 	beq .Lov02_020f05ae
-	bl ov02_func_020e829c
+	bl TrackPicker_Destroy
 	b .Lov02_020f05ae
 .Lov02_020f05aa:
-	bl ov02_func_020e81e0
+	bl TrackPicker_Update
 .Lov02_020f05ae:
 	bl func_02009398
 	cmp r0, #0
@@ -7336,7 +7336,7 @@ MpTrackPage_Update: @ 0x020f0408
 	adds r1, #0xc0
 	ldr r5, [r1]
 	adds r1, r5, #0
-	bl ov02_func_020e9344
+	bl TrackPicker_GetSlotState
 	movs r1, #0xd
 	add r2, sp, #0xc
 	strb r1, [r2, #0x12]
@@ -7389,7 +7389,7 @@ MpTrackPage_Update: @ 0x020f0408
 	ldr r1, [r0, r1]
 	cmp r1, #0
 	beq .Lov02_020f064e
-	bl ov02_func_020e8d30
+	bl TrackPicker_UpdateCursor
 .Lov02_020f064e:
 	ldr r0, [r4, #0xc]
 	blx func_02041848
@@ -7553,7 +7553,7 @@ ov02_data_020f0780: @ 0x020f0780
 	ldrb r1, [r1]
 	cmp r1, #0
 	beq .Lov02_020f07a2
-	bl ov02_func_020e8224
+	bl TrackPicker_UpdatePassive
 	ldr r0, ov02_data_020f0a90 @ =0x00004918
 	ldr r0, [r4, r0]
 	adds r1, r0, #0
@@ -7561,10 +7561,10 @@ ov02_data_020f0780: @ 0x020f0780
 	ldrb r1, [r1]
 	cmp r1, #0
 	beq .Lov02_020f07a6
-	bl ov02_func_020e829c
+	bl TrackPicker_Destroy
 	b .Lov02_020f07a6
 .Lov02_020f07a2:
-	bl ov02_func_020e81e0
+	bl TrackPicker_Update
 .Lov02_020f07a6:
 	adds r0, r4, #0
 	bl FrontEndPage_UpdateTimer
@@ -7613,7 +7613,7 @@ ov02_data_020f0780: @ 0x020f0780
 	str r2, [r4, r0]
 	ldr r0, [r4, r1]
 	adds r1, r5, #0
-	bl ov02_func_020e9344
+	bl TrackPicker_GetSlotState
 	cmp r0, #0
 	beq .Lov02_020f0822
 	movs r1, #0
@@ -7627,7 +7627,7 @@ ov02_data_020f0780: @ 0x020f0780
 	ldr r0, ov02_data_020f0aa0 @ =0x00004930
 	adds r1, r5, #0
 	ldr r0, [r4, r0]
-	bl ov02_func_020e9378
+	bl TrackTable_GetEntry
 	movs r1, #0x10
 	ldrsh r2, [r0, r1]
 	ldr r0, [r4, #0xc]
@@ -7704,7 +7704,7 @@ ov02_data_020f0780: @ 0x020f0780
 	adds r1, r0, #0
 	adds r1, #0xc0
 	ldr r1, [r1]
-	bl ov02_func_020e9344
+	bl TrackPicker_GetSlotState
 	cmp r0, #0
 	bne .Lov02_020f08ca
 	b .Lov02_020f0a04
@@ -7712,7 +7712,7 @@ ov02_data_020f0780: @ 0x020f0780
 	ldr r0, ov02_data_020f0aa0 @ =0x00004930
 	movs r6, #0
 	ldr r0, [r4, r0]
-	bl ov02_func_020e938c
+	bl TrackTable_GetCount
 	cmp r0, #0
 	bgt .Lov02_020f08da
 .Lov02_020f08d8:
@@ -7724,7 +7724,7 @@ ov02_data_020f0780: @ 0x020f0780
 .Lov02_020f08e0:
 	ldr r0, [r4, r5]
 	adds r1, r6, #0
-	bl ov02_func_020e9344
+	bl TrackPicker_GetSlotState
 	cmp r0, #0
 	beq .Lov02_020f08ee
 	b .Lov02_020f09f4
@@ -7732,7 +7732,7 @@ ov02_data_020f0780: @ 0x020f0780
 	ldr r0, ov02_data_020f0aa0 @ =0x00004930
 	movs r7, #0
 	ldr r0, [r4, r0]
-	bl ov02_func_020e938c
+	bl TrackTable_GetCount
 	cmp r0, #0
 	ble .Lov02_020f0972
 	adds r5, r7, #0
@@ -7791,7 +7791,7 @@ ov02_data_020f0780: @ 0x020f0780
 	adds r5, #0x18
 	ldr r0, [r4, r0]
 	adds3 r7, r7, 1
-	bl ov02_func_020e938c
+	bl TrackTable_GetCount
 	cmp r7, r0
 	blt .Lov02_020f08fe
 .Lov02_020f0972:
@@ -7859,7 +7859,7 @@ ov02_data_020f0780: @ 0x020f0780
 .Lov02_020f09f4:
 	ldr r0, [r4, r7]
 	adds3 r6, r6, 1
-	bl ov02_func_020e938c
+	bl TrackTable_GetCount
 	cmp r6, r0
 	bge .Lov02_020f0a02
 	b .Lov02_020f08e0
@@ -7911,7 +7911,7 @@ ov02_data_020f0780: @ 0x020f0780
 	ldr r0, [r4, r1]
 	subs r1, #8
 	ldr r1, [r4, r1]
-	bl ov02_func_020e9378
+	bl TrackTable_GetEntry
 	movs r1, #0xe
 	ldrsh r0, [r0, r1]
 	movs r1, #1
@@ -7992,7 +7992,7 @@ ov02_data_020f0ac4: @ 0x020f0ac4
 	movs r5, #0
 .Lov02_020f0af2:
 	adds r1, r6, #0
-	bl ov02_func_020e9344
+	bl TrackPicker_GetSlotState
 	movs r1, #0xd
 	add r2, sp, #0xc
 	strb r1, [r2, #0xa]
@@ -8050,13 +8050,13 @@ ov02_data_020f0ac4: @ 0x020f0ac4
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov02_020f0b8c
-	bl ov02_func_020e829c
+	bl TrackPicker_Destroy
 	ldr r0, ov02_data_020f0db4 @ =0x00004918
 	ldr r5, [r4, r0]
 	cmp r5, #0
 	beq .Lov02_020f0b86
 	adds r0, r5, #0
-	bl ov02_func_020e7f9c
+	bl TrackPicker_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov02_020f0b86:
@@ -8261,7 +8261,7 @@ ov02_data_020f0ac4: @ 0x020f0ac4
 	beq .Lov02_020f0d34
 	subs r2, #0x30
 	ldr r0, [r4, r2]
-	bl ov02_func_020e9378
+	bl TrackTable_GetEntry
 	movs r1, #0xe
 	ldrsh r0, [r0, r1]
 	movs r1, #1

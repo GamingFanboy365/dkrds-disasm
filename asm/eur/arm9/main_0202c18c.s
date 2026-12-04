@@ -5436,8 +5436,8 @@ data_0202eb04: @ 0x0202eb04
 data_0202eb08: @ 0x0202eb08
 	.word Mine_Update
 
-	thumb_func_start thunk_Obj147_Init
-thunk_Obj147_Init: @ 0x0202eb0c
+	thumb_func_start func_0202eb0c
+func_0202eb0c: @ 0x0202eb0c
 	push {r2}
 	ldr r2, data_0202eb20 @ =0xffffff5c
 	adds r0, r2, r0
@@ -7521,8 +7521,8 @@ data_0202fadc: @ 0x0202fadc
 data_0202fae0: @ 0x0202fae0
 	.word OilSlick_Update
 
-	thumb_func_start thunk_Obj145_Init
-thunk_Obj145_Init: @ 0x0202fae4
+	thumb_func_start func_0202fae4
+func_0202fae4: @ 0x0202fae4
 	push {r2}
 	ldr r2, data_0202faf8 @ =0xffffff5c
 	adds r0, r2, r0
@@ -7572,8 +7572,8 @@ data_0202fb30: @ 0x0202fb30
 data_0202fb34: @ 0x0202fb34
 	.word OilSlickB_Update
 
-	thumb_func_start thunk_Obj146_Init
-thunk_Obj146_Init: @ 0x0202fb38
+	thumb_func_start func_0202fb38
+func_0202fb38: @ 0x0202fb38
 	push {r2}
 	ldr r2, data_0202fb4c @ =0xffffff5c
 	adds r0, r2, r0

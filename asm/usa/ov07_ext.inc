@@ -187,11 +187,11 @@
 	.thumb_set func_0204a730, 0x0204a731
 	.thumb_set GridPicker_SetTabs, 0x0204a8ed
 	.thumb_set func_0204aa28, 0x0204aa29
-	.thumb_set func_0204acb4, 0x0204acb5
-	.thumb_set func_0204b388, 0x0204b389
-	.thumb_set func_0204b608, 0x0204b609
-	.thumb_set func_0204bab8, 0x0204bab9
-	.thumb_set func_0204bea8, 0x0204bea9
+	.thumb_set DataBrowser_Ctor, 0x0204acb5
+	.thumb_set DataBrowser_Dtor, 0x0204b389
+	.thumb_set DataBrowser_Update, 0x0204b609
+	.thumb_set DataBrowser_IsBusy, 0x0204bab9
+	.thumb_set DataBrowser_SetMode, 0x0204bea9
 	.thumb_set func_0204cfec, 0x0204cfed
 	.thumb_set func_0204d1f8, 0x0204d1f9
 	.thumb_set func_0204d614, 0x0204d615

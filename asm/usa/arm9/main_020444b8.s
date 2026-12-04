@@ -4516,8 +4516,8 @@ func_02046844: @ 0x02046844
 	strb r1, [r0]
 	bx lr
 
-	thumb_func_start func_0204684c
-func_0204684c: @ 0x0204684c
+	thumb_func_start Obj12D_State1
+Obj12D_State1: @ 0x0204684c
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -4537,8 +4537,8 @@ func_0204684c: @ 0x0204684c
 data_0204686c: @ 0x0204686c
 	.word data_02099208
 
-	thumb_func_start func_02046870
-func_02046870: @ 0x02046870
+	thumb_func_start Obj12D_State2
+Obj12D_State2: @ 0x02046870
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -4549,8 +4549,8 @@ func_02046870: @ 0x02046870
 .L02046882:
 	pop {r4, pc}
 
-	thumb_func_start func_02046884
-func_02046884: @ 0x02046884
+	thumb_func_start Obj12D_Callback1
+Obj12D_Callback1: @ 0x02046884
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -4678,8 +4678,8 @@ data_0204697c: @ 0x0204697c
 data_02046980: @ 0x02046980
 	.word data_020991e8
 
-	thumb_func_start func_02046984
-func_02046984: @ 0x02046984
+	thumb_func_start Obj12D_State3
+Obj12D_State3: @ 0x02046984
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0

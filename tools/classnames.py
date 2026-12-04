@@ -15,7 +15,9 @@ Two structural rules, applied until nothing changes:
   they all belong to one class and sit within 0x4000 bytes of it in the same
   module, and the class has a constructor, destructor, Init or Update. It is named `<Class>_State<N>` when one of them calls a
   `*_SetState*` function, `<Class>_Callback<N>` otherwise (N counts up in
-  address order per class).
+  address order per class). A member-function-pointer entry whose takers are
+  all unnamed takes the class of the named methods around it instead, when
+  the nearest one before and the nearest one after belong to the same class.
 
 The class of a function is its name up to the last underscore
 (`RaceScene_Update` -> `RaceScene`). New names go to
@@ -44,6 +46,7 @@ def parse(ver):
         mod = f.split("/")[2]
         cur = None
         lab = None
+        labname = None
         for ln in open(f):
             m = re.match(r"\s+(?:arm|thumb|non_word_aligned_thumb)_func_start (\w+)", ln)
             if m:
@@ -54,10 +57,11 @@ def parse(ver):
                 a = int(m.group(2), 16)
                 if "data_" in m.group(1) and not re.match(r"^(ov\d+_)?data_", m.group(1)) is None:
                     lab = a
+                    labname = m.group(1)
                     tables[(mod, lab)] = []
                     continue
                 cur = m.group(1)
-                funcs[cur] = dict(mod=mod, addr=a, calls=set(), ptrs=set(), lits=set(), body=[])
+                funcs[cur] = dict(mod=mod, addr=a, calls=set(), ptrs=set(), lits=set(), body=[], refs=set())
                 lab = None
                 continue
             s = ln.strip()
@@ -68,7 +72,8 @@ def parse(ver):
                 vals = [v.strip() for v in w.group(1).split("@")[0].split(",")]
                 if lab is not None:
                     tables[(mod, lab)].extend(vals)
-                    if cur and funcs[cur]["body"]:
+                    # only the function's own literal pool, not the data that follows the code
+                    if cur and labname in funcs[cur]["refs"]:
                         funcs[cur]["ptrs"].update(v for v in vals if not v.startswith("0x"))
                 continue
             if s.startswith("."):
@@ -80,6 +85,7 @@ def parse(ver):
                 continue
             fn = funcs[cur]
             fn["body"].append(s)
+            fn["refs"].update(re.findall(r"\b((?:ov\d+_)?data_[0-9a-f]{8})\b", s))
             m = re.match(r"(?:bl|blx|b) (\w+)$", s)
             if m:
                 fn["calls"].add(m.group(1))
@@ -124,6 +130,32 @@ def main():
             used.add(nn)
     # address-taken handlers
     takers = collections.defaultdict(set)    # function -> functions that take its address
+    near = collections.defaultdict(set)
+    in_pmf = set()                           # functions held in a member-function-pointer table
+    order = collections.defaultdict(list)    # module -> [(addr, name)] in address order
+    for n, fn in funcs.items():
+        order[fn["mod"]].append((fn["addr"], n))
+    for v in order.values():
+        v.sort()
+    index = {n: (fn["mod"], i) for mod, v in order.items() for i, (_, n) in enumerate(v) for fn in [funcs[n]]}
+
+    def enclosing(g):
+        """Class of the nearest named methods on both sides of g, when they agree."""
+        mod, i = index[g]
+        v = order[mod]
+        found = []
+        for step in (-1, 1):
+            j = i + step
+            c = None
+            while 0 <= j < len(v) and abs(v[j][0] - funcs[g]["addr"]) <= 0x4000:
+                nm = cur(v[j][1])
+                if not UNNAMED.match(nm) and not nm.startswith("thunk_"):
+                    c = cls_of(nm)
+                    break
+                j += step
+            found.append(c)
+        return found[0] if found[0] and found[0] == found[1] else None
+
     by_mod_tabs = collections.defaultdict(list)
     for (mod, a), vals in tables.items():
         by_mod_tabs[mod].append((a, vals))
@@ -132,11 +164,16 @@ def main():
             if p in funcs and p != n:
                 takers[p].add(n)
         for a, vals in by_mod_tabs[fn["mod"]]:
-            if any(a <= lit < a + 4 * len(vals) for lit in fn["lits"]) or \
-               any(lit <= a < lit + 0x80 for lit in fn["lits"]):
+            exact = any(a <= lit < a + 4 * len(vals) for lit in fn["lits"])
+            if exact or any(lit <= a < lit + 0x80 for lit in fn["lits"]):
                 for k in range(0, len(vals) - 1, 2):
                     if vals[k] in funcs and vals[k + 1] == "0x00000000":
-                        takers[vals[k]].add(n)
+                        (takers if exact else near)[vals[k]].add(n)
+                        in_pmf.add(vals[k])
+    # a table reached through a nearby base address only counts when nothing loads it directly
+    for g, ts in near.items():
+        if g not in takers:
+            takers[g] = ts
     # only classes with a constructor, destructor or Init/Update method count
     real = set()
     for n in funcs:
@@ -161,6 +198,8 @@ def main():
                     cl.add(c)
                 elif not UNNAMED.match(cur(t)):
                     ok = False
+            if ok and not cl and g in in_pmf and enclosing(g):
+                cl.add(enclosing(g))
             if not ok or len(cl) != 1 or any(cur(t).endswith("_StaticInit") for t in ts):
                 continue
             c = cl.pop()
@@ -194,6 +233,7 @@ def main():
                 out.write("# thunks and address-taken handlers (tools/classnames.py)\n")
                 for a, nn in sorted(items):
                     out.write(f"0x{a:08x} {nn}\n")
+                out.write("#\n")
     print(f"{ver}: {len(new)} new names")
 
 

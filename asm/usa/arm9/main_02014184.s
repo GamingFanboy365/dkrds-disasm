@@ -2415,8 +2415,8 @@ func_020152e0: @ 0x020152e0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0201532c
-func_0201532c: @ 0x0201532c
+	thumb_func_start TextSprite_Callback1
+TextSprite_Callback1: @ 0x0201532c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, #0x44
@@ -2529,8 +2529,8 @@ Sprite_RemoveAndClear: @ 0x020153d4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020153ec
-func_020153ec: @ 0x020153ec
+	thumb_func_start thunk_TextSprite_Callback1
+thunk_TextSprite_Callback1: @ 0x020153ec
 	push {r2}
 	ldr r2, data_02015400 @ =0xffffffbc
 	adds r0, r2, r0
@@ -2544,7 +2544,7 @@ func_020153ec: @ 0x020153ec
 data_02015400: @ 0x02015400
 	.word 0xffffffbc
 data_02015404: @ 0x02015404
-	.word func_0201532c
+	.word TextSprite_Callback1
 
 	thumb_func_start func_02015408
 func_02015408: @ 0x02015408

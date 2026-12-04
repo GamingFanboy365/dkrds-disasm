@@ -2749,8 +2749,8 @@ func_020154c4: @ 0x020154c4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02015510
-func_02015510: @ 0x02015510
+	thumb_func_start TextSprite_Callback1
+TextSprite_Callback1: @ 0x02015510
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, #0x44
@@ -2937,7 +2937,7 @@ func_02015638: @ 0x02015638
 data_0201564c: @ 0x0201564c
 	.word 0xffffffbc
 data_02015650: @ 0x02015650
-	.word func_02015510
+	.word TextSprite_Callback1
 
 	thumb_func_start func_02015654
 func_02015654: @ 0x02015654

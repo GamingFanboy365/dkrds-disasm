@@ -1,6 +1,5 @@
 # <address> <name>
-0x020e9464 TrackSelectScene_Ctor  # scene 0x12
-0x020ed15c ResultsScene_Ctor      # scene 0x13
+0x020ed15c ResultsScene_DescriptorCtor      # scene 0x13
 # propagated from usa ov02 by fingerprint
 0x020f36a8 FrontEndPage_Ctor
 0x020f3a80 FrontEndPage_SetTextById
@@ -95,27 +94,15 @@
 0x020ee2f0 Obj13C_Dtor
 0x020ee338 Obj13C_DeletingDtor
 # propagated from usa ov02 by fingerprint
-0x020e9478 TrackSelectScene_Dtor
-0x020ed170 ResultsScene_Dtor
-0x020ed410 thunk_Object_GetSegments_4
-0x020ed598 Obj0C0_Callback1
 0x020eea64 MpJoinPage_Start
 0x020eec44 MpJoinPage_SetupDisplay
-0x020efc08 MpJoinPage_Callback1
-0x020efc50 MpJoinPage_Callback2
-0x020efcfc MpJoinPage_Callback3
-0x020efd68 MpJoinPage_Callback4
 0x020f014c MpJoinPage_Dtor
 0x020f0168 MpJoinPage_DeletingDtor
 0x020f01a4 MpTrackPage_Start
 0x020f03fc MpTrackPage_SetupDisplay
-0x020f0fbc MpTrackPage_Callback1
-0x020f0fc8 MpTrackPage_Callback2
 0x020f1044 MpTrackPage_Dtor
 0x020f1050 MpTrackPage_DeletingDtor
 0x020f12c8 MpVehiclePage_SetupDisplay
-0x020f1900 MpVehiclePage_Callback1
-0x020f190c MpVehiclePage_Callback2
 0x020f1960 MpVehiclePage_Dtor
 0x020f196c MpVehiclePage_DeletingDtor
 0x020f2198 MpCharacterPage_Start
@@ -201,10 +188,6 @@
 0x020f519c WifiDynState_DeletingDtor
 0x020f5940 MultiplayerMenuScene_StateMain
 0x020f5ab4 MultiplayerMenuScene_PreUpdate
-0x020f89bc TrackEditorScene_State1
-0x020f9c20 TrackEditorScene_State2
-0x020f9c80 TrackEditorScene_State3
-0x020f9c8c TrackEditorScene_State4
 0x020f9e34 WifiMessageState_Dtor
 0x020f9e70 WifiMessageState_DeletingDtor
 0x020f9eb4 WifiMessageState_Leave
@@ -238,7 +221,6 @@
 0x020faea8 WifiMainMenuState_Update
 0x020fb0c8 WifiMatchSetupState_Leave
 0x020fba74 WifiMatchmakingState_Update
-0x020fbd30 WifiMatchmakingState_Callback1
 0x020fc414 WifiFriendMenuState_Leave
 0x020fc42c WifiFriendMenuState_Enter
 0x020fc4e8 WifiFriendMenuState_Update
@@ -334,3 +316,155 @@
 0x020fd5b4 WifiFriendRosterState_Enter
 0x020fddcc WifiFriendRosterState_Update
 0x0210246c WifiStates_StaticInit  # sets the vtables of the static Wi-Fi menu states and registers their destructors
+# propagated from usa ov02 by fingerprint
+0x020e9464 TrackSelectScene_DescriptorCtor
+0x020e9478 TrackSelectScene_DescriptorDtor
+0x020ed170 ResultsScene_DescriptorDtor
+0x020ed410 thunk_Object_GetSegments_4
+0x020ed598 Obj0C0_Callback1
+0x020ee550 Obj13D_Callback1
+0x020efc08 MpJoinPage_Callback1
+0x020efc50 MpJoinPage_Callback2
+0x020efcfc MpJoinPage_Callback3
+0x020efd68 MpJoinPage_Callback4
+0x020f0fbc MpTrackPage_Callback1
+0x020f0fc8 MpTrackPage_Callback2
+0x020f1900 MpVehiclePage_Callback1
+0x020f190c MpVehiclePage_Callback2
+0x020f7538 TrackEditorScene_State1
+0x020f76f4 TrackEditorScene_State2
+0x020f78b0 TrackEditorScene_State3
+0x020f79cc TrackEditorScene_State4
+0x020f7b80 TrackEditorScene_State5
+0x020f7cb4 TrackEditorScene_State6
+0x020f7ef8 TrackEditorScene_State7
+0x020f7f3c TrackEditorScene_State8
+0x020f7fe4 TrackEditorScene_State9
+0x020f80ac TrackEditorScene_State10
+0x020f84ac TrackEditorScene_State11
+0x020f8724 TrackEditorScene_State12
+0x020f89bc TrackEditorScene_State13
+0x020f89d0 TrackEditorScene_State14
+0x020f8b30 TrackEditorScene_State15
+0x020f8b64 TrackEditorScene_State16
+0x020f8c5c TrackEditorScene_State17
+0x020f9c20 TrackEditorScene_State18
+0x020f9c80 TrackEditorScene_State19
+0x020f9c8c TrackEditorScene_State20
+0x020fbd30 WifiMatchmakingState_Callback1
+0x02100354 FrontEndScene_MainLeave
+# propagated from usa ov02 by fingerprint
+0x020e4b60 EsrbScene_StateMain
+0x020e4dbc FrontEndScene_CreateCursor
+0x020e5848 FrontEnd_GetOnOffTextId
+0x020e5978 SharePlayerEntry_Init
+0x020e5a9c SharePlayerEntry_Dtor
+0x020e5ac4 SharePlayerEntry_DeletingDtor
+0x020e62d0 FrontEndScene_DataShareHitTest
+0x020e6504 FrontEndScene_DataShareListPlayers
+0x020e6af0 FrontEndScene_SaveDataLeave
+0x020e787c FrontEndScene_SaveDataUpdateCursor
+0x020e7934 TrackSelectScene_Ctor
+0x020e7980 TrackSelectScene_Dtor
+0x020e79d8 TrackSelectScene_DeletingDtor
+0x020e7a34 TrackSelectScene_SetupDisplay
+0x020e7a98 TrackSelectScene_LoadBackground
+0x020e7b00 TrackSelectScene_Load
+0x020e7b18 TrackSelectScene_EnterPage
+0x020e7b88 TrackSelectScene_StateFadeIn
+0x020e7b9c TrackSelectScene_StateSlideIn
+0x020e7bd0 TrackSelectScene_StatePageFadeIn
+0x020e7be4 TrackSelectScene_PreUpdate
+0x020e7c04 TrackSelectScene_StatePageFadeOut
+0x020e7c18 TrackSelectScene_StateSlideOut
+0x020e7c2c TrackSelectScene_StateFadeOut
+0x020e7c40 TrackSelectScene_TrackPageUpdate
+0x020e7c70 TrackSelectScene_TrackPageLeave
+0x020e7c80 TrackSelectScene_OnTrackChosen
+0x020e7d40 TrackPicker_GetEntry
+0x020e7d54 TrackPicker_SetDirty
+0x020e7e4c TrackPicker_Ctor
+0x020e7ef4 TrackPicker_Ctor2
+0x020e7f9c TrackPicker_Dtor
+0x020e7fb8 TrackPicker_Dtor2
+0x020e7fd4 TrackPicker_Create
+0x020e81e0 TrackPicker_Update
+0x020e8224 TrackPicker_UpdatePassive
+0x020e829c TrackPicker_Destroy
+0x020e839c TrackPicker_BuildList
+0x020e8cd8 TrackPicker_Select
+0x020e8d30 TrackPicker_UpdateCursor
+0x020e8dc8 TrackPicker_UpdateScroll
+0x020e8e4c TrackPicker_RefreshIcons
+0x020e90e4 TrackPicker_HandleInput
+0x020e9344 TrackPicker_GetSlotState
+0x020e934c TrackPicker_GetSceneId
+0x020e9378 TrackTable_GetEntry
+0x020e938c TrackTable_GetCount
+0x020e9398 TrackPicker_Init
+0x020e9484 TrackSelectScene_Create
+0x020e9498 thunk_TrackSelectScene_OnTrackChosen
+0x020e94b4 ResultsScene_Dtor
+0x020e9568 ResultsScene_DeletingDtor
+0x020e9b8c ResultsScene_StateFadeIn
+0x020ea990 ResultsScene_Cleanup
+0x020ead78 ResultsScene_SetupDisplay
+0x020eaef4 ResultsScene_Shutdown
+0x020eb344 ResultsScene_StateMain
+0x020ebd80 ResultsScene_State2
+0x020ebd98 ResultsScene_State3
+0x020ec1a0 ResultsScene_DrawStats
+0x020ed0c8 ResultsScene_Callback1
+0x020ed17c ResultsScene_Create
+0x020f1980 TrackSelectScene_InfoPageEnter
+0x020f1afc TrackSelectScene_InfoPageUpdate
+0x020f1e18 TrackSelectScene_InfoPageLeave
+0x020f1f08 TrackSelectScene_InfoPageHitTest
+0x020f1fe4 TrackSelectScene_InfoPageShowRecords
+0x020f5204 FrontEndScene_MpOptionsMoveCursor
+0x020f5250 FrontEndScene_MpOptionsUpdate
+0x020f5524 FrontEndScene_MpOptionsRefreshValue
+0x020f66a4 TrackEditorScene_StateMain
+0x020f9520 TrackEditorScene_PreUpdate
+0x020ff960 MenuWheel_GetItemPos
+0x020ff980 MenuWheel_CalcPos
+0x020ff9bc FrontEndScene_CreateMainIcon
+0x020ffb40 FrontEndScene_SelectMainIcon
+0x02100878 FrontEndScene_CreateMainIcons
+0x021009a0 FrontEndScene_MainHandleInput
+0x02100ba0 FrontEndScene_GoBack
+0x02101294 FrontEndScene_EnterPage
+0x0210143c FrontEndScene_UpdateFade
+0x02101498 FrontEndScene_StopSound
+0x021014c0 FrontEndScene_SpawnHelpLabel
+0x020e4e5c FrontEndScene_OptionsMoveCursor
+0x020e4eac FrontEndScene_OptionsCreateLabel
+0x020e4f48 FrontEndScene_OptionsCreateValue
+0x020e5168 FrontEndScene_OptionsUpdate
+0x020e52cc FrontEndScene_OptionsLeave
+0x020e5360 FrontEndScene_OptionsHandleInput
+0x020e587c FrontEndScene_DataBrowserEnter  # page 0xF: the saved-data browser (DataBrowser widget at +0x624)
+0x020e58b0 FrontEndScene_DataBrowserUpdate
+0x020e5954 FrontEndScene_DataBrowserLeave
+0x020e5af4 FrontEndScene_DataShareEnter  # page 0x11: "SEND DATA TO YOUR FRIENDS" / single-card play
+0x020e5b84 FrontEndScene_DataShareUpdate
+0x020e6318 FrontEndScene_DataShareCreateLabels
+0x020e6734 FrontEndScene_State1
+0x020e6744 FrontEndScene_DataShareLeave
+0x020e67e8 FrontEndScene_SaveDataEnter  # page 0x10: erase a save game / restore factory defaults
+0x020e68b4 FrontEndScene_SaveDataUpdate
+0x020e6b38 FrontEndScene_SaveDataHandleInput
+0x020e7064 FrontEndScene_SaveDataCreateLabel
+0x020e7334 FrontEndScene_SaveDataCreateIcons
+0x020e8800 TrackPicker_ShowInfo  # track name and best times ("??:??:??" when none)
+0x020e9650 ResultsScene_Load
+0x020e9c00 ResultsScene_CreateRows
+0x020eaf18 ResultsScene_StateSlideIn
+0x020eba18 ResultsScene_State1
+0x020f51a8 FrontEndScene_MpOptionsEnter  # page 4: weapons, AI players, mirrored tracks
+0x020f52dc FrontEndScene_MpOptionsLeave
+0x020f5338 FrontEndScene_MpOptionsHandleInput
+0x020f5538 FrontEndScene_MpOptionsCreateLabel
+0x020f55c0 FrontEndScene_MpOptionsCreateValue
+0x021000ac FrontEndScene_MainUpdate  # page 0: the main menu wheel
+0x02100370 FrontEndScene_ShowMainCaption  # ADVENTURE / CONTINUE ADVENTURE / "THIS OPTION IS LOCKED" ...

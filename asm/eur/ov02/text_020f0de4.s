@@ -19,7 +19,7 @@ ov02_func_020f0de4: @ 0x020f0de4
 	ldr r0, ov02_data_020f0f90 @ =0x00004930
 	adds r1, r4, #0
 	ldr r0, [r5, r0]
-	bl ov02_func_020e9378
+	bl TrackTable_GetEntry
 	ldr r1, [r0, #0x28]
 	ldr r0, ov02_data_020f0f94 @ =0x020d352c
 	strb r1, [r0]
@@ -45,12 +45,12 @@ ov02_func_020f0de4: @ 0x020f0de4
 	beq .Lov02_020f0e9a
 	ldr r0, [r5, r0]
 	adds r1, r4, #0
-	bl ov02_func_020e9378
+	bl TrackTable_GetEntry
 	adds r6, r0, #0
 	ldr r0, ov02_data_020f0f90 @ =0x00004930
 	adds r1, r4, #0
 	ldr r0, [r5, r0]
-	bl ov02_func_020e9378
+	bl TrackTable_GetEntry
 	adds r2, r0, #0
 	ldr r0, ov02_data_020f0fa4 @ =0x027e0bb4
 	movs r1, #0x22
@@ -65,12 +65,12 @@ ov02_func_020f0de4: @ 0x020f0de4
 	adds r1, #0x14
 	ldr r0, [r5, r1]
 	adds r1, r4, #0
-	bl ov02_func_020e9378
+	bl TrackTable_GetEntry
 	adds r6, r0, #0
 	ldr r0, ov02_data_020f0f90 @ =0x00004930
 	adds r1, r4, #0
 	ldr r0, [r5, r0]
-	bl ov02_func_020e9378
+	bl TrackTable_GetEntry
 	adds r2, r0, #0
 	ldr r0, ov02_data_020f0fa4 @ =0x027e0bb4
 	movs r1, #0x24
@@ -86,12 +86,12 @@ ov02_func_020f0de4: @ 0x020f0de4
 .Lov02_020f0e9a:
 	ldr r0, [r5, r0]
 	adds r1, r4, #0
-	bl ov02_func_020e9378
+	bl TrackTable_GetEntry
 	adds r6, r0, #0
 	ldr r0, ov02_data_020f0f90 @ =0x00004930
 	adds r1, r4, #0
 	ldr r0, [r5, r0]
-	bl ov02_func_020e9378
+	bl TrackTable_GetEntry
 	adds r2, r0, #0
 	ldr r0, ov02_data_020f0fa4 @ =0x027e0bb4
 	movs r1, #8
@@ -106,12 +106,12 @@ ov02_func_020f0de4: @ 0x020f0de4
 	adds r1, #0x14
 	ldr r0, [r5, r1]
 	adds r1, r4, #0
-	bl ov02_func_020e9378
+	bl TrackTable_GetEntry
 	adds r6, r0, #0
 	ldr r0, ov02_data_020f0f90 @ =0x00004930
 	adds r1, r4, #0
 	ldr r0, [r5, r0]
-	bl ov02_func_020e9378
+	bl TrackTable_GetEntry
 	adds r2, r0, #0
 	ldr r0, ov02_data_020f0fa4 @ =0x027e0bb4
 	movs r1, #0xa
@@ -126,7 +126,7 @@ ov02_func_020f0de4: @ 0x020f0de4
 	adds r1, #0x10
 	ldr r0, [r5, r1]
 	adds r1, r4, #0
-	bl ov02_func_020e9378
+	bl TrackTable_GetEntry
 	movs r1, #0x10
 	ldrsh r2, [r0, r1]
 	ldr r1, [r5, #0xc]
@@ -1478,8 +1478,8 @@ MpVehiclePage_DeletingDtor: @ 0x020f196c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov02_func_020f1980
-ov02_func_020f1980: @ 0x020f1980
+	thumb_func_start TrackSelectScene_InfoPageEnter
+TrackSelectScene_InfoPageEnter: @ 0x020f1980
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	ldr r1, ov02_data_020f1ad0 @ =0x020d352c
@@ -1488,7 +1488,7 @@ ov02_func_020f1980: @ 0x020f1980
 	lsls r0, r0, #2
 	ldrb r1, [r1]
 	ldr r0, [r4, r0]
-	bl ov02_func_020e9378
+	bl TrackTable_GetEntry
 	adds r2, r0, #0
 	movs r1, #0x10
 	ldrsh r1, [r2, r1]
@@ -1653,8 +1653,8 @@ ov02_data_020f1af4: @ 0x020f1af4
 ov02_data_020f1af8: @ 0x020f1af8
 	.word 0x000007bc
 
-	thumb_func_start ov02_func_020f1afc
-ov02_func_020f1afc: @ 0x020f1afc
+	thumb_func_start TrackSelectScene_InfoPageUpdate
+TrackSelectScene_InfoPageUpdate: @ 0x020f1afc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -1746,7 +1746,7 @@ ov02_func_020f1afc: @ 0x020f1afc
 	movs r0, #0xfb
 	lsls r0, r0, #2
 	adds r0, r5, r0
-	bl ov02_func_020e934c
+	bl TrackPicker_GetSceneId
 	movs r1, #0x35
 	lsls r1, r1, #4
 	str r0, [r5, r1]
@@ -1769,7 +1769,7 @@ ov02_func_020f1afc: @ 0x020f1afc
 	ldr r2, [sp, #0xc]
 	adds r0, r5, #0
 	adds r3, r7, #0
-	bl ov02_func_020f1f08
+	bl TrackSelectScene_InfoPageHitTest
 	cmp r0, #0
 	beq .Lov02_020f1c40
 .Lov02_020f1bea:
@@ -1827,7 +1827,7 @@ ov02_func_020f1afc: @ 0x020f1afc
 	ldr r2, [sp, #0xc]
 	adds r0, r5, #0
 	movs r3, #1
-	bl ov02_func_020f1f08
+	bl TrackSelectScene_InfoPageHitTest
 	cmp r0, #0
 	beq .Lov02_020f1c68
 .Lov02_020f1c5c:
@@ -1848,7 +1848,7 @@ ov02_func_020f1afc: @ 0x020f1afc
 	ldr r2, [sp, #0xc]
 	adds r0, r5, #0
 	movs r3, #2
-	bl ov02_func_020f1f08
+	bl TrackSelectScene_InfoPageHitTest
 	cmp r0, #0
 	beq .Lov02_020f1c8c
 .Lov02_020f1c84:
@@ -1903,7 +1903,7 @@ ov02_func_020f1afc: @ 0x020f1afc
 	movs r0, #0xfb
 	lsls r0, r0, #2
 	adds r0, r5, r0
-	bl ov02_func_020e934c
+	bl TrackPicker_GetSceneId
 	movs r1, #0x35
 	lsls r1, r1, #4
 	str r0, [r5, r1]
@@ -1920,7 +1920,7 @@ ov02_func_020f1afc: @ 0x020f1afc
 	adds r0, r5, #0
 	bl ov02_func_020f1f7c
 	adds r0, r5, #0
-	bl ov02_func_020f1fe4
+	bl TrackSelectScene_InfoPageShowRecords
 	b .Lov02_020f1d78
 .Lov02_020f1d16:
 	adds r0, r5, #0
@@ -1962,7 +1962,7 @@ ov02_func_020f1afc: @ 0x020f1afc
 	lsls r0, r0, #2
 	adds r0, r5, r0
 	movs r1, #0
-	bl ov02_func_020e9398
+	bl TrackPicker_Init
 .Lov02_020f1d78:
 	ldr r2, ov02_data_020f1e10 @ =0x000007a4
 	ldr r0, [r5, r2]
@@ -2045,8 +2045,8 @@ ov02_data_020f1e10: @ 0x020f1e10
 ov02_data_020f1e14: @ 0x020f1e14
 	.word 0x000007a8
 
-	thumb_func_start ov02_func_020f1e18
-ov02_func_020f1e18: @ 0x020f1e18
+	thumb_func_start TrackSelectScene_InfoPageLeave
+TrackSelectScene_InfoPageLeave: @ 0x020f1e18
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r0, #0x7a
@@ -2162,8 +2162,8 @@ ov02_data_020f1f00: @ 0x020f1f00
 ov02_data_020f1f04: @ 0x020f1f04
 	.word 0x000007a8
 
-	thumb_func_start ov02_func_020f1f08
-ov02_func_020f1f08: @ 0x020f1f08
+	thumb_func_start TrackSelectScene_InfoPageHitTest
+TrackSelectScene_InfoPageHitTest: @ 0x020f1f08
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	ldr r5, ov02_data_020f1f48 @ =0x02103584
@@ -2279,8 +2279,8 @@ ov02_data_020f1fdc: @ 0x020f1fdc
 ov02_data_020f1fe0: @ 0x020f1fe0
 	.word 0x027e0bb4
 
-	thumb_func_start ov02_func_020f1fe4
-ov02_func_020f1fe4: @ 0x020f1fe4
+	thumb_func_start TrackSelectScene_InfoPageShowRecords
+TrackSelectScene_InfoPageShowRecords: @ 0x020f1fe4
 	push {r4, lr}
 	sub sp, #0x18
 	adds r4, r0, #0

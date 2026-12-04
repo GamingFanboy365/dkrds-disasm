@@ -120,8 +120,8 @@ ov00_func_020f24a4: @ 0x020f24a4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov00_func_020f24b8
-ov00_func_020f24b8: @ 0x020f24b8
+	thumb_func_start Obj058_State1
+Obj058_State1: @ 0x020f24b8
 	ldr r3, ov00_data_020f24c0 @ =0x0200f811
 	movs r1, #0
 	bx r3
@@ -3487,8 +3487,8 @@ ov00_func_020f3d9c: @ 0x020f3d9c
 	movs r0, #0x64
 	bx lr
 
-	thumb_func_start Obj105_State1
-Obj105_State1: @ 0x020f3da0
+	thumb_func_start ov00_func_020f3da0
+ov00_func_020f3da0: @ 0x020f3da0
 	ldr r1, ov00_data_020f3da8 @ =0x00000c84
 	ldr r0, [r0, r1]
 	bx lr
@@ -8216,8 +8216,8 @@ ov00_data_020f6194: @ 0x020f6194
 ov00_data_020f6198: @ 0x020f6198
 	.word ov00_data_020f9290
 
-	thumb_func_start ov00_func_020f619c
-ov00_func_020f619c: @ 0x020f619c
+	thumb_func_start Obj15E_Callback1
+Obj15E_Callback1: @ 0x020f619c
 	movs r0, #0
 	bx lr
 

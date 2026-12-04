@@ -1540,7 +1540,7 @@ ov07_data_02105dac: @ 0x02105dac
 	movs r1, #1
 	movs r2, #0
 	adds r3, r4, r3
-	bl func_0204acb4
+	bl DataBrowser_Ctor
 .Lov07_0210604e:
 	ldr r1, ov07_data_02106150 @ =0x000005a8
 	str r0, [r4, r1]
@@ -1558,7 +1558,7 @@ ov07_data_02105dac: @ 0x02105dac
 	ldrb r1, [r1]
 	cmp r1, #0
 	bne .Lov07_021060e2
-	bl func_0204bab8
+	bl DataBrowser_IsBusy
 	cmp r0, #0
 	bne .Lov07_021060dc
 	bl Sound_PlayButton3
@@ -1567,7 +1567,7 @@ ov07_data_02105dac: @ 0x02105dac
 	cmp r5, #0
 	beq .Lov07_0210608e
 	adds r0, r5, #0
-	bl func_0204b388
+	bl DataBrowser_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov07_0210608e:
@@ -1619,7 +1619,7 @@ ov07_data_02105dac: @ 0x02105dac
 	ldr r0, ov07_data_02106150 @ =0x000005a8
 	movs r1, #0
 	ldr r0, [r4, r0]
-	bl func_0204bea8
+	bl DataBrowser_SetMode
 .Lov07_021060f0:
 	ldr r0, ov07_data_02106150 @ =0x000005a8
 	ldr r0, [r4, r0]
@@ -1629,7 +1629,7 @@ ov07_data_02105dac: @ 0x02105dac
 .Lov07_021060fa:
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x10]
-	bl func_0204b608
+	bl DataBrowser_Update
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov07_02106106:
@@ -4501,7 +4501,7 @@ ov07_data_0210776c: @ 0x0210776c
 	movs r1, #1
 	movs r2, #0
 	adds r3, r4, r3
-	bl func_0204acb4
+	bl DataBrowser_Ctor
 .Lov07_021077de:
 	ldr r1, ov07_data_02107860 @ =0x000005a8
 	str r0, [r4, r1]
@@ -4514,7 +4514,7 @@ ov07_data_0210776c: @ 0x0210776c
 	beq .Lov07_0210784a
 	ldr r0, ov07_data_02107860 @ =0x000005a8
 	ldr r0, [r4, r0]
-	bl func_0204bab8
+	bl DataBrowser_IsBusy
 	cmp r0, #0
 	bne .Lov07_02107846
 	bl Sound_PlayButton3
@@ -4523,7 +4523,7 @@ ov07_data_0210776c: @ 0x0210776c
 	cmp r5, #0
 	beq .Lov07_02107814
 	adds r0, r5, #0
-	bl func_0204b388
+	bl DataBrowser_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov07_02107814:
@@ -4561,7 +4561,7 @@ ov07_data_0210776c: @ 0x0210776c
 	beq .Lov07_0210785a
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x10]
-	bl func_0204b608
+	bl DataBrowser_Update
 .Lov07_0210785a:
 	add sp, #0x18
 	pop {r4, r5, r6, pc}
