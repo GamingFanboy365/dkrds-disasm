@@ -524,3 +524,4 @@
 0x020f5a30 Obj03FListener_OnMessage
 0x020f8e98 Obj15D_Draw
 0x020f9130 thunk_Obj15D_Draw
+0x020ec29c Obj14EEffect_SetStateShowBar  # USA counterpart (same position between the named neighbours)

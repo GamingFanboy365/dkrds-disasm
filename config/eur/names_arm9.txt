@@ -6159,3 +6159,10 @@
 0x0208d100 SceneList_StaticInit
 0x0208d15c BossScenes_StaticInit
 0x0208d248 NameTagList_StaticInit
+0x02014250 SpriteList_AddTextIcon  # USA counterpart (same position between the named neighbours)
+0x020414fc SavingNotice_SetPosition  # USA counterpart (same position between the named neighbours)
+0x02042d7c AssetDeps_EmptyHook  # USA counterpart (same position between the named neighbours)
+0x0204e910 Obj0ED_CreateKeySprites  # USA counterpart (same position between the named neighbours)
+0x02050038 Obj0EC_SetEnabled  # USA counterpart (same position between the named neighbours)
+0x02050634 Obj0EC_RequestPage  # USA counterpart (same position between the named neighbours)
+0x020509b8 Obj0EC_Open  # USA counterpart (same position between the named neighbours)

@@ -363,3 +363,4 @@
 0x020e5924 CutsceneScene_ShowSubtitle  # (scene, index): replaces the subtitle object (type 0xEE, +0x4A4); -1 hides it
 0x020e84d0 CutStory_OnSequenceStep
 0x020e8ba0 CutCredits_Run
+0x020e4e70 Cutscene_GetAssetScale  # USA counterpart (same position between the named neighbours)

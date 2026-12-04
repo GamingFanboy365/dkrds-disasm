@@ -621,3 +621,4 @@
 0x020f7de0 Obj0BC_Draw
 0x020f8824 WhiteTrail_BuildSegment
 0x020f8898 thunk_Obj0BC_Draw
+0x020e7804 Obj029_HideMessage  # USA counterpart (same position between the named neighbours)
