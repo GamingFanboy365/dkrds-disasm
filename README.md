@@ -17,12 +17,12 @@ byte-for-byte, and the ROMs rebuild to the original SHA-1s.
 ## Progress
 
 <!-- progress:start -->
-**Project completion: 74.6%** `###############-----`
+**Project completion: 74.7%** `###############-----`
 
 | Version | Overall | Matching rebuild | Functions named | File formats documented | Bytes decoded as code | Raw-encoded insns |
 |---|---|---|---|---|---|---|
 | USA (AWDE) | **96.4%** `###################-` | 100% (10/10 modules) | 100.0% (11696/11696) | 82% | 68.7% (0x1306dc/0x1bb534) | 1 |
-| Europe (AWDP) | **96.2%** `###################-` | 100% (10/10 modules) | 99.7% (11681/11722) | 82% | 68.6% (0x132a26/0x1bf4b4) | 1 |
+| Europe (AWDP) | **96.4%** `###################-` | 100% (10/10 modules) | 100.0% (11722/11722) | 82% | 68.6% (0x132a26/0x1bf4b4) | 1 |
 | Download Station video demo | **63.3%** `#############-------` | 100% (2/2 modules) | 46.5% (814/1750) | 50% | 8.3% (0x33f4e/0x270ab8) | 1 |
 | May 2004 "TEST CAR" prototype | **42.6%** `#########-----------` | 100% (2/2 modules) | 13.3% (40/301) | 30% | 14.5% (0xd910/0x5de14) | 3 |
 

@@ -5756,7 +5756,7 @@ ov02_data_020eb710: @ 0x020eb710
 	ldr r0, ov02_data_020eba14 @ =0x020d3584
 	movs r1, #0x55
 	movs r2, #0xa
-	bl func_020414fc
+	bl SavingNotice_SetPosition
 	ldr r0, ov02_data_020eba14 @ =0x020d3584
 	movs r1, #0
 	bl SavingNotice_Update
@@ -6749,7 +6749,7 @@ ResultsScene_AddPlaceLabel: @ 0x020ec138
 	str r0, [sp, #0x34]
 .Lov02_020ec150:
 	subs r0, r5, #1
-	bl func_020593d4
+	bl HudPosition_GetNumberOffsetX
 	adds r3, r0, #0
 	ldr r0, [sp, #0x38]
 	str r4, [sp]
@@ -6764,8 +6764,8 @@ ResultsScene_AddPlaceLabel: @ 0x020ec138
 	adds r0, r5, #0
 	add r1, sp, #0x10
 	add r2, sp, #0xc
-	bl func_0205920c
-	bl func_02059420
+	bl HudPosition_GetSuffixSprite
+	bl HudPosition_GetSuffixOffsetY
 	adds r4, #8
 	adds r0, r4, r0
 	str r0, [sp]
@@ -7326,7 +7326,7 @@ ov02_data_020ec530: @ 0x020ec530
 	add r0, sp, #0xcc
 	movs r1, #2
 	movs r2, #0x64
-	bl func_020163cc
+	bl Text_TruncateToWidth
 	add r0, sp, #0xcc
 	bl WStr_Len
 	movs r1, #0x2e
@@ -7411,7 +7411,7 @@ ov02_data_020ec530: @ 0x020ec530
 	ldr r1, [sp, #0xa4]
 	adds r0, #0x28
 	ldr r1, [r2, r1]
-	bl func_02014250
+	bl SpriteList_AddTextIcon
 	ldr r0, [sp, #0x40]
 	cmp r0, #0
 	bne .Lov02_020ec676

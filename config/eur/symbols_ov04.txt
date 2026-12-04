@@ -1,5 +1,5 @@
 CutsceneScene_Ctor 0x020e4b20 thumb
-ov04_func_020e4e70 0x020e4e70 thumb
+Cutscene_GetAssetScale 0x020e4e70 thumb
 Cutscene_IsIntroOrCredits 0x020e4e94 thumb
 Cutscene_IsInSceneSet 0x020e4eb4 thumb
 CutsceneScene_Dtor 0x020e4f2c thumb

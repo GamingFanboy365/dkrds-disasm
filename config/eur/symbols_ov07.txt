@@ -31,7 +31,7 @@ WishesScene_DescriptorDtor 0x021080a4 thumb
 WishesScene_Create 0x021080b0 thumb
 WishesScene_SoundRecorderEnter 0x021080f0 thumb
 WishesScene_SoundRecorderUpdate 0x02108150 thumb
-ov07_func_02108674 0x02108674 thumb
+WishesScene_ShowSavingText 0x02108674 thumb
 WishesScene_SoundRecorderLeave 0x021086f8 thumb
 WishesScene_IconEditorEnter 0x02108714 thumb
 WishesScene_IconEditorUpdate 0x021087d0 thumb

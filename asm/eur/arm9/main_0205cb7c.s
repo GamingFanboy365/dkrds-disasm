@@ -149,8 +149,8 @@ data_0205cc74: @ 0x0205cc74
 data_0205cc78: @ 0x0205cc78
 	.word 0x020faddc
 
-	thumb_func_start Obj14E_Ctor
-Obj14E_Ctor: @ 0x0205cc7c
+	thumb_func_start AutopilotPickup_Ctor
+AutopilotPickup_Ctor: @ 0x0205cc7c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -368,8 +368,8 @@ data_0205ce0c: @ 0x0205ce0c
 data_0205ce10: @ 0x0205ce10
 	.word 0x020f91fc
 
-	thumb_func_start Obj0ED_Ctor
-Obj0ED_Ctor: @ 0x0205ce14
+	thumb_func_start NameEntry_Ctor
+NameEntry_Ctor: @ 0x0205ce14
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -426,8 +426,8 @@ Obj12C_Ctor: @ 0x0205ce78
 data_0205ce88: @ 0x0205ce88
 	.word 0x021030c4
 
-	thumb_func_start Obj12D_Ctor
-Obj12D_Ctor: @ 0x0205ce8c
+	thumb_func_start LobbyVehicle_Ctor
+LobbyVehicle_Ctor: @ 0x0205ce8c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -1603,8 +1603,8 @@ data_0205d76c: @ 0x0205d76c
 data_0205d770: @ 0x0205d770
 	.word data_02097f34
 
-	thumb_func_start Obj0AF_Ctor
-Obj0AF_Ctor: @ 0x0205d774
+	thumb_func_start CarveRock_Ctor
+CarveRock_Ctor: @ 0x0205d774
 	push {r4, lr}
 	adds r4, r0, #0
 	bl SimpleTrigger_Ctor
@@ -1755,8 +1755,8 @@ data_0205d894: @ 0x0205d894
 data_0205d898: @ 0x0205d898
 	.word data_02097f34
 
-	thumb_func_start Obj0E7_Ctor
-Obj0E7_Ctor: @ 0x0205d89c
+	thumb_func_start TrophyRaceEntrance_Ctor
+TrophyRaceEntrance_Ctor: @ 0x0205d89c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl TriggerObject_Ctor
@@ -1812,8 +1812,8 @@ data_0205d904: @ 0x0205d904
 data_0205d908: @ 0x0205d908
 	.word 0x00002fff
 
-	thumb_func_start Obj073_Ctor
-Obj073_Ctor: @ 0x0205d90c
+	thumb_func_start Taj_Ctor
+Taj_Ctor: @ 0x0205d90c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl SimpleTrigger_Ctor
@@ -2514,8 +2514,8 @@ data_0205de44: @ 0x0205de44
 data_0205de48: @ 0x0205de48
 	.word 0x020f8b00
 
-	thumb_func_start Obj0B4_Ctor
-Obj0B4_Ctor: @ 0x0205de4c
+	thumb_func_start MagicLamp_Ctor
+MagicLamp_Ctor: @ 0x0205de4c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl SimpleTrigger_Ctor
@@ -2968,8 +2968,8 @@ data_0205e1c4: @ 0x0205e1c4
 data_0205e1c8: @ 0x0205e1c8
 	.word data_02097f34
 
-	thumb_func_start Obj0E0_Ctor
-Obj0E0_Ctor: @ 0x0205e1cc
+	thumb_func_start TT_Ctor
+TT_Ctor: @ 0x0205e1cc
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	bl SimpleTrigger_Ctor
@@ -3067,8 +3067,8 @@ data_0205e288: @ 0x0205e288
 data_0205e28c: @ 0x0205e28c
 	.word 0x020f9874
 
-	thumb_func_start Obj05F_Ctor
-Obj05F_Ctor: @ 0x0205e290
+	thumb_func_start ShapePuzzle_Ctor
+ShapePuzzle_Ctor: @ 0x0205e290
 	push {r4, lr}
 	adds r4, r0, #0
 	bl TriggerObject_Ctor
@@ -3136,8 +3136,8 @@ data_0205e310: @ 0x0205e310
 data_0205e314: @ 0x0205e314
 	.word 0x020fae90
 
-	thumb_func_start Obj074_Ctor
-Obj074_Ctor: @ 0x0205e318
+	thumb_func_start BattleEgg_Ctor
+BattleEgg_Ctor: @ 0x0205e318
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ModelObject_Ctor
@@ -3177,8 +3177,8 @@ data_0205e360: @ 0x0205e360
 data_0205e364: @ 0x0205e364
 	.word data_02097f34
 
-	thumb_func_start Obj075_Ctor
-Obj075_Ctor: @ 0x0205e368
+	thumb_func_start TussleToken_Ctor
+TussleToken_Ctor: @ 0x0205e368
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ModelObject_Ctor
@@ -3294,8 +3294,8 @@ data_0205e43c: @ 0x0205e43c
 data_0205e440: @ 0x0205e440
 	.word 0x020f2bbc
 
-	thumb_func_start Obj0E3_Ctor
-Obj0E3_Ctor: @ 0x0205e444
+	thumb_func_start TrickyBoss_Ctor
+TrickyBoss_Ctor: @ 0x0205e444
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	bl sym_020e76bc
@@ -3364,8 +3364,8 @@ data_0205e4c8: @ 0x0205e4c8
 data_0205e4cc: @ 0x0205e4cc
 	.word data_02097f18
 
-	thumb_func_start Obj0E4_Ctor
-Obj0E4_Ctor: @ 0x0205e4d0
+	thumb_func_start BubblerBoss_Ctor
+BubblerBoss_Ctor: @ 0x0205e4d0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sym_020e76bc
@@ -3418,8 +3418,8 @@ data_0205e534: @ 0x0205e534
 data_0205e538: @ 0x0205e538
 	.word data_02097f34
 
-	thumb_func_start Obj0E5_Ctor
-Obj0E5_Ctor: @ 0x0205e53c
+	thumb_func_start SmokeyBoss_Ctor
+SmokeyBoss_Ctor: @ 0x0205e53c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sym_020e76bc
@@ -3457,8 +3457,8 @@ data_0205e580: @ 0x0205e580
 data_0205e584: @ 0x0205e584
 	.word data_02097f34
 
-	thumb_func_start Obj0E2_Ctor
-Obj0E2_Ctor: @ 0x0205e588
+	thumb_func_start BlueyBoss_Ctor
+BlueyBoss_Ctor: @ 0x0205e588
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sym_020e76bc
@@ -3496,8 +3496,8 @@ data_0205e5cc: @ 0x0205e5cc
 data_0205e5d0: @ 0x0205e5d0
 	.word data_02097f34
 
-	thumb_func_start Obj0DE_Ctor
-Obj0DE_Ctor: @ 0x0205e5d4
+	thumb_func_start WizpigBoss_Ctor
+WizpigBoss_Ctor: @ 0x0205e5d4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sym_020e76bc
@@ -3535,8 +3535,8 @@ data_0205e618: @ 0x0205e618
 data_0205e61c: @ 0x0205e61c
 	.word data_02097f34
 
-	thumb_func_start Obj0DF_Ctor
-Obj0DF_Ctor: @ 0x0205e620
+	thumb_func_start WizpigRocketBoss_Ctor
+WizpigRocketBoss_Ctor: @ 0x0205e620
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sym_020e76bc
@@ -3589,8 +3589,8 @@ data_0205e684: @ 0x0205e684
 data_0205e688: @ 0x0205e688
 	.word data_02097f34
 
-	thumb_func_start Obj152_Ctor
-Obj152_Ctor: @ 0x0205e68c
+	thumb_func_start TouchPathControl_Ctor
+TouchPathControl_Ctor: @ 0x0205e68c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -3615,8 +3615,8 @@ data_0205e6b8: @ 0x0205e6b8
 data_0205e6bc: @ 0x0205e6bc
 	.word 0x020f2ce0
 
-	thumb_func_start Obj154_Ctor
-Obj154_Ctor: @ 0x0205e6c0
+	thumb_func_start NullTouchControl_Ctor
+NullTouchControl_Ctor: @ 0x0205e6c0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -3635,8 +3635,8 @@ data_0205e6dc: @ 0x0205e6dc
 data_0205e6e0: @ 0x0205e6e0
 	.word 0x020f2db8
 
-	thumb_func_start Obj155_Ctor
-Obj155_Ctor: @ 0x0205e6e4
+	thumb_func_start TouchSteerControl_Ctor
+TouchSteerControl_Ctor: @ 0x0205e6e4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -3847,8 +3847,8 @@ data_0205e878: @ 0x0205e878
 data_0205e87c: @ 0x0205e87c
 	.word 0x020f313c
 
-	thumb_func_start Obj0E6_Ctor
-Obj0E6_Ctor: @ 0x0205e880
+	thumb_func_start ElectricHazard_Ctor
+ElectricHazard_Ctor: @ 0x0205e880
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -3923,8 +3923,8 @@ data_0205e90c: @ 0x0205e90c
 data_0205e910: @ 0x0205e910
 	.word data_0209fe5c
 
-	thumb_func_start Obj15B_Ctor
-Obj15B_Ctor: @ 0x0205e914
+	thumb_func_start RocketExhaust_Ctor
+RocketExhaust_Ctor: @ 0x0205e914
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_Ctor
@@ -4011,8 +4011,8 @@ data_0205e9a8: @ 0x0205e9a8
 data_0205e9ac: @ 0x0205e9ac
 	.word data_02098094
 
-	thumb_func_start Obj152Base_DeletingDtor
-Obj152Base_DeletingDtor: @ 0x0205e9b0
+	thumb_func_start TouchControl_DeletingDtor
+TouchControl_DeletingDtor: @ 0x0205e9b0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Dtor
@@ -4022,26 +4022,26 @@ Obj152Base_DeletingDtor: @ 0x0205e9b0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj152Base_Dtor
-Obj152Base_Dtor: @ 0x0205e9c4
+	thumb_func_start TouchControl_Dtor
+TouchControl_Dtor: @ 0x0205e9c4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj152Base_Vfunc50
-Obj152Base_Vfunc50: @ 0x0205e9d0
+	thumb_func_start TouchControl_Vfunc50
+TouchControl_Vfunc50: @ 0x0205e9d0
 	str r1, [r0, #0x48]
 	bx lr
 
-	thumb_func_start Obj152Base_Vfunc3C
-Obj152Base_Vfunc3C: @ 0x0205e9d4
+	thumb_func_start TouchControl_Vfunc3C
+TouchControl_Vfunc3C: @ 0x0205e9d4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj152Base_Vfunc24
-Obj152Base_Vfunc24: @ 0x0205e9d8
+	thumb_func_start TouchControl_Vfunc24
+TouchControl_Vfunc24: @ 0x0205e9d8
 	movs r0, #0
 	bx lr
 
@@ -4089,14 +4089,14 @@ CylinderCollider_CallOwnerVfunc10: @ 0x0205ea08
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0E0_Callback1
-Obj0E0_Callback1: @ 0x0205ea1c
+	thumb_func_start TT_Callback1
+TT_Callback1: @ 0x0205ea1c
 	push {r3, lr}
 	movs r0, #0xd0
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ea2c
-	bl Obj0EE_Ctor
+	bl MessageBox_Ctor
 .L0205ea2c:
 	pop {r3, pc}
 	.byte 0x00, 0x00
@@ -5709,8 +5709,8 @@ data_0205f6f8: @ 0x0205f6f8
 data_0205f6fc: @ 0x0205f6fc
 	.word 0xfffeffff
 
-	thumb_func_start Obj0E6_Dtor
-Obj0E6_Dtor: @ 0x0205f700
+	thumb_func_start ElectricHazard_Dtor
+ElectricHazard_Dtor: @ 0x0205f700
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0205f720 @ =0x020a03f4
@@ -5730,8 +5730,8 @@ data_0205f720: @ 0x0205f720
 data_0205f724: @ 0x0205f724
 	.word data_020a0420
 
-	thumb_func_start Obj0E6_DeletingDtor
-Obj0E6_DeletingDtor: @ 0x0205f728
+	thumb_func_start ElectricHazard_DeletingDtor
+ElectricHazard_DeletingDtor: @ 0x0205f728
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0205f750 @ =0x020a03f4
@@ -5754,8 +5754,8 @@ data_0205f750: @ 0x0205f750
 data_0205f754: @ 0x0205f754
 	.word data_020a0420
 
-	thumb_func_start Obj0E6_Init
-Obj0E6_Init: @ 0x0205f758
+	thumb_func_start ElectricHazard_Init
+ElectricHazard_Init: @ 0x0205f758
 	push {r3, r4, r5, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -5821,8 +5821,8 @@ Obj0E6_Init: @ 0x0205f758
 data_0205f7d8: @ 0x0205f7d8
 	.word 0x00001418
 
-	thumb_func_start Obj0E6_CheckShock
-Obj0E6_CheckShock: @ 0x0205f7dc
+	thumb_func_start ElectricHazard_CheckShock
+ElectricHazard_CheckShock: @ 0x0205f7dc
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, data_0205f864 @ =0x000002c2
@@ -5903,8 +5903,8 @@ data_0205f874: @ 0x0205f874
 data_0205f878: @ 0x0205f878
 	.word 0x0000010e
 
-	thumb_func_start Obj0E6_UpdateSound
-Obj0E6_UpdateSound: @ 0x0205f87c
+	thumb_func_start ElectricHazard_UpdateSound
+ElectricHazard_UpdateSound: @ 0x0205f87c
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -5997,13 +5997,13 @@ data_0205f924: @ 0x0205f924
 data_0205f928: @ 0x0205f928
 	.word 0x00000143
 
-	thumb_func_start Obj0E6_Update
-Obj0E6_Update: @ 0x0205f92c
+	thumb_func_start ElectricHazard_Update
+ElectricHazard_Update: @ 0x0205f92c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj0E6_UpdateSound
+	bl ElectricHazard_UpdateSound
 	adds r0, r4, #0
-	bl Obj0E6_CheckShock
+	bl ElectricHazard_CheckShock
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r1, r4, #0
@@ -6021,13 +6021,13 @@ Obj0E6_Update: @ 0x0205f92c
 data_0205f958: @ 0x0205f958
 	.word 0x000002c2
 
-	thumb_func_start Obj0E6_Draw
-Obj0E6_Draw: @ 0x0205f95c
+	thumb_func_start ElectricHazard_Draw
+ElectricHazard_Draw: @ 0x0205f95c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start thunk_Obj0E6_Draw
-thunk_Obj0E6_Draw: @ 0x0205f960
+	thumb_func_start thunk_ElectricHazard_Draw
+thunk_ElectricHazard_Draw: @ 0x0205f960
 	push {r2}
 	ldr r2, data_0205f974 @ =0xffffffb8
 	adds r0, r2, r0
@@ -6041,7 +6041,7 @@ thunk_Obj0E6_Draw: @ 0x0205f960
 data_0205f974: @ 0x0205f974
 	.word 0xffffffb8
 data_0205f978: @ 0x0205f978
-	.word Obj0E6_Draw
+	.word ElectricHazard_Draw
 
 	thumb_func_start Obj159_Init
 Obj159_Init: @ 0x0205f97c

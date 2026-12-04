@@ -228,7 +228,7 @@
 	.thumb_set SpriteList_Add, 0x020140dd
 	.thumb_set SpriteList_AddFromData, 0x02014181
 	.thumb_set SpriteList_AddAt, 0x02014235
-	.thumb_set func_02014250, 0x02014251
+	.thumb_set SpriteList_AddTextIcon, 0x02014251
 	.thumb_set SpriteList_AddText, 0x020142b1
 	.thumb_set SpriteList_AddTextAscii, 0x020143a5
 	.thumb_set SpriteList_AddNumber, 0x020143d1
@@ -243,7 +243,7 @@
 	.thumb_set Oam_GetDefaultPriority, 0x02014e39
 	.thumb_set TextSprite_SetCenter, 0x02015561
 	.thumb_set Sprite_RemoveAndClear, 0x020155b9
-	.thumb_set func_020155d0, 0x020155d1
+	.thumb_set TextSprite_SetIconsFlag40, 0x020155d1
 	.thumb_set SpriteData_CreateSingleObj, 0x020156c1
 	.thumb_set BgScreen_LoadPanelTiles, 0x02015831
 	.thumb_set BgScreen_DrawPanelBox, 0x020158d5
@@ -261,7 +261,7 @@
 	.thumb_set Time_FormatHMS, 0x020161cd
 	.thumb_set Text_GetWidth, 0x0201629d
 	.thumb_set WStr_CountLineBreaks, 0x02016361
-	.thumb_set func_020163cc, 0x020163cd
+	.thumb_set Text_TruncateToWidth, 0x020163cd
 	.thumb_set Texture_Init, 0x02016e95
 	.thumb_set Texture_SetFrame, 0x02016f3d
 	.thumb_set Texture_FreeVram, 0x02017011
@@ -300,7 +300,7 @@
 	.thumb_set SingleWorldView_Ctor, 0x02019009
 	.thumb_set Bounds_SetHidden, 0x020191e1
 	.thumb_set Render_DrawTexturedQuad, 0x02019259
-	.thumb_set func_02019de8, 0x02019de9
+	.thumb_set Rumble_IsPakInserted, 0x02019de9
 	.thumb_set Rumble_Enable, 0x02019e41
 	.thumb_set Rumble_Disable, 0x02019e55
 	.thumb_set Rumble_Stop, 0x02019e7d
@@ -398,7 +398,7 @@
 	.thumb_set SaveSlot_ReadName, 0x020411f1
 	.thumb_set Track_FromScene, 0x02041301
 	.thumb_set SavingNotice_Update, 0x02041495
-	.thumb_set func_020414fc, 0x020414fd
+	.thumb_set SavingNotice_SetPosition, 0x020414fd
 	.thumb_set PlayTimer_Start, 0x02041549
 	.thumb_set PlayTimer_Stop, 0x0204155d
 	.thumb_set PlayTimer_Flush, 0x020415fd
@@ -489,12 +489,12 @@
 	.thumb_set PagedMenuScene_LeavePage, 0x02046015
 	.thumb_set MenuScene_SpawnIcon, 0x020460e5
 	.thumb_set Object_ReleaseHandle, 0x020461d1
-	.thumb_set Obj12D_SetVehicleCharacter, 0x02046f79
-	.thumb_set Obj12D_SpawnVehicle, 0x02046f85
-	.thumb_set Obj12D_SetVehicleLook, 0x02046fe9
-	.thumb_set Obj12D_SetPath, 0x02046ff5
-	.thumb_set Obj12D_SetFieldBC, 0x02047099
-	.thumb_set Obj12D_RequestLeave, 0x020470a1
+	.thumb_set LobbyVehicle_SetVehicleCharacter, 0x02046f79
+	.thumb_set LobbyVehicle_SpawnVehicle, 0x02046f85
+	.thumb_set LobbyVehicle_SetVehicleLook, 0x02046fe9
+	.thumb_set LobbyVehicle_SetPath, 0x02046ff5
+	.thumb_set LobbyVehicle_SetFieldBC, 0x02047099
+	.thumb_set LobbyVehicle_RequestLeave, 0x020470a1
 	.thumb_set TrophyRace_Start, 0x0204736d
 	.thumb_set TrophyRace_GetDefaultVehicle, 0x02047415
 	.thumb_set TrophyRace_IsFinished, 0x02047435
@@ -511,19 +511,19 @@
 	.thumb_set DataBrowser_Update, 0x0204bf95
 	.thumb_set DataBrowser_IsBusy, 0x0204c445
 	.thumb_set DataBrowser_SetMode, 0x0204c835
-	.thumb_set Obj0ED_GetName, 0x0204f3dd
-	.thumb_set Obj0ED_SetLayout, 0x0204f3e5
-	.thumb_set Obj0EE_Close, 0x0205296d
-	.thumb_set Obj0EE_SetText, 0x02052999
-	.thumb_set Obj0EE_ShowText, 0x020529a9
-	.thumb_set Obj0EE_SetRect, 0x02052b65
-	.thumb_set Obj0EE_ReleaseInput, 0x02052b9d
-	.thumb_set Obj0EE_CaptureInput, 0x02052bad
-	.thumb_set Obj0EE_IsTypingDone, 0x02052bc1
+	.thumb_set NameEntry_GetName, 0x0204f3dd
+	.thumb_set NameEntry_SetLayout, 0x0204f3e5
+	.thumb_set MessageBox_Close, 0x0205296d
+	.thumb_set MessageBox_SetText, 0x02052999
+	.thumb_set MessageBox_ShowText, 0x020529a9
+	.thumb_set MessageBox_SetRect, 0x02052b65
+	.thumb_set MessageBox_ReleaseInput, 0x02052b9d
+	.thumb_set MessageBox_CaptureInput, 0x02052bad
+	.thumb_set MessageBox_IsTypingDone, 0x02052bc1
 	.thumb_set RaceSync_CachePlayerNames, 0x020558c9
-	.thumb_set func_0205920c, 0x0205920d
-	.thumb_set func_020593d4, 0x020593d5
-	.thumb_set func_02059420, 0x02059421
+	.thumb_set HudPosition_GetSuffixSprite, 0x0205920d
+	.thumb_set HudPosition_GetNumberOffsetX, 0x020593d5
+	.thumb_set HudPosition_GetSuffixOffsetY, 0x02059421
 	.thumb_set TrackLayout_GetPieceType, 0x0205add5
 	.thumb_set TrackPiece_IsGroupA, 0x0205ae21
 	.thumb_set HexGrid_PointToCell, 0x0205aeb1

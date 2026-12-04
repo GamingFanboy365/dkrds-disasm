@@ -2007,7 +2007,7 @@ Obj13BBase_UpdateMessageBox: @ 0x020edb78
 	movs r1, #0x5c
 	movs r2, #8
 	movs r3, #0xf8
-	bl Obj0EE_SetRect
+	bl MessageBox_SetRect
 	b .Lov02_020edc06
 .Lov02_020edbf6:
 	movs r0, #0xba
@@ -2016,7 +2016,7 @@ Obj13BBase_UpdateMessageBox: @ 0x020edb78
 	movs r1, #8
 	movs r2, #0x70
 	movs r3, #0xf8
-	bl Obj0EE_SetRect
+	bl MessageBox_SetRect
 .Lov02_020edc06:
 	movs r0, #0x62
 	lsls r0, r0, #2
@@ -2033,13 +2033,13 @@ Obj13BBase_UpdateMessageBox: @ 0x020edb78
 	adds r1, #0xb0
 	strb r2, [r1]
 	ldr r0, [r4, r0]
-	bl Obj0EE_ReleaseInput
+	bl MessageBox_ReleaseInput
 	movs r1, #0x62
 	lsls r1, r1, #2
 	ldr r0, [r4, r1]
 	adds3 r1, r1, 4
 	ldr r1, [r4, r1]
-	bl Obj0EE_SetText
+	bl MessageBox_SetText
 	movs r0, #0x62
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -2061,7 +2061,7 @@ Obj13BBase_UpdateMessageBox: @ 0x020edb78
 	adds r1, #0xc4
 	ldr r0, [r4, r2]
 	ldr r1, [r4, r1]
-	bl Obj0EE_ShowText
+	bl MessageBox_ShowText
 .Lov02_020edc62:
 	add sp, #0x10
 	pop {r4, r5, r6, pc}
@@ -2146,7 +2146,7 @@ Obj13BBase_Vfunc48: @ 0x020edd1c
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov02_020edd36
-	bl Obj0EE_Close
+	bl MessageBox_Close
 .Lov02_020edd36:
 	movs r0, #0x62
 	lsls r0, r0, #2
@@ -6375,7 +6375,7 @@ MpJoinEntry_Init: @ 0x020efe10
 	add r0, sp, #8
 	movs r1, #2
 	movs r2, #0x69
-	bl func_020163cc
+	bl Text_TruncateToWidth
 	add r0, sp, #8
 	bl WStr_Len
 	movs r2, #0x2e
@@ -6431,7 +6431,7 @@ MpJoinEntry_Init: @ 0x020efe10
 	adds r1, #0xcc
 	ldr r0, [r0]
 	ldr r1, [r1]
-	bl func_02014250
+	bl SpriteList_AddTextIcon
 	ldr r0, ov02_data_020effc4 @ =0x027e0bb4
 	adds r1, r4, #0
 	ldr r0, [r0]

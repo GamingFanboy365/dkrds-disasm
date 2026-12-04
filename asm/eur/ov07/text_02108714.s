@@ -27,7 +27,7 @@ WishesScene_IconEditorEnter: @ 0x02108714
 	str r0, [r5, r2]
 	ldr r0, [r5, r2]
 	adds r2, #0x82
-	bl Obj0F2_SetupCanvas
+	bl IconEditor_SetupCanvas
 	ldr r0, ov07_data_021087c8 @ =0x00000584
 	ldr r1, [r5, r0]
 	movs r0, #0
@@ -46,7 +46,7 @@ WishesScene_IconEditorEnter: @ 0x02108714
 	movs r2, #2
 	ldr r0, [r5, r0]
 	lsls r2, r2, #8
-	bl Obj0F2_ImportTiled
+	bl IconEditor_ImportTiled
 	adds r0, r4, #0
 	bl SaveRecord_GetHeader
 	bl Heap_Free
@@ -64,7 +64,7 @@ WishesScene_IconEditorEnter: @ 0x02108714
 	movs r2, #2
 	lsls r2, r2, #8
 	movs r3, #0
-	bl Obj0F2_ImportTiled
+	bl IconEditor_ImportTiled
 	movs r0, #0x16
 	lsls r0, r0, #6
 	ldr r0, [r5, r0]
@@ -109,7 +109,7 @@ WishesScene_IconEditorUpdate: @ 0x021087d0
 	ldr r0, ov07_data_02108878 @ =0x0000059c
 	movs r4, #1
 	ldr r0, [r5, r0]
-	bl Obj0F2_SetDone
+	bl IconEditor_SetDone
 .Lov07_021087fc:
 	ldr r0, ov07_data_0210887c @ =0x00000578
 	ldr r1, [r5, r0]
@@ -122,7 +122,7 @@ WishesScene_IconEditorUpdate: @ 0x021087d0
 	ldrb r1, [r1]
 	cmp r1, #1
 	bne .Lov07_02108872
-	bl Obj0F2_IsModified
+	bl IconEditor_IsModified
 	cmp r0, #0
 	bne .Lov07_02108822
 	ldr r0, ov07_data_02108880 @ =0x0000057c
@@ -144,7 +144,7 @@ WishesScene_IconEditorUpdate: @ 0x021087d0
 	movs r2, #2
 	ldr r1, [sp]
 	lsls r2, r2, #8
-	bl Obj0F2_ExportTiled
+	bl IconEditor_ExportTiled
 	cmp r4, #1
 	ldr r0, ov07_data_02108880 @ =0x0000057c
 	bne .Lov07_02108850
@@ -2194,7 +2194,7 @@ WishesScene_ShopUpdate: @ 0x02109804
 	ldr r0, ov07_data_021098a0 @ =0x020d3584
 	movs r1, #0x55
 	movs r2, #0xa
-	bl func_020414fc
+	bl SavingNotice_SetPosition
 	ldr r0, ov07_data_021098a0 @ =0x020d3584
 	movs r1, #1
 	bl SavingNotice_Update
@@ -3432,7 +3432,7 @@ WishesScene_BillboardEditorEnter: @ 0x0210a22c
 	str r0, [r5, r2]
 	ldr r0, [r5, r2]
 	adds r2, #0x82
-	bl Obj0F2_SetupCanvas
+	bl IconEditor_SetupCanvas
 	ldr r0, ov07_data_0210a2d4 @ =0x00000584
 	ldr r1, [r5, r0]
 	movs r0, #0
@@ -3448,7 +3448,7 @@ WishesScene_BillboardEditorEnter: @ 0x0210a22c
 	adds r1, r4, #0
 	lsls r2, r2, #0xa
 	movs r3, #1
-	bl Obj0F2_ImportLinear
+	bl IconEditor_ImportLinear
 	adds r0, r4, #0
 	bl SaveRecord_GetHeader
 	bl Heap_Free
@@ -3463,7 +3463,7 @@ WishesScene_BillboardEditorEnter: @ 0x0210a22c
 	ldr r0, [r5, r0]
 	lsls r2, r2, #0xa
 	movs r3, #0
-	bl Obj0F2_ImportLinear
+	bl IconEditor_ImportLinear
 	movs r0, #0x16
 	lsls r0, r0, #6
 	ldr r0, [r5, r0]
@@ -3508,7 +3508,7 @@ WishesScene_BillboardEditorUpdate: @ 0x0210a2dc
 	ldr r0, ov07_data_0210a380 @ =0x0000059c
 	movs r4, #1
 	ldr r0, [r5, r0]
-	bl Obj0F2_SetDone
+	bl IconEditor_SetDone
 .Lov07_0210a308:
 	ldr r0, ov07_data_0210a384 @ =0x00000578
 	ldr r1, [r5, r0]
@@ -3521,7 +3521,7 @@ WishesScene_BillboardEditorUpdate: @ 0x0210a2dc
 	ldrb r1, [r1]
 	cmp r1, #1
 	bne .Lov07_0210a37c
-	bl Obj0F2_IsModified
+	bl IconEditor_IsModified
 	cmp r0, #0
 	bne .Lov07_0210a32e
 	ldr r0, ov07_data_0210a388 @ =0x0000057c
@@ -3542,7 +3542,7 @@ WishesScene_BillboardEditorUpdate: @ 0x0210a2dc
 	ldr r0, [r5, r0]
 	ldr r1, [r5, r1]
 	lsls r2, r2, #0xa
-	bl Obj0F2_ExportLinear
+	bl IconEditor_ExportLinear
 	cmp r4, #1
 	ldr r0, ov07_data_0210a388 @ =0x0000057c
 	bne .Lov07_0210a35a

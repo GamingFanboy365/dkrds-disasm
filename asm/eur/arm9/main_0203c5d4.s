@@ -3390,8 +3390,8 @@ RacerEffect_Update: @ 0x0203ddec
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0203de40
-func_0203de40: @ 0x0203de40
+	thumb_func_start RacerEffect_IsInState
+RacerEffect_IsInState: @ 0x0203de40
 	push {r0, r1, r2, r3}
 	push {r3, r4}
 	ldr r2, [r0, #4]
@@ -7257,7 +7257,7 @@ Game_OnPreSleep: @ 0x0203fbc4
 	bl Music_MoveVolume
 	bl Sound_RunDriver
 	adds r0, r4, #0
-	bl func_020509b8
+	bl PauseMenu_Open
 .L0203fc24:
 	bl Rumble_IsEnabled
 	ldr r1, data_0203fc40 @ =0x020d3528

@@ -269,7 +269,7 @@ FrontEndScene_OptionsEnter: @ 0x020e4d3c
 	movs r1, #1
 	adds3 r0, r0, 4
 	str r1, [r4, r0]
-	bl func_02019de8
+	bl Rumble_IsPakInserted
 	cmp r0, #0
 	bne .Lov02_020e4d72
 	bl Rumble_Disable
@@ -626,7 +626,7 @@ FrontEndScene_OptionsCreateValue: @ 0x020e4f48
 	ldrb r0, [r0, #3]
 	cmp r0, #0
 	beq .Lov02_020e5040
-	bl func_02019de8
+	bl Rumble_IsPakInserted
 	cmp r0, #0
 	beq .Lov02_020e5040
 	movs r1, #1

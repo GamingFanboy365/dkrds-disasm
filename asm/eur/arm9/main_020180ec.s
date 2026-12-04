@@ -4096,8 +4096,8 @@ data_02019de0: @ 0x02019de0
 data_02019de4: @ 0x02019de4
 	.word 0x020d2980
 
-	thumb_func_start func_02019de8
-func_02019de8: @ 0x02019de8
+	thumb_func_start Rumble_IsPakInserted
+Rumble_IsPakInserted: @ 0x02019de8
 	push {r3, lr}
 	bl VIB_IsCartridgeEnabled
 	cmp r0, #0
@@ -7164,7 +7164,7 @@ Sound_InitDriver: @ 0x0201b58c
 	push {r3, r4, r5, lr}
 	bl MIC_Init
 	bl NNS_SndInit
-	bl func_0201bbac
+	bl Mic_Open
 	bl Mic_Close
 	bl SoundSlots_ClearAll
 	ldr r0, data_0201b5c4 @ =0x020d2a78
@@ -8045,17 +8045,17 @@ WaveSlot_FindLowerPriority: @ 0x0201bb80
 data_0201bba8: @ 0x0201bba8
 	.word 0x020d29d4
 
-	thumb_func_start func_0201bbac
-func_0201bbac: @ 0x0201bbac
+	thumb_func_start Mic_Open
+Mic_Open: @ 0x0201bbac
 	ldr r3, data_0201bbb4 @ =0x0201bbb9
 	movs r0, #3
 	bx r3
 	.byte 0xc0, 0x46
 data_0201bbb4: @ 0x0201bbb4
-	.word func_0201bbb8
+	.word Mic_OpenWithGain
 
-	thumb_func_start func_0201bbb8
-func_0201bbb8: @ 0x0201bbb8
+	thumb_func_start Mic_OpenWithGain
+Mic_OpenWithGain: @ 0x0201bbb8
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #1

@@ -914,8 +914,8 @@ HudPosition_SetDef: @ 0x02059204
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205920c
-func_0205920c: @ 0x0205920c
+	thumb_func_start HudPosition_GetSuffixSprite
+HudPosition_GetSuffixSprite: @ 0x0205920c
 	push {r3, r4}
 	ldr r4, data_02059280 @ =0x020d3570
 	ldr r4, [r4]
@@ -1037,7 +1037,7 @@ HudPosition_Refresh: @ 0x020592ac
 	adds r0, #0x88
 	ldr r0, [r0]
 	subs3 r0, r0, 1
-	bl func_020593d4
+	bl HudPosition_GetNumberOffsetX
 	adds r3, r0, #0
 	ldr r0, [r4, #0x2c]
 	adds r1, r4, #0
@@ -1065,7 +1065,7 @@ HudPosition_Refresh: @ 0x020592ac
 	ldr r0, [r0]
 	add r1, sp, #0xc
 	add r2, sp, #8
-	bl func_0205920c
+	bl HudPosition_GetSuffixSprite
 	adds r0, r4, #0
 	adds r0, #0x80
 	ldr r0, [r0]
@@ -1075,7 +1075,7 @@ HudPosition_Refresh: @ 0x020592ac
 	ldr r1, [r1, #0x10]
 	blx r1
 .L02059330:
-	bl func_02059420
+	bl HudPosition_GetSuffixOffsetY
 	ldr r1, [r4, #0x2c]
 	adds r1, #8
 	adds r0, r1, r0
@@ -1122,7 +1122,7 @@ HudPosition_Refresh: @ 0x020592ac
 	ldr r0, [r0]
 	ldr r5, [r4, #0x2c]
 	subs3 r0, r0, 1
-	bl func_020593d4
+	bl HudPosition_GetNumberOffsetX
 	ldr r1, [r4, #0x28]
 	lsls r2, r5, #0xc
 	adds r1, r1, r0
@@ -1133,7 +1133,7 @@ HudPosition_Refresh: @ 0x020592ac
 	ldr r3, [r0]
 	ldr r3, [r3, #0xc]
 	blx r3
-	bl func_02059420
+	bl HudPosition_GetSuffixOffsetY
 	ldr r1, [r4, #0x2c]
 	adds r1, #8
 	adds r2, r1, r0
@@ -1153,8 +1153,8 @@ HudPosition_Refresh: @ 0x020592ac
 data_020593d0: @ 0x020593d0
 	.word 0x027e0bb4
 
-	thumb_func_start func_020593d4
-func_020593d4: @ 0x020593d4
+	thumb_func_start HudPosition_GetNumberOffsetX
+HudPosition_GetNumberOffsetX: @ 0x020593d4
 	ldr r2, data_02059408 @ =0x020d3570
 	ldr r2, [r2]
 	cmp r2, #4
@@ -1200,8 +1200,8 @@ data_02059418: @ 0x02059418
 data_0205941c: @ 0x0205941c
 	.word data_0209e3e4
 
-	thumb_func_start func_02059420
-func_02059420: @ 0x02059420
+	thumb_func_start HudPosition_GetSuffixOffsetY
+HudPosition_GetSuffixOffsetY: @ 0x02059420
 	ldr r1, data_02059454 @ =0x020d3570
 	ldr r1, [r1]
 	cmp r1, #4
@@ -6533,14 +6533,14 @@ Object_CreateByType: @ 0x0205b8bc
 	bl operator_new
 	cmp r0, #0
 	beq .L0205bc52
-	bl Obj0FA_Ctor
+	bl RemoteCar_Ctor
 	pop {r3, pc}
 .L0205bbd2:
 	ldr r0, data_0205bbfc @ =0x00000968
 	bl operator_new
 	cmp r0, #0
 	beq .L0205bc52
-	bl Obj0FB_Ctor
+	bl RemoteHovercraft_Ctor
 	pop {r3, pc}
 .L0205bbe2:
 	ldr r0, data_0205bc00 @ =0x00000db8
@@ -6564,7 +6564,7 @@ data_0205bc00: @ 0x0205bc00
 	bl operator_new
 	cmp r0, #0
 	beq .L0205bc52
-	bl Obj0FC_Ctor
+	bl RemotePlane_Ctor
 	pop {r3, pc}
 .L0205bc12:
 	adds r1, #0xa
@@ -6754,7 +6754,7 @@ data_0205bc00: @ 0x0205bc00
 	bl operator_new
 	cmp r0, #0
 	beq .L0205be6c
-	bl Obj14E_Ctor
+	bl AutopilotPickup_Ctor
 	pop {r3, pc}
 .L0205bdba:
 	movs r0, #0x84
@@ -6783,14 +6783,14 @@ data_0205bc00: @ 0x0205bc00
 	bl operator_new
 	cmp r0, #0
 	beq .L0205be6c
-	bl Obj110_Ctor
+	bl TajPickupChallenge_Ctor
 	pop {r3, pc}
 .L0205bdfc:
 	movs r0, #0xe8
 	bl operator_new
 	cmp r0, #0
 	beq .L0205be6c
-	bl Obj10F_Ctor
+	bl TajTargetChallenge_Ctor
 	pop {r3, pc}
 .L0205be0c:
 	subs r1, #0x5a
@@ -6798,7 +6798,7 @@ data_0205bc00: @ 0x0205bc00
 	bl operator_new
 	cmp r0, #0
 	beq .L0205be6c
-	bl Obj10E_Ctor
+	bl TajRaceChallenge_Ctor
 	pop {r3, pc}
 .L0205be1e:
 	adds r1, #0x3a
@@ -6874,7 +6874,7 @@ data_0205bc00: @ 0x0205bc00
 	bl operator_new
 	cmp r0, #0
 	beq .L0205bf72
-	bl Obj0F2_Ctor
+	bl IconEditor_Ctor
 	pop {r3, pc}
 .L0205bec8:
 	adds r1, #0x52
@@ -6882,7 +6882,7 @@ data_0205bc00: @ 0x0205bc00
 	bl operator_new
 	cmp r0, #0
 	beq .L0205bf72
-	bl Obj0ED_Ctor
+	bl NameEntry_Ctor
 	pop {r3, pc}
 .L0205beda:
 	movs r0, #0x50
@@ -6896,7 +6896,7 @@ data_0205bc00: @ 0x0205bc00
 	bl operator_new
 	cmp r0, #0
 	beq .L0205bf72
-	bl Obj12D_Ctor
+	bl LobbyVehicle_Ctor
 	pop {r3, pc}
 .L0205befa:
 	adds r1, #0x4e
@@ -6912,7 +6912,7 @@ data_0205bc00: @ 0x0205bc00
 	bl operator_new
 	cmp r0, #0
 	beq .L0205bf72
-	bl Obj0F3_Ctor
+	bl SoundRecorder_Ctor
 	pop {r3, pc}
 .L0205bf1e:
 	adds r1, #0x3e
@@ -7010,7 +7010,7 @@ data_0205bc00: @ 0x0205bc00
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c078
-	bl Obj0EE_Ctor
+	bl MessageBox_Ctor
 	pop {r3, pc}
 .L0205bff8:
 	movs r0, #0xb0
@@ -7046,7 +7046,7 @@ data_0205bc00: @ 0x0205bc00
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c078
-	bl Obj0EC_Ctor
+	bl PauseMenu_Ctor
 	pop {r3, pc}
 .L0205c04a:
 	movs r0, #0x58
@@ -7247,7 +7247,7 @@ data_0205bc00: @ 0x0205bc00
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c290
-	bl Obj0AF_Ctor
+	bl CarveRock_Ctor
 	pop {r3, pc}
 .L0205c20a:
 	adds r1, #0x26
@@ -7278,7 +7278,7 @@ data_0205bc00: @ 0x0205bc00
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c290
-	bl Obj0E7_Ctor
+	bl TrophyRaceEntrance_Ctor
 	pop {r3, pc}
 .L0205c250:
 	movs r0, #0x11
@@ -7286,7 +7286,7 @@ data_0205bc00: @ 0x0205bc00
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c290
-	bl Obj073_Ctor
+	bl Taj_Ctor
 	pop {r3, pc}
 .L0205c262:
 	movs r0, #0xc3
@@ -7517,7 +7517,7 @@ data_0205c304: @ 0x0205c304
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c4a0
-	bl Obj0B4_Ctor
+	bl MagicLamp_Ctor
 	pop {r3, pc}
 .L0205c460:
 	movs r0, #0xb3
@@ -7610,7 +7610,7 @@ data_0205c304: @ 0x0205c304
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c5a6
-	bl Obj0E0_Ctor
+	bl TT_Ctor
 	pop {r3, pc}
 .L0205c52e:
 	subs r1, #0x42
@@ -7626,7 +7626,7 @@ data_0205c304: @ 0x0205c304
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c5a6
-	bl Obj05F_Ctor
+	bl ShapePuzzle_Ctor
 	pop {r3, pc}
 .L0205c552:
 	movs r0, #0x31
@@ -7642,7 +7642,7 @@ data_0205c304: @ 0x0205c304
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c5a6
-	bl Obj074_Ctor
+	bl BattleEgg_Ctor
 	pop {r3, pc}
 .L0205c576:
 	adds r1, #0x3a
@@ -7650,7 +7650,7 @@ data_0205c304: @ 0x0205c304
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c5a6
-	bl Obj075_Ctor
+	bl TussleToken_Ctor
 	pop {r3, pc}
 .L0205c588:
 	subs r1, #0x3a
@@ -7809,7 +7809,7 @@ data_0205c304: @ 0x0205c304
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c7aa
-	bl Obj0E3_Ctor
+	bl TrickyBoss_Ctor
 	pop {r3, pc}
 .L0205c6e2:
 	movs r0, #0xb5
@@ -7817,7 +7817,7 @@ data_0205c304: @ 0x0205c304
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c7aa
-	bl Obj0E4_Ctor
+	bl BubblerBoss_Ctor
 	pop {r3, pc}
 .L0205c6f4:
 	movs r0, #0x2b
@@ -7825,7 +7825,7 @@ data_0205c304: @ 0x0205c304
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c7aa
-	bl Obj0E5_Ctor
+	bl SmokeyBoss_Ctor
 	pop {r3, pc}
 .L0205c706:
 	movs r0, #0x9e
@@ -7833,7 +7833,7 @@ data_0205c304: @ 0x0205c304
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c7aa
-	bl Obj0E2_Ctor
+	bl BlueyBoss_Ctor
 	pop {r3, pc}
 .L0205c718:
 	movs r0, #0xab
@@ -7841,7 +7841,7 @@ data_0205c304: @ 0x0205c304
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c7aa
-	bl Obj0DE_Ctor
+	bl WizpigBoss_Ctor
 	pop {r3, pc}
 .L0205c72a:
 	movs r0, #0xbf
@@ -7849,7 +7849,7 @@ data_0205c304: @ 0x0205c304
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c7aa
-	bl Obj0DF_Ctor
+	bl WizpigRocketBoss_Ctor
 	pop {r3, pc}
 .L0205c73c:
 	movs r0, #0xf5
@@ -7857,21 +7857,21 @@ data_0205c304: @ 0x0205c304
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c7aa
-	bl Obj152_Ctor
+	bl TouchPathControl_Ctor
 	pop {r3, pc}
 .L0205c74e:
 	movs r0, #0x88
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c7aa
-	bl Obj154_Ctor
+	bl NullTouchControl_Ctor
 	pop {r3, pc}
 .L0205c75e:
 	movs r0, #0xa8
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c7aa
-	bl Obj155_Ctor
+	bl TouchSteerControl_Ctor
 	pop {r3, pc}
 .L0205c76e:
 	subs r1, #0xa
@@ -7961,7 +7961,7 @@ data_0205c794: @ 0x0205c794
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c8b4
-	bl Obj0E6_Ctor
+	bl ElectricHazard_Ctor
 	pop {r3, pc}
 .L0205c82e:
 	adds r1, #0x76
@@ -7977,7 +7977,7 @@ data_0205c794: @ 0x0205c794
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c8b4
-	bl Obj15B_Ctor
+	bl RocketExhaust_Ctor
 	pop {r3, pc}
 .L0205c852:
 	movs r0, #0xe0
@@ -8027,8 +8027,8 @@ data_0205c794: @ 0x0205c794
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj110_Ctor
-Obj110_Ctor: @ 0x0205c8b8
+	thumb_func_start TajPickupChallenge_Ctor
+TajPickupChallenge_Ctor: @ 0x0205c8b8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -8075,8 +8075,8 @@ data_0205c90c: @ 0x0205c90c
 data_0205c910: @ 0x0205c910
 	.word 0x020f95dc
 
-	thumb_func_start Obj10F_Ctor
-Obj10F_Ctor: @ 0x0205c914
+	thumb_func_start TajTargetChallenge_Ctor
+TajTargetChallenge_Ctor: @ 0x0205c914
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -8123,8 +8123,8 @@ data_0205c968: @ 0x0205c968
 data_0205c96c: @ 0x0205c96c
 	.word 0x020f9594
 
-	thumb_func_start Obj10E_Ctor
-Obj10E_Ctor: @ 0x0205c970
+	thumb_func_start TajRaceChallenge_Ctor
+TajRaceChallenge_Ctor: @ 0x0205c970
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -8174,8 +8174,8 @@ data_0205c9cc: @ 0x0205c9cc
 data_0205c9d0: @ 0x0205c9d0
 	.word 0x020f9624
 
-	thumb_func_start Obj0FA_Ctor
-Obj0FA_Ctor: @ 0x0205c9d4
+	thumb_func_start RemoteCar_Ctor
+RemoteCar_Ctor: @ 0x0205c9d4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Obj0F7_Ctor2
@@ -8190,8 +8190,8 @@ data_0205c9e8: @ 0x0205c9e8
 data_0205c9ec: @ 0x0205c9ec
 	.word 0x020fbca4
 
-	thumb_func_start Obj0FB_Ctor
-Obj0FB_Ctor: @ 0x0205c9f0
+	thumb_func_start RemoteHovercraft_Ctor
+RemoteHovercraft_Ctor: @ 0x0205c9f0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Obj0F8_Ctor2
@@ -8206,8 +8206,8 @@ data_0205ca04: @ 0x0205ca04
 data_0205ca08: @ 0x0205ca08
 	.word 0x020fbebc
 
-	thumb_func_start Obj0FC_Ctor
-Obj0FC_Ctor: @ 0x0205ca0c
+	thumb_func_start RemotePlane_Ctor
+RemotePlane_Ctor: @ 0x0205ca0c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Obj0F9_Ctor2

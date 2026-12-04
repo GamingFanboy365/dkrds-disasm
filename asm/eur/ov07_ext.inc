@@ -104,7 +104,7 @@
 	.thumb_set Save_GetOtherSlotIcons, 0x02041129
 	.thumb_set Save_GetOtherSlotBillboards, 0x02041139
 	.thumb_set SavingNotice_Update, 0x02041495
-	.thumb_set func_020414fc, 0x020414fd
+	.thumb_set SavingNotice_SetPosition, 0x020414fd
 	.set SceneBase_OnVCount, 0x020417d8
 	.type SceneBase_OnVCount, %function
 	.set SceneBase_StartWipe, 0x020417dc
@@ -192,21 +192,21 @@
 	.thumb_set DataBrowser_Update, 0x0204bf95
 	.thumb_set DataBrowser_IsBusy, 0x0204c445
 	.thumb_set DataBrowser_SetMode, 0x0204c835
-	.thumb_set Obj0F2_SetupCanvas, 0x0204d979
-	.thumb_set Obj0F2_SetDone, 0x0204db85
-	.thumb_set Obj0F2_ExportTiled, 0x0204dfa1
-	.thumb_set Obj0F2_ExportLinear, 0x0204dfc9
-	.thumb_set Obj0F2_ImportTiled, 0x0204dff1
-	.thumb_set Obj0F2_ImportLinear, 0x0204e031
-	.thumb_set Obj0F2_IsModified, 0x0204e179
-	.thumb_set Obj0F3_IsInState10, 0x02051799
-	.thumb_set func_020517dc, 0x020517dd
-	.thumb_set func_020517ec, 0x020517ed
-	.thumb_set Obj0F3_RequestExit, 0x02051991
-	.thumb_set Obj0F3_IsInState5, 0x0205225d
-	.thumb_set Obj0F3_IsInState1, 0x020522a1
-	.thumb_set Obj0F3_IsInState8, 0x020522e5
-	.thumb_set Obj0F3_CopyRecording, 0x0205265d
+	.thumb_set IconEditor_SetupCanvas, 0x0204d979
+	.thumb_set IconEditor_SetDone, 0x0204db85
+	.thumb_set IconEditor_ExportTiled, 0x0204dfa1
+	.thumb_set IconEditor_ExportLinear, 0x0204dfc9
+	.thumb_set IconEditor_ImportTiled, 0x0204dff1
+	.thumb_set IconEditor_ImportLinear, 0x0204e031
+	.thumb_set IconEditor_IsModified, 0x0204e179
+	.thumb_set SoundRecorder_IsInState10, 0x02051799
+	.thumb_set SoundRecorder_CancelPrompt, 0x020517dd
+	.thumb_set SoundRecorder_IsPromptClosed, 0x020517ed
+	.thumb_set SoundRecorder_RequestExit, 0x02051991
+	.thumb_set SoundRecorder_IsInState5, 0x0205225d
+	.thumb_set SoundRecorder_IsInState1, 0x020522a1
+	.thumb_set SoundRecorder_IsInState8, 0x020522e5
+	.thumb_set SoundRecorder_CopyRecording, 0x0205265d
 	.thumb_set Obj0F4_Back, 0x020537a5
 	.thumb_set YesNoPrompt_Ctor, 0x0205455d
 	.thumb_set YesNoPrompt_Dtor, 0x02054665

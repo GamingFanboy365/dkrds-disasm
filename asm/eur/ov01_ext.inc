@@ -231,7 +231,7 @@
 	.thumb_set Palette_Register, 0x02016ad5
 	.thumb_set TextureBundle_Register, 0x02016bc9
 	.thumb_set TextureBundle_GetTexture, 0x02016ca9
-	.thumb_set func_02016ccc, 0x02016ccd
+	.thumb_set TextureBundle_FindPaletteByHash, 0x02016ccd
 	.thumb_set Texture_Find, 0x02016d85
 	.thumb_set Texture_Init, 0x02016e95
 	.thumb_set Texture_SetFrame, 0x02016f3d
@@ -290,7 +290,7 @@
 	.thumb_set TriggerZoneSet_EnableZonesByTag, 0x02019be5
 	.thumb_set Sound_UpdateSeSlots, 0x0201b5e5
 	.thumb_set Sound_RunDriver, 0x0201b5ed
-	.thumb_set func_0201bbac, 0x0201bbad
+	.thumb_set Mic_Open, 0x0201bbad
 	.thumb_set Mic_Close, 0x0201bbdd
 	.thumb_set Mic_StartLevelMonitor, 0x0201bbf9
 	.thumb_set Mic_StopLevelMonitor, 0x0201bccd
@@ -481,7 +481,7 @@
 	.type Fader_FadeInMain, %function
 	.thumb_set Scene_GetDef, 0x02041d01
 	.thumb_set Character_DeclareAssets, 0x02041e35
-	.thumb_set func_02042d7c, 0x02042d7d
+	.thumb_set AssetDeps_EmptyHook, 0x02042d7d
 	.thumb_set Obj11D_EmitBurst, 0x020430f9
 	.thumb_set Obj111_SetTarget, 0x0204335d
 	.thumb_set Obj111_StartShrink, 0x0204337d
@@ -520,27 +520,27 @@
 	.thumb_set Obj0F0_ClearCanvas, 0x0204e331
 	.thumb_set Obj0F1_State1, 0x0204f4e5
 	.thumb_set Obj0F1_State3, 0x0204f529
-	.thumb_set func_02050038, 0x02050039
-	.thumb_set Obj0EC_SetEnabledGlobal, 0x02051391
-	.thumb_set Obj0EC_GetInstance, 0x020513a9
-	.thumb_set Obj0EE_Close, 0x0205296d
-	.thumb_set Obj0EE_SetText, 0x02052999
-	.thumb_set Obj0EE_ShowText, 0x020529a9
-	.thumb_set Obj0EE_SetPlaceholderText, 0x02052b85
-	.thumb_set Obj0EE_ReleaseInput, 0x02052b9d
-	.thumb_set Obj0EE_CaptureInput, 0x02052bad
-	.thumb_set Obj0EE_IsTypingDone, 0x02052bc1
-	.thumb_set func_02053058, 0x02053059
-	.thumb_set Obj0EE_SetBlend, 0x02053135
-	.thumb_set Obj0EE_SetSkipTyping, 0x0205316d
+	.thumb_set PauseMenu_SetEnabled, 0x02050039
+	.thumb_set PauseMenu_SetEnabledGlobal, 0x02051391
+	.thumb_set PauseMenu_GetInstance, 0x020513a9
+	.thumb_set MessageBox_Close, 0x0205296d
+	.thumb_set MessageBox_SetText, 0x02052999
+	.thumb_set MessageBox_ShowText, 0x020529a9
+	.thumb_set MessageBox_SetPlaceholderText, 0x02052b85
+	.thumb_set MessageBox_ReleaseInput, 0x02052b9d
+	.thumb_set MessageBox_CaptureInput, 0x02052bad
+	.thumb_set MessageBox_IsTypingDone, 0x02052bc1
+	.thumb_set MessageBox_IsLastPage, 0x02053059
+	.thumb_set MessageBox_SetBlend, 0x02053135
+	.thumb_set MessageBox_SetSkipTyping, 0x0205316d
 	.thumb_set TrackPath_Ctor, 0x02055bad
 	.thumb_set TrackPath_Dtor, 0x02055bb9
 	.thumb_set HudElement_SetPriority, 0x02056599
-	.thumb_set func_020569ac, 0x020569ad
-	.thumb_set func_020569f8, 0x020569f9
-	.thumb_set func_02056a30, 0x02056a31
-	.thumb_set func_02056a68, 0x02056a69
-	.thumb_set func_02056aa0, 0x02056aa1
+	.thumb_set Hud_GetGoSpriteAssetId, 0x020569ad
+	.thumb_set Hud_GetFinalLapDefId, 0x020569f9
+	.thumb_set Hud_GetWrongWayDefId, 0x02056a31
+	.thumb_set Hud_GetLapTwoDefId, 0x02056a69
+	.thumb_set Hud_GetReadySpriteAssetId, 0x02056aa1
 	.thumb_set Hud_Init, 0x02056e91
 	.thumb_set Hud_Shutdown, 0x02056ec1
 	.thumb_set Hud_Update, 0x02056ee5

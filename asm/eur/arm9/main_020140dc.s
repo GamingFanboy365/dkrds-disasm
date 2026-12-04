@@ -181,8 +181,8 @@ SpriteList_AddAt: @ 0x02014234
 	adds r0, r4, #0
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_02014250
-func_02014250: @ 0x02014250
+	thumb_func_start SpriteList_AddTextIcon
+SpriteList_AddTextIcon: @ 0x02014250
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r5, r1, #0
@@ -2118,8 +2118,8 @@ data_0201506c: @ 0x0201506c
 data_02015070: @ 0x02015070
 	.word data_02095360
 
-	thumb_func_start func_02015074
-func_02015074: @ 0x02015074
+	thumb_func_start TextSprite_SetIcon
+TextSprite_SetIcon: @ 0x02015074
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -2205,8 +2205,8 @@ data_02015114: @ 0x02015114
 data_02015118: @ 0x02015118
 	.word data_0209537c
 
-	thumb_func_start func_0201511c
-func_0201511c: @ 0x0201511c
+	thumb_func_start TextSprite_AllocIcons
+TextSprite_AllocIcons: @ 0x0201511c
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, #0xa0
@@ -2347,7 +2347,7 @@ TextSprite_SetText: @ 0x02015200
 	ldr r2, [sp]
 	bl TextLayout_Init
 	adds r0, r5, #0
-	bl func_0201511c
+	bl TextSprite_AllocIcons
 	ldr r1, data_02015294 @ =0x02095430
 	ldr r3, [r5, #0x58]
 	add r4, sp, #0x1c
@@ -2680,7 +2680,7 @@ TextSprite_DrawIcon: @ 0x02015478
 	ldr r3, [r4, #8]
 	ldrh r2, [r2]
 	adds r3, r6, r3
-	bl func_02015074
+	bl TextSprite_SetIcon
 	adds r0, r5, #0
 	adds r0, #0x94
 	ldrh r1, [r0]
@@ -2863,8 +2863,8 @@ Sprite_RemoveAndClear: @ 0x020155b8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020155d0
-func_020155d0: @ 0x020155d0
+	thumb_func_start TextSprite_SetIconsFlag40
+TextSprite_SetIconsFlag40: @ 0x020155d0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	cmp r1, #0
@@ -4858,8 +4858,8 @@ WChar_ToUpper: @ 0x020163b4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020163cc
-func_020163cc: @ 0x020163cc
+	thumb_func_start Text_TruncateToWidth
+Text_TruncateToWidth: @ 0x020163cc
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r0, r1, #0
@@ -6117,8 +6117,8 @@ TextureBundle_GetTexture: @ 0x02016ca8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02016ccc
-func_02016ccc: @ 0x02016ccc
+	thumb_func_start TextureBundle_FindPaletteByHash
+TextureBundle_FindPaletteByHash: @ 0x02016ccc
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0

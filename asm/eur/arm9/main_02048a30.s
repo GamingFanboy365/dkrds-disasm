@@ -216,7 +216,7 @@ LevelWorld_InitTexScroll: @ 0x02048a6c
 	adds r5, r0, #0
 	ldr r1, [r5, #4]
 	adds r0, r6, #0
-	bl func_02016ccc
+	bl TextureBundle_FindPaletteByHash
 	adds r3, r0, #0
 	cmp r5, #0
 	beq .L02048bfa

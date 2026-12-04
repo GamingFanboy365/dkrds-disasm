@@ -163,16 +163,16 @@
 	.thumb_set Scene_GetDef, 0x02041d01
 	.thumb_set Character_DeclareAssets, 0x02041e35
 	.thumb_set Vehicle_DeclareAssets, 0x02042c09
-	.thumb_set func_02042d7c, 0x02042d7d
+	.thumb_set AssetDeps_EmptyHook, 0x02042d7d
 	.thumb_set LevelWorld_Ctor, 0x02048a55
 	.thumb_set LevelWorld_UpdateTexScroll, 0x02048c41
 	.thumb_set ProgressPanel_Init, 0x0204e33d
 	.thumb_set ProgressPanel_Dtor, 0x0204e5ed
 	.thumb_set ProgressPanel_SetBalloonCount, 0x0204e6b5
-	.thumb_set Obj0EE_SetText, 0x02052999
-	.thumb_set Obj0EE_SetRect, 0x02052b65
-	.thumb_set Obj0EE_ReleaseInput, 0x02052b9d
-	.thumb_set Obj0EE_IsTypingDone, 0x02052bc1
+	.thumb_set MessageBox_SetText, 0x02052999
+	.thumb_set MessageBox_SetRect, 0x02052b65
+	.thumb_set MessageBox_ReleaseInput, 0x02052b9d
+	.thumb_set MessageBox_IsTypingDone, 0x02052bc1
 	.set MTX_Identity43_, 0x020701f4
 	.type MTX_Identity43_, %function
 	.thumb_set MTX_RotY43_, 0x02070369

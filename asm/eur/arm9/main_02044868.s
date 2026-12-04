@@ -1223,7 +1223,7 @@ TextLabel_SetText: @ 0x020450e8
 	adds r1, #0xa0
 	ldr r0, [r0]
 	ldr r1, [r1]
-	bl func_02014250
+	bl SpriteList_AddTextIcon
 	ldr r0, data_02045130 @ =0x027e0bb4
 	adds r1, r4, #0
 	adds r2, r4, #0
@@ -4273,7 +4273,7 @@ data_020467b0: @ 0x020467b0
 	movs r2, #0
 	bl AssetDeps_Add
 	adds r0, r4, #0
-	bl func_02042d7c
+	bl AssetDeps_EmptyHook
 	pop {r4, pc}
 data_02046978: @ 0x02046978
 	.word 0x00000939
@@ -4965,8 +4965,8 @@ data_02046f00: @ 0x02046f00
 data_02046f04: @ 0x02046f04
 	.word 0x02102b00
 
-	thumb_func_start Obj12D_Dtor
-Obj12D_Dtor: @ 0x02046f08
+	thumb_func_start LobbyVehicle_Dtor
+LobbyVehicle_Dtor: @ 0x02046f08
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02046f30 @ =0x0209addc
@@ -4986,8 +4986,8 @@ Obj12D_Dtor: @ 0x02046f08
 data_02046f30: @ 0x02046f30
 	.word data_0209addc
 
-	thumb_func_start Obj12D_DeletingDtor
-Obj12D_DeletingDtor: @ 0x02046f34
+	thumb_func_start LobbyVehicle_DeletingDtor
+LobbyVehicle_DeletingDtor: @ 0x02046f34
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02046f64 @ =0x0209addc
@@ -5010,8 +5010,8 @@ Obj12D_DeletingDtor: @ 0x02046f34
 data_02046f64: @ 0x02046f64
 	.word data_0209addc
 
-	thumb_func_start Obj12D_Init
-Obj12D_Init: @ 0x02046f68
+	thumb_func_start LobbyVehicle_Init
+LobbyVehicle_Init: @ 0x02046f68
 	ldr r3, data_02046f70 @ =0x0209ad94
 	ldm r3!, {r1, r2}
 	ldr r3, data_02046f74 @ =0x0200e55d
@@ -5021,8 +5021,8 @@ data_02046f70: @ 0x02046f70
 data_02046f74: @ 0x02046f74
 	.word Object_SetState
 
-	thumb_func_start Obj12D_SetVehicleCharacter
-Obj12D_SetVehicleCharacter: @ 0x02046f78
+	thumb_func_start LobbyVehicle_SetVehicleCharacter
+LobbyVehicle_SetVehicleCharacter: @ 0x02046f78
 	push {r3, lr}
 	ldr r0, [r0, #0x48]
 	ldr r2, [r0]
@@ -5030,8 +5030,8 @@ Obj12D_SetVehicleCharacter: @ 0x02046f78
 	blx r2
 	pop {r3, pc}
 
-	thumb_func_start Obj12D_SpawnVehicle
-Obj12D_SpawnVehicle: @ 0x02046f84
+	thumb_func_start LobbyVehicle_SpawnVehicle
+LobbyVehicle_SpawnVehicle: @ 0x02046f84
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -5085,8 +5085,8 @@ data_02046fe0: @ 0x02046fe0
 data_02046fe4: @ 0x02046fe4
 	.word data_0209ad4c
 
-	thumb_func_start Obj12D_SetVehicleLook
-Obj12D_SetVehicleLook: @ 0x02046fe8
+	thumb_func_start LobbyVehicle_SetVehicleLook
+LobbyVehicle_SetVehicleLook: @ 0x02046fe8
 	push {r3, lr}
 	ldr r0, [r0, #0x48]
 	ldr r2, [r0]
@@ -5094,8 +5094,8 @@ Obj12D_SetVehicleLook: @ 0x02046fe8
 	blx r2
 	pop {r3, pc}
 
-	thumb_func_start Obj12D_SetPath
-Obj12D_SetPath: @ 0x02046ff4
+	thumb_func_start LobbyVehicle_SetPath
+LobbyVehicle_SetPath: @ 0x02046ff4
 	push {r4, r5, r6, lr}
 	adds r2, r0, #0
 	ldr r0, data_02047048 @ =0x020d432c
@@ -5148,8 +5148,8 @@ data_0204704c: @ 0x0204704c
 data_02047050: @ 0x02047050
 	.word data_0209adb4
 
-	thumb_func_start Obj12D_Update
-Obj12D_Update: @ 0x02047054
+	thumb_func_start LobbyVehicle_Update
+LobbyVehicle_Update: @ 0x02047054
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r3, r4, #0
@@ -5188,22 +5188,22 @@ Obj12D_Update: @ 0x02047054
 data_02047094: @ 0x02047094
 	.word 0x00000191
 
-	thumb_func_start Obj12D_SetFieldBC
-Obj12D_SetFieldBC: @ 0x02047098
+	thumb_func_start LobbyVehicle_SetFieldBC
+LobbyVehicle_SetFieldBC: @ 0x02047098
 	movs r1, #1
 	adds r0, #0xbc
 	strb r1, [r0]
 	bx lr
 
-	thumb_func_start Obj12D_RequestLeave
-Obj12D_RequestLeave: @ 0x020470a0
+	thumb_func_start LobbyVehicle_RequestLeave
+LobbyVehicle_RequestLeave: @ 0x020470a0
 	movs r1, #1
 	adds r0, #0xbd
 	strb r1, [r0]
 	bx lr
 
-	thumb_func_start Obj12D_State1
-Obj12D_State1: @ 0x020470a8
+	thumb_func_start LobbyVehicle_State1
+LobbyVehicle_State1: @ 0x020470a8
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -5223,8 +5223,8 @@ Obj12D_State1: @ 0x020470a8
 data_020470c8: @ 0x020470c8
 	.word data_0209ad5c
 
-	thumb_func_start Obj12D_State2
-Obj12D_State2: @ 0x020470cc
+	thumb_func_start LobbyVehicle_State2
+LobbyVehicle_State2: @ 0x020470cc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -5235,8 +5235,8 @@ Obj12D_State2: @ 0x020470cc
 .L020470de:
 	pop {r4, pc}
 
-	thumb_func_start Obj12D_Callback1
-Obj12D_Callback1: @ 0x020470e0
+	thumb_func_start LobbyVehicle_Callback1
+LobbyVehicle_Callback1: @ 0x020470e0
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -5364,8 +5364,8 @@ data_020471d8: @ 0x020471d8
 data_020471dc: @ 0x020471dc
 	.word data_0209ad3c
 
-	thumb_func_start Obj12D_State3
-Obj12D_State3: @ 0x020471e0
+	thumb_func_start LobbyVehicle_State3
+LobbyVehicle_State3: @ 0x020471e0
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0

@@ -590,7 +590,7 @@
 	.thumb_set RacerEffect_Ctor, 0x0203ddb1
 	.thumb_set RacerEffect_Start, 0x0203dde1
 	.thumb_set RacerEffect_Update, 0x0203dded
-	.thumb_set func_0203de40, 0x0203de41
+	.thumb_set RacerEffect_IsInState, 0x0203de41
 	.thumb_set TimeRecords_GetDefaultLapTime, 0x0203e741
 	.thumb_set Character_GetRandomVoiceSound, 0x0203e8c9
 	.thumb_set Scene_IsTokenTussle, 0x0203e999
@@ -685,7 +685,7 @@
 	.thumb_set Character_DeclareAssets, 0x02041e35
 	.thumb_set Vehicle_DeclareAssets, 0x02042c09
 	.thumb_set BgTable_DeclareAssets, 0x02042d19
-	.thumb_set func_02042d7c, 0x02042d7d
+	.thumb_set AssetDeps_EmptyHook, 0x02042d7d
 	.thumb_set TrophyRace_NextScene, 0x020473e9
 	.thumb_set TrophyRace_GetCup, 0x02047449
 	.thumb_set TrophyRace_GetRaceIndex, 0x02047455
@@ -701,12 +701,12 @@
 	.thumb_set NameTagList_Shutdown, 0x0204f8dd
 	.thumb_set NameTagList_Add, 0x0204f911
 	.thumb_set NameTagList_Update, 0x0204f9a5
-	.thumb_set func_02050038, 0x02050039
-	.thumb_set Obj0EC_SetSavedFade, 0x02050991
-	.thumb_set Obj0EC_SetEnabledGlobal, 0x02051391
-	.thumb_set Obj0EC_GetInstance, 0x020513a9
-	.thumb_set Obj0EE_SetText, 0x02052999
-	.thumb_set Obj0EE_ReleaseInput, 0x02052b9d
+	.thumb_set PauseMenu_SetEnabled, 0x02050039
+	.thumb_set PauseMenu_SetSavedFade, 0x02050991
+	.thumb_set PauseMenu_SetEnabledGlobal, 0x02051391
+	.thumb_set PauseMenu_GetInstance, 0x020513a9
+	.thumb_set MessageBox_SetText, 0x02052999
+	.thumb_set MessageBox_ReleaseInput, 0x02052b9d
 	.thumb_set RaceSync_Ctor, 0x02054b6d
 	.thumb_set RaceSync_Dtor, 0x02054bb5
 	.thumb_set RaceSync_PopDropMessage, 0x02055541
@@ -725,11 +725,11 @@
 	.thumb_set HudElement_SetSlideSpin, 0x02056559
 	.thumb_set HudElement_SetRefreshEnabled, 0x02056575
 	.thumb_set HudElement_SetPriority, 0x02056599
-	.thumb_set func_020569ac, 0x020569ad
-	.thumb_set func_020569f8, 0x020569f9
-	.thumb_set func_02056a30, 0x02056a31
-	.thumb_set func_02056a68, 0x02056a69
-	.thumb_set func_02056aa0, 0x02056aa1
+	.thumb_set Hud_GetGoSpriteAssetId, 0x020569ad
+	.thumb_set Hud_GetFinalLapDefId, 0x020569f9
+	.thumb_set Hud_GetWrongWayDefId, 0x02056a31
+	.thumb_set Hud_GetLapTwoDefId, 0x02056a69
+	.thumb_set Hud_GetReadySpriteAssetId, 0x02056aa1
 	.thumb_set HudManager_DestroySpritesOnScreen, 0x02056e59
 	.thumb_set Hud_Exists, 0x02056e7d
 	.thumb_set Hud_Init, 0x02056e91

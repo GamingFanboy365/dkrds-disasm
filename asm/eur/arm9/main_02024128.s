@@ -7015,7 +7015,7 @@ Obj101Base_Start: @ 0x020277e0
 	movs r1, #0
 	lsls r2, r2, #0xc
 	movs r3, #1
-	bl Obj0EC_SetSavedFade
+	bl PauseMenu_SetSavedFade
 	pop {r3, pc}
 .L02027808:
 	ldr r0, data_02027824 @ =0x027e0be0
@@ -8067,7 +8067,7 @@ Obj103_Init: @ 0x02027fe4
 	movs r1, #0
 	adds r0, #0xe4
 	str r1, [r0]
-	bl func_0201bbac
+	bl Mic_Open
 	movs r0, #0xfa
 	lsls r0, r0, #4
 	bl Mic_StartLevelMonitor

@@ -2177,8 +2177,8 @@ data_020414f4: @ 0x020414f4
 data_020414f8: @ 0x020414f8
 	.word 0x027e0bb4
 
-	thumb_func_start func_020414fc
-func_020414fc: @ 0x020414fc
+	thumb_func_start SavingNotice_SetPosition
+SavingNotice_SetPosition: @ 0x020414fc
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, data_0204151c @ =0x00000cc7
@@ -5022,8 +5022,8 @@ BgTable_DeclareAssets: @ 0x02042d18
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02042d7c
-func_02042d7c: @ 0x02042d7c
+	thumb_func_start AssetDeps_EmptyHook
+AssetDeps_EmptyHook: @ 0x02042d7c
 	push {r4, lr}
 	ldr r1, data_02042fbc @ =0x020976dc
 	movs r2, #0
@@ -8183,7 +8183,7 @@ WishesScene_NameEntryEnter: @ 0x02044544
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	ldr r1, data_020445a0 @ =0x020d3b92
-	bl Obj0ED_SetName
+	bl NameEntry_SetName
 	movs r0, #0x53
 	movs r1, #0
 	lsls r0, r0, #4
@@ -8240,7 +8240,7 @@ WishesScene_NameEntryUpdate: @ 0x020445a4
 	bl Sound_PlayButton3
 	ldr r0, data_02044848 @ =0x00000534
 	ldr r0, [r5, r0]
-	bl Obj0ED_Close
+	bl NameEntry_Close
 	movs r0, #0x53
 	movs r1, #1
 	lsls r0, r0, #4
@@ -8462,7 +8462,7 @@ WishesScene_NameEntryUpdate: @ 0x020445a4
 	ldrb r1, [r5, r1]
 	cmp r1, #0
 	bne .L020447d6
-	bl Obj0ED_GetName
+	bl NameEntry_GetName
 	ldr r1, data_02044860 @ =0x020d3b92
 	bl WStr_Copy
 	bl Save_WriteCurrentSlot

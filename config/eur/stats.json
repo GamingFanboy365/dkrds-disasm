@@ -11,21 +11,21 @@
   "bytes": 692152,
   "code_bytes": 551484,
   "functions": 5881,
-  "named": 5849,
+  "named": 5881,
   "raw_insns": 0
  },
  "ov00": {
   "bytes": 95552,
   "code_bytes": 77832,
   "functions": 490,
-  "named": 484,
+  "named": 490,
   "raw_insns": 0
  },
  "ov01": {
   "bytes": 86336,
   "code_bytes": 73886,
   "functions": 531,
-  "named": 530,
+  "named": 531,
   "raw_insns": 0
  },
  "ov02": {
@@ -46,7 +46,7 @@
   "bytes": 31136,
   "code_bytes": 19772,
   "functions": 359,
-  "named": 358,
+  "named": 359,
   "raw_insns": 0
  },
  "ov05": {
@@ -67,7 +67,7 @@
   "bytes": 31904,
   "code_bytes": 27378,
   "functions": 95,
-  "named": 94,
+  "named": 95,
   "raw_insns": 0
  }
 }

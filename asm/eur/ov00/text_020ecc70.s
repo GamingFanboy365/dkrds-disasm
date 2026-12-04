@@ -413,8 +413,8 @@ ov00_data_020ecf84: @ 0x020ecf84
 ov00_data_020ecf88: @ 0x020ecf88
 	.word Obj09D_Draw
 
-	thumb_func_start Obj074_Init
-Obj074_Init: @ 0x020ecf8c
+	thumb_func_start BattleEgg_Init
+BattleEgg_Init: @ 0x020ecf8c
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r1, ov00_data_020ed024 @ =0x00000875
@@ -425,7 +425,7 @@ Obj074_Init: @ 0x020ecf8c
 	adds r0, #0x8c
 	str r1, [r0]
 	adds r0, r4, #0
-	bl Obj074_UpdateBounds
+	bl BattleEgg_UpdateBounds
 	ldr r0, ov00_data_020ed028 @ =0x3df99785
 	movs r1, #0
 	bl Texture_Find
@@ -496,8 +496,8 @@ ov00_data_020ed038: @ 0x020ed038
 ov00_data_020ed03c: @ 0x020ed03c
 	.word ov00_data_020fafc4
 
-	thumb_func_start Obj074_Update
-Obj074_Update: @ 0x020ed040
+	thumb_func_start BattleEgg_Update
+BattleEgg_Update: @ 0x020ed040
 	push {r4, r5, r6, lr}
 	sub sp, #0x28
 	ldr r6, ov00_data_020ed1f0 @ =0x020faf44
@@ -727,7 +727,7 @@ Obj074_Update: @ 0x020ed040
 	adds r0, #0xc8
 	str r1, [r0]
 	adds r0, r4, #0
-	bl Obj074_UpdateBounds
+	bl BattleEgg_UpdateBounds
 .Lov00_020ed1ec:
 	add sp, #0x28
 	pop {r4, r5, r6, pc}
@@ -744,8 +744,8 @@ ov00_data_020ed200: @ 0x020ed200
 ov00_data_020ed204: @ 0x020ed204
 	.word ov00_data_020faf9c
 
-	thumb_func_start Obj074_Dtor
-Obj074_Dtor: @ 0x020ed208
+	thumb_func_start BattleEgg_Dtor
+BattleEgg_Dtor: @ 0x020ed208
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020ed23c @ =0x020fafd4
@@ -775,8 +775,8 @@ ov00_data_020ed240: @ 0x020ed240
 ov00_data_020ed244: @ 0x020ed244
 	.word 0x027e0bec
 
-	thumb_func_start Obj074_DeletingDtor
-Obj074_DeletingDtor: @ 0x020ed248
+	thumb_func_start BattleEgg_DeletingDtor
+BattleEgg_DeletingDtor: @ 0x020ed248
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020ed280 @ =0x020fafd4
@@ -807,8 +807,8 @@ ov00_data_020ed284: @ 0x020ed284
 ov00_data_020ed288: @ 0x020ed288
 	.word 0x027e0bec
 
-	thumb_func_start Obj074_Draw
-Obj074_Draw: @ 0x020ed28c
+	thumb_func_start BattleEgg_Draw
+BattleEgg_Draw: @ 0x020ed28c
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x1fc
 	sub sp, #0x20
@@ -893,15 +893,15 @@ ov00_data_020ed33c: @ 0x020ed33c
 ov00_data_020ed340: @ 0x020ed340
 	.word 0x027e0bbc
 
-	thumb_func_start Obj074_Vfunc14
-Obj074_Vfunc14: @ 0x020ed344
+	thumb_func_start BattleEgg_Vfunc14
+BattleEgg_Vfunc14: @ 0x020ed344
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	ldr r1, [r1, #0x20]
 	adds r5, r0, #0
 	ldr r4, [r1, #0x2c]
 	adds r1, r4, #0
-	bl Obj074_CanBeTakenBy
+	bl BattleEgg_CanBeTakenBy
 	cmp r0, #0
 	beq .Lov00_020ed424
 	adds r0, r5, #0
@@ -923,7 +923,7 @@ Obj074_Vfunc14: @ 0x020ed344
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl Obj074_AttachToRacer
+	bl BattleEgg_AttachToRacer
 	ldr r5, [r5, #0x10]
 	movs r0, #0x10
 	add r1, sp, #0
@@ -1005,8 +1005,8 @@ ov00_data_020ed428: @ 0x020ed428
 ov00_data_020ed42c: @ 0x020ed42c
 	.word 0x0000ffff
 
-	thumb_func_start Obj074_Vfunc1C
-Obj074_Vfunc1C: @ 0x020ed430
+	thumb_func_start BattleEgg_Vfunc1C
+BattleEgg_Vfunc1C: @ 0x020ed430
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r4, r1, #0
@@ -1029,7 +1029,7 @@ Obj074_Vfunc1C: @ 0x020ed430
 	blx Bits_ReadAt
 	adds r1, r0, #0
 	adds r0, r5, #0
-	bl Obj074_SpawnFromPlacement
+	bl BattleEgg_SpawnFromPlacement
 	add sp, #0x10
 	pop {r4, r5, r6, pc}
 .Lov00_020ed464:
@@ -1094,7 +1094,7 @@ Obj074_Vfunc1C: @ 0x020ed430
 	blx Bits_ReadAt
 	adds r1, r0, #0
 	adds r0, r5, #0
-	bl Obj074_CanBeTakenBy
+	bl BattleEgg_CanBeTakenBy
 	cmp r0, #0
 	beq .Lov00_020ed5a2
 .Lov00_020ed4e8:
@@ -1114,7 +1114,7 @@ Obj074_Vfunc1C: @ 0x020ed430
 	adds r1, r0, #0
 	adds r0, r5, #0
 	adds r2, r6, #0
-	bl Obj074_AttachToRacer
+	bl BattleEgg_AttachToRacer
 	movs r1, #0
 	ldr r5, [r5, #0x10]
 	adds r0, r4, #1
@@ -1176,7 +1176,7 @@ Obj074_Vfunc1C: @ 0x020ed430
 	adds r1, r0, #0
 	adds r0, r5, #0
 	adds r2, r6, #0
-	bl Obj074_AttachToRacer
+	bl BattleEgg_AttachToRacer
 	add sp, #0x10
 	pop {r4, r5, r6, pc}
 .Lov00_020ed59e:
@@ -1198,8 +1198,8 @@ ov00_data_020ed5b8: @ 0x020ed5b8
 ov00_data_020ed5bc: @ 0x020ed5bc
 	.word 0x0000ffff
 
-	thumb_func_start Obj074_UpdateBounds
-Obj074_UpdateBounds: @ 0x020ed5c0
+	thumb_func_start BattleEgg_UpdateBounds
+BattleEgg_UpdateBounds: @ 0x020ed5c0
 	push {r3, lr}
 	adds r1, r0, #0
 	adds r1, #0x84
@@ -1214,8 +1214,8 @@ Obj074_UpdateBounds: @ 0x020ed5c0
 ov00_data_020ed5d8: @ 0x020ed5d8
 	.word 0x7fffffff
 
-	thumb_func_start Obj074_SetStateFall
-Obj074_SetStateFall: @ 0x020ed5dc
+	thumb_func_start BattleEgg_SetStateFall
+BattleEgg_SetStateFall: @ 0x020ed5dc
 	ldr r3, ov00_data_020ed5e4 @ =0x020faf7c
 	ldm r3!, {r1, r2}
 	ldr r3, ov00_data_020ed5e8 @ =0x0200e55d
@@ -1225,8 +1225,8 @@ ov00_data_020ed5e4: @ 0x020ed5e4
 ov00_data_020ed5e8: @ 0x020ed5e8
 	.word Object_SetState
 
-	thumb_func_start Obj074_SpawnFromPlacement
-Obj074_SpawnFromPlacement: @ 0x020ed5ec
+	thumb_func_start BattleEgg_SpawnFromPlacement
+BattleEgg_SpawnFromPlacement: @ 0x020ed5ec
 	adds r3, r0, #0
 	adds r2, r1, #0
 	ldr r0, ov00_data_020ed5fc @ =0x027e0ba4
@@ -1240,8 +1240,8 @@ ov00_data_020ed5fc: @ 0x020ed5fc
 ov00_data_020ed600: @ 0x020ed600
 	.word ObjectManager_SpawnFromPlacement
 
-	thumb_func_start Obj074_ResetToIdle
-Obj074_ResetToIdle: @ 0x020ed604
+	thumb_func_start BattleEgg_ResetToIdle
+BattleEgg_ResetToIdle: @ 0x020ed604
 	push {r4, lr}
 	adds r4, r0, #0
 	cmp r1, #0
@@ -1252,7 +1252,7 @@ Obj074_ResetToIdle: @ 0x020ed604
 	ldr r3, [r3, #0x10]
 	bl Object_SetPosition
 	adds r0, r4, #0
-	bl Obj074_UpdateBounds
+	bl BattleEgg_UpdateBounds
 .Lov00_020ed61e:
 	movs r1, #0
 	adds r0, r4, #0
@@ -1267,8 +1267,8 @@ Obj074_ResetToIdle: @ 0x020ed604
 ov00_data_020ed634: @ 0x020ed634
 	.word ov00_data_020faf74
 
-	thumb_func_start Obj074_CanBeTakenBy
-Obj074_CanBeTakenBy: @ 0x020ed638
+	thumb_func_start BattleEgg_CanBeTakenBy
+BattleEgg_CanBeTakenBy: @ 0x020ed638
 	push {r4, r5, r6, r7}
 	sub sp, #0x18
 	adds r5, r0, #0
@@ -1414,8 +1414,8 @@ ov00_data_020ed73c: @ 0x020ed73c
 ov00_data_020ed740: @ 0x020ed740
 	.word 0x027e0c48
 
-	thumb_func_start Obj074_AttachToRacer
-Obj074_AttachToRacer: @ 0x020ed744
+	thumb_func_start BattleEgg_AttachToRacer
+BattleEgg_AttachToRacer: @ 0x020ed744
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r0, #0
@@ -1513,8 +1513,8 @@ ov00_data_020ed804: @ 0x020ed804
 ov00_data_020ed808: @ 0x020ed808
 	.word 0x027e0bac
 
-	thumb_func_start Obj074_State1
-Obj074_State1: @ 0x020ed80c
+	thumb_func_start BattleEgg_State1
+BattleEgg_State1: @ 0x020ed80c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -1564,8 +1564,8 @@ Obj074_State1: @ 0x020ed80c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj074_State2
-Obj074_State2: @ 0x020ed86c
+	thumb_func_start BattleEgg_State2
+BattleEgg_State2: @ 0x020ed86c
 	push {r3, r4, r5, lr}
 	sub sp, #0x18
 	adds r5, r0, #0
@@ -1590,7 +1590,7 @@ Obj074_State2: @ 0x020ed86c
 	lsrs r0, r0, #0x1f
 	bne .Lov00_020ed8a4
 	adds r0, r5, #0
-	bl Obj074_SetStateFall
+	bl BattleEgg_SetStateFall
 	add sp, #0x18
 	pop {r3, r4, r5, pc}
 .Lov00_020ed8a4:
@@ -1707,8 +1707,8 @@ ov00_data_020ed98c: @ 0x020ed98c
 ov00_data_020ed990: @ 0x020ed990
 	.word 0x0000099a
 
-	thumb_func_start Obj074_StateFall
-Obj074_StateFall: @ 0x020ed994
+	thumb_func_start BattleEgg_StateFall
+BattleEgg_StateFall: @ 0x020ed994
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x38
 	adds r4, r0, #0
@@ -1937,7 +1937,7 @@ Obj074_StateFall: @ 0x020ed994
 .Lov00_020edb62:
 	adds r0, r4, #0
 	movs r1, #1
-	bl Obj074_ResetToIdle
+	bl BattleEgg_ResetToIdle
 .Lov00_020edb6a:
 	add sp, #0x38
 	pop {r3, r4, r5, r6, r7, pc}
@@ -1967,8 +1967,8 @@ ov00_data_020edb98: @ 0x020edb98
 ov00_data_020edb9c: @ 0x020edb9c
 	.word ov00_data_020faf4c
 
-	thumb_func_start Obj074_StateInNest
-Obj074_StateInNest: @ 0x020edba0
+	thumb_func_start BattleEgg_StateInNest
+BattleEgg_StateInNest: @ 0x020edba0
 	push {r4, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -2110,8 +2110,8 @@ ov00_data_020edcb8: @ 0x020edcb8
 ov00_data_020edcbc: @ 0x020edcbc
 	.word ov00_data_020faf44
 
-	thumb_func_start Obj074_StateHatch
-Obj074_StateHatch: @ 0x020edcc0
+	thumb_func_start BattleEgg_StateHatch
+BattleEgg_StateHatch: @ 0x020edcc0
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -2195,7 +2195,7 @@ Obj074_StateHatch: @ 0x020edcc0
 	adds r5, r0, #0
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl Obj074_SpawnFromPlacement
+	bl BattleEgg_SpawnFromPlacement
 	ldr r2, [r4, #0x10]
 	movs r0, #0x1b
 	add r1, sp, #0
@@ -2238,8 +2238,8 @@ ov00_data_020eddc8: @ 0x020eddc8
 ov00_data_020eddcc: @ 0x020eddcc
 	.word 0x0000ffff
 
-	thumb_func_start thunk_Obj074_Draw
-thunk_Obj074_Draw: @ 0x020eddd0
+	thumb_func_start thunk_BattleEgg_Draw
+thunk_BattleEgg_Draw: @ 0x020eddd0
 	push {r2}
 	ldr r2, ov00_data_020edde4 @ =0xffffffb8
 	adds r0, r2, r0
@@ -2253,7 +2253,7 @@ thunk_Obj074_Draw: @ 0x020eddd0
 ov00_data_020edde4: @ 0x020edde4
 	.word 0xffffffb8
 ov00_data_020edde8: @ 0x020edde8
-	.word Obj074_Draw
+	.word BattleEgg_Draw
 
 	thumb_func_start Obj09E_Init
 Obj09E_Init: @ 0x020eddec
@@ -2789,8 +2789,8 @@ ov00_data_020ee214: @ 0x020ee214
 ov00_data_020ee218: @ 0x020ee218
 	.word Obj09E_Draw
 
-	thumb_func_start Obj075_Init
-Obj075_Init: @ 0x020ee21c
+	thumb_func_start TussleToken_Init
+TussleToken_Init: @ 0x020ee21c
 	push {r4, lr}
 	ldr r1, ov00_data_020ee2c8 @ =0x00000e2f
 	adds r4, r0, #0
@@ -2800,7 +2800,7 @@ Obj075_Init: @ 0x020ee21c
 	adds r0, #0x8c
 	str r1, [r0]
 	adds r0, r4, #0
-	bl Obj075_UpdateBounds
+	bl TussleToken_UpdateBounds
 	ldr r0, ov00_data_020ee2cc @ =0x3df99785
 	movs r1, #0
 	bl Texture_Find
@@ -2860,7 +2860,7 @@ Obj075_Init: @ 0x020ee21c
 	adds r1, #0xc8
 	bl LinkedList_AppendCounted
 	adds r0, r4, #0
-	bl Obj075_InitCollisionResult
+	bl TussleToken_InitCollisionResult
 	ldr r3, ov00_data_020ee2d8 @ =0x020fb074
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -2878,8 +2878,8 @@ ov00_data_020ee2d4: @ 0x020ee2d4
 ov00_data_020ee2d8: @ 0x020ee2d8
 	.word ov00_data_020fb074
 
-	thumb_func_start Obj075_InitCollisionResult
-Obj075_InitCollisionResult: @ 0x020ee2dc
+	thumb_func_start TussleToken_InitCollisionResult
+TussleToken_InitCollisionResult: @ 0x020ee2dc
 	movs r1, #0x49
 	lsls r1, r1, #2
 	adds r0, r0, r1
@@ -2893,8 +2893,8 @@ ov00_data_020ee2ec: @ 0x020ee2ec
 ov00_data_020ee2f0: @ 0x020ee2f0
 	.word 0x0205eee4
 
-	thumb_func_start Obj075_CanBeTakenBy
-Obj075_CanBeTakenBy: @ 0x020ee2f4
+	thumb_func_start TussleToken_CanBeTakenBy
+TussleToken_CanBeTakenBy: @ 0x020ee2f4
 	push {r4, r5, r6, r7}
 	sub sp, #0x20
 	adds r7, r1, #0
@@ -3069,8 +3069,8 @@ ov00_data_020ee42c: @ 0x020ee42c
 ov00_data_020ee430: @ 0x020ee430
 	.word 0x027e0c48
 
-	thumb_func_start Obj075_AttachToRacer
-Obj075_AttachToRacer: @ 0x020ee434
+	thumb_func_start TussleToken_AttachToRacer
+TussleToken_AttachToRacer: @ 0x020ee434
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -3276,8 +3276,8 @@ ov00_data_020ee5d4: @ 0x020ee5d4
 ov00_data_020ee5d8: @ 0x020ee5d8
 	.word ov00_data_020fb0fc
 
-	thumb_func_start Obj075_Update
-Obj075_Update: @ 0x020ee5dc
+	thumb_func_start TussleToken_Update
+TussleToken_Update: @ 0x020ee5dc
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x3c
 	ldr r6, ov00_data_020ee820 @ =0x020fb0f4
@@ -3347,7 +3347,7 @@ Obj075_Update: @ 0x020ee5dc
 	cmp r0, #0
 	beq .Lov00_020ee660
 	adds r0, r4, #0
-	bl Obj075_SavePrevPos
+	bl TussleToken_SavePrevPos
 .Lov00_020ee660:
 	adds r3, r4, #0
 	adds r3, #0x18
@@ -3579,7 +3579,7 @@ Obj075_Update: @ 0x020ee5dc
 	cmp r0, #0
 	beq .Lov00_020ee80e
 	adds r0, r4, #0
-	bl Obj075_SaveCurPos
+	bl TussleToken_SaveCurPos
 .Lov00_020ee80e:
 	movs r0, #6
 	lsls r0, r0, #6
@@ -3616,8 +3616,8 @@ ov00_data_020ee848: @ 0x020ee848
 ov00_data_020ee84c: @ 0x020ee84c
 	.word ov00_data_020fb0c4
 
-	thumb_func_start Obj075_Dtor
-Obj075_Dtor: @ 0x020ee850
+	thumb_func_start TussleToken_Dtor
+TussleToken_Dtor: @ 0x020ee850
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020ee880 @ =0x020fb148
@@ -3648,8 +3648,8 @@ ov00_data_020ee888: @ 0x020ee888
 ov00_data_020ee88c: @ 0x020ee88c
 	.word 0x027e0bec
 
-	thumb_func_start Obj075_DeletingDtor
-Obj075_DeletingDtor: @ 0x020ee890
+	thumb_func_start TussleToken_DeletingDtor
+TussleToken_DeletingDtor: @ 0x020ee890
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020ee8c8 @ =0x020fb148
@@ -3683,8 +3683,8 @@ ov00_data_020ee8d0: @ 0x020ee8d0
 ov00_data_020ee8d4: @ 0x020ee8d4
 	.word 0x027e0bec
 
-	thumb_func_start Obj075_Draw
-Obj075_Draw: @ 0x020ee8d8
+	thumb_func_start TussleToken_Draw
+TussleToken_Draw: @ 0x020ee8d8
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x1fc
 	sub sp, #0x30
@@ -3837,8 +3837,8 @@ ov00_data_020eea04: @ 0x020eea04
 ov00_data_020eea08: @ 0x020eea08
 	.word 0x027e0bbc
 
-	thumb_func_start Obj075_Vfunc14
-Obj075_Vfunc14: @ 0x020eea0c
+	thumb_func_start TussleToken_Vfunc14
+TussleToken_Vfunc14: @ 0x020eea0c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r4, r1, #0
@@ -3875,7 +3875,7 @@ Obj075_Vfunc14: @ 0x020eea0c
 .Lov00_020eea58:
 	ldr r4, [r1, #0x2c]
 	adds r1, r4, #0
-	bl Obj075_CanBeTakenBy
+	bl TussleToken_CanBeTakenBy
 	cmp r0, #0
 	bne .Lov00_020eea66
 	b .Lov00_020eeb72
@@ -3923,7 +3923,7 @@ Obj075_Vfunc14: @ 0x020eea0c
 	bne .Lov00_020eeb02
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl Obj075_AttachToRacer
+	bl TussleToken_AttachToRacer
 	ldr r5, [r5, #0x10]
 	movs r0, #0x10
 	add r1, sp, #0
@@ -4023,8 +4023,8 @@ ov00_data_020eeb88: @ 0x020eeb88
 ov00_data_020eeb8c: @ 0x020eeb8c
 	.word 0x0000ffff
 
-	thumb_func_start Obj075_Vfunc1C
-Obj075_Vfunc1C: @ 0x020eeb90
+	thumb_func_start TussleToken_Vfunc1C
+TussleToken_Vfunc1C: @ 0x020eeb90
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -4053,7 +4053,7 @@ Obj075_Vfunc1C: @ 0x020eeb90
 	blx Bits_ReadAt
 	adds r1, r0, #0
 	adds r0, r5, #0
-	bl Obj075_CanBeTakenBy
+	bl TussleToken_CanBeTakenBy
 	cmp r0, #0
 	beq .Lov00_020eebf8
 .Lov00_020eebd6:
@@ -4064,7 +4064,7 @@ Obj075_Vfunc1C: @ 0x020eeb90
 	blx Bits_ReadAt
 	adds r1, r0, #0
 	adds r0, r5, #0
-	bl Obj075_AttachToRacer
+	bl TussleToken_AttachToRacer
 	bl Net_GetLocalPlayerIdUnchecked
 	adds r6, r0, #0
 	bl Net_GetHostPlayerId
@@ -4206,7 +4206,7 @@ Obj075_Vfunc1C: @ 0x020eeb90
 	ldr r0, [r0, r1]
 	bl Racer_PlayChainHitSE
 	adds r0, r5, #0
-	bl Obj075_Drop
+	bl TussleToken_Drop
 	add sp, #0x10
 	pop {r4, r5, r6, pc}
 .Lov00_020eed26:
@@ -4228,8 +4228,8 @@ ov00_data_020eed40: @ 0x020eed40
 ov00_data_020eed44: @ 0x020eed44
 	.word 0x027e0c48
 
-	thumb_func_start Obj075_UpdateBounds
-Obj075_UpdateBounds: @ 0x020eed48
+	thumb_func_start TussleToken_UpdateBounds
+TussleToken_UpdateBounds: @ 0x020eed48
 	push {r3, lr}
 	adds r1, r0, #0
 	adds r1, #0x84
@@ -4242,8 +4242,8 @@ Obj075_UpdateBounds: @ 0x020eed48
 	bl Object_SetBounds
 	pop {r3, pc}
 
-	thumb_func_start Obj075_Drop
-Obj075_Drop: @ 0x020eed60
+	thumb_func_start TussleToken_Drop
+TussleToken_Drop: @ 0x020eed60
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r1, ov00_data_020eedd8 @ =0x00000e91
@@ -4290,7 +4290,7 @@ Obj075_Drop: @ 0x020eed60
 	adds r0, #0xf0
 	str r1, [r0]
 	adds r0, r4, #0
-	bl Obj075_InitCollisionResult
+	bl TussleToken_InitCollisionResult
 	ldr r0, ov00_data_020eede4 @ =0x027e0bac
 	ldr r3, ov00_data_020eede8 @ =0x020fb0ac
 	ldr r1, [r0]
@@ -4313,8 +4313,8 @@ ov00_data_020eede4: @ 0x020eede4
 ov00_data_020eede8: @ 0x020eede8
 	.word ov00_data_020fb0ac
 
-	thumb_func_start Obj075_Callback1
-Obj075_Callback1: @ 0x020eedec
+	thumb_func_start TussleToken_Callback1
+TussleToken_Callback1: @ 0x020eedec
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	ldr r3, ov00_data_020eeeec @ =0x027e0c10
@@ -4427,7 +4427,7 @@ Obj075_Callback1: @ 0x020eedec
 	movs r2, #0x13
 	bl LinkManager_Send
 	adds r0, r5, #0
-	bl Obj075_Drop
+	bl TussleToken_Drop
 	add sp, #0x20
 	pop {r3, r4, r5, r6, r7, pc}
 ov00_data_020eeeec: @ 0x020eeeec
@@ -4443,8 +4443,8 @@ ov00_data_020eeefc: @ 0x020eeefc
 ov00_data_020eef00: @ 0x020eef00
 	.word 0x0000ffff
 
-	thumb_func_start Obj075_Vfunc38
-Obj075_Vfunc38: @ 0x020eef04
+	thumb_func_start TussleToken_Vfunc38
+TussleToken_Vfunc38: @ 0x020eef04
 	movs r2, #0x5e
 	lsls r2, r2, #2
 	ldr r3, ov00_data_020eef14 @ =0x020fb0a4
@@ -4458,8 +4458,8 @@ ov00_data_020eef14: @ 0x020eef14
 ov00_data_020eef18: @ 0x020eef18
 	.word Object_SetState
 
-	thumb_func_start Obj075_ResetToPlacement
-Obj075_ResetToPlacement: @ 0x020eef1c
+	thumb_func_start TussleToken_ResetToPlacement
+TussleToken_ResetToPlacement: @ 0x020eef1c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020eef4c @ =0x027e0bd8
@@ -4486,8 +4486,8 @@ ov00_data_020eef4c: @ 0x020eef4c
 ov00_data_020eef50: @ 0x020eef50
 	.word ov00_data_020fb09c
 
-	thumb_func_start Obj075_SavePrevPos
-Obj075_SavePrevPos: @ 0x020eef54
+	thumb_func_start TussleToken_SavePrevPos
+TussleToken_SavePrevPos: @ 0x020eef54
 	adds r1, r0, #0
 	ldr r2, [r0, #0x20]
 	adds r1, #0xd4
@@ -4501,8 +4501,8 @@ Obj075_SavePrevPos: @ 0x020eef54
 	str r1, [r0]
 	bx lr
 
-	thumb_func_start Obj075_SaveCurPos
-Obj075_SaveCurPos: @ 0x020eef6c
+	thumb_func_start TussleToken_SaveCurPos
+TussleToken_SaveCurPos: @ 0x020eef6c
 	adds r1, r0, #0
 	ldr r2, [r0, #0x20]
 	adds r1, #0xe0
@@ -4518,10 +4518,10 @@ Obj075_SaveCurPos: @ 0x020eef6c
 	str r2, [r1]
 	bx r3
 ov00_data_020eef88: @ 0x020eef88
-	.word Obj075_UpdateBounds
+	.word TussleToken_UpdateBounds
 
-	thumb_func_start Obj075_State1
-Obj075_State1: @ 0x020eef8c
+	thumb_func_start TussleToken_State1
+TussleToken_State1: @ 0x020eef8c
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -4535,7 +4535,7 @@ Obj075_State1: @ 0x020eef8c
 	str r3, [sp]
 	bl Minimap_AddRacer
 	adds r0, r4, #0
-	bl Obj075_UpdateBounds
+	bl TussleToken_UpdateBounds
 	adds r0, r4, #0
 	adds r0, #0x48
 	movs r1, #0
@@ -4559,8 +4559,8 @@ Obj075_State1: @ 0x020eef8c
 ov00_data_020eefd8: @ 0x020eefd8
 	.word 0x00000e91
 
-	thumb_func_start Obj075_State2
-Obj075_State2: @ 0x020eefdc
+	thumb_func_start TussleToken_State2
+TussleToken_State2: @ 0x020eefdc
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -4654,7 +4654,7 @@ Obj075_State2: @ 0x020eefdc
 	b .Lov00_020ef0aa
 .Lov00_020ef096:
 	adds r0, r5, #0
-	bl Obj075_ResetToPlacement
+	bl TussleToken_ResetToPlacement
 	b .Lov00_020ef0aa
 .Lov00_020ef09e:
 	ldr r0, [sp, #8]
@@ -4669,9 +4669,9 @@ Obj075_State2: @ 0x020eefdc
 	lsls r0, r0, #4
 	str r1, [r5, r0]
 	adds r0, r5, #0
-	bl Obj075_SavePrevPos
+	bl TussleToken_SavePrevPos
 	adds r0, r5, #0
-	bl Obj075_SaveCurPos
+	bl TussleToken_SaveCurPos
 	adds r0, r5, #0
 	adds r0, #0xf0
 	ldr r1, [r0]
@@ -4724,7 +4724,7 @@ Obj075_State2: @ 0x020eefdc
 	cmp r4, #0
 	bne .Lov00_020ef126
 	adds r0, r5, #0
-	bl Obj075_ResetToPlacement
+	bl TussleToken_ResetToPlacement
 .Lov00_020ef126:
 	add sp, #0x14
 	pop {r3, r4, r5, r6, pc}
@@ -4736,8 +4736,8 @@ ov00_data_020ef130: @ 0x020ef130
 ov00_data_020ef134: @ 0x020ef134
 	.word 0x00000708
 
-	thumb_func_start Obj075_State3
-Obj075_State3: @ 0x020ef138
+	thumb_func_start TussleToken_State3
+TussleToken_State3: @ 0x020ef138
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -4767,7 +4767,7 @@ Obj075_State3: @ 0x020ef138
 	pop {r4, pc}
 .Lov00_020ef174:
 	adds r0, r4, #0
-	bl Obj075_ResetToPlacement
+	bl TussleToken_ResetToPlacement
 	pop {r4, pc}
 .Lov00_020ef17c:
 	adds r0, r4, #0
@@ -4776,7 +4776,7 @@ Obj075_State3: @ 0x020ef138
 	adds r1, #0x20
 	bl CarryTrailNode_GetPos
 	adds r0, r4, #0
-	bl Obj075_UpdateBounds
+	bl TussleToken_UpdateBounds
 	movs r0, #0x5b
 	lsls r0, r0, #2
 	ldr r2, [r4, r0]
@@ -4796,8 +4796,8 @@ ov00_data_020ef1a8: @ 0x020ef1a8
 ov00_data_020ef1ac: @ 0x020ef1ac
 	.word 0x00000666
 
-	thumb_func_start Obj075_State4
-Obj075_State4: @ 0x020ef1b0
+	thumb_func_start TussleToken_State4
+TussleToken_State4: @ 0x020ef1b0
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x34
 	adds r5, r0, #0
@@ -5009,7 +5009,7 @@ Obj075_State4: @ 0x020ef1b0
 	cmp r1, r0
 	bls .Lov00_020ef36a
 	adds r0, r5, #0
-	bl Obj075_ResetToPlacement
+	bl TussleToken_ResetToPlacement
 .Lov00_020ef36a:
 	add sp, #0x34
 	pop {r3, r4, r5, r6, pc}
@@ -5039,8 +5039,8 @@ ov00_data_020ef398: @ 0x020ef398
 ov00_data_020ef39c: @ 0x020ef39c
 	.word ov00_data_020fb094
 
-	thumb_func_start Obj075_Callback2
-Obj075_Callback2: @ 0x020ef3a0
+	thumb_func_start TussleToken_Callback2
+TussleToken_Callback2: @ 0x020ef3a0
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	bl Object_StateJustEntered
@@ -5120,8 +5120,8 @@ ov00_data_020ef438: @ 0x020ef438
 ov00_data_020ef43c: @ 0x020ef43c
 	.word ov00_data_020fb08c
 
-	thumb_func_start Obj075_State5
-Obj075_State5: @ 0x020ef440
+	thumb_func_start TussleToken_State5
+TussleToken_State5: @ 0x020ef440
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -5149,7 +5149,7 @@ Obj075_State5: @ 0x020ef440
 	cmp r1, r0
 	bls .Lov00_020ef488
 	adds r0, r4, #0
-	bl Obj075_ResetToPlacement
+	bl TussleToken_ResetToPlacement
 	ldr r0, ov00_data_020ef48c @ =0x027e0bac
 	ldr r1, [r0]
 	movs r0, #0x11
@@ -5163,8 +5163,8 @@ ov00_data_020ef48c: @ 0x020ef48c
 ov00_data_020ef490: @ 0x020ef490
 	.word 0x00000708
 
-	thumb_func_start thunk_Obj075_Draw
-thunk_Obj075_Draw: @ 0x020ef494
+	thumb_func_start thunk_TussleToken_Draw
+thunk_TussleToken_Draw: @ 0x020ef494
 	push {r2}
 	ldr r2, ov00_data_020ef4a8 @ =0xffffffb8
 	adds r0, r2, r0
@@ -5178,10 +5178,10 @@ thunk_Obj075_Draw: @ 0x020ef494
 ov00_data_020ef4a8: @ 0x020ef4a8
 	.word 0xffffffb8
 ov00_data_020ef4ac: @ 0x020ef4ac
-	.word Obj075_Draw
+	.word TussleToken_Draw
 
-	thumb_func_start thunk_Obj075_Vfunc38
-thunk_Obj075_Vfunc38: @ 0x020ef4b0
+	thumb_func_start thunk_TussleToken_Vfunc38
+thunk_TussleToken_Vfunc38: @ 0x020ef4b0
 	push {r2}
 	ldr r2, ov00_data_020ef4c4 @ =0xffffff5c
 	adds r0, r2, r0
@@ -5195,10 +5195,10 @@ thunk_Obj075_Vfunc38: @ 0x020ef4b0
 ov00_data_020ef4c4: @ 0x020ef4c4
 	.word 0xffffff5c
 ov00_data_020ef4c8: @ 0x020ef4c8
-	.word Obj075_Vfunc38
+	.word TussleToken_Vfunc38
 
-	thumb_func_start thunk_Obj075_Callback1
-thunk_Obj075_Callback1: @ 0x020ef4cc
+	thumb_func_start thunk_TussleToken_Callback1
+thunk_TussleToken_Callback1: @ 0x020ef4cc
 	push {r2}
 	ldr r2, ov00_data_020ef4e0 @ =0xffffff5c
 	adds r0, r2, r0
@@ -5212,7 +5212,7 @@ thunk_Obj075_Callback1: @ 0x020ef4cc
 ov00_data_020ef4e0: @ 0x020ef4e0
 	.word 0xffffff5c
 ov00_data_020ef4e4: @ 0x020ef4e4
-	.word Obj075_Callback1
+	.word TussleToken_Callback1
 
 	thumb_func_start TokenTussleScene_Ctor
 TokenTussleScene_Ctor: @ 0x020ef4e8
@@ -5967,7 +5967,7 @@ ov00_data_020ef914: @ 0x020ef914
 	bl PlayTimer_Start
 .Lov00_020efb38:
 	movs r0, #0
-	bl Obj0EC_SetEnabledGlobal
+	bl PauseMenu_SetEnabledGlobal
 	adds r0, r4, #0
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
@@ -7996,7 +7996,7 @@ TokenTussleScene_Callback4: @ 0x020f0adc
 	cmp r0, #0
 	beq .Lov00_020f0b18
 	movs r1, #0
-	bl func_02050038
+	bl PauseMenu_SetEnabled
 .Lov00_020f0b18:
 	movs r0, #0
 	ldr r1, ov00_data_020f0b48 @ =0x027e0c48

@@ -4426,8 +4426,8 @@ ov01_data_020eadb8: @ 0x020eadb8
 ov01_data_020eadbc: @ 0x020eadbc
 	.word Obj0A5_Draw
 
-	thumb_func_start Obj05F_Dtor
-Obj05F_Dtor: @ 0x020eadc0
+	thumb_func_start ShapePuzzle_Dtor
+ShapePuzzle_Dtor: @ 0x020eadc0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020eae0c @ =0x020f8ed4
@@ -4467,8 +4467,8 @@ ov01_data_020eae10: @ 0x020eae10
 ov01_data_020eae14: @ 0x020eae14
 	.word 0x027e0c28
 
-	thumb_func_start Obj05F_DeletingDtor
-Obj05F_DeletingDtor: @ 0x020eae18
+	thumb_func_start ShapePuzzle_DeletingDtor
+ShapePuzzle_DeletingDtor: @ 0x020eae18
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020eae6c @ =0x020f8ed4
@@ -4511,8 +4511,8 @@ ov01_data_020eae70: @ 0x020eae70
 ov01_data_020eae74: @ 0x020eae74
 	.word 0x027e0c28
 
-	thumb_func_start Obj05F_Init
-Obj05F_Init: @ 0x020eae78
+	thumb_func_start ShapePuzzle_Init
+ShapePuzzle_Init: @ 0x020eae78
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	bl TriggerObject_Init
@@ -4574,7 +4574,7 @@ Obj05F_Init: @ 0x020eae78
 	adds r0, r5, #0
 	bl TriggerObject_CreateSprite
 	adds r0, r5, #0
-	bl Obj05F_ClearCells
+	bl ShapePuzzle_ClearCells
 	movs r0, #0
 	movs r1, #0xae
 	mvns r0, r0
@@ -4594,13 +4594,13 @@ ov01_data_020eaf20: @ 0x020eaf20
 ov01_data_020eaf24: @ 0x020eaf24
 	.word 0x00000262
 
-	thumb_func_start Obj05F_Draw
-Obj05F_Draw: @ 0x020eaf28
+	thumb_func_start ShapePuzzle_Draw
+ShapePuzzle_Draw: @ 0x020eaf28
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj05F_Vfunc3C
-Obj05F_Vfunc3C: @ 0x020eaf2c
+	thumb_func_start ShapePuzzle_Vfunc3C
+ShapePuzzle_Vfunc3C: @ 0x020eaf2c
 	movs r2, #2
 	movs r1, #0x21
 	lsls r2, r2, #0xa
@@ -4612,8 +4612,8 @@ Obj05F_Vfunc3C: @ 0x020eaf2c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj05F_Vfunc44
-Obj05F_Vfunc44: @ 0x020eaf40
+	thumb_func_start ShapePuzzle_Vfunc44
+ShapePuzzle_Vfunc44: @ 0x020eaf40
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Pause_IsPaused
@@ -4673,8 +4673,8 @@ ov01_data_020eafb4: @ 0x020eafb4
 ov01_data_020eafb8: @ 0x020eafb8
 	.word ov01_data_020f8ec4
 
-	thumb_func_start Obj05F_Update
-Obj05F_Update: @ 0x020eafbc
+	thumb_func_start ShapePuzzle_Update
+ShapePuzzle_Update: @ 0x020eafbc
 	push {r4, lr}
 	movs r1, #0x95
 	adds r4, r0, #0
@@ -4693,8 +4693,8 @@ Obj05F_Update: @ 0x020eafbc
 ov01_data_020eafe0: @ 0x020eafe0
 	.word 0x027e0c28
 
-	thumb_func_start Obj05F_ClearCells
-Obj05F_ClearCells: @ 0x020eafe4
+	thumb_func_start ShapePuzzle_ClearCells
+ShapePuzzle_ClearCells: @ 0x020eafe4
 	movs r3, #0
 	movs r1, #0xaf
 	adds r2, r3, #0
@@ -4707,8 +4707,8 @@ Obj05F_ClearCells: @ 0x020eafe4
 	blt .Lov01_020eafec
 	bx lr
 
-	thumb_func_start Obj05F_DrawStroke
-Obj05F_DrawStroke: @ 0x020eaff8
+	thumb_func_start ShapePuzzle_DrawStroke
+ShapePuzzle_DrawStroke: @ 0x020eaff8
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -4826,8 +4826,8 @@ Obj05F_DrawStroke: @ 0x020eaff8
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj05F_UpdateCarveSound
-Obj05F_UpdateCarveSound: @ 0x020eb0dc
+	thumb_func_start ShapePuzzle_UpdateCarveSound
+ShapePuzzle_UpdateCarveSound: @ 0x020eb0dc
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x9d
@@ -4880,8 +4880,8 @@ Obj05F_UpdateCarveSound: @ 0x020eb0dc
 ov01_data_020eb148: @ 0x020eb148
 	.word 0xfffff000
 
-	thumb_func_start Obj05F_StopCarveSound
-Obj05F_StopCarveSound: @ 0x020eb14c
+	thumb_func_start ShapePuzzle_StopCarveSound
+ShapePuzzle_StopCarveSound: @ 0x020eb14c
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x9d
@@ -4920,8 +4920,8 @@ CellMask_Matches: @ 0x020eb178
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj05F_MatchPattern
-Obj05F_MatchPattern: @ 0x020eb190
+	thumb_func_start ShapePuzzle_MatchPattern
+ShapePuzzle_MatchPattern: @ 0x020eb190
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r5, ov01_data_020eb1dc @ =0x020f8948
 	adds r6, r0, #0
@@ -4965,8 +4965,8 @@ Obj05F_MatchPattern: @ 0x020eb190
 ov01_data_020eb1dc: @ 0x020eb1dc
 	.word ov01_data_020f8948
 
-	thumb_func_start Obj05F_MarkCell
-Obj05F_MarkCell: @ 0x020eb1e0
+	thumb_func_start ShapePuzzle_MarkCell
+ShapePuzzle_MarkCell: @ 0x020eb1e0
 	push {r3, r4}
 	subs r2, #0x20
 	subs r1, #0x40
@@ -4991,8 +4991,8 @@ Obj05F_MarkCell: @ 0x020eb1e0
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start Obj05F_SetupReward
-Obj05F_SetupReward: @ 0x020eb20c
+	thumb_func_start ShapePuzzle_SetupReward
+ShapePuzzle_SetupReward: @ 0x020eb20c
 	push {r3, r4, r5, r6, r7, lr}
 	movs r2, #0xb1
 	movs r1, #0xa
@@ -5111,8 +5111,8 @@ Obj05F_SetupReward: @ 0x020eb20c
 ov01_data_020eb2e8: @ 0x020eb2e8
 	.word 0x020d3de8
 
-	thumb_func_start Obj05F_IsRewardNearby
-Obj05F_IsRewardNearby: @ 0x020eb2ec
+	thumb_func_start ShapePuzzle_IsRewardNearby
+ShapePuzzle_IsRewardNearby: @ 0x020eb2ec
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	ldr r6, ov01_data_020eb320 @ =0x020f893c
@@ -5144,8 +5144,8 @@ ov01_data_020eb320: @ 0x020eb320
 ov01_data_020eb324: @ 0x020eb324
 	.word 0x027e0ba4
 
-	thumb_func_start Obj05F_State1
-Obj05F_State1: @ 0x020eb328
+	thumb_func_start ShapePuzzle_State1
+ShapePuzzle_State1: @ 0x020eb328
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, ov01_data_020eb3c8 @ =0x027e0c48
@@ -5216,7 +5216,7 @@ Obj05F_State1: @ 0x020eb328
 	lsls r1, r1, #4
 	ldr r1, [r5, r1]
 	adds r0, r5, #0
-	bl Obj05F_IsRewardNearby
+	bl ShapePuzzle_IsRewardNearby
 	cmp r0, #0
 	bne .Lov01_020eb3b8
 	movs r4, #1
@@ -5242,8 +5242,8 @@ ov01_data_020eb3d4: @ 0x020eb3d4
 ov01_data_020eb3d8: @ 0x020eb3d8
 	.word 0x027e0bf0
 
-	thumb_func_start Obj05F_State2
-Obj05F_State2: @ 0x020eb3dc
+	thumb_func_start ShapePuzzle_State2
+ShapePuzzle_State2: @ 0x020eb3dc
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -5304,8 +5304,8 @@ ov01_data_020eb44c: @ 0x020eb44c
 ov01_data_020eb450: @ 0x020eb450
 	.word ov01_data_020f8ea4
 
-	thumb_func_start Obj05F_State3
-Obj05F_State3: @ 0x020eb454
+	thumb_func_start ShapePuzzle_State3
+ShapePuzzle_State3: @ 0x020eb454
 	push {r3, r4, r5, lr}
 	sub sp, #0x18
 	adds r5, r0, #0
@@ -5379,7 +5379,7 @@ Obj05F_State3: @ 0x020eb454
 	beq .Lov01_020eb52a
 .Lov01_020eb4e6:
 	adds r0, r5, #0
-	bl Obj05F_StopCarveSound
+	bl ShapePuzzle_StopCarveSound
 	movs r0, #0x27
 	ldr r3, ov01_data_020eb608 @ =0x020f8e8c
 	lsls r0, r0, #4
@@ -5391,14 +5391,14 @@ Obj05F_State3: @ 0x020eb454
 	ldr r0, [r5, r0]
 	bl Object_Destroy
 	adds r0, r5, #0
-	bl Obj05F_MatchPattern
+	bl ShapePuzzle_MatchPattern
 	movs r1, #0xae
 	lsls r1, r1, #2
 	str r0, [r5, r1]
 	adds r0, r5, #0
-	bl Obj05F_SetupReward
+	bl ShapePuzzle_SetupReward
 	adds r0, r5, #0
-	bl Obj05F_ClearCells
+	bl ShapePuzzle_ClearCells
 	ldr r3, ov01_data_020eb60c @ =0x020f8eac
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
@@ -5460,7 +5460,7 @@ Obj05F_State3: @ 0x020eb454
 .Lov01_020eb596:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl Obj05F_UpdateCarveSound
+	bl ShapePuzzle_UpdateCarveSound
 	movs r2, #0xa9
 	lsls r2, r2, #2
 	movs r0, #0
@@ -5477,7 +5477,7 @@ Obj05F_State3: @ 0x020eb454
 	adds3 r2, r2, 4
 	ldr r2, [r5, r2]
 	adds r0, r5, #0
-	bl Obj05F_MarkCell
+	bl ShapePuzzle_MarkCell
 	movs r1, #0
 	movs r0, #0xa9
 	mvns r1, r1
@@ -5489,12 +5489,12 @@ Obj05F_State3: @ 0x020eb454
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x10]
 	adds r0, r5, #0
-	bl Obj05F_MarkCell
+	bl ShapePuzzle_MarkCell
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x10]
 	adds r0, r5, #0
 	adds r3, r4, #0
-	bl Obj05F_DrawStroke
+	bl ShapePuzzle_DrawStroke
 	movs r0, #0xab
 	ldr r1, [sp, #0x14]
 	lsls r0, r0, #2
@@ -5506,7 +5506,7 @@ Obj05F_State3: @ 0x020eb454
 	pop {r3, r4, r5, pc}
 .Lov01_020eb5f8:
 	adds r0, r5, #0
-	bl Obj05F_StopCarveSound
+	bl ShapePuzzle_StopCarveSound
 	add sp, #0x18
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -5517,8 +5517,8 @@ ov01_data_020eb608: @ 0x020eb608
 ov01_data_020eb60c: @ 0x020eb60c
 	.word ov01_data_020f8eac
 
-	thumb_func_start Obj05F_State4
-Obj05F_State4: @ 0x020eb610
+	thumb_func_start ShapePuzzle_State4
+ShapePuzzle_State4: @ 0x020eb610
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -5606,8 +5606,8 @@ ov01_data_020eb6b8: @ 0x020eb6b8
 ov01_data_020eb6bc: @ 0x020eb6bc
 	.word ov01_data_020f8e9c
 
-	thumb_func_start Obj05F_State5
-Obj05F_State5: @ 0x020eb6c0
+	thumb_func_start ShapePuzzle_State5
+ShapePuzzle_State5: @ 0x020eb6c0
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	movs r1, #0x2d
@@ -5925,8 +5925,8 @@ Obj108_DeletingDtor: @ 0x020eb908
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start thunk_Obj05F_Draw
-thunk_Obj05F_Draw: @ 0x020eb91c
+	thumb_func_start thunk_ShapePuzzle_Draw
+thunk_ShapePuzzle_Draw: @ 0x020eb91c
 	push {r2}
 	ldr r2, ov01_data_020eb930 @ =0xffffffb8
 	adds r0, r2, r0
@@ -5940,7 +5940,7 @@ thunk_Obj05F_Draw: @ 0x020eb91c
 ov01_data_020eb930: @ 0x020eb930
 	.word 0xffffffb8
 ov01_data_020eb934: @ 0x020eb934
-	.word Obj05F_Draw
+	.word ShapePuzzle_Draw
 
 	thumb_func_start Obj05B_Init
 Obj05B_Init: @ 0x020eb938
@@ -6945,8 +6945,8 @@ Bits_MatchRequiredForbidden: @ 0x020ec0c4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0AF_Dtor
-Obj0AF_Dtor: @ 0x020ec0dc
+	thumb_func_start CarveRock_Dtor
+CarveRock_Dtor: @ 0x020ec0dc
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020ec13c @ =0x020f90c4
@@ -6999,8 +6999,8 @@ ov01_data_020ec144: @ 0x020ec144
 ov01_data_020ec148: @ 0x020ec148
 	.word 0x0000040c
 
-	thumb_func_start Obj0AF_DeletingDtor
-Obj0AF_DeletingDtor: @ 0x020ec14c
+	thumb_func_start CarveRock_DeletingDtor
+CarveRock_DeletingDtor: @ 0x020ec14c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020ec1b4 @ =0x020f90c4
@@ -7056,8 +7056,8 @@ ov01_data_020ec1bc: @ 0x020ec1bc
 ov01_data_020ec1c0: @ 0x020ec1c0
 	.word 0x0000040c
 
-	thumb_func_start Obj0AF_Init
-Obj0AF_Init: @ 0x020ec1c4
+	thumb_func_start CarveRock_Init
+CarveRock_Init: @ 0x020ec1c4
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7153,7 +7153,7 @@ Obj0AF_Init: @ 0x020ec1c4
 	adds r0, r4, #0
 	bl TriggerObject_CreateSprite
 	adds r0, r4, #0
-	bl Obj0AF_ClearShapeMask
+	bl CarveRock_ClearShapeMask
 	ldr r3, ov01_data_020ec2cc @ =0x020f9068
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -7179,8 +7179,8 @@ ov01_data_020ec2c8: @ 0x020ec2c8
 ov01_data_020ec2cc: @ 0x020ec2cc
 	.word ov01_data_020f9068
 
-	thumb_func_start Obj0AF_Vfunc44
-Obj0AF_Vfunc44: @ 0x020ec2d0
+	thumb_func_start CarveRock_Vfunc44
+CarveRock_Vfunc44: @ 0x020ec2d0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Pause_IsPaused
@@ -7233,8 +7233,8 @@ ov01_data_020ec330: @ 0x020ec330
 ov01_data_020ec334: @ 0x020ec334
 	.word ov01_data_020f9060
 
-	thumb_func_start Obj0AF_Update
-Obj0AF_Update: @ 0x020ec338
+	thumb_func_start CarveRock_Update
+CarveRock_Update: @ 0x020ec338
 	push {r4, lr}
 	adds r4, r0, #0
 	bl SimpleTrigger_Update
@@ -7260,8 +7260,8 @@ Obj0AF_Update: @ 0x020ec338
 	bl Object_GetMatrix
 	pop {r4, pc}
 
-	thumb_func_start Obj0AF_UpdateCarveSound
-Obj0AF_UpdateCarveSound: @ 0x020ec370
+	thumb_func_start CarveRock_UpdateCarveSound
+CarveRock_UpdateCarveSound: @ 0x020ec370
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, ov01_data_020ec3d4 @ =0x00000408
@@ -7312,8 +7312,8 @@ ov01_data_020ec3d4: @ 0x020ec3d4
 ov01_data_020ec3d8: @ 0x020ec3d8
 	.word 0xfffff000
 
-	thumb_func_start Obj0AF_StopCarveSound
-Obj0AF_StopCarveSound: @ 0x020ec3dc
+	thumb_func_start CarveRock_StopCarveSound
+CarveRock_StopCarveSound: @ 0x020ec3dc
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020ec408 @ =0x00000408
@@ -7338,8 +7338,8 @@ Obj0AF_StopCarveSound: @ 0x020ec3dc
 ov01_data_020ec408: @ 0x020ec408
 	.word 0x00000408
 
-	thumb_func_start Obj0AF_ClearShapeMask
-Obj0AF_ClearShapeMask: @ 0x020ec40c
+	thumb_func_start CarveRock_ClearShapeMask
+CarveRock_ClearShapeMask: @ 0x020ec40c
 	movs r3, #0
 	movs r1, #0xff
 	adds r2, r3, #0
@@ -7352,8 +7352,8 @@ Obj0AF_ClearShapeMask: @ 0x020ec40c
 	blt .Lov01_020ec414
 	bx lr
 
-	thumb_func_start Obj0AF_MarkShapeCell
-Obj0AF_MarkShapeCell: @ 0x020ec420
+	thumb_func_start CarveRock_MarkShapeCell
+CarveRock_MarkShapeCell: @ 0x020ec420
 	push {r3, r4}
 	subs r2, #0x20
 	subs r1, #0x40
@@ -7378,8 +7378,8 @@ Obj0AF_MarkShapeCell: @ 0x020ec420
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start Obj0AF_IsShapeComplete
-Obj0AF_IsShapeComplete: @ 0x020ec44c
+	thumb_func_start CarveRock_IsShapeComplete
+CarveRock_IsShapeComplete: @ 0x020ec44c
 	push {r3, r4, r5, lr}
 	movs r2, #0xff
 	adds r5, r0, #0
@@ -7420,8 +7420,8 @@ ov01_data_020ec490: @ 0x020ec490
 ov01_data_020ec494: @ 0x020ec494
 	.word 0x81003c3c
 
-	thumb_func_start Obj0AF_Draw
-Obj0AF_Draw: @ 0x020ec498
+	thumb_func_start CarveRock_Draw
+CarveRock_Draw: @ 0x020ec498
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	ldr r6, ov01_data_020ec4dc @ =0x020f9018
@@ -7463,8 +7463,8 @@ ov01_data_020ec4dc: @ 0x020ec4dc
 ov01_data_020ec4e0: @ 0x020ec4e0
 	.word ov01_data_020f9058
 
-	thumb_func_start Obj0AF_State1
-Obj0AF_State1: @ 0x020ec4e4
+	thumb_func_start CarveRock_State1
+CarveRock_State1: @ 0x020ec4e4
 	push {r4, lr}
 	ldr r1, ov01_data_020ec510 @ =0x027e0be0
 	adds r4, r0, #0
@@ -7492,8 +7492,8 @@ ov01_data_020ec510: @ 0x020ec510
 ov01_data_020ec514: @ 0x020ec514
 	.word 0x0000069d
 
-	thumb_func_start Obj0AF_State3
-Obj0AF_State3: @ 0x020ec518
+	thumb_func_start CarveRock_State3
+CarveRock_State3: @ 0x020ec518
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7545,8 +7545,8 @@ ov01_data_020ec57c: @ 0x020ec57c
 ov01_data_020ec580: @ 0x020ec580
 	.word ov01_data_020f9050
 
-	thumb_func_start Obj0AF_State4
-Obj0AF_State4: @ 0x020ec584
+	thumb_func_start CarveRock_State4
+CarveRock_State4: @ 0x020ec584
 	push {r4, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -7599,7 +7599,7 @@ Obj0AF_State4: @ 0x020ec584
 	beq .Lov01_020ec628
 .Lov01_020ec5ee:
 	adds r0, r4, #0
-	bl Obj0AF_StopCarveSound
+	bl CarveRock_StopCarveSound
 	movs r1, #1
 	movs r0, #0x1b
 	lsls r1, r1, #0xc
@@ -7650,16 +7650,16 @@ Obj0AF_State4: @ 0x020ec584
 	muls r1, r3, r1
 	adds r0, r4, #0
 	adds r1, r2, r1
-	bl Obj0AF_UpdateCarveSound
+	bl CarveRock_UpdateCarveSound
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x10]
 	adds r0, r4, #0
-	bl Obj0AF_MarkShapeCell
+	bl CarveRock_MarkShapeCell
 	add sp, #0x18
 	pop {r4, pc}
 .Lov01_020ec676:
 	adds r0, r4, #0
-	bl Obj0AF_IsShapeComplete
+	bl CarveRock_IsShapeComplete
 	cmp r0, #0
 	beq .Lov01_020ec6b8
 	movs r1, #1
@@ -7688,7 +7688,7 @@ Obj0AF_State4: @ 0x020ec584
 	b .Lov01_020ec6d0
 .Lov01_020ec6b8:
 	adds r0, r4, #0
-	bl Obj0AF_StopCarveSound
+	bl CarveRock_StopCarveSound
 	cmp r0, #0
 	beq .Lov01_020ec6d0
 	movs r1, #1
@@ -7699,7 +7699,7 @@ Obj0AF_State4: @ 0x020ec584
 	bl Sound_PlaySE
 .Lov01_020ec6d0:
 	adds r0, r4, #0
-	bl Obj0AF_ClearShapeMask
+	bl CarveRock_ClearShapeMask
 	movs r0, #0xfd
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -7717,8 +7717,8 @@ ov01_data_020ec6f0: @ 0x020ec6f0
 ov01_data_020ec6f4: @ 0x020ec6f4
 	.word ov01_data_020f9020
 
-	thumb_func_start Obj0AF_State5
-Obj0AF_State5: @ 0x020ec6f8
+	thumb_func_start CarveRock_State5
+CarveRock_State5: @ 0x020ec6f8
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	bl Object_StateJustEntered
@@ -7823,8 +7823,8 @@ ov01_data_020ec7cc: @ 0x020ec7cc
 ov01_data_020ec7d0: @ 0x020ec7d0
 	.word 0x027e0c10
 
-	thumb_func_start Obj0AF_State6
-Obj0AF_State6: @ 0x020ec7d4
+	thumb_func_start CarveRock_State6
+CarveRock_State6: @ 0x020ec7d4
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7864,7 +7864,7 @@ Obj0AF_State6: @ 0x020ec7d4
 	movs r1, #1
 	bl ModelInstance_HidePart
 	adds r0, r4, #0
-	bl Obj0AF_StopCarveSound
+	bl CarveRock_StopCarveSound
 	ldr r3, ov01_data_020ec848 @ =0x020f9030
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -7880,8 +7880,8 @@ ov01_data_020ec844: @ 0x020ec844
 ov01_data_020ec848: @ 0x020ec848
 	.word ov01_data_020f9030
 
-	thumb_func_start Obj0AF_State7
-Obj0AF_State7: @ 0x020ec84c
+	thumb_func_start CarveRock_State7
+CarveRock_State7: @ 0x020ec84c
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7966,8 +7966,8 @@ ov01_data_020ec8f0: @ 0x020ec8f0
 ov01_data_020ec8f4: @ 0x020ec8f4
 	.word ov01_data_020f9040
 
-	thumb_func_start Obj0AF_State2
-Obj0AF_State2: @ 0x020ec8f8
+	thumb_func_start CarveRock_State2
+CarveRock_State2: @ 0x020ec8f8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -8101,8 +8101,8 @@ Obj036_Update: @ 0x020eca00
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start thunk_Obj0AF_Draw
-thunk_Obj0AF_Draw: @ 0x020eca04
+	thumb_func_start thunk_CarveRock_Draw
+thunk_CarveRock_Draw: @ 0x020eca04
 	push {r2}
 	ldr r2, ov01_data_020eca18 @ =0xffffffb8
 	adds r0, r2, r0
@@ -8116,7 +8116,7 @@ thunk_Obj0AF_Draw: @ 0x020eca04
 ov01_data_020eca18: @ 0x020eca18
 	.word 0xffffffb8
 ov01_data_020eca1c: @ 0x020eca1c
-	.word Obj0AF_Draw
+	.word CarveRock_Draw
 
 	thumb_func_start thunk_Obj0DB_Draw_3
 thunk_Obj0DB_Draw_3: @ 0x020eca20

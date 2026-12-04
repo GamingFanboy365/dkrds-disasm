@@ -481,11 +481,11 @@
 	.thumb_set Scene_GetDef, 0x02041d01
 	.thumb_set Character_DeclareAssets, 0x02041e35
 	.thumb_set Vehicle_DeclareAssets, 0x02042c09
-	.thumb_set func_02042d7c, 0x02042d7d
+	.thumb_set AssetDeps_EmptyHook, 0x02042d7d
 	.thumb_set LevelWorld_Ctor, 0x02048a55
 	.thumb_set LevelWorld_UpdateTexScroll, 0x02048c41
-	.thumb_set func_02050038, 0x02050039
-	.thumb_set Obj0EC_SetSavedFade, 0x02050991
+	.thumb_set PauseMenu_SetEnabled, 0x02050039
+	.thumb_set PauseMenu_SetSavedFade, 0x02050991
 	.thumb_set TrackPath_Ctor, 0x02055bad
 	.thumb_set TrackPath_Dtor, 0x02055bb9
 	.thumb_set TrackPath_Load, 0x02055bc5
@@ -501,11 +501,11 @@
 	.thumb_set HudElement_SetSlideSpin, 0x02056559
 	.thumb_set HudElement_SetRefreshEnabled, 0x02056575
 	.thumb_set HudElement_SetPriority, 0x02056599
-	.thumb_set func_020569ac, 0x020569ad
-	.thumb_set func_020569f8, 0x020569f9
-	.thumb_set func_02056a30, 0x02056a31
-	.thumb_set func_02056a68, 0x02056a69
-	.thumb_set func_02056aa0, 0x02056aa1
+	.thumb_set Hud_GetGoSpriteAssetId, 0x020569ad
+	.thumb_set Hud_GetFinalLapDefId, 0x020569f9
+	.thumb_set Hud_GetWrongWayDefId, 0x02056a31
+	.thumb_set Hud_GetLapTwoDefId, 0x02056a69
+	.thumb_set Hud_GetReadySpriteAssetId, 0x02056aa1
 	.thumb_set Hud_Init, 0x02056e91
 	.thumb_set Hud_Shutdown, 0x02056ec1
 	.thumb_set Hud_Update, 0x02056ee5

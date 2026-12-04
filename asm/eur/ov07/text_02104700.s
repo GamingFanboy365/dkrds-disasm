@@ -1304,7 +1304,7 @@ WishesScene_MenuUpdate: @ 0x02104fcc
 	ldr r0, ov07_data_02105160 @ =0x020d3584
 	movs r1, #0x55
 	movs r2, #0xa
-	bl func_020414fc
+	bl SavingNotice_SetPosition
 	ldr r0, ov07_data_02105160 @ =0x020d3584
 	movs r1, #1
 	bl SavingNotice_Update
@@ -7822,22 +7822,22 @@ WishesScene_SoundRecorderUpdate: @ 0x02108150
 	ldr r1, [r0, r1]
 	cmp r1, #0
 	bne .Lov07_02108252
-	bl Obj0F3_IsInState10
+	bl SoundRecorder_IsInState10
 	cmp r0, #0
 	bne .Lov07_02108252
 	ldr r0, ov07_data_021084a4 @ =0x000005b8
 	ldr r0, [r4, r0]
-	bl Obj0F3_IsInState5
+	bl SoundRecorder_IsInState5
 	cmp r0, #0
 	bne .Lov07_021081de
 	ldr r0, ov07_data_021084a4 @ =0x000005b8
 	ldr r0, [r4, r0]
-	bl Obj0F3_IsInState1
+	bl SoundRecorder_IsInState1
 	cmp r0, #0
 	bne .Lov07_021081de
 	ldr r0, ov07_data_021084a4 @ =0x000005b8
 	ldr r0, [r4, r0]
-	bl Obj0F3_IsInState8
+	bl SoundRecorder_IsInState8
 	cmp r0, #0
 	bne .Lov07_021081de
 	ldr r1, [sp, #0x14]
@@ -7848,7 +7848,7 @@ WishesScene_SoundRecorderUpdate: @ 0x02108150
 	beq .Lov07_021081de
 	ldr r0, ov07_data_021084a4 @ =0x000005b8
 	ldr r0, [r4, r0]
-	bl Obj0F3_RequestExit
+	bl SoundRecorder_RequestExit
 .Lov07_021081de:
 	ldr r0, ov07_data_021084a4 @ =0x000005b8
 	ldr r0, [r4, r0]
@@ -7873,7 +7873,7 @@ WishesScene_SoundRecorderUpdate: @ 0x02108150
 	blx Fader_FadeInSub
 	ldr r0, ov07_data_021084a4 @ =0x000005b8
 	ldr r0, [r4, r0]
-	bl Obj0F3_CopyRecording
+	bl SoundRecorder_CopyRecording
 	ldr r1, ov07_data_021084ac @ =0x000005bc
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
@@ -7916,7 +7916,7 @@ WishesScene_SoundRecorderUpdate: @ 0x02108150
 	ldr r1, [r0, r1]
 	cmp r1, #0
 	beq .Lov07_02108276
-	bl func_020517ec
+	bl SoundRecorder_IsPromptClosed
 	cmp r0, #0
 	bne .Lov07_02108276
 	ldr r1, [sp, #0x14]
@@ -7930,7 +7930,7 @@ WishesScene_SoundRecorderUpdate: @ 0x02108150
 .Lov07_02108278:
 	ldr r0, ov07_data_021084a4 @ =0x000005b8
 	ldr r0, [r4, r0]
-	bl func_020517dc
+	bl SoundRecorder_CancelPrompt
 	add sp, #0x18
 	pop {r4, r5, r6, pc}
 .Lov07_02108284:
@@ -7980,7 +7980,7 @@ WishesScene_SoundRecorderUpdate: @ 0x02108150
 	cmp r0, #0
 	bne .Lov07_021082f0
 	adds r0, r4, #0
-	bl ov07_func_02108674
+	bl WishesScene_ShowSavingText
 .Lov07_021082f0:
 	bl Save_IsBusy
 	cmp r0, #0
@@ -8046,7 +8046,7 @@ WishesScene_SoundRecorderUpdate: @ 0x02108150
 	cmp r0, #0
 	bne .Lov07_02108378
 	adds r0, r4, #0
-	bl ov07_func_02108674
+	bl WishesScene_ShowSavingText
 .Lov07_02108378:
 	bl Save_IsBusy
 	cmp r0, #0
@@ -8408,8 +8408,8 @@ ov07_data_0210866c: @ 0x0210866c
 ov07_data_02108670: @ 0x02108670
 	.word 0x0000050c
 
-	thumb_func_start ov07_func_02108674
-ov07_func_02108674: @ 0x02108674
+	thumb_func_start WishesScene_ShowSavingText
+WishesScene_ShowSavingText: @ 0x02108674
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0

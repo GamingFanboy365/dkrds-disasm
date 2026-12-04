@@ -4727,7 +4727,7 @@ RaceScene_CreateHud: @ 0x020e6f80
 	bl Hud_CreateDefault
 	movs r1, #1
 	bl HudElement_SetHidden
-	bl func_02056a30
+	bl Hud_GetWrongWayDefId
 	movs r1, #3
 	str r1, [sp]
 	movs r1, #0x80
@@ -4736,7 +4736,7 @@ RaceScene_CreateHud: @ 0x020e6f80
 	bl Hud_CreateDefault
 	movs r1, #1
 	bl HudElement_SetHidden
-	bl func_020569f8
+	bl Hud_GetFinalLapDefId
 	movs r1, #1
 	str r1, [sp]
 	movs r1, #3
@@ -4751,7 +4751,7 @@ RaceScene_CreateHud: @ 0x020e6f80
 	bl Hud_Create
 	movs r1, #1
 	bl HudElement_SetHidden
-	bl func_02056a68
+	bl Hud_GetLapTwoDefId
 	movs r1, #1
 	str r1, [sp]
 	movs r1, #3
@@ -5162,7 +5162,7 @@ RaceScene_UpdateHud: @ 0x020e7414
 	movs r2, #4
 	movs r3, #0
 	bl Sound_PlaySE
-	bl func_02056a68
+	bl Hud_GetLapTwoDefId
 	movs r1, #3
 	movs r2, #0
 	bl Hud_Send
@@ -5176,7 +5176,7 @@ RaceScene_UpdateHud: @ 0x020e7414
 	bl Sound_PlaySE
 	ldr r0, ov00_data_020e7768 @ =0x00001333
 	bl Music_SetTempo
-	bl func_020569f8
+	bl Hud_GetFinalLapDefId
 	movs r1, #3
 	movs r2, #0
 	bl Hud_Send
@@ -5512,7 +5512,7 @@ RaceScene_UpdateHud: @ 0x020e7414
 .Lov00_020e772e:
 	ldr r0, ov00_data_020e7780 @ =0x00000758
 	str r1, [r5, r0]
-	bl func_02056a30
+	bl Hud_GetWrongWayDefId
 	movs r1, #3
 	movs r2, #0
 	bl Hud_Send
@@ -5525,7 +5525,7 @@ RaceScene_UpdateHud: @ 0x020e7414
 	ldrb r0, [r5, r0]
 	cmp r0, #1
 	bne .Lov00_020e7760
-	bl func_02056a30
+	bl Hud_GetWrongWayDefId
 	movs r1, #4
 	movs r2, #0
 	bl Hud_Send
@@ -6705,7 +6705,7 @@ RaceScene_SetObj0ECEnabled: @ 0x020e8024
 	cmp r0, #0
 	beq .Lov00_020e803a
 	adds r1, r4, #0
-	bl func_02050038
+	bl PauseMenu_SetEnabled
 .Lov00_020e803a:
 	pop {r4, pc}
 
@@ -7416,7 +7416,7 @@ ov00_data_020e852c: @ 0x020e852c
 	bl Pause_HasFlags
 	cmp r0, #0
 	bne .Lov00_020e85b6
-	bl func_02056aa0
+	bl Hud_GetReadySpriteAssetId
 	adds r1, r0, #0
 	movs r0, #0x60
 	str r0, [sp]
@@ -7452,7 +7452,7 @@ ov00_data_020e852c: @ 0x020e852c
 	ldr r1, [r0]
 	ldr r1, [r1, #0x10]
 	blx r1
-	bl func_020569ac
+	bl Hud_GetGoSpriteAssetId
 	adds r1, r0, #0
 	movs r0, #0x60
 	str r0, [sp]
@@ -7930,7 +7930,7 @@ ov00_data_020e8938: @ 0x020e8938
 	ldr r2, ov00_data_020e8a18 @ =0x00000333
 	movs r1, #0
 	movs r3, #1
-	bl Obj0EC_SetSavedFade
+	bl PauseMenu_SetSavedFade
 	b .Lov00_020e89d6
 .Lov00_020e89c4:
 	ldr r0, [sp, #8]

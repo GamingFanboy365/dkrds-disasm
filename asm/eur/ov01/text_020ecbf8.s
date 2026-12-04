@@ -4859,8 +4859,8 @@ ov01_data_020ef1d4: @ 0x020ef1d4
 ov01_data_020ef1d8: @ 0x020ef1d8
 	.word SimpleTrigger_Draw
 
-	thumb_func_start Obj0E7_Init
-Obj0E7_Init: @ 0x020ef1dc
+	thumb_func_start TrophyRaceEntrance_Init
+TrophyRaceEntrance_Init: @ 0x020ef1dc
 	push {r3, r4, r5, lr}
 	movs r2, #0x2b
 	adds r4, r0, #0
@@ -4996,7 +4996,7 @@ Obj0E7_Init: @ 0x020ef1dc
 	cmp r1, #0
 	beq .Lov01_020ef2fc
 	adds r0, r4, #0
-	bl Obj0E7_SpawnTrophy
+	bl TrophyRaceEntrance_SpawnTrophy
 	movs r1, #0x2b
 	lsls r1, r1, #4
 	str r0, [r4, r1]
@@ -5005,7 +5005,7 @@ Obj0E7_Init: @ 0x020ef1dc
 	beq .Lov01_020ef318
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl Obj0E7_SpawnTrophy
+	bl TrophyRaceEntrance_SpawnTrophy
 	movs r1, #0xad
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -5122,8 +5122,8 @@ ov01_data_020ef3f0: @ 0x020ef3f0
 ov01_data_020ef3f4: @ 0x020ef3f4
 	.word 0x027e0bec
 
-	thumb_func_start Obj0E7_SpawnTrophy
-Obj0E7_SpawnTrophy: @ 0x020ef3f8
+	thumb_func_start TrophyRaceEntrance_SpawnTrophy
+TrophyRaceEntrance_SpawnTrophy: @ 0x020ef3f8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	ldr r2, ov01_data_020ef4ac @ =0x00088888
@@ -5250,20 +5250,20 @@ ov01_data_020ef4d8: @ 0x020ef4d8
 ov01_data_020ef4dc: @ 0x020ef4dc
 	.word 0x027e0ba4
 
-	thumb_func_start Obj0E7_Vfunc44
-Obj0E7_Vfunc44: @ 0x020ef4e0
+	thumb_func_start TrophyRaceEntrance_Vfunc44
+TrophyRaceEntrance_Vfunc44: @ 0x020ef4e0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Pause_IsPaused
 	cmp r0, #0
 	bne .Lov01_020ef4f2
 	adds r0, r4, #0
-	bl Obj0E7_Activate
+	bl TrophyRaceEntrance_Activate
 .Lov01_020ef4f2:
 	pop {r4, pc}
 
-	thumb_func_start Obj0E7_Vfunc3C
-Obj0E7_Vfunc3C: @ 0x020ef4f4
+	thumb_func_start TrophyRaceEntrance_Vfunc3C
+TrophyRaceEntrance_Vfunc3C: @ 0x020ef4f4
 	movs r2, #2
 	movs r1, #0x21
 	lsls r2, r2, #0xc
@@ -5277,8 +5277,8 @@ Obj0E7_Vfunc3C: @ 0x020ef4f4
 ov01_data_020ef508: @ 0x020ef508
 	.word 0x000004cd
 
-	thumb_func_start Obj0E7_Activate
-Obj0E7_Activate: @ 0x020ef50c
+	thumb_func_start TrophyRaceEntrance_Activate
+TrophyRaceEntrance_Activate: @ 0x020ef50c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020ef5c8 @ =0x027e0bd8
@@ -5352,7 +5352,7 @@ Obj0E7_Activate: @ 0x020ef50c
 	ldr r1, [r1, #0x44]
 	blx r1
 	movs r0, #0
-	bl Obj0EC_SetEnabledGlobal
+	bl PauseMenu_SetEnabledGlobal
 	b .Lov01_020ef5a6
 .Lov01_020ef598:
 	movs r2, #1
@@ -5394,8 +5394,8 @@ ov01_data_020ef5d8: @ 0x020ef5d8
 ov01_data_020ef5dc: @ 0x020ef5dc
 	.word 0x000002ab
 
-	thumb_func_start Obj0E7_Update
-Obj0E7_Update: @ 0x020ef5e0
+	thumb_func_start TrophyRaceEntrance_Update
+TrophyRaceEntrance_Update: @ 0x020ef5e0
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -5511,10 +5511,10 @@ Obj0E7_Update: @ 0x020ef5e0
 	cmp r0, #0
 	bne .Lov01_020ef6ce
 	adds r0, r4, #0
-	bl Obj0E7_Activate
+	bl TrophyRaceEntrance_Activate
 .Lov01_020ef6ce:
 	adds r0, r4, #0
-	bl Obj0E7_UpdatePrompt
+	bl TrophyRaceEntrance_UpdatePrompt
 	add sp, #8
 	pop {r4, pc}
 ov01_data_020ef6d8: @ 0x020ef6d8
@@ -5524,8 +5524,8 @@ ov01_data_020ef6dc: @ 0x020ef6dc
 ov01_data_020ef6e0: @ 0x020ef6e0
 	.word 0x000002fa
 
-	thumb_func_start Obj0E7_UpdatePrompt
-Obj0E7_UpdatePrompt: @ 0x020ef6e4
+	thumb_func_start TrophyRaceEntrance_UpdatePrompt
+TrophyRaceEntrance_UpdatePrompt: @ 0x020ef6e4
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -5574,7 +5574,7 @@ Obj0E7_UpdatePrompt: @ 0x020ef6e4
 	subs r0, #0x12
 	ldr r0, [r5, r0]
 	ldr r1, ov01_data_020ef9b4 @ =0x00000e8f
-	bl Obj0EE_SetText
+	bl MessageBox_SetText
 	movs r0, #0xaf
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
@@ -5594,20 +5594,20 @@ Obj0E7_UpdatePrompt: @ 0x020ef6e4
 	ldr r0, [r5, r1]
 	beq .Lov01_020ef774
 	ldr r1, ov01_data_020ef9b8 @ =0x000012a5
-	bl Obj0EE_SetText
+	bl MessageBox_SetText
 	b .Lov01_020ef77a
 .Lov01_020ef774:
 	ldr r1, ov01_data_020ef9bc @ =0x000005a2
-	bl Obj0EE_SetText
+	bl MessageBox_SetText
 .Lov01_020ef77a:
 	movs r0, #0xaf
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
-	bl Obj0EE_SetSkipTyping
+	bl MessageBox_SetSkipTyping
 	movs r0, #0xaf
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
-	bl Obj0EE_ReleaseInput
+	bl MessageBox_ReleaseInput
 	ldr r0, ov01_data_020ef9c0 @ =0x000002a9
 	movs r1, #0
 	strb r1, [r5, r0]
@@ -5637,7 +5637,7 @@ Obj0E7_UpdatePrompt: @ 0x020ef6e4
 	movs r0, #0xaf
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
-	bl func_02053058
+	bl MessageBox_IsLastPage
 	cmp r0, #0
 	beq .Lov01_020ef7dc
 	movs r0, #0xaf
@@ -5654,7 +5654,7 @@ Obj0E7_UpdatePrompt: @ 0x020ef6e4
 	bne .Lov01_020ef7f2
 	adds3 r0, r0, 4
 	ldr r0, [r5, r0]
-	bl func_02053058
+	bl MessageBox_IsLastPage
 	cmp r0, #0
 	bne .Lov01_020ef7f4
 .Lov01_020ef7f2:
@@ -5747,7 +5747,7 @@ Obj0E7_UpdatePrompt: @ 0x020ef6e4
 	bl Sprite_SetPriority
 .Lov01_020ef8b4:
 	adds r0, r5, #0
-	bl Obj0E7_UpdateYesNo
+	bl TrophyRaceEntrance_UpdateYesNo
 	movs r1, #0xbe
 	lsls r1, r1, #2
 	ldrb r0, [r5, r1]
@@ -5781,17 +5781,17 @@ Obj0E7_UpdatePrompt: @ 0x020ef6e4
 	movs r0, #0xaf
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
-	bl Obj0EE_Close
+	bl MessageBox_Close
 	movs r0, #0xaa
 	movs r1, #0
 	lsls r0, r0, #2
 	strb r1, [r5, r0]
 	movs r0, #1
-	bl Obj0EC_SetEnabledGlobal
+	bl PauseMenu_SetEnabledGlobal
 	adds r0, r5, #0
-	bl Obj0E7_RemoveYesNo
+	bl TrophyRaceEntrance_RemoveYesNo
 	adds r0, r5, #0
-	bl Obj0E7_CloseTextBox
+	bl TrophyRaceEntrance_CloseTextBox
 	b .Lov01_020ef94c
 .Lov01_020ef926:
 	adds r0, r1, #1
@@ -5805,18 +5805,18 @@ Obj0E7_UpdatePrompt: @ 0x020ef6e4
 	subs r1, #0x4f
 	movs r0, #1
 	strb r2, [r5, r1]
-	bl Obj0EC_SetEnabledGlobal
+	bl PauseMenu_SetEnabledGlobal
 	adds r0, r5, #0
-	bl Obj0E7_RemoveYesNo
+	bl TrophyRaceEntrance_RemoveYesNo
 	adds r0, r5, #0
-	bl Obj0E7_CloseTextBox
+	bl TrophyRaceEntrance_CloseTextBox
 .Lov01_020ef94c:
 	movs r0, #0xaf
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	beq .Lov01_020ef95e
-	bl Obj0EE_IsTypingDone
+	bl MessageBox_IsTypingDone
 	cmp r0, #0
 	beq .Lov01_020ef99c
 .Lov01_020ef95e:
@@ -5849,7 +5849,7 @@ Obj0E7_UpdatePrompt: @ 0x020ef6e4
 	movs r1, #0
 	strb r1, [r5, r0]
 	adds r0, r5, #0
-	bl Obj0E7_CloseTextBox
+	bl TrophyRaceEntrance_CloseTextBox
 .Lov01_020ef99c:
 	add sp, #8
 	pop {r4, r5, r6, pc}
@@ -5900,8 +5900,8 @@ ov01_data_020ef9f4: @ 0x020ef9f4
 ov01_data_020ef9f8: @ 0x020ef9f8
 	.word 0x000002fa
 
-	thumb_func_start Obj0E7_UpdateYesNo
-Obj0E7_UpdateYesNo: @ 0x020ef9fc
+	thumb_func_start TrophyRaceEntrance_UpdateYesNo
+TrophyRaceEntrance_UpdateYesNo: @ 0x020ef9fc
 	push {r3, r4, r5, lr}
 	sub sp, #0x10
 	movs r1, #0xbe
@@ -6145,8 +6145,8 @@ ov01_data_020efbe0: @ 0x020efbe0
 ov01_data_020efbe4: @ 0x020efbe4
 	.word 0x027e0c28
 
-	thumb_func_start Obj0E7_RemoveYesNo
-Obj0E7_RemoveYesNo: @ 0x020efbe8
+	thumb_func_start TrophyRaceEntrance_RemoveYesNo
+TrophyRaceEntrance_RemoveYesNo: @ 0x020efbe8
 	push {r4, lr}
 	movs r1, #0xbe
 	adds r4, r0, #0
@@ -6249,8 +6249,8 @@ Obj0E7_RemoveYesNo: @ 0x020efbe8
 ov01_data_020efca4: @ 0x020efca4
 	.word 0x027e0c28
 
-	thumb_func_start Obj0E7_CloseTextBox
-Obj0E7_CloseTextBox: @ 0x020efca8
+	thumb_func_start TrophyRaceEntrance_CloseTextBox
+TrophyRaceEntrance_CloseTextBox: @ 0x020efca8
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0xaf
@@ -6266,15 +6266,15 @@ Obj0E7_CloseTextBox: @ 0x020efca8
 .Lov01_020efcc2:
 	pop {r4, pc}
 
-	thumb_func_start Obj0E7_Draw
-Obj0E7_Draw: @ 0x020efcc4
+	thumb_func_start TrophyRaceEntrance_Draw
+TrophyRaceEntrance_Draw: @ 0x020efcc4
 	ldr r3, ov01_data_020efcc8 @ =0x0200f499
 	bx r3
 ov01_data_020efcc8: @ 0x020efcc8
 	.word DrawObject_Draw
 
-	thumb_func_start Obj0E7_Dtor
-Obj0E7_Dtor: @ 0x020efccc
+	thumb_func_start TrophyRaceEntrance_Dtor
+TrophyRaceEntrance_Dtor: @ 0x020efccc
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020efd2c @ =0x020f93e0
@@ -6328,8 +6328,8 @@ ov01_data_020efd34: @ 0x020efd34
 ov01_data_020efd38: @ 0x020efd38
 	.word 0x027e0bec
 
-	thumb_func_start Obj0E7_DeletingDtor
-Obj0E7_DeletingDtor: @ 0x020efd3c
+	thumb_func_start TrophyRaceEntrance_DeletingDtor
+TrophyRaceEntrance_DeletingDtor: @ 0x020efd3c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020efda0 @ =0x020f93e0
@@ -6384,8 +6384,8 @@ ov01_data_020efda8: @ 0x020efda8
 ov01_data_020efdac: @ 0x020efdac
 	.word 0x027e0bec
 
-	thumb_func_start thunk_Obj0E7_Draw
-thunk_Obj0E7_Draw: @ 0x020efdb0
+	thumb_func_start thunk_TrophyRaceEntrance_Draw
+thunk_TrophyRaceEntrance_Draw: @ 0x020efdb0
 	push {r2}
 	ldr r2, ov01_data_020efdc4 @ =0xffffffb8
 	adds r0, r2, r0
@@ -6399,7 +6399,7 @@ thunk_Obj0E7_Draw: @ 0x020efdb0
 ov01_data_020efdc4: @ 0x020efdc4
 	.word 0xffffffb8
 ov01_data_020efdc8: @ 0x020efdc8
-	.word Obj0E7_Draw
+	.word TrophyRaceEntrance_Draw
 
 	thumb_func_start Obj10B_Init
 Obj10B_Init: @ 0x020efdcc
@@ -6688,7 +6688,7 @@ Obj10C_Update: @ 0x020eff98
 	adds r0, #0x44
 	bl ObjectManager_FindByType
 	movs r1, #0
-	bl func_02050038
+	bl PauseMenu_SetEnabled
 	movs r0, #1
 	adds r4, #0xc8
 	strb r0, [r4]
@@ -6954,8 +6954,8 @@ Obj10C_DeletingDtor: @ 0x020f0214
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj10EBase_Init
-Obj10EBase_Init: @ 0x020f0228
+	thumb_func_start TajChallenge_Init
+TajChallenge_Init: @ 0x020f0228
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020f025c @ =0x027e0ba4
@@ -6987,8 +6987,8 @@ ov01_data_020f0260: @ 0x020f0260
 ov01_data_020f0264: @ 0x020f0264
 	.word ov01_data_020f9540
 
-	thumb_func_start Obj10EBase_Update
-Obj10EBase_Update: @ 0x020f0268
+	thumb_func_start TajChallenge_Update
+TajChallenge_Update: @ 0x020f0268
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7043,8 +7043,8 @@ Obj10EBase_Update: @ 0x020f0268
 	add sp, #8
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start Obj10EBase_StartChallenge
-Obj10EBase_StartChallenge: @ 0x020f02c8
+	thumb_func_start TajChallenge_StartChallenge
+TajChallenge_StartChallenge: @ 0x020f02c8
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -7126,8 +7126,8 @@ ov01_data_020f0368: @ 0x020f0368
 ov01_data_020f036c: @ 0x020f036c
 	.word ov01_data_020f9538
 
-	thumb_func_start Obj10E_HasRacerCrossedLine
-Obj10E_HasRacerCrossedLine: @ 0x020f0370
+	thumb_func_start TajRaceChallenge_HasRacerCrossedLine
+TajRaceChallenge_HasRacerCrossedLine: @ 0x020f0370
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r3, r0, #0
@@ -7160,8 +7160,8 @@ Obj10E_HasRacerCrossedLine: @ 0x020f0370
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj10EBase_Dtor
-Obj10EBase_Dtor: @ 0x020f03b0
+	thumb_func_start TajChallenge_Dtor
+TajChallenge_Dtor: @ 0x020f03b0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020f0424 @ =0x020f9550
@@ -7203,7 +7203,7 @@ Obj10EBase_Dtor: @ 0x020f03b0
 	adds r1, #0x50
 	bl Input_RemoveHandler
 .Lov01_020f0404:
-	bl Obj0EC_GetInstance
+	bl PauseMenu_GetInstance
 	cmp r0, #0
 	beq .Lov01_020f0412
 	movs r1, #0
@@ -7224,8 +7224,8 @@ ov01_data_020f0428: @ 0x020f0428
 ov01_data_020f042c: @ 0x020f042c
 	.word 0x027e0c28
 
-	thumb_func_start Obj10EBase_DeletingDtor
-Obj10EBase_DeletingDtor: @ 0x020f0430
+	thumb_func_start TajChallenge_DeletingDtor
+TajChallenge_DeletingDtor: @ 0x020f0430
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020f04ac @ =0x020f9550
@@ -7267,7 +7267,7 @@ Obj10EBase_DeletingDtor: @ 0x020f0430
 	adds r1, #0x50
 	bl Input_RemoveHandler
 .Lov01_020f0484:
-	bl Obj0EC_GetInstance
+	bl PauseMenu_GetInstance
 	cmp r0, #0
 	beq .Lov01_020f0492
 	movs r1, #0
@@ -7291,8 +7291,8 @@ ov01_data_020f04b0: @ 0x020f04b0
 ov01_data_020f04b4: @ 0x020f04b4
 	.word 0x027e0c28
 
-	thumb_func_start Obj10EBase_DtorBase
-Obj10EBase_DtorBase: @ 0x020f04b8
+	thumb_func_start TajChallenge_DtorBase
+TajChallenge_DtorBase: @ 0x020f04b8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020f052c @ =0x020f9550
@@ -7334,7 +7334,7 @@ Obj10EBase_DtorBase: @ 0x020f04b8
 	adds r1, #0x50
 	bl Input_RemoveHandler
 .Lov01_020f050c:
-	bl Obj0EC_GetInstance
+	bl PauseMenu_GetInstance
 	cmp r0, #0
 	beq .Lov01_020f051a
 	movs r1, #0
@@ -7355,13 +7355,13 @@ ov01_data_020f0530: @ 0x020f0530
 ov01_data_020f0534: @ 0x020f0534
 	.word 0x027e0c28
 
-	thumb_func_start Obj10EBase_State1
-Obj10EBase_State1: @ 0x020f0538
+	thumb_func_start TajChallenge_State1
+TajChallenge_State1: @ 0x020f0538
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj10EBase_State2
-Obj10EBase_State2: @ 0x020f053c
+	thumb_func_start TajChallenge_State2
+TajChallenge_State2: @ 0x020f053c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7489,7 +7489,7 @@ Obj10EBase_State2: @ 0x020f053c
 	ldr r0, [r4, #0x74]
 	cmp r0, #0x28
 	bne .Lov01_020f0682
-	bl func_02056aa0
+	bl Hud_GetReadySpriteAssetId
 	adds r1, r0, #0
 	movs r0, #0x60
 	str r0, [sp]
@@ -7517,7 +7517,7 @@ Obj10EBase_State2: @ 0x020f053c
 	ldr r1, [r0]
 	ldr r1, [r1, #0x10]
 	blx r1
-	bl func_020569ac
+	bl Hud_GetGoSpriteAssetId
 	adds r1, r0, #0
 	movs r0, #0x60
 	str r0, [sp]
@@ -7601,8 +7601,8 @@ ov01_data_020f0738: @ 0x020f0738
 ov01_data_020f073c: @ 0x020f073c
 	.word ov01_data_020f9530
 
-	thumb_func_start Obj10EBase_State6
-Obj10EBase_State6: @ 0x020f0740
+	thumb_func_start TajChallenge_State6
+TajChallenge_State6: @ 0x020f0740
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r4, [r5, #0x48]
@@ -7612,7 +7612,7 @@ Obj10EBase_State6: @ 0x020f0740
 	adds r0, r4, #0
 	movs r1, #3
 	bl Racer_SetControlMode
-	bl Obj0EC_GetInstance
+	bl PauseMenu_GetInstance
 	cmp r0, #0
 	beq .Lov01_020f0764
 	movs r1, #1
@@ -7669,8 +7669,8 @@ Obj10EBase_State6: @ 0x020f0740
 	blx r1
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start Obj10EBase_State3
-Obj10EBase_State3: @ 0x020f07c8
+	thumb_func_start TajChallenge_State3
+TajChallenge_State3: @ 0x020f07c8
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	bl Object_StateJustEntered
@@ -7774,7 +7774,7 @@ Obj10EBase_State3: @ 0x020f07c8
 	ldr r2, [r2, #0x5c]
 	blx r2
 .Lov01_020f0890:
-	bl Obj0EC_GetInstance
+	bl PauseMenu_GetInstance
 	cmp r0, #0
 	beq .Lov01_020f089e
 	movs r1, #0
@@ -7782,7 +7782,7 @@ Obj10EBase_State3: @ 0x020f07c8
 	strb r1, [r0]
 .Lov01_020f089e:
 	movs r0, #0
-	bl Obj0EC_SetEnabledGlobal
+	bl PauseMenu_SetEnabledGlobal
 	ldr r0, ov01_data_020f09d0 @ =0x027e0be8
 	ldr r1, ov01_data_020f09cc @ =0x027e0c48
 	ldr r0, [r0]
@@ -7949,8 +7949,8 @@ ov01_data_020f09e8: @ 0x020f09e8
 ov01_data_020f09ec: @ 0x020f09ec
 	.word ov01_data_020f9520
 
-	thumb_func_start Obj10EBase_State4
-Obj10EBase_State4: @ 0x020f09f0
+	thumb_func_start TajChallenge_State4
+TajChallenge_State4: @ 0x020f09f0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -8022,7 +8022,7 @@ Obj10EBase_State4: @ 0x020f09f0
 	adds r0, #0xad
 	strb r1, [r0]
 .Lov01_020f0a74:
-	bl func_02056a30
+	bl Hud_GetWrongWayDefId
 	movs r1, #4
 	movs r2, #0
 	bl Hud_Send
@@ -8077,7 +8077,7 @@ Obj10EBase_State4: @ 0x020f09f0
 	movs r1, #4
 	str r0, [r4, #0x64]
 	bl Sprite_SetFlags
-	bl Obj0EC_GetInstance
+	bl PauseMenu_GetInstance
 	cmp r0, #0
 	beq .Lov01_020f0aea
 	movs r1, #0
@@ -8132,11 +8132,11 @@ Obj10EBase_State4: @ 0x020f09f0
 	ldr r3, [r3, #0x28]
 	bl Object_SetPosition
 	adds r0, r5, #0
-	bl Obj073_SyncCollider
+	bl Taj_SyncCollider
 .Lov01_020f0b50:
 	adds r0, r5, #0
 	movs r1, #0
-	bl Obj073_ReturnFromChallenge
+	bl Taj_ReturnFromChallenge
 	ldr r0, ov01_data_020f0bec @ =0x027e0be0
 	movs r2, #0
 	ldr r1, [r0]

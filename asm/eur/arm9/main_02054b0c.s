@@ -4136,8 +4136,8 @@ HudElement_FindPartByKind: @ 0x0205698c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020569ac
-func_020569ac: @ 0x020569ac
+	thumb_func_start Hud_GetGoSpriteAssetId
+Hud_GetGoSpriteAssetId: @ 0x020569ac
 	ldr r1, data_020569e0 @ =0x020d3570
 	ldr r1, [r1]
 	cmp r1, #4
@@ -4183,8 +4183,8 @@ data_020569f0: @ 0x020569f0
 data_020569f4: @ 0x020569f4
 	.word 0x00001537
 
-	thumb_func_start func_020569f8
-func_020569f8: @ 0x020569f8
+	thumb_func_start Hud_GetFinalLapDefId
+Hud_GetFinalLapDefId: @ 0x020569f8
 	ldr r1, data_02056a2c @ =0x020d3570
 	ldr r1, [r1]
 	cmp r1, #4
@@ -4220,8 +4220,8 @@ func_020569f8: @ 0x020569f8
 data_02056a2c: @ 0x02056a2c
 	.word 0x020d3570
 
-	thumb_func_start func_02056a30
-func_02056a30: @ 0x02056a30
+	thumb_func_start Hud_GetWrongWayDefId
+Hud_GetWrongWayDefId: @ 0x02056a30
 	ldr r1, data_02056a64 @ =0x020d3570
 	ldr r1, [r1]
 	cmp r1, #4
@@ -4257,8 +4257,8 @@ func_02056a30: @ 0x02056a30
 data_02056a64: @ 0x02056a64
 	.word 0x020d3570
 
-	thumb_func_start func_02056a68
-func_02056a68: @ 0x02056a68
+	thumb_func_start Hud_GetLapTwoDefId
+Hud_GetLapTwoDefId: @ 0x02056a68
 	ldr r1, data_02056a9c @ =0x020d3570
 	ldr r1, [r1]
 	cmp r1, #4
@@ -4294,8 +4294,8 @@ func_02056a68: @ 0x02056a68
 data_02056a9c: @ 0x02056a9c
 	.word 0x020d3570
 
-	thumb_func_start func_02056aa0
-func_02056aa0: @ 0x02056aa0
+	thumb_func_start Hud_GetReadySpriteAssetId
+Hud_GetReadySpriteAssetId: @ 0x02056aa0
 	ldr r1, data_02056ad4 @ =0x020d3570
 	ldr r1, [r1]
 	cmp r1, #4

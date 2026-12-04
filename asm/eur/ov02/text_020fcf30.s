@@ -65,7 +65,7 @@ WifiUserNameState_Enter: @ 0x020fcf54
 	str r0, [sp, #4]
 	ldr r0, [r4, #8]
 	movs r3, #0xd
-	bl Obj0ED_SetLayout
+	bl NameEntry_SetLayout
 	movs r0, #0
 	str r0, [r4, #0xc]
 	movs r1, #1
@@ -258,7 +258,7 @@ WifiUserNameState_Update: @ 0x020fcfd0
 	ldrb r1, [r0, r1]
 	cmp r1, #0
 	beq .Lov02_020fd18a
-	bl Obj0ED_GetName
+	bl NameEntry_GetName
 	ldr r1, ov02_data_020fd1e0 @ =0x020d3b92
 	bl WStr_Copy
 	ldr r0, ov02_data_020fd1e0 @ =0x020d3b92
@@ -417,7 +417,7 @@ WifiFriendNameState_Enter: @ 0x020fd234
 	str r0, [sp, #4]
 	ldr r0, [r4, #8]
 	movs r3, #0xd
-	bl Obj0ED_SetLayout
+	bl NameEntry_SetLayout
 	movs r0, #0
 	str r0, [r4, #0xc]
 	movs r1, #1
@@ -613,7 +613,7 @@ WifiFriendNameState_Update: @ 0x020fd29c
 	ldrb r1, [r0, r1]
 	cmp r1, #0
 	beq .Lov02_020fd47a
-	bl Obj0ED_GetName
+	bl NameEntry_GetName
 	adds r1, r0, #0
 	ldr r0, [r5, #0x14]
 	bl Wifi_GetFriendName
@@ -1269,7 +1269,7 @@ ov02_data_020fd954: @ 0x020fd954
 	adds r0, #2
 	movs r1, #2
 	movs r2, #0x5a
-	bl func_020163cc
+	bl Text_TruncateToWidth
 	add r0, sp, #0x60
 	adds r0, #2
 	bl WStr_Len
@@ -1572,7 +1572,7 @@ ov02_data_020fd954: @ 0x020fd954
 	adds r0, #2
 	movs r1, #2
 	movs r2, #0x64
-	bl func_020163cc
+	bl Text_TruncateToWidth
 	add r0, sp, #0x30
 	adds r0, #2
 	bl WStr_Len
@@ -2076,7 +2076,7 @@ WifiFriendRosterState_Update: @ 0x020fddcc
 	add r0, sp, #0x1f0
 	movs r1, #2
 	movs r2, #0x64
-	bl func_020163cc
+	bl Text_TruncateToWidth
 	add r0, sp, #0x1f0
 	bl WStr_Len
 	movs r2, #0x2e
@@ -2401,7 +2401,7 @@ ov02_data_020fe154: @ 0x020fe154
 	adds r0, #2
 	movs r1, #2
 	movs r2, #0x64
-	bl func_020163cc
+	bl Text_TruncateToWidth
 	add r0, sp, #0x1a4
 	adds r0, #2
 	bl WStr_Len
@@ -2717,7 +2717,7 @@ ov02_data_020fe154: @ 0x020fe154
 	add r0, sp, #0x15c
 	movs r1, #2
 	movs r2, #0x64
-	bl func_020163cc
+	bl Text_TruncateToWidth
 	add r0, sp, #0x15c
 	bl WStr_Len
 	movs r2, #0x2e
@@ -3029,7 +3029,7 @@ ov02_data_020fe59c: @ 0x020fe59c
 	adds r0, #2
 	movs r1, #2
 	movs r2, #0x64
-	bl func_020163cc
+	bl Text_TruncateToWidth
 	add r0, sp, #0x110
 	adds r0, #2
 	bl WStr_Len
@@ -3374,7 +3374,7 @@ ov02_data_020fe920: @ 0x020fe920
 	add r0, sp, #0xc8
 	movs r1, #2
 	movs r2, #0x64
-	bl func_020163cc
+	bl Text_TruncateToWidth
 	add r0, sp, #0xc8
 	bl WStr_Len
 	movs r2, #0x2e
@@ -3848,7 +3848,7 @@ ov02_data_020fedb0: @ 0x020fedb0
 	adds r0, #2
 	movs r1, #2
 	movs r2, #0x5a
-	bl func_020163cc
+	bl Text_TruncateToWidth
 	add r0, sp, #0x90
 	adds r0, #2
 	bl WStr_Len
@@ -4098,7 +4098,7 @@ ov02_data_020fedb0: @ 0x020fedb0
 	adds r0, #2
 	movs r1, #2
 	movs r2, #0x64
-	bl func_020163cc
+	bl Text_TruncateToWidth
 	add r0, sp, #0x60
 	adds r0, #2
 	bl WStr_Len
@@ -4442,7 +4442,7 @@ ov02_data_020ff194: @ 0x020ff194
 	movs r1, #0
 	adds r0, #0xa0
 	ldr r0, [r0]
-	bl func_020155d0
+	bl TextSprite_SetIconsFlag40
 	ldr r0, [r5, #0x60]
 	movs r1, #0x40
 	bl Sprite_ClearFlags
@@ -4581,7 +4581,7 @@ ov02_data_020ff194: @ 0x020ff194
 	movs r1, #1
 	adds r0, #0xa0
 	ldr r0, [r0]
-	bl func_020155d0
+	bl TextSprite_SetIconsFlag40
 	ldr r0, [r5, #0x60]
 	movs r1, #0x40
 	bl Sprite_SetFlags
@@ -6222,7 +6222,7 @@ FrontEndScene_Update: @ 0x020fffc8
 	strb r1, [r4, r0]
 	ldr r0, ov02_data_02100024 @ =0x020d3584
 	movs r1, #0x55
-	bl func_020414fc
+	bl SavingNotice_SetPosition
 	ldr r0, ov02_data_02100024 @ =0x020d3584
 	movs r1, #1
 	bl SavingNotice_Update

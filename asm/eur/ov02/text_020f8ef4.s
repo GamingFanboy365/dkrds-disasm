@@ -7944,7 +7944,7 @@ WifiNameEntryState_Enter: @ 0x020fcd64
 	str r0, [sp, #4]
 	ldr r0, [r4, #8]
 	movs r3, #0xd
-	bl Obj0ED_SetLayout
+	bl NameEntry_SetLayout
 	movs r0, #0
 	str r0, [r4, #0xc]
 	add sp, #8

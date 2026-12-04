@@ -363,17 +363,17 @@ FrontEndScene_Create: @ 0x0210153c
 ov02_data_02101550: @ 0x02101550
 	.word 0x00001088
 
-	thumb_func_start Obj12F_OnTouchMessage
-Obj12F_OnTouchMessage: @ 0x02101554
+	thumb_func_start SelectCharacterModel_OnTouchMessage
+SelectCharacterModel_OnTouchMessage: @ 0x02101554
 	ldr r3, ov02_data_0210155c @ =0x02101925
 	ldr r0, [r0, #0x1c]
 	bx r3
 	.byte 0xc0, 0x46
 ov02_data_0210155c: @ 0x0210155c
-	.word Obj12F_SetTouched
+	.word SelectCharacterModel_SetTouched
 
-	thumb_func_start Obj12F_Ctor
-Obj12F_Ctor: @ 0x02101560
+	thumb_func_start SelectCharacterModel_Ctor
+SelectCharacterModel_Ctor: @ 0x02101560
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -417,17 +417,17 @@ ov02_data_021015b4: @ 0x021015b4
 ov02_data_021015b8: @ 0x021015b8
 	.word ov02_data_021040bc
 
-	thumb_func_start Obj12F_Init
-Obj12F_Init: @ 0x021015bc
+	thumb_func_start SelectCharacterModel_Init
+SelectCharacterModel_Init: @ 0x021015bc
 	push {r4, lr}
 	movs r1, #0x76
 	adds r4, r0, #0
 	movs r2, #0
 	lsls r1, r1, #2
 	strb r2, [r4, r1]
-	bl Obj12F_LoadModel
+	bl SelectCharacterModel_LoadModel
 	adds r0, r4, #0
-	bl Obj12F_AddTouchListener
+	bl SelectCharacterModel_AddTouchListener
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl ModelInstance_GetAnimTextureCount
@@ -446,8 +446,8 @@ Obj12F_Init: @ 0x021015bc
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj12F_Update
-Obj12F_Update: @ 0x021015f8
+	thumb_func_start SelectCharacterModel_Update
+SelectCharacterModel_Update: @ 0x021015f8
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -607,15 +607,15 @@ ov02_data_02101734: @ 0x02101734
 ov02_data_02101738: @ 0x02101738
 	.word 0x027e0c10
 
-	thumb_func_start Obj12F_Dtor
-Obj12F_Dtor: @ 0x0210173c
+	thumb_func_start SelectCharacterModel_Dtor
+SelectCharacterModel_Dtor: @ 0x0210173c
 	push {r4, lr}
 	ldr r1, ov02_data_02101760 @ =0x021040cc
 	adds r4, r0, #0
 	str r1, [r4]
 	ldr r1, ov02_data_02101764 @ =0x021040f8
 	str r1, [r4, #0x48]
-	bl Obj12F_RemoveTouchListener
+	bl SelectCharacterModel_RemoveTouchListener
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl ModelInstance_Release
@@ -629,15 +629,15 @@ ov02_data_02101760: @ 0x02101760
 ov02_data_02101764: @ 0x02101764
 	.word ov02_data_021040f8
 
-	thumb_func_start Obj12F_DeletingDtor
-Obj12F_DeletingDtor: @ 0x02101768
+	thumb_func_start SelectCharacterModel_DeletingDtor
+SelectCharacterModel_DeletingDtor: @ 0x02101768
 	push {r4, lr}
 	ldr r1, ov02_data_02101790 @ =0x021040cc
 	adds r4, r0, #0
 	str r1, [r4]
 	ldr r1, ov02_data_02101794 @ =0x021040f8
 	str r1, [r4, #0x48]
-	bl Obj12F_RemoveTouchListener
+	bl SelectCharacterModel_RemoveTouchListener
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl ModelInstance_Release
@@ -652,8 +652,8 @@ ov02_data_02101790: @ 0x02101790
 ov02_data_02101794: @ 0x02101794
 	.word ov02_data_021040f8
 
-	thumb_func_start Obj12F_LoadModel
-Obj12F_LoadModel: @ 0x02101798
+	thumb_func_start SelectCharacterModel_LoadModel
+SelectCharacterModel_LoadModel: @ 0x02101798
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -723,11 +723,11 @@ ov02_data_02101824: @ 0x02101824
 ov02_data_02101828: @ 0x02101828
 	.word 0x0000059a
 
-	thumb_func_start Obj12F_AddTouchListener
-Obj12F_AddTouchListener: @ 0x0210182c
+	thumb_func_start SelectCharacterModel_AddTouchListener
+SelectCharacterModel_AddTouchListener: @ 0x0210182c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj12F_SetupTouchArea
+	bl SelectCharacterModel_SetupTouchArea
 	movs r0, #0x72
 	lsls r0, r0, #2
 	str r4, [r4, r0]
@@ -753,8 +753,8 @@ ov02_data_02101860: @ 0x02101860
 ov02_data_02101864: @ 0x02101864
 	.word 0x000001db
 
-	thumb_func_start Obj12F_RemoveTouchListener
-Obj12F_RemoveTouchListener: @ 0x02101868
+	thumb_func_start SelectCharacterModel_RemoveTouchListener
+SelectCharacterModel_RemoveTouchListener: @ 0x02101868
 	push {r4, lr}
 	ldr r1, ov02_data_02101894 @ =0x000001db
 	adds r4, r0, #0
@@ -802,8 +802,8 @@ CharacterGrid_GetSlot: @ 0x0210189c
 ov02_data_021018b8: @ 0x021018b8
 	.word ov02_data_0210410c
 
-	thumb_func_start Obj12F_SetupTouchArea
-Obj12F_SetupTouchArea: @ 0x021018bc
+	thumb_func_start SelectCharacterModel_SetupTouchArea
+SelectCharacterModel_SetupTouchArea: @ 0x021018bc
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x7f
@@ -852,8 +852,8 @@ Obj12F_SetupTouchArea: @ 0x021018bc
 ov02_data_02101920: @ 0x02101920
 	.word 0x027e0bc4
 
-	thumb_func_start Obj12F_SetTouched
-Obj12F_SetTouched: @ 0x02101924
+	thumb_func_start SelectCharacterModel_SetTouched
+SelectCharacterModel_SetTouched: @ 0x02101924
 	movs r1, #0x76
 	lsls r1, r1, #2
 	movs r3, #1
@@ -865,8 +865,8 @@ Obj12F_SetTouched: @ 0x02101924
 	strb r2, [r0, r1]
 	bx lr
 
-	thumb_func_start Obj12F_PlaySelectAnim
-Obj12F_PlaySelectAnim: @ 0x02101938
+	thumb_func_start SelectCharacterModel_PlaySelectAnim
+SelectCharacterModel_PlaySelectAnim: @ 0x02101938
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -896,8 +896,8 @@ Obj12F_PlaySelectAnim: @ 0x02101938
 	add sp, #8
 	pop {r4, pc}
 
-	thumb_func_start Obj12F_TakeTouched
-Obj12F_TakeTouched: @ 0x02101970
+	thumb_func_start SelectCharacterModel_TakeTouched
+SelectCharacterModel_TakeTouched: @ 0x02101970
 	movs r1, #0x76
 	lsls r1, r1, #2
 	ldrb r3, [r0, r1]
@@ -909,8 +909,8 @@ Obj12F_TakeTouched: @ 0x02101970
 	.word 0x22004903, 0x22015442, 0x54421c49, 0x46c04770
 	.word 0x000001d9
 
-	thumb_func_start Obj12F_SetHighlight
-Obj12F_SetHighlight: @ 0x02101994
+	thumb_func_start SelectCharacterModel_SetHighlight
+SelectCharacterModel_SetHighlight: @ 0x02101994
 	movs r3, #0x79
 	lsls r3, r3, #2
 	strb r1, [r0, r3]
@@ -2652,9 +2652,9 @@ ov02_data_0210409c: @ 0x0210409c
 ov02_data_021040b0: @ 0x021040b0
 	.word 0x0000003f, 0x00000000, 0x00000000
 ov02_data_021040bc: @ 0x021040bc
-	.word MessageListener_OnQuery, Obj12F_OnTouchMessage, 0x00000000, 0x00000000
+	.word MessageListener_OnQuery, SelectCharacterModel_OnTouchMessage, 0x00000000, 0x00000000
 ov02_data_021040cc: @ 0x021040cc
-	.word Obj12F_Init, Obj12F_Update, Obj12F_Dtor, Obj12F_DeletingDtor
+	.word SelectCharacterModel_Init, SelectCharacterModel_Update, SelectCharacterModel_Dtor, SelectCharacterModel_DeletingDtor
 	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_021040f8: @ 0x021040f8

@@ -386,8 +386,8 @@ ov04_data_020e4e68: @ 0x020e4e68
 ov04_data_020e4e6c: @ 0x020e4e6c
 	.word 0x0000048c
 
-	thumb_func_start ov04_func_020e4e70
-ov04_func_020e4e70: @ 0x020e4e70
+	thumb_func_start Cutscene_GetAssetScale
+Cutscene_GetAssetScale: @ 0x020e4e70
 	ldr r0, ov04_data_020e4e8c @ =0x00000d08
 	cmp r1, r0
 	beq .Lov04_020e4e7e
@@ -1113,7 +1113,7 @@ CutsceneScene_UpdateInput: @ 0x020e5324
 	ldr r1, [r1, r2]
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
-	bl ov04_func_020e4e70
+	bl Cutscene_GetAssetScale
 	adds r1, r0, #0
 	ldr r0, [r4, #0x30]
 	bl CutAnimation_ScaleSpeed
@@ -1372,7 +1372,7 @@ ov04_data_020e5660: @ 0x020e5660
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov04_020e567e
-	bl Obj0EE_IsTypingDone
+	bl MessageBox_IsTypingDone
 	cmp r0, #0
 	bne .Lov04_020e567e
 	ldr r0, ov04_data_020e5710 @ =0x000004a4
@@ -1417,7 +1417,7 @@ ov04_data_020e5660: @ 0x020e5660
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov04_020e56d6
-	bl Obj0EE_IsTypingDone
+	bl MessageBox_IsTypingDone
 	cmp r0, #0
 	beq .Lov04_020e56d6
 	ldr r0, ov04_data_020e5718 @ =0x0000048c
@@ -1444,7 +1444,7 @@ ov04_data_020e5660: @ 0x020e5660
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov04_020e570a
-	bl Obj0EE_IsTypingDone
+	bl MessageBox_IsTypingDone
 	cmp r0, #0
 	beq .Lov04_020e570a
 	adds r0, r4, #0
@@ -1766,7 +1766,7 @@ CutsceneScene_ShowSubtitle: @ 0x020e5924
 	str r2, [r0]
 	ldr r0, [r5, r1]
 	adds r1, r4, #0
-	bl Obj0EE_SetText
+	bl MessageBox_SetText
 	movs r0, #0x9d
 	str r0, [sp]
 	ldr r0, ov04_data_020e59bc @ =0x000004a4
@@ -1774,7 +1774,7 @@ CutsceneScene_ShowSubtitle: @ 0x020e5924
 	ldr r0, [r5, r0]
 	movs r2, #0x23
 	movs r3, #0xd0
-	bl Obj0EE_SetRect
+	bl MessageBox_SetRect
 	ldr r1, ov04_data_020e59bc @ =0x000004a4
 	movs r2, #1
 	ldr r3, [r5, r1]
@@ -1787,7 +1787,7 @@ CutsceneScene_ShowSubtitle: @ 0x020e5924
 	adds r0, #0xb2
 	strb r2, [r0]
 	ldr r0, [r5, r1]
-	bl Obj0EE_ReleaseInput
+	bl MessageBox_ReleaseInput
 	ldr r0, ov04_data_020e59c4 @ =0x0000049c
 	ldrb r1, [r5, r0]
 	cmp r1, #0
@@ -1814,7 +1814,7 @@ CutsceneScene_IsSubtitleDone: @ 0x020e59c8
 	ldr r0, [r0, r1]
 	cmp r0, #0
 	beq .Lov04_020e59d8
-	bl Obj0EE_IsTypingDone
+	bl MessageBox_IsTypingDone
 	pop {r3, pc}
 .Lov04_020e59d8:
 	movs r0, #1
@@ -2212,7 +2212,7 @@ CutsceneDeps_Collect: @ 0x020e5ae4
 	bl AssetDeps_Add
 .Lov04_020e5d04:
 	adds r0, r5, #0
-	bl func_02042d7c
+	bl AssetDeps_EmptyHook
 	pop {r3, r4, r5, r6, r7, pc}
 ov04_data_020e5d0c: @ 0x020e5d0c
 	.word 0x020d3540

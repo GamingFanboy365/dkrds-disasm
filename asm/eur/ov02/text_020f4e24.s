@@ -3850,7 +3850,7 @@ TrackEditorScene_UpdateSavingText: @ 0x020f6be4
 	ldr r0, ov02_data_020f6bfc @ =0x020d3584
 	movs r1, #0x55
 	movs r2, #0x10
-	bl func_020414fc
+	bl SavingNotice_SetPosition
 	ldr r0, ov02_data_020f6bfc @ =0x020d3584
 	movs r1, #1
 	bl SavingNotice_Update
@@ -5230,7 +5230,7 @@ TrackEditorScene_UpdateMessageBox: @ 0x020f7590
 	ldr r0, [r4, r1]
 	movs r1, #0x64
 	movs r2, #8
-	bl Obj0EE_SetRect
+	bl MessageBox_SetRect
 	ldr r1, ov02_data_020f7680 @ =0x00000d88
 	movs r2, #0
 	ldr r0, [r4, r1]
@@ -5242,7 +5242,7 @@ TrackEditorScene_UpdateMessageBox: @ 0x020f7590
 	ldr r0, [r4, r1]
 	adds3 r1, r1, 4
 	ldrsh r1, [r4, r1]
-	bl Obj0EE_ShowText
+	bl MessageBox_ShowText
 	ldr r0, ov02_data_020f7680 @ =0x00000d88
 	movs r2, #1
 	ldr r1, [r4, r0]
@@ -5253,7 +5253,7 @@ TrackEditorScene_UpdateMessageBox: @ 0x020f7590
 	cmp r1, #0
 	bne .Lov02_020f7676
 	ldr r0, [r4, r0]
-	bl Obj0EE_ReleaseInput
+	bl MessageBox_ReleaseInput
 	add sp, #8
 	pop {r4, pc}
 .Lov02_020f763e:
@@ -5269,20 +5269,20 @@ TrackEditorScene_UpdateMessageBox: @ 0x020f7590
 	adds r1, r2, #4
 	ldrsh r1, [r4, r1]
 	ldr r0, [r4, r2]
-	bl Obj0EE_ShowText
+	bl MessageBox_ShowText
 	ldr r0, ov02_data_020f7688 @ =0x00000d8e
 	ldrb r1, [r4, r0]
 	cmp r1, #0
 	beq .Lov02_020f766e
 	subs3 r0, r0, 6
 	ldr r0, [r4, r0]
-	bl Obj0EE_CaptureInput
+	bl MessageBox_CaptureInput
 	add sp, #8
 	pop {r4, pc}
 .Lov02_020f766e:
 	subs3 r0, r0, 6
 	ldr r0, [r4, r0]
-	bl Obj0EE_ReleaseInput
+	bl MessageBox_ReleaseInput
 .Lov02_020f7676:
 	add sp, #8
 	pop {r4, pc}
@@ -5303,7 +5303,7 @@ TrackEditorScene_IsMessageDone: @ 0x020f768c
 	ldr r0, [r0, r1]
 	cmp r0, #0
 	beq .Lov02_020f769c
-	bl Obj0EE_IsTypingDone
+	bl MessageBox_IsTypingDone
 	pop {r3, pc}
 .Lov02_020f769c:
 	movs r0, #0
