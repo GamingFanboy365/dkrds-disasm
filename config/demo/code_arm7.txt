@@ -1,0 +1,3 @@
+# extra code entry points: <address> arm|thumb
+# <address> label: not a function start
+0x037fded2 label  # tail of OSi_CompareVCount; a data word 0x037FDED3 made it look like a Thumb function

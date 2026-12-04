@@ -1034,3 +1034,4 @@
 0x038071dc CTRDGi_TerminateARM7  # ctrdg: CTRDG_VibPulseEdgeUpdate(0), SND sleep, WVR_Shutdown, OS_Terminate; = USA
 0x038073c4 CTRDGi_VibOnOff  # ctrdg: stores state 0x0380BBD0 and writes 0x08001000; = USA
 0x03807608 CTRDGi_CallbackForCTREx  # ctrdg: forwards PXI data to CTRDG_VibPulseEdgeUpdate; = USA
+0x037fee54 SND_SetMasterVolume  # strb r0 -> 0x04000500 (SOUNDCNT volume); called by SndThread; was hidden behind mis-decoded Thumb code

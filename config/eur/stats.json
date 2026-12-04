@@ -2,7 +2,7 @@
  "_matching": true,
  "arm7": {
   "bytes": 155644,
-  "code_bytes": 141700,
+  "code_bytes": 141858,
   "functions": 1123,
   "named": 1123,
   "raw_insns": 0

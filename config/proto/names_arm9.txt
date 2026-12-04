@@ -42,3 +42,234 @@
 0x020091c4 _u32_div_f
 # propagated from usa arm9 by fingerprint
 0x02010990 MI_SwapWord
+0x020040bc INITi_CopyDataAndClearBss  # crt0 helper from _start: copies .data 0x02031B38..0x02061994 (in place), zeroes .bss to 0x020623A8
+0x02004108 init_cp15  # crt0: CP15 protection regions (0x04000033, 0x0200002B, ...), caches, DTCM 0x0238000A; as USA init_cp15
+0x020041e8 NitroStartUp  # empty; _start calls it between _fp_init and __call_static_initializers (as USA)
+0x020041ec GX_SetGraphicsMode  # (dispMode, bgMode, bg0_2d3d) -> DISPCNT & 0xFFF0FFF0; older variant of USA GX_SetGraphicsMode
+0x02004270 GX_SetVCountEqVal  # DISPSTAT bits 8-15/7 = VCOUNT compare value; used by OSi_SetNextVAlarm
+0x02004298 GXi_WaitVCountAlarmHandler  # V-alarm handler set by GX_Init (line 190): spins until VCOUNT >= 203
+0x020042b0 GX_Init  # POWCNT 0x30F, GX_InitGXState, clears DISPCNT/BG regs (DMA fill), V-alarm unless OS_IsRunOnEmulator
+0x020043d8 GX_InitGXState  # clears VRAM bank state 0x020619B8 and VRAMCNT 0x04000240..0x248; as USA
+0x02004458 GX_DisableBankForLCDC  # disableBankForX_(&state.lcdc 0x020619B8); as USA
+0x0200446c disableBankForX_  # (u16 *field): clears field, writes 0 to each VRAMCNT bank in its mask, returns mask; as USA
+0x02004530 GX_ResetBankForTexPltt  # resetBankForX_(state +0xA)
+0x02004544 GX_ResetBankForTex  # resetBankForX_(state +0x8)
+0x02004558 resetBankForX_  # (u16 *field): moves the banks to LCDC (state.lcdc |= mask, GX_VRAMCNT_SetLCDC_); as USA
+0x02004590 GX_SetBankForLCDC  # state.lcdc |= banks, GX_VRAMCNT_SetLCDC_
+0x020045b0 GX_SetBankForTexPltt  # state +0xA; VRAMCNT E/F/G = 0x83/0x8B/0x93/0x9B (MST 3)
+0x020046a4 GX_SetBankForTex  # state +0x8; DISP3DCNT 0x04000060 bits 12-13; banks A-D MST 3
+0x020048a8 GX_SetBankForOBJ  # state +0x4; VRAMCNT A/B/E/F/G MST 2 (0x82/0x8A/0x92/0x9A)
+0x02004a14 GX_SetBankForBG  # state +0x2; VRAMCNT A-G MST 1 (0x81/0x89/0x91/0x99)
+0x02004ccc GX_VRAMCNT_SetLCDC_  # writes 0x80 (LCDC) to each VRAMCNT bank in the mask; as USA
+0x02004d84 G3_LoadMtx43  # GXFIFO 0x04000400 = 0x17 (MTX_LOAD_4x3) + GX_SendFifo48B
+0x02004df8 G3X_InitTable  # clears edge colours 0x04000330, fog/toon tables 0x04000360, shininess 0x040004D0 x32; as USA
+0x02004ff0 G3X_Reset  # waits GXSTAT busy, ack, DISP3DCNT 0x3000, G3X_ResetMtxStack_2, 0x040004A4 = 0x1F0080; as USA
+0x02005084 G3X_Init  # GXSTAT/DISP3DCNT setup, G3X_InitMtxStack, clear colour/depth, G3X_InitTable; as USA
+0x020051d8 G3_LookAt  # (camPos, camUp, target, mtx out): MTX_MODE 2, MTX_MULT_4x3 0x0400045C; old SDK form of G3i_LookAt_
+0x0200535c G3_Perspective  # (fovySin, fovyCos, aspect, near, far, mtx out): MTX_MODE 0, MTX_LOAD_4x4; old G3i_PerspectiveW_
+0x020054c8 GX_EndLoadTexPltt  # MI wait DMA 3, GX_SetBankForTexPltt(saved 0x020619DC), clears state
+0x0200550c GX_LoadTexPltt  # (src, offset, size): DMA 3 copy to saved LCDC address 0x020619D8 + offset
+0x02005550 GX_BeginLoadTexPltt  # GX_ResetBankForTexPltt, LCDC address from table 0x02012FA8
+0x02005598 GX_EndLoadTex  # MI wait DMA 3, GX_SetBankForTex(saved 0x020619E0), clears state
+0x020055f4 GX_LoadTex  # (src, offset, size): DMA 3 copy, split across the two LCDC areas (0x020619D4/0x020619E4)
+0x020056d4 GX_BeginLoadTex  # GX_ResetBankForTex, LCDC addresses from table 0x02012FB8 (6-byte entries)
+0x02005778 CP_ModS32  # DIVCNT 0 (32/32), returns DIVREM_RESULT 0x040002A8
+0x020057bc CP_DivS32  # DIVCNT 0 (32/32), returns DIV_RESULT 0x040002A0
+0x02005800 FX_DivAsync  # DIVCNT 1, numer = a << 32, denom = b
+0x02005834 FX_InvAsync  # DIVCNT 1, numer = 0x1000 << 32, denom = a
+0x020058d0 FX_Inv  # FX_InvAsync + FX_GetDivResult
+0x020058ec FX_Div  # FX_DivAsync + FX_GetDivResult
+0x02005b5c FX_Mul32x64c  # (v32, fx64c lo, hi): umull/mla + 0x80000000 rounding; same body as USA
+0x02005b8c FX_Mul  # smull, +0x800, >>12
+0x02005ba8 FX_Init  # empty; called by the init routine 0x02010660 after OS_Init (USA FX_Init is also empty)
+0x02005bac OS_IrqHandler  # installed at DTCM 0x02383FFC by _start: IE&IF dispatch via table 0x02031B4C, inline thread switch
+0x02005d1c OSi_IrqCallback  # (index) DMA/timer callback table 0x020619EC (12-byte entries), sets IRQ check flag 0x02383FF8
+0x02005db4 OS_IrqDummy  # empty; default entries of the IRQ table 0x02031B4C
+0x02005db8 OSi_EnterDmaCallback  # (dma, func, arg): callback table entry + IE bit 8+dma
+0x02005e18 OS_SetIrqFunction  # (mask, func): 22 IRQ bits; DMA/timer bits go to the callback table
+0x02005ecc OS_InitIrqTable  # empty in this SDK; called by OS_Init right after OS_InitLock
+0x02005ed0 OSi_WaitByLoop  # busy loop of 0x800 iterations, used while spinning on a lock
+0x02005efc OSi_DoTryLockByWord  # (id, lock, ctrlFunc, disableFiq): MI_SwapWord, owner id at lock+4
+0x02005f78 OS_UnlockByWord  # OSi_DoUnlockByWord(.., disableFiq 0)
+0x02005f88 OSi_DoUnlockByWord  # owner check (-2 if not owner), clears owner and flag
+0x0200600c OS_LockByWord  # OSi_DoLockByWord(.., disableFiq 0)
+0x0200601c OSi_DoLockByWord  # retries OSi_DoTryLockByWord with OSi_WaitByLoop while > 0
+0x02006064 OS_InitLock  # once: shared lock 0x027FFFF0 ids 0x7E/0x7F, clears 0x027FFFC0, EXMEMCNT |= 0x880
+0x02006150 OS_Printf  # varargs -> OS_VPrintf; game prints "End addr for car image %x"
+0x02006180 OS_VPrintf  # vsnprintf into 0x100-byte buffer 0x02061A5C, then OS_PutString pointer 0x02031BA4
+0x020061c0 OS_PutStringISD  # OS_InitLock, installs empty IS-debugger print 0x02006EBC as OS_PutString and calls it
+0x020061f0 OS_PutStringAris  # writes each char to the emulator console port 0x04FFF000
+0x02006214 OS_PutStringInit  # initial OS_PutString: picks Aris (emulator) or ISD writer by OS_IsRunOnEmulator
+0x02006278 OSi_RescheduleThread  # in IRQ mode only sets flag; else OS_SelectThread + OS_SaveContext/OS_LoadContext
+0x020062e8 OS_SelectThread  # first thread in list (0x02061B5C+8, next +0x4C) with state +0x48 == 1
+0x02006314 OS_WakeupThread  # (queue): threads whose id bit (+0x50) is in the queue -> ready; reschedule
+0x0200637c OS_SleepThread  # (queue): adds current thread's id bit, state 0, reschedule
+0x020063e0 OS_SaveContext  # CPSR, r0-r14, SVC sp; returns 0 (1 when resumed); as USA
+0x02006414 OS_LoadContext  # restores the context saved by OS_SaveContext; as USA
+0x02006440 OS_IsRunOnEmulator  # cached 0x02031BA8: 0x04000640 / VCOUNT 0x10E probe, enables port 0x04FFF010
+0x020064f0 OS_TryLockMutex  # (mutex): free or own -> owner = current, count++, 1; else 0 (USA __exit uses it the same way)
+0x02006560 OS_UnlockMutex  # owner only: count--, at 0 clears owner and OS_WakeupThread(queue)
+0x020065cc OS_LockMutex  # loops OS_SleepThread(queue) until free or owned, then count++
+0x02006640 OS_Init  # OS_InitArena, 0x0201112C, OS_InitLock, OS_InitIrqTable, OS_InitException, ..., OS_InitVAlarm
+0x0200669c OS_InitArena  # once: OS_SetArenaLo/Hi for arenas 0-7 (main 0x020623A8..0x02380000, ...)
+0x020067f0 OSi_ExceptionHandler  # installed at 0x02383FDC; chains debugger handler 0x02061B94, else dump context
+0x02006854 OSi_SetExContext  # saves registers/CPSR/SPSR/CP15 into the exception context 0x02061B98
+0x020068e0 OSi_DisplayExContext  # prints "**** Exception Occurred ****", R00-R12, SP/LR/PC, CPSR; user callback; hangs
+0x020069f4 OS_InitException  # keeps old vector 0x02383FDC if in main RAM, installs OSi_ExceptionHandler
+0x02006a4c OSi_VAlarmIrqHandler  # VCOUNT IRQ function (set by OSi_SetNextVAlarm) -> OSi_VAlarmHandler
+0x02006a5c OSi_VAlarmHandler  # fires due V-alarms of list 0x02061C00 (handler +0, arg +4), re-appends periodic ones
+0x02006be0 OS_SetPeriodicVAlarm  # (alarm, count, delay, handler, arg): +0x18 = 1 (periodic), OSi_InsertVAlarm
+0x02006c38 OSi_AppendVAlarm  # appends to the V-alarm list tail (+0x10 prev / +0x14 next); arms if list was empty
+0x02006c80 OSi_InsertVAlarm  # inserts sorted by distance to the current VCOUNT; arms if new head
+0x02006d60 OS_CreateVAlarm  # clears handler (+0), +8, +0x1C
+0x02006d74 OS_InitVAlarm  # once (0x02061BFC): empty list 0x02061C00, IE &= ~VCOUNT
+0x02006dbc OSi_SetNextVAlarm  # OS_SetIrqFunction(VCOUNT, OSi_VAlarmIrqHandler), GX_SetVCountEqVal, enable VCOUNT IRQ
+0x02006e24 OSi_WrapVCount  # wraps a line difference into 0..262 (0x107 lines)
+0x02006eb8 OSi_InitISDbgStub  # empty; called from OS_InitLock (probably the IS-debugger init hook, no-op here)
+0x02006ebc OSi_ISDPrintStub  # empty; installed as OS_PutString by OS_PutStringISD (no IS-debugger library)
+0x02006ec0 OSi_PrintfStub  # empty varargs printf used by OSi_DisplayExContext, so the exception dump prints nothing
+0x02006ecc _dadd  # soft double add; opposite signs branch into _dsub; trap codes 0x..91
+0x02007468 _ll_ufrom_d  # double -> unsigned long long (bias 0x43E); negative < -1 / too big -> invalid
+0x020075d4 _dmul  # soft double multiply (umull partial products); trap codes 0x..93
+0x02007cdc _dsub  # soft double subtract; opposite signs branch into _dadd; trap code 0x40000092
+0x02008500 __fcmp_nan_ret_r2  # float-compare NaN tail: invalid flag (or trap 0x04000049), returns r2
+0x0200852c __fcmp_nan_ret_ne  # float-compare NaN tail: invalid flag (or trap), returns flags Z=0
+0x02008558 __fcmp_nan_ret_hi  # float-compare NaN tail: invalid flag (or trap), returns flags C=1 Z=0
+0x02008588 __fcmp_nan_ret_eq  # float-compare NaN tail: invalid flag (or trap), returns flags Z=1 C=0
+0x020087ac _deq  # double a == b -> 1 (+0 == -0); quiet NaN -> 0, signalling NaN raises invalid
+0x02008898 _dls  # double a < b -> 1; any NaN raises invalid and returns 0
+0x02008c5c __dcmp_nan_ret_ne  # double-compare NaN tail: invalid flag (or trap 0x040000C9), flags Z=0
+0x02008c94 __dcmp_nan_ret_hi  # double-compare NaN tail: invalid flag (or trap), flags C=1 Z=0
+0x02008cd0 __dcmp_nan_ret_eq  # double-compare NaN tail: invalid flag (or trap), flags Z=1 C=0
+0x020093a8 _fp_init  # called by _start: clears FP status word (0x0200E7E0) and trap handler table (0x0200E7EC)
+0x020093dc __ieee_status  # (mask, flags): status = (old & ~mask) ^ flags, returns old
+0x0200941c __fp_status  # same update, returns old status in legacy format (flags | enables << 16 | 0x40000000)
+0x02009450 __exit  # recursive critical region (OS_TryLockMutex), atexit list 0x02061C18, console exit, fflush(0)
+0x02009580 exit  # unless aborting: destroy-global chain 0x0200E750, stdio exit hook 0x02061C0C; then __exit
+0x020095d0 __fp_trap_dd_i  # FP trap veneer: two double operands + code -> __fp_trap_dispatch, int result
+0x02009628 __fp_trap_dd_d  # FP trap veneer: two double operands + code, double result (_dadd/_dsub/_dmul)
+0x02009684 __fp_trap_ff_i  # FP trap veneer: two float operands + code, int result (float compares)
+0x020096d0 __fp_trap_d_d  # FP trap veneer: one double operand + code, 64-bit result (_dadd, _ll_ufrom_d)
+0x02009720 __fp_trap_dispatch  # picks handler from table 0x0200E7EC by exception bits 0x7C000000; none -> 0x0200CE0C(2)
+0x02009820 __msl_GetLocaleData  # returns 0x02061DD0 after one-time init (exit(0x7F) on failure); wctomb reads +0x13C
+0x02009860 __msl_InitLocaleDataOnce  # if not initialised (0x02061DCC): __msl_InitLocaleData, 1 on success
+0x020098a4 __msl_InitLocaleData  # probably MSL per-thread/locale block: "C" name +0x130, locale tables 0x02031D38 at +0x134
+0x02009918 __flush_all  # fflush on each open FILE of the 3 at 0x02031C30 (0x4C bytes), -1 if any fails
+0x02009988 __msl_abs  # MSL abs (USA order: after __flush_all); same body as the abs named at 0x0200F338; caller 0x0200EF3C
+0x02009994 __flush_buffer  # (file, &count): write proc (+0x40) of the pending bytes, advances position +0x18
+0x02009a34 __prep_buffer  # (file): buffer pointer/size reset from +0x1C/+0x20, position +0x18
+0x02009a6c __convert_from_newlines  # empty
+0x02009a70 fflush  # (file): NULL -> __flush_all; flushes write buffer via __flush_buffer, error flag +0xD
+0x02009bac wcstombs  # (dst, u16 src, n): wctomb per char + memcpy 0x0200CF98
+0x02009c68 wctomb  # via the locale encoding table (+0x13C -> [4])
+0x02009c9c __wctomb_noconv  # stores the low byte, returns 1; in table 0x02031D24
+0x02009cd4 __mbtowc_noconv  # (pwc, s, n): one byte -> u16; in table 0x02031D24
+0x02009d40 memcpy  # byte copy loop (old compiler: byte stores as word RMW); only caller __StringWrite, as in USA
+0x02009da0 vsnprintf  # (buf, size, fmt, va): __pformatter(__StringWrite, ..), NUL-terminates; same shape as USA vsnprintf
+0x02009e6c __StringWrite  # (ctx{buf,size,pos}, src, n): clamps to size, memcpy, pos += n; same as USA __StringWrite
+0x02009ec0 __pformatter  # MSL printf engine: parse_format, long2str, longlong2str, double2hex, float2str, strchr, strlen
+0x0200a7f8 printf_float2str  # "-INF"/"inf"/"-NAN" strings, __num2dec, printf_round_decimal, strcpy; reached from __pformatter
+0x0200b1b0 printf_round_decimal  # only called by printf_float2str (3x), as in USA
+0x0200b3cc printf_double2hex  # "0x0p0", __num2dec, fabs, strcpy; MSL %a conversion
+0x0200ba78 printf_longlong2str  # 64-bit digit conversion with _ull_mod / _ll_udiv
+0x0200bebc printf_long2str  # 32-bit digit conversion with _u32_div_f
+0x0200c270 printf_parse_format  # format-spec parser (ctype table 0x02017018 for digits); called by __pformatter
+0x0200ce0c raise  # (sig 1..7): handler table 0x02062210 under mutex 0x02061DB4, no handler -> exit(0); as USA raise
+0x0200cf5c strchr  # byte scan for (c & 0xFF), returns pointer to terminator for c==0
+0x0200cf98 strncpy  # copies up to n bytes then pads the rest with NULs
+0x0200d040 strcpy  # word-at-a-time copy with 0xFEFEFEFF / 0x80808080 zero-byte test
+0x0200d1a4 strlen  # byte count loop
+0x0200d1e8 fabs  # clears the sign bit of the high word of a double
+0x0200d210 frexp  # 0x7FF00000 / 0x43500000 (2^54) / -1022 exponent bias, mantissa forced to 0x3FE.....
+0x0200d2d0 ldexp  # fdlibm scalbn shape: huge/tiny (0x7E37E43C8800759C, 0x01A56E1FC2F8F359) with copysign, n>50000
+0x0200d5b4 __num2dec  # __num2dec_internal then __rounddec, as in USA
+0x0200d704 __num2dec_internal  # frexp, ldexp, __two_exp, __ull2dec, __timesdec, __msl_generic_count_bits64
+0x0200da4c __two_exp  # recursive; power-of-two decimal strings 0x02031F24.. via __str2dec, __timesdec
+0x0200de2c __str2dec  # decimal string -> decimal record, __dorounddecup on overflow digits
+0x0200df68 __timesdec  # decimal record multiply (0xCCCCCCCD /10), __dorounddecup
+0x0200e1e8 __ull2dec  # u64 -> decimal record with _ull_mod / _ll_udiv by 10
+0x0200e394 __rounddec  # __must_round then __dorounddecup, as in USA
+0x0200e420 __dorounddecup  # increments the decimal digit string with carry; callers __str2dec/__timesdec/__rounddec
+0x0200e4fc __must_round  # compares the digit after the cut with 5 / trailing digits / odd last digit (round-half-even)
+0x0200e578 __msl_generic_count_bits64  # counts trailing zero bits of a 64-bit value (32 if zero)
+0x0200e640 sys_exit_veneer  # ldr ip,[pc]; bx ip to ARM code 0x0200E674 (semihosting swi 0x123456, r0=0x18 exit)
+0x0200e64c sys_writec  # semihosting swi 0x123456 r0=3 (SYS_WRITEC); as USA sys_writec
+0x0200e660 sys_readc  # semihosting swi 0x123456 r0=7 (SYS_READC); as USA sys_readc
+0x0200e684 __close_console  # returns 0
+0x0200e68c __write_console  # (handle, buf, count*, ..): sys_writec per byte
+0x0200e6c4 __read_console  # sys_readc into buf until count or CR/LF, count updated
+0x0200e750 __destroy_global_chain  # walks list 0x0206222C calling dtor(obj, -1); called from exit
+0x0200e7a8 __call_static_initializers  # calls the NULL-terminated function table 0x02061990 (from _start)
+0x0200e7e0 __rt_fp_status_addr  # returns &0x02062230, the FP status word (used by the soft-float routines, __ieee_status)
+0x0200e7ec __rt_fp_handlers_addr  # returns 0x02062234: FP exception handler slots +4..+0x14 (cleared at init); probably
+0x0200e7f8 CarTest_VBlankIntr  # sets bit 0 of IRQ check word 0x02383FF8; installed by CarTest_InitSystem
+0x0200e810 NitroMain  # TEST CAR main loop (from _start): init, keys, Vehicle_Update, camera, ground height, scene draw
+0x0200ef3c Camera_FollowAngle  # (target, u16* angle): moves angle toward target by 0x90 per call, lag clamped to 0xC80
+0x0200efe0 Track_GetGroundHeight  # (pos): tests 0x5B8 collision tris (0x48 B, 0x0203405C); hit index -> 0x0206224C; "Intersection not found"
+0x0200f0d8 CollTri_IsNearXZ  # (pos, centre, radius): |dx| and |dz| (centre <<4) below radius <<4
+0x0200f12c Ray_IntersectTriangle  # (v0,v1,v2, ray, out): VEC cross/dot, Moller-Trumbore style u,v,t; out zeroed on miss
+0x0200f344 CollTri_DrawDebug  # one triangle: BEGIN_VTXS(0), 3x VTX_16 (0x0400048C), END_VTXS
+0x0200f454 CarTest_UpdateClearColor  # (keys): clear colour from u16 table 0x02032000 by index 0x02031FFC, START flag 0x02031FF8
+0x0200f518 TrackScene_DrawNodeMeshes  # recursive over track nodes (0x6C B, 0x0204E83C): TrackMaterial_Apply + MI_SendGXCommand DLs
+0x0200f5f8 TrackMaterial_Apply  # 81-byte material 0x02052248: DIF_AMB, SPE_EMI, POLYGON_ATTR, tex image/palette; 0 if hidden
+0x0200f73c CarTest_LoadTextures  # car/track textures and palettes into VRAM; "End addr for car/track image (palette) %x"
+0x0200f980 TrackTexture_SetPalette  # (tex, pal): PLTT_BASE 0x040004AC from palette table 0x0204EC70 (shift 3 for 4-colour)
+0x0200f9d8 TrackTexture_SetImageParam  # (tex 0x0204F86C, material): TEXIMAGE_PARAM 0x040004A8 (size/format/repeat/flip)
+0x0200fa98 TrackScene_SetupNodeMatrices  # recursive: translate/rotZYX/scale per node, stores listed nodes' mtx (MTX_STORE)
+0x0200fd68 Pad_Read  # (cont[], trig[], i): KEYINPUT | ARM7 XY 0x027FFFA8, ^0x2FFF; trig = newly pressed
+0x0200fdc4 Pad_Clear  # (cont[], trig[]): zeroes 4 u16 entries of both
+0x0200fe00 Mtx43_RotZ  # (m, angle): sin/cos table 0x02013018, m0=c m1=s m3=-s m4=c m8=1
+0x0200fe64 Mtx43_RotY  # (m, angle): m0=c m2=-s m4=1 m6=s m8=c
+0x0200fec8 Mtx43_RotX  # (m, angle): m0=1 m4=c m5=s m7=-s m8=c
+0x0200ff3c Mtx43_Translate  # (m, x, y, z): identity 3x3 + translation +0x24..+0x2C
+0x0200ff88 Mtx43_Scale  # (m, x, y, z): diagonal scale, zero translation
+0x0200ffc0 Mtx43_Concat  # (a, b, out) 4x3 fx multiply, temp when out aliases; body runs on through 0x0201038F
+0x02010390 Mtx43_Copy  # (src, dst): 12 words, no-op when equal
+0x020103fc Mtx43_ShiftRotLeft  # (m, n): shifts the nine 3x3 entries left by n (n > 0)
+0x02010494 CarTest_InitGraphics  # G3X init, mtx stack, VRAM banks, DISPCNT/BG0, clear colour, 0x04000580, projection setup
+0x020105f4 CarTest_ClearVram  # LCDC VRAM 0x06800000 (0xA0000) cleared, OAM filled 0xC0, palette RAM cleared
+0x02010660 CarTest_InitSystem  # OS/GX init, POWCNT 0x30F, VBlank IRQ handler CarTest_VBlankIntr, IE, IME, DISPSTAT=8
+0x020106f4 MI_SetWramBank  # swpb to WRAMCNT 0x04000247 (USA uses strb); called from the OS init
+0x02010704 MI_WaitDma  # spins on DMA[n] control bit 31 (0x040000B0 + 12n + 8)
+0x0201072c MI_SendGXCommand  # (dma, src, size): DMA to GXFIFO 0x04000400 (0xBC4..... control), waits
+0x02010784 MI_DmaCopy32Async  # (dma, src, dst, size, callback, arg): 0x84000000/0xC4000000 control, OSi DMA callback
+0x0201081c MI_DmaFill32Async  # (dma, dst, data, size, callback, arg): fill source word at 0x027FFDF0+4n
+0x020108cc MI_DmaFill32  # (dma, dst, data, size): fill source word at 0x027FFDF0+4n, 0x85000000 control
+0x02010930 MIi_CpuClear32  # (value, dst, size): stmia loop; same body as USA MIi_CpuClear32
+0x02010944 MIi_CpuClearFast  # (value, dst, size): 8-register stmia blocks then words
+0x02010998 CarScene_SetupNodeMatrices  # car twin of TrackScene_SetupNodeMatrices (nodes 0x0203225C, slot list 0x02017118/0x02017120)
+0x02010c60 CarScene_DrawNodeMeshes  # car twin of TrackScene_DrawNodeMeshes (pairs 0x0201712C, DLs 0x02032DF4)
+0x02010d40 CarMaterial_Apply  # car materials 0x02033BEC ("DidBack" ...): same as TrackMaterial_Apply
+0x02010e84 CarTexture_SetPalette  # car textures 0x02032C54 / palettes 0x02032450 -> PLTT_BASE
+0x02010edc CarTexture_SetImageParam  # car textures 0x02032C54 + material -> TEXIMAGE_PARAM
+0x02010f9c TexParam_GetFlipBits  # (s, t): mode 2 -> flip bit (bits 18-19 of TEXIMAGE_PARAM)
+0x02010fc4 TexParam_GetRepeatBits  # (s, t): non-zero -> repeat bit (bits 16-17)
+0x02010fec TexParam_GetSizeT  # 8..512 -> 0..6 (else 7); used for the height, bits 23-25
+0x02011044 TexParam_GetSizeS  # 8..512 -> 0..6 (else 7); used for the width, bits 20-22
+0x0201109c TexFormat_ToGx  # exporter format 0..5 -> GX texture format 2..7
+0x020110f6 SVC_WaitVBlankIntr  # thumb svc 5 (r2=0); end of NitroMain loop
+0x0201112c PXI_Init  # ldr ip,[pc]; bx ip to PXI_InitFifo; called from the OS init (USA PXI_Init is the same jump)
+0x02011138 PXIi_HandlerRecvFifoNotEmpty  # IPC FIFO 0x04000184/0x04100000, tag callbacks 0x020622F4, echoes unknown tags with bit 5
+0x0201123c PXIi_HandlerSendFifoEmpty  # bx lr; registered for IRQ 0x20000 by PXI_InitFifo
+0x02011240 PXI_InitFifo  # once (0x020622F0): clears 32 callbacks, IRQ 0x20000/0x40000 handlers, IPCFIFOCNT 0xC408
+0x02011308 Car_Init  # (car, params): car+0 = params, then Vehicle_Init(car+4, params, ..)
+0x02011318 Vehicle_Update  # (veh, accel, steer, ..): saves 0x60 B state +0xA4 -> +0x104, calls model fn +4 unless +0x24C
+0x020113a8 Vehicle_UpdateModel1  # model fn for mode 1: snapshot pos to +0x1B4, Vehicle_CopyTuning, hook +8, Vehicle_SimulateModel1
+0x02011444 Vehicle_UpdateModel0  # model fn for mode 0/default: same as Model1 but Vehicle_SimulateModel0
+0x020114e0 Vehicle_CopyTuning  # (veh, dst): copies 0x34 bytes from params(+0)->+0x10 to dst (0x02062374)
+0x02011554 Vehicle_OnBoundsChanged  # empty stub called by Vehicle_SetBounds
+0x02011558 Vehicle_SetBounds  # (veh, w, l, h): half-extent box +0x164..+0x178, max half +0x17C
+0x020115a8 Vehicle_GetSpeed  # returns +0x28 (probably speed; NitroMain scales camera distance with it)
+0x020115b0 Vehicle_GetYaw  # *out = +0x18; NitroMain uses >>10 as the car's Y rotation
+0x020115bc Vehicle_GetPosition  # *out = vec +0xC..+0x14
+0x020115d8 Vehicle_SetModel  # (veh, mode) -> +0x43; +4 = Vehicle_UpdateModel1 for 1, else Vehicle_UpdateModel0
+0x02011620 Vehicle_Init  # (veh, params, x): Vehicle_ResetState, zeroes pos, +0x88=0x10000; model from tuning +0x2C bit 0
+0x020116a8 Vehicle_ResetState  # clears motion fields (+0x20..+0x7C, +0x180..+0x1B1), copies 0x98 B +0xC -> +0x1B4, +0x48=0x168
+0x020117a4 Vehicle_SetFields6CTo7C  # (veh, v): +0x6C, +0x70, +0x74, +0x78, +0x7C = v
+0x020117bc Vehicle_SimulateModel0  # large physics step (0xC98 B); tables 0x0204DC1C/0x0204DE1C, VehModel0_IntDiv/FxDiv
+0x02012454 VehModel0_IntDiv  # (a, b): (a>>4)/(b>>4) <<4 via hardware divider, 0 when b == 0
+0x02012484 VehModel0_FxDiv  # (a, b): (a<<8) / (b>>8) through VehModel0_DivRem, 0 when b>>8 == 0
+0x020124b8 VehModel0_DivRem  # (a, b, *q, *r): hardware divide of a>>4 by b>>4, results <<4
+0x02012504 Vehicle_SimulateModel1  # second physics step (0xA34 B); same tables, VehModel1_FxDiv
+0x02012f38 VehModel1_FxDiv  # (a, b): (a<<8) / (b>>8) through VehModel1_DivRem, 0 when b>>8 == 0
+0x02012f6c VehModel1_DivRem  # (a, b, *q, *r): hardware divide, quotient and remainder

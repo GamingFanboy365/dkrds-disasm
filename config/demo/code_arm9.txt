@@ -17,3 +17,5 @@
 0x02000842 thumb
 0x02000846 thumb
 0x0200084a thumb
+0x0200002a label  # not a function: the protection-region literal 0x0200002B (OS_InitArenaEx)
+0x02006300 label  # tail of PM_Init; a PM command constant 0x02006300 equals the address

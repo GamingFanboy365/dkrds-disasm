@@ -540,7 +540,7 @@ WMSP_WlRequest: @ 0x027e0698
 	mov r1, #0x18
 	strh r1, [r0, #4]
 	bl WMSP_ReturnResult2Wm9
-	bl arm7_func_037feeb8
+	bl SND_BeginSleep
 	bl OS_Terminate
 .Larm7_027e0700:
 	ldr r0, [sp]
@@ -642,7 +642,7 @@ WMSP_Init: @ 0x027e0718
 	bne .Larm7_027e0870
 	bl OS_InitVAlarm
 .Larm7_027e0870:
-	bl arm7_func_037fe9c0
+	bl PXI_Init
 	mov r0, #0xa
 	ldr r1, arm7_data_027e08e0 @ =0x027e0630
 	bl PXI_SetFifoRecvCallback

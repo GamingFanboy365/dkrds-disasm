@@ -11,7 +11,7 @@ _start: @ 0x037f8000
 	mov r0, #0x1f
 	msr cpsr_fsxc, r0
 	ldr sp, arm7_data_037f8040 @ =0x03807f00
-	bl arm7_func_037f8048
+	bl INITi_InitDataBss
 	ldr r1, arm7_data_037f8084 @ =0x03807ffc
 	ldr r0, arm7_data_037f8088 @ =0x037f80a0
 	str r0, [r1]
@@ -24,8 +24,8 @@ arm7_data_037f8040: @ 0x037f8040
 arm7_data_037f8044: @ 0x037f8044
 	.word 0x03807f90
 
-	arm_func_start arm7_func_037f8048
-arm7_func_037f8048: @ 0x037f8048
+	arm_func_start INITi_InitDataBss
+INITi_InitDataBss: @ 0x037f8048
 	ldr r0, arm7_data_037f8090 @ =0x037f83cc
 	ldr r1, arm7_data_037f8094 @ =0x037f83cc
 	ldr r3, arm7_data_037f8098 @ =0x037f847c
@@ -47,9 +47,9 @@ arm7_func_037f8048: @ 0x037f8048
 arm7_data_037f8084: @ 0x037f8084
 	.word 0x03807ffc
 arm7_data_037f8088: @ 0x037f8088
-	.word arm7_func_037f80a0
+	.word OS_IrqHandler
 arm7_data_037f808c: @ 0x037f808c
-	.word arm7_func_037f822c
+	.word NitroSpMain
 arm7_data_037f8090: @ 0x037f8090
 	.word arm7_data_037f83cc
 arm7_data_037f8094: @ 0x037f8094
@@ -59,8 +59,8 @@ arm7_data_037f8098: @ 0x037f8098
 arm7_data_037f809c: @ 0x037f809c
 	.word 0x037f8488
 
-	arm_func_start arm7_func_037f80a0
-arm7_func_037f80a0: @ 0x037f80a0
+	arm_func_start OS_IrqHandler
+OS_IrqHandler: @ 0x037f80a0
 	mov ip, #0x4000000
 	add r3, ip, #0x210
 	ldm r3, {r1, r2}
@@ -136,8 +136,8 @@ arm7_func_037f80a0: @ 0x037f80a0
 arm7_data_037f81bc: @ 0x037f81bc
 	.word arm7_data_037f83cc
 
-	thumb_func_start arm7_func_037f81c0
-arm7_func_037f81c0: @ 0x037f81c0
+	thumb_func_start Pad7_Read
+Pad7_Read: @ 0x037f81c0
 	ldr r0, arm7_data_037f81e4 @ =0x04000130
 	ldrh r1, [r0]
 	ldr r0, arm7_data_037f81e8 @ =0x000003ff
@@ -163,32 +163,32 @@ arm7_data_037f81e8: @ 0x037f81e8
 arm7_data_037f81ec: @ 0x037f81ec
 	.word 0x037f8480
 
-	thumb_func_start arm7_func_037f81f0
-arm7_func_037f81f0: @ 0x037f81f0
+	thumb_func_start Arm7_InitLocks
+Arm7_InitLocks: @ 0x037f81f0
 	push {lr}
 	sub sp, #4
-	bl arm7_func_037f8304
-	bl arm7_func_037f82e8
+	bl OS_InitLock
+	bl OS_GetLockID
 	ldr r1, arm7_data_037f8214 @ =0x037f847c
 	strh r0, [r1]
 	ldrh r0, [r1]
-	bl arm7_func_037f82b0
+	bl OS_LockWord027FFFD0
 	ldr r0, arm7_data_037f8214 @ =0x037f847c
 	ldrh r0, [r0]
-	bl arm7_func_037f82a0
+	bl OS_LockWord027FFFD8
 	add sp, #4
 	pop {r3}
 	bx r3
 arm7_data_037f8214: @ 0x037f8214
 	.word arm7_data_037f847c
 
-	thumb_func_start arm7_func_037f8218
-arm7_func_037f8218: @ 0x037f8218
+	thumb_func_start OS_IrqDummy
+OS_IrqDummy: @ 0x037f8218
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start arm7_func_037f821c
-arm7_func_037f821c: @ 0x037f821c
+	thumb_func_start VBlankIntr
+VBlankIntr: @ 0x037f821c
 	ldr r2, arm7_data_037f8228 @ =0x03807ff8
 	ldr r1, [r2]
 	movs r0, #1
@@ -198,11 +198,11 @@ arm7_func_037f821c: @ 0x037f821c
 arm7_data_037f8228: @ 0x037f8228
 	.word 0x03807ff8
 
-	thumb_func_start arm7_func_037f822c
-arm7_func_037f822c: @ 0x037f822c
+	thumb_func_start NitroSpMain
+NitroSpMain: @ 0x037f822c
 	push {lr}
 	sub sp, #4
-	bl arm7_func_037f81f0
+	bl Arm7_InitLocks
 	movs r2, #1
 	ldr r0, arm7_data_037f8250 @ =0x04000210
 	strh r2, [r0]
@@ -212,8 +212,8 @@ arm7_func_037f822c: @ 0x037f822c
 	ldr r0, arm7_data_037f8258 @ =0x04000208
 	strh r2, [r0]
 .Larm7_037f8244:
-	bl arm7_func_037f836a
-	bl arm7_func_037f81c0
+	bl SVC_WaitVBlankIntr_arm7
+	bl Pad7_Read
 	b .Larm7_037f8244
 	.byte 0xc0, 0x46
 arm7_data_037f8250: @ 0x037f8250
@@ -224,8 +224,8 @@ arm7_data_037f8258: @ 0x037f8258
 	.word 0x04000208, 0xe1010090, 0xe12fff1e, 0xe1410090
 	.word 0xe12fff1e
 
-	thumb_func_start arm7_func_037f826c
-arm7_func_037f826c: @ 0x037f826c
+	thumb_func_start OSi_DoTryLockByWord
+OSi_DoTryLockByWord: @ 0x037f826c
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -242,7 +242,7 @@ arm7_func_037f826c: @ 0x037f826c
 	pop {r3}
 	bx r3
 .Larm7_037f8288:
-	bl arm7_func_037f829a
+	bl MI_SwapWord_veneer
 	cmp r0, #0
 	bne .Larm7_037f8292
 	strh r5, [r4, #4]
@@ -252,13 +252,13 @@ arm7_func_037f826c: @ 0x037f826c
 	pop {r3}
 	bx r3
 
-	thumb_func_start arm7_func_037f829a
-arm7_func_037f829a: @ 0x037f829a
+	thumb_func_start MI_SwapWord_veneer
+MI_SwapWord_veneer: @ 0x037f829a
 	bx pc
 	.word 0xeaffffee
 
-	thumb_func_start arm7_func_037f82a0
-arm7_func_037f82a0: @ 0x037f82a0
+	thumb_func_start OS_LockWord027FFFD8
+OS_LockWord027FFFD8: @ 0x037f82a0
 	ldr r1, arm7_data_037f82a8 @ =0x027fffd8
 	ldr r3, arm7_data_037f82ac @ =0x037f82c1
 	bx r3
@@ -266,10 +266,10 @@ arm7_func_037f82a0: @ 0x037f82a0
 arm7_data_037f82a8: @ 0x037f82a8
 	.word 0x027fffd8
 arm7_data_037f82ac: @ 0x037f82ac
-	.word arm7_func_037f82c0
+	.word OSi_DoLockByWord
 
-	thumb_func_start arm7_func_037f82b0
-arm7_func_037f82b0: @ 0x037f82b0
+	thumb_func_start OS_LockWord027FFFD0
+OS_LockWord027FFFD0: @ 0x037f82b0
 	ldr r1, arm7_data_037f82b8 @ =0x027fffd0
 	ldr r3, arm7_data_037f82bc @ =0x037f82c1
 	bx r3
@@ -277,10 +277,10 @@ arm7_func_037f82b0: @ 0x037f82b0
 arm7_data_037f82b8: @ 0x037f82b8
 	.word 0x027fffd0
 arm7_data_037f82bc: @ 0x037f82bc
-	.word arm7_func_037f82c0
+	.word OSi_DoLockByWord
 
-	thumb_func_start arm7_func_037f82c0
-arm7_func_037f82c0: @ 0x037f82c0
+	thumb_func_start OSi_DoLockByWord
+OSi_DoLockByWord: @ 0x037f82c0
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -288,11 +288,11 @@ arm7_func_037f82c0: @ 0x037f82c0
 	b .Larm7_037f82d0
 .Larm7_037f82ca:
 	adds r0, r6, #0
-	bl arm7_func_037f8360
+	bl SVC_WaitByLoop
 .Larm7_037f82d0:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl arm7_func_037f826c
+	bl OSi_DoTryLockByWord
 	cmp r0, #0
 	bgt .Larm7_037f82ca
 	pop {r4, r5, r6}
@@ -302,8 +302,8 @@ arm7_func_037f82c0: @ 0x037f82c0
 arm7_data_037f82e4: @ 0x037f82e4
 	.word 0x00000400
 
-	thumb_func_start arm7_func_037f82e8
-arm7_func_037f82e8: @ 0x037f82e8
+	thumb_func_start OS_GetLockID
+OS_GetLockID: @ 0x037f82e8
 	ldr r1, arm7_data_037f8300 @ =0x037f8484
 	ldrh r0, [r1]
 	cmp r0, #0x81
@@ -321,8 +321,8 @@ arm7_func_037f82e8: @ 0x037f82e8
 arm7_data_037f8300: @ 0x037f8300
 	.word 0x037f8484
 
-	thumb_func_start arm7_func_037f8304
-arm7_func_037f8304: @ 0x037f8304
+	thumb_func_start OS_InitLock
+OS_InitLock: @ 0x037f8304
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r0, #0
@@ -332,7 +332,7 @@ arm7_func_037f8304: @ 0x037f8304
 	b .Larm7_037f8318
 .Larm7_037f8312:
 	adds r0, r4, #0
-	bl arm7_func_037f8360
+	bl SVC_WaitByLoop
 .Larm7_037f8318:
 	ldrh r0, [r5, #4]
 	cmp r0, #0x7f
@@ -360,15 +360,15 @@ arm7_data_037f8344: @ 0x037f8344
 	.word 0x03807ff0, 0x22014b1e, 0x491e701a, 0xdf01468d
 	.word 0x4770df00, 0x4770df01, 0x4770df02
 
-	thumb_func_start arm7_func_037f8360
-arm7_func_037f8360: @ 0x037f8360
+	thumb_func_start SVC_WaitByLoop
+SVC_WaitByLoop: @ 0x037f8360
 	svc #3
 	bx lr
 	.word 0xdf042200
 	.byte 0x70, 0x47
 
-	thumb_func_start arm7_func_037f836a
-arm7_func_037f836a: @ 0x037f836a
+	thumb_func_start SVC_WaitVBlankIntr_arm7
+SVC_WaitVBlankIntr_arm7: @ 0x037f836a
 	movs r2, #0
 	svc #5
 	bx lr
@@ -379,16 +379,16 @@ arm7_func_037f836a: @ 0x037f836a
 	.word 0x4770df11, 0x4770df12, 0x4770df13, 0x4770df14
 	.word 0x4770df15, 0x04000208, 0x03007f00
 arm7_data_037f83cc: @ 0x037f83cc
-	.word arm7_func_037f821c, arm7_func_037f8218, arm7_func_037f8218, arm7_func_037f8218
-	.word arm7_func_037f8218, arm7_func_037f8218, arm7_func_037f8218, arm7_func_037f8218
-	.word arm7_func_037f8218, arm7_func_037f8218, arm7_func_037f8218, arm7_func_037f8218
-	.word arm7_func_037f8218, arm7_func_037f8218, arm7_func_037f8218, arm7_func_037f8218
-	.word arm7_func_037f8218, arm7_func_037f8218, arm7_func_037f8218, arm7_func_037f8218
-	.word arm7_func_037f8218, arm7_func_037f8218, arm7_func_037f81f0, 0x00000029
-	.word 0x00100080, arm7_func_037f822c, 0x00000031, 0x00100080
-	.word arm7_func_037f826c, 0x0000002f, 0x00200380, arm7_func_037f82a0
-	.word 0x00000011, 0x00000080, arm7_func_037f82b0, 0x00000011
-	.word 0x00000080, arm7_func_037f82c0, 0x00000029, 0x00200780
-	.word arm7_func_037f8304, 0x00000045, 0x00200380, 0x00000000
+	.word VBlankIntr, OS_IrqDummy, OS_IrqDummy, OS_IrqDummy
+	.word OS_IrqDummy, OS_IrqDummy, OS_IrqDummy, OS_IrqDummy
+	.word OS_IrqDummy, OS_IrqDummy, OS_IrqDummy, OS_IrqDummy
+	.word OS_IrqDummy, OS_IrqDummy, OS_IrqDummy, OS_IrqDummy
+	.word OS_IrqDummy, OS_IrqDummy, OS_IrqDummy, OS_IrqDummy
+	.word OS_IrqDummy, OS_IrqDummy, Arm7_InitLocks, 0x00000029
+	.word 0x00100080, NitroSpMain, 0x00000031, 0x00100080
+	.word OSi_DoTryLockByWord, 0x0000002f, 0x00200380, OS_LockWord027FFFD8
+	.word 0x00000011, 0x00000080, OS_LockWord027FFFD0, 0x00000011
+	.word 0x00000080, OSi_DoLockByWord, 0x00000029, 0x00200780
+	.word OS_InitLock, 0x00000045, 0x00200380, 0x00000000
 arm7_data_037f847c: @ 0x037f847c
 	.word 0x00000000

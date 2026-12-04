@@ -2976,7 +2976,7 @@ NewDefragment: @ 0x027f2c30
 	ldr r0, arm7_data_027f2e74 @ =0x0380fff4
 	ldr r0, [r0]
 	ldr r0, [r0, #0x30c]
-	bl arm7_func_037fe6d8
+	bl MI_WaitDma
 	ldrh r0, [r5, #8]
 	and r0, r0, #0xf0
 	mov r1, #0x10

@@ -3267,7 +3267,7 @@ RTC_Init: @ 0x027f723c
 	mov r1, #0
 	ldr r0, arm7_data_027f7314 @ =0x027f9a08
 	str r1, [r0, #0x1d4]
-	bl arm7_func_037fe9c0
+	bl PXI_Init
 	mov r0, #5
 	ldr r1, arm7_data_027f7318 @ =0x027f7100
 	bl PXI_SetFifoRecvCallback

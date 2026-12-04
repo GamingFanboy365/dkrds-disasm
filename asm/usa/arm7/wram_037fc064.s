@@ -2360,14 +2360,14 @@ OSi_CompareVCount: @ 0x037fde18
 	bx lr
 .Larm7_037fde44:
 	cmp r2, #0
-	.byte 0x14, 0x10
-	.thumb
-	push {r0, r1, r2, r3, r4, r7, lr}
-	movs r0, #1
-	sub sp, #8
-	lsls r2, r6, #7
-	b .Larm7_037fe1f6
-	.word 0xe1520000, 0xd3a00001, 0xc3a00002, 0xe12fff1e
+	ldrlt r1, arm7_data_037fde64 @ =0x00000107
+	addlt r2, r2, r1
+	ldrsh r0, [r0, #0x12]
+	cmp r2, r0
+	movle r0, #1
+	movgt r0, #2
+	bx lr
+arm7_data_037fde64: @ 0x037fde64
 	.word 0x00000107
 
 	arm_func_start OSi_VAlarmHandler
@@ -2642,18 +2642,42 @@ OS_SetVAlarm: @ 0x037fe1e0
 	mov r8, r0
 	mov r7, r1
 	mov r6, r2
-	.byte 0x03, 0x50
-	.thumb
-.Larm7_037fe1f6:
-	b .Larm7_037fe53a
-	.word 0xeb000087, 0xe1a04000, 0xe3580000, 0x0a000002
-	.word 0xe5980000, 0xe3500000, 0x0a000000, 0xeb0000f1
-	.word 0xe59f0054, 0xe1d090b0, 0xe1a00009, 0xebfffee8
-	.word 0xe3a01000, 0xe588101c, 0xe1c871b0, 0xe1570009
-	.word 0xd2800001, 0xe588000c, 0xe1c861b2, 0xe5885000
-	.word 0xe59d0020, 0xe5880004, 0xe3a00000, 0xe5880024
-	.word 0xe1a00008, 0xeb000029, 0xe1a00004, 0xeb000071
-	.word 0xe28dd004, 0xe8bd43f0, 0xe12fff1e, 0x04000006
+	mov r5, r3
+	bl OS_DisableInterrupts
+	mov r4, r0
+	cmp r8, #0
+	beq .Larm7_037fe214
+	ldr r0, [r8]
+	cmp r0, #0
+	beq .Larm7_037fe218
+.Larm7_037fe214:
+	bl OS_Terminate
+.Larm7_037fe218:
+	ldr r0, arm7_data_037fe274 @ =0x04000006
+	ldrh sb, [r0]
+	mov r0, sb
+	bl OSi_GetVFrame
+	mov r1, #0
+	str r1, [r8, #0x1c]
+	strh r7, [r8, #0x10]
+	cmp r7, sb
+	addle r0, r0, #1
+	str r0, [r8, #0xc]
+	strh r6, [r8, #0x12]
+	str r5, [r8]
+	ldr r0, [sp, #0x20]
+	str r0, [r8, #4]
+	mov r0, #0
+	str r0, [r8, #0x24]
+	mov r0, r8
+	bl OSi_InsertVAlarm
+	mov r0, r4
+	bl OS_RestoreInterrupts
+	add sp, sp, #4
+	pop {r4, r5, r6, r7, r8, sb, lr}
+	bx lr
+arm7_data_037fe274: @ 0x037fe274
+	.word 0x04000006
 
 	arm_func_start OS_CreateVAlarm
 OS_CreateVAlarm: @ 0x037fe278
@@ -2897,10 +2921,7 @@ OSi_SendToPxi: @ 0x037fe50c
 	cmp r0, #0
 	bne .Larm7_037fe51c
 	pop {r4, r5, r6, lr}
-	.byte 0x1e, 0xff
-	.thumb
-.Larm7_037fe53a:
-	b .Larm7_037fe79c
+	bx lr
 
 	arm_func_start PXI_SendWordByFifo_veneer
 PXI_SendWordByFifo_veneer: @ 0x037fe53c
@@ -3161,12 +3182,10 @@ MI_CpuFill8: @ 0x037fe780
 	ldrh ip, [r0, #-1]
 	and ip, ip, #0xff
 	orr r3, ip, r1, lsl #8
-	.thumb
-.Larm7_037fe79c:
-	adds r0, #0xb1
-	.short 0xe140 @ b #0x37fea22
-	.word 0xe2800001, 0xe2522001, 0x012fff1e
-	.arm
+	strh r3, [r0, #-1]
+	add r0, r0, #1
+	subs r2, r2, #1
+	bxeq lr
 .Larm7_037fe7ac:
 	cmp r2, #2
 	blo .Larm7_037fe7f4

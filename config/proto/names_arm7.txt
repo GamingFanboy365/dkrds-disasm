@@ -1,2 +1,18 @@
 # <address> <name>
 0x037f8000 _start  # ARM7 stub entry
+0x037f8048 INITi_InitDataBss  # crt0 helper: copies .data 0x037F83CC..0x037F847C (src==dst here), zeroes .bss to 0x037F8488
+0x037f80a0 OS_IrqHandler  # installed at 0x03807FFC by _start; IE&IF bit scan, acks IF, jumps via table 0x037F83CC
+0x037f81c0 Pad7_Read  # KEYINPUT ^ 0x3FF -> cont at 0x037F8482, newly pressed bits -> 0x037F8480
+0x037f81f0 Arm7_InitLocks  # OS_InitLock, OS_GetLockID (kept at 0x037F847C), then locks words 0x027FFFD0 and 0x027FFFD8
+0x037f8218 OS_IrqDummy  # bx lr; fills IRQ table 0x037F83CC slots 1..21
+0x037f821c VBlankIntr  # IRQ table slot 0: sets bit 0 of the IRQ check word 0x03807FF8
+0x037f822c NitroSpMain  # ARM7 main (called by _start): Arm7_InitLocks, IE=VBlank, DISPSTAT=8, IME; loop VBlank wait + Pad7_Read
+0x037f826c OSi_DoTryLockByWord  # (lockID 0x81..0xFF, lockp): swap via MI_SwapWord, stores owner id at +4 when it was free
+0x037f829a MI_SwapWord_veneer  # thumb->ARM veneer (bx pc; b) to the unlabelled swp r0,r0,[r1] at 0x037F825C
+0x037f82a0 OS_LockWord027FFFD8  # OSi_DoLockByWord(id, 0x027FFFD8); probably the early-SDK card or cartridge lock word
+0x037f82b0 OS_LockWord027FFFD0  # OSi_DoLockByWord(id, 0x027FFFD0); probably the early-SDK card or cartridge lock word
+0x037f82c0 OSi_DoLockByWord  # spins on OSi_DoTryLockByWord with SVC_WaitByLoop(0x400) between tries
+0x037f82e8 OS_GetLockID  # next id from counter 0x037F8484 (0x81..0xEF), -3 when exhausted
+0x037f8304 OS_InitLock  # waits until ARM9 writes 0x7F at 0x027FFFF4, id counter = 0x81, clears 0x03807FF0, 0xFF -> 0x027FFFF6
+0x037f8360 SVC_WaitByLoop  # svc 3
+0x037f836a SVC_WaitVBlankIntr_arm7  # svc 5 (r2=0); same as arm9 SVC_WaitVBlankIntr, suffixed to keep names unique

@@ -219,15 +219,501 @@
 0x02007650 _ull_mod
 0x0200768c _s32_div_f
 0x020078a0 _u32_div_not_0_f
-0x02008234 InitHeapSection
+0x02008234 VxPlayer_Rewind  # VxPlayer_SeekToKeyframe(this, 0); called by Vx_Rewind and when VxPlayer_ReadFrame loops
 # propagated from usa arm9 by fingerprint
 0x02007644 _ll_udiv
 0x02007898 _u32_div_f
 # propagated from usa arm9 by fingerprint
 0x01ff8058 OS_IrqHandler_ThreadSwitch
-0x0200002c Padding_020020fe
+0x0200002c Padding_0200002c  # 0x7D4 bytes between the header area and the SVC stubs
 0x02003968 OS_SetProtectionRegion1
 0x02003970 OS_SetProtectionRegion2
 0x020042c8 OS_SpinWait
 0x02004a40 MI_SwapWord
-0x020084c8 AnimTimer_GetTime
+0x020084c8 VxPlayer_GetFrameCount  # returns player+8, the VXDS header frame count (493)
+0x01ff8000 OS_IrqHandler  # ARM IRQ entry: IE&IF lowest bit via clz, acks IF, jumps to table 0x027E0000, lr = OS_IrqHandler_ThreadSwitch
+0x01ff81b4 MIi_DmaSetParams_wait_noInt  # 0x040000B0+ch*12 src/dst/ctrl, 2 dummy reads, ch0 dummy 0x81400001; no irq lock (USA same)
+0x01ff8214 MIi_DmaSetParams_wait  # same as the _noInt one inside OS_DisableInterrupts/RestoreInterrupts; from MI_DmaCopy16/32
+0x01ff8290 VxFrame_DecodeMacroblocks  # VX frame: per 16x16 MB median MV predictor of left/top/top-right (+0x34 MV array), ue type; returns bytes used
+0x01ff83fc VxBits_ReadUE  # asm bit reader (r1 ptr, r2 bit count, r3 cache): exp-Golomb unsigned into r6, refills via VxBits_Refill16
+0x01ff842c VxBits_Refill16  # loads next halfword from r1 into the bit cache r3, r2 += 16 (fall-through target of the Read* helpers)
+0x01ff8440 VxBits_ReadSE  # exp-Golomb signed (ue mapped to +k/-k) into r6, refills when the bit count goes negative
+0x01ff849c VxIntra_Predict  # (r4 w, r5 h): ue luma mode -> V/H/DC/plane table 0x01FF847C, ue chroma mode -> table +0x10
+0x01ff84f8 VxIntra_Predict4x4  # per 4x4 luma block: predicted mode min(top,left) (9 -> DC), 1-bit flag or 3-bit mode; 9 modes; then chroma mode
+0x01ff85b4 VxIntra_LumaVert  # intra luma mode 0: repeats the row above the block (stride 0x100) down the w x h block
+0x01ff8600 VxIntra_LumaHorz  # intra luma mode 1: repeats each row's left neighbour pixel across the block
+0x01ff8650 VxIntra_LumaDC  # intra luma mode 2: mean of top row and/or left column (0x80 at the frame corner)
+0x01ff8798 VxIntra_LumaPlane  # intra luma mode 3: bottom-right = avg(top-right, bottom-left), falls into the bilinear fill by block size
+0x01ff87c8 VxBilinear_FillLumaBySize  # dispatches table 0x01FF876C by (w/8)+(h/8)*4 to the luma corner-interpolation fill (4x4..16x16)
+0x01ff87f8 VxIntra_ChromaDC  # intra chroma mode 0: DC per channel of the interleaved U/V plane (top and/or left, 0x80 default)
+0x01ff8980 VxIntra_ChromaHorz  # intra chroma mode 1: repeats the left U/V halfword across each row
+0x01ff89c4 VxIntra_ChromaVert  # intra chroma mode 2: repeats the U/V row above down the block
+0x01ff8a34 VxIntra_ChromaPlane  # intra chroma mode 3: U and V bottom-right corners = avg(top-right, bottom-left), fill via table 0x01FF8A08
+0x01ff8abc VxIntra4x4_Vert  # 4x4 intra mode 0: copies the 4 pixels above into 4 rows
+0x01ff8adc VxIntra4x4_Horz  # 4x4 intra mode 1: each row filled with its left neighbour
+0x01ff8b28 VxIntra4x4_SumTop  # DC helper: adds the 4 pixels above to r6 (+2 rounding), r7 += 1 (shift count)
+0x01ff8b54 VxIntra4x4_SumLeft  # DC helper: adds the 4 left neighbours to r6 (+2 rounding), r7 += 1
+0x01ff8b80 VxIntra4x4_DC  # 4x4 intra mode 2: mean of available top/left (0x80 at frame origin)
+0x01ff8bd0 VxIntra4x4_DiagDownLeft  # 4x4 intra mode 3: 3-tap filter of the 8 pixels above along the down-left diagonals
+0x01ff8cb4 VxIntra4x4_DiagDownRight  # 4x4 intra mode 4: 3-tap filter of left/corner/top along down-right diagonals
+0x01ff8d9c VxIntra4x4_VertRight  # 4x4 intra mode 5: 2-tap averages on rows 0/2, 3-tap elsewhere (vertical-right)
+0x01ff8ea0 VxIntra4x4_HorzDown  # 4x4 intra mode 6: 2-tap averages on columns 0/2, 3-tap elsewhere (horizontal-down)
+0x01ff8fa4 VxIntra4x4_VertLeft  # 4x4 intra mode 7: from the pixels above only, 2-/3-tap (vertical-left)
+0x01ff90a0 VxIntra4x4_HorzUp  # 4x4 intra mode 8: from the left column only, bottom rows = last left pixel (horizontal-up)
+0x01ff9168 VxMC_Copy16  # (r4 h, r5/r6 ref Y/UV, fp/ip predicted MV): stores MV in the MV array, copy routine by x&3
+0x01ff9194 VxMC_Copy16MvDelta  # same as VxMC_Copy16 with two se MV deltas added to the predictor
+0x01ff91d0 VxMC_Copy16Aligned  # MC copy 16-wide luma (h rows) + chroma (h/2), word-aligned source (ldm/stm)
+0x01ff9240 VxMC_Copy16Misaligned1  # MC copy, luma source at byte offset 1 (shift-merged words), chroma aligned
+0x01ff92d8 VxMC_Copy16Misaligned2  # MC copy, luma and chroma sources halfword-aligned
+0x01ff9390 VxMC_Copy16Misaligned3  # MC copy, luma source at byte offset 3, chroma halfword-aligned
+0x01ff9444 VxMC_Copy16AddDC  # se MV + se Y/U/V offsets: copies from reference 0 adding 2*offset, clamped 0..255
+0x01ff95cc VxBilinear_FillChroma8x8  # chroma 8x8 (pixels) bilinear fill: edge midpoints/centre from the corner, then four 4x4 fills
+0x01ff9628 VxBilinear_PredictChroma8x8  # chroma corner = avg(top-right, bottom-left) + 2*se, then VxBilinear_FillChroma8x8
+0x01ff9654 VxBilinear_FillLuma16x16  # luma 16x16 bilinear fill: midpoints/centre from the corner, then four 8x8 fills
+0x01ff96ac VxBilinear_Predict16x16  # coded-corner bilinear MB: luma corner + 2*se (VxBilinear_FillLuma16x16), then U and V 8x8
+0x01ff975c VxBlock16x16_CopyRef0  # 16x16 MB type 1: copy from reference 0 at the predicted MV, no residual, clears coeff counts
+0x01ff9768 VxBlock16x16_CopyRef1  # 16x16 MB type 9: predicted-MV copy from reference 1, no residual
+0x01ff9774 VxBlock16x16_CopyRef2  # 16x16 MB type 14: predicted-MV copy from reference 2, no residual
+0x01ff978c VxBlock16x16_MvDeltaRef0  # 16x16 MB type 4: copy from reference 0 with coded MV delta, no residual
+0x01ff9798 VxBlock16x16_MvDeltaRef1  # 16x16 MB type 5: coded-MV copy from reference 1, no residual
+0x01ff97a4 VxBlock16x16_MvDeltaRef2  # 16x16 MB type 6: coded-MV copy from reference 2, no residual
+0x01ff97bc VxBlock16x16_Bilinear  # 16x16 MB type 7: VxBilinear_Predict16x16, no residual
+0x01ff97cc VxBlock16x16_CopyRef0AddDC  # 16x16 MB type 3: VxMC_Copy16AddDC (MV + Y/U/V offsets), no residual
+0x01ff97d8 VxBlock16x16_Intra  # 16x16 MB type 11: VxIntra_Predict 16x16, no residual
+0x01ff97e8 VxBlock16x16_Intra4x4  # 16x16 MB type 15: VxIntra_Predict4x4 16x16, no residual
+0x01ff97f8 VxBlock16x16_CopyRef0Res  # 16x16 MB type 12: predicted-MV copy from reference 0 + residual (0x01FFD410)
+0x01ff9804 VxBlock16x16_CopyRef1Res  # 16x16 MB type 20: predicted-MV copy from reference 1 + residual
+0x01ff9810 VxBlock16x16_CopyRef2Res  # 16x16 MB type 21: predicted-MV copy from reference 2 + residual
+0x01ff9834 VxBlock16x16_MvDeltaRef0Res  # 16x16 MB type 16: coded-MV copy from reference 0 + residual
+0x01ff9840 VxBlock16x16_MvDeltaRef1Res  # 16x16 MB type 17: coded-MV copy from reference 1 + residual
+0x01ff984c VxBlock16x16_MvDeltaRef2Res  # 16x16 MB type 18: coded-MV copy from reference 2 + residual
+0x01ff9870 VxBlock16x16_BilinearRes  # 16x16 MB type 23: coded-corner bilinear + residual
+0x01ff9884 VxBlock16x16_CopyRef0AddDCRes  # 16x16 MB type 10: MV + Y/U/V offset copy + residual
+0x01ff989c VxBlock16x16_IntraRes  # 16x16 MB type 22: VxIntra_Predict + residual
+0x01ff98b8 VxBlock16x16_Intra4x4Res  # 16x16 MB type 19: VxIntra_Predict4x4 + residual
+0x01ff98d4 VxBlock16x16_SplitTopBottom  # 16x16 MB type 2: two 16x8 halves (VxBlock16x8_Decode, +8 rows), no residual
+0x01ff9910 VxBlock16x16_SplitLeftRight  # 16x16 MB type 0: two 8x16 halves (0x01FFAE4C, +8 columns), no residual
+0x01ff994c VxBlock16x16_SplitTopBottomRes  # 16x16 MB type 13: two 16x8 halves + residual over the MB
+0x01ff9994 VxBlock16x16_SplitLeftRightRes  # 16x16 MB type 8: two 8x16 halves + residual over the MB
+0x01ff9a3c VxBlock16x16_Decode  # reads ue MB type and jumps through the 24-entry 16x16 handler table 0x01FF99DC
+0x01ff9a50 VxBilinear_FillChroma8x4  # chroma 8x4 (pixels) bilinear fill: midpoints/centre from the corner, then four 4x2 fills
+0x01ff9aa8 VxBilinear_PredictChroma8x4  # chroma 8x4 corner = avg(top-right, bottom-left) + 2*se, then VxBilinear_FillChroma8x4
+0x01ff9ad4 VxBilinear_FillLuma16x8  # luma 16x8 bilinear fill: midpoints/centre from the corner, then four 8x4 fills
+0x01ff9b28 VxBilinear_Predict16x8  # coded-corner bilinear 16x8: luma + 2*se corner, then U and V 8x4
+0x01ff9bb0 VxBlock16x8_CopyRef0  # 16x8 part type 1: predicted-MV copy (8 rows) from reference 0, no residual
+0x01ff9bbc VxBlock16x8_CopyRef1  # 16x8 part type 9: predicted-MV copy from reference 1, no residual
+0x01ff9bc8 VxBlock16x8_CopyRef2  # 16x8 part type 14: predicted-MV copy from reference 2, no residual
+0x01ff9be0 VxBlock16x8_MvDeltaRef0  # 16x8 part type 4: coded-MV copy from reference 0, no residual
+0x01ff9bec VxBlock16x8_MvDeltaRef1  # 16x8 part type 5: coded-MV copy from reference 1, no residual
+0x01ff9bf8 VxBlock16x8_MvDeltaRef2  # 16x8 part type 6: coded-MV copy from reference 2, no residual
+0x01ff9c10 VxBlock16x8_Bilinear  # 16x8 part type 7: VxBilinear_Predict16x8, no residual
+0x01ff9c20 VxBlock16x8_CopyRef0AddDC  # 16x8 part type 3: MV + Y/U/V offset copy (8 rows), no residual
+0x01ff9c2c VxBlock16x8_Intra  # 16x8 part type 11: VxIntra_Predict 16x8, no residual
+0x01ff9c3c VxBlock16x8_Intra4x4  # 16x8 part type 15: VxIntra_Predict4x4 16x8, no residual
+0x01ff9c4c VxBlock16x8_CopyRef0Res  # 16x8 part type 12: predicted-MV copy from reference 0 + 16x8 residual
+0x01ff9c58 VxBlock16x8_CopyRef1Res  # 16x8 part type 20: predicted-MV copy from reference 1 + residual
+0x01ff9c64 VxBlock16x8_CopyRef2Res  # 16x8 part type 21: predicted-MV copy from reference 2 + residual
+0x01ff9c88 VxBlock16x8_MvDeltaRef0Res  # 16x8 part type 16: coded-MV copy from reference 0 + residual
+0x01ff9c94 VxBlock16x8_MvDeltaRef1Res  # 16x8 part type 17: coded-MV copy from reference 1 + residual
+0x01ff9ca0 VxBlock16x8_MvDeltaRef2Res  # 16x8 part type 18: coded-MV copy from reference 2 + residual
+0x01ff9cc4 VxBlock16x8_BilinearRes  # 16x8 part type 23: coded-corner bilinear + residual
+0x01ff9cd8 VxBlock16x8_CopyRef0AddDCRes  # 16x8 part type 10: MV + Y/U/V offset copy + residual
+0x01ff9cf0 VxBlock16x8_IntraRes  # 16x8 part type 22: VxIntra_Predict 16x8 + residual
+0x01ff9d0c VxBlock16x8_Intra4x4Res  # 16x8 part type 19: VxIntra_Predict4x4 16x8 + residual
+0x01ff9d28 VxBlock16x8_SplitTopBottom  # 16x8 part type 2: two 16x4 parts (0x01FFA1A8, +4 rows), no residual
+0x01ff9d54 VxBlock16x8_SplitLeftRight  # 16x8 part type 0: two 8x8 parts (0x01FFB304, +8 columns), no residual
+0x01ff9d90 VxBlock16x8_SplitTopBottomRes  # 16x8 part type 13: two 16x4 parts + 16x8 residual
+0x01ff9dc8 VxBlock16x8_SplitLeftRightRes  # 16x8 part type 8: two 8x8 parts + 16x8 residual
+0x01ff9e70 VxBlock16x8_Decode  # reads ue part type and jumps through the 24-entry 16x8 handler table 0x01FF9E10
+0x01ff9e84 VxBilinear_FillChroma8x2  # chroma 8x2 bilinear fill (unrolled) from the corner and the top/left neighbours
+0x01ff9fa8 VxBilinear_PredictChroma8x2  # chroma 8x2 corner = avg(top-right, bottom-left) + 2*se, then VxBilinear_FillChroma8x2
+0x01ff9fd4 VxBilinear_FillLuma16x4  # luma 16x4 bilinear fill: midpoints/centre from the corner, then four 8x2 fills
+0x01ffa028 VxBilinear_Predict16x4  # coded-corner bilinear 16x4: luma + 2*se corner, then U and V 8x2
+0x01ffa078 VxBlock16x4_CopyRef0  # 16x4 mode 1: copy from ref frame 0 (ctx-0x20/-0x1C) at predicted MV, h=4 via func_01ff9168
+0x01ffa084 VxBlock16x4_CopyRef1  # 16x4 mode 9: copy from ref frame 1 (ctx-0x18/-0x14) at predicted MV, h=4 via func_01ff9168
+0x01ffa090 VxBlock16x4_CopyRef2  # 16x4 mode 14: copy from ref frame 2 (ctx-0x10/-0xC) at predicted MV, h=4 via func_01ff9168
+0x01ffa0a8 VxBlock16x4_MvDeltaRef0  # 16x4 mode 4: reads MV delta (2 signed exp-Golomb) then copies from ref 0 (func_01ff9194)
+0x01ffa0b4 VxBlock16x4_MvDeltaRef1  # 16x4 mode 5: coded MV delta, copy from ref frame 1 (func_01ff9194, h=4)
+0x01ffa0c0 VxBlock16x4_MvDeltaRef2  # 16x4 mode 6: coded MV delta, copy from ref frame 2 (func_01ff9194, h=4)
+0x01ffa0d8 VxBlock16x4_Bilinear  # 16x4 mode 7: planar/bilinear intra (coded bottom-right corner) via func_01ffa028
+0x01ffa0e4 VxBlock16x4_CopyRef0AddDC  # 16x4 mode 3: explicit MV from ref 0 plus coded luma/U/V offsets (func_01ff9444, h=4)
+0x01ffa0f0 VxBlock16x4_Intra  # 16x4 mode 11: whole-block intra prediction (func_01ff849c, w=16 h=4)
+0x01ffa100 VxBlock16x4_Intra4x4  # 16x4 mode 15: per-4x4 intra prediction modes (func_01ff84f8, w=16 h=4)
+0x01ffa110 VxBlock16x4_SplitTopBottom  # 16x4 mode 2: decodes two 16x2 halves (VxBlock16x2_Decode, luma +0x200 / chroma +0x100)
+0x01ffa13c VxBlock16x4_SplitLeftRight  # 16x4 mode 0: decodes two 8x4 halves (func_01ffb5a8, pos +8)
+0x01ffa1a8 VxBlock16x4_Decode  # reads exp-Golomb block mode, jumps via 16-entry table 0x01FFA168; called by 16x8 splits
+0x01ffa1bc VxBilinear_PredictChroma8x1  # reads corner delta (avg of top/left +2*se) into one chroma row, fills by midpoint averaging
+0x01ffa260 VxBilinear_Predict16x2  # planar intra 16x2: coded corner +0x10F, midpoint-fills both luma rows, then U and V 8x1
+0x01ffa50c VxBlock16x2_CopyRef0  # 16x2 mode 1: copy from ref frame 0 at predicted MV, h=2 via func_01ff9168
+0x01ffa518 VxBlock16x2_CopyRef1  # 16x2 mode 9: copy from ref frame 1 at predicted MV, h=2
+0x01ffa524 VxBlock16x2_CopyRef2  # 16x2 mode 14: copy from ref frame 2 at predicted MV, h=2
+0x01ffa53c VxBlock16x2_MvDeltaRef0  # 16x2 mode 4: coded MV delta, copy from ref frame 0 (func_01ff9194, h=2)
+0x01ffa548 VxBlock16x2_MvDeltaRef1  # 16x2 mode 5: coded MV delta, copy from ref frame 1 (func_01ff9194, h=2)
+0x01ffa554 VxBlock16x2_MvDeltaRef2  # 16x2 mode 6: coded MV delta, copy from ref frame 2 (func_01ff9194, h=2)
+0x01ffa56c VxBlock16x2_Bilinear  # 16x2 mode 7: planar intra via VxBilinear_Predict16x2
+0x01ffa578 VxBlock16x2_CopyRef0AddDC  # 16x2 mode 3: explicit MV from ref 0 plus luma/U/V offsets (func_01ff9444, h=2)
+0x01ffa584 VxBlock16x2_IntraNone  # 16x2 table slot 11 (intra pred in other sizes): just returns
+0x01ffa588 VxBlock16x2_Intra4x4None  # 16x2 table slot 15 (per-4x4 intra in other sizes): just returns
+0x01ffa58c VxBlock16x2_SplitLeftRight  # 16x2 mode 0: decodes two 8x2 halves (func_01ffb87c, pos +8)
+0x01ffa5f8 VxBlock16x2_Decode  # reads exp-Golomb block mode, jumps via 16-entry table 0x01FFA5B8
+0x01ffa61c VxMC_Copy8  # 8-wide MC copy at MV (fp,ip): stores MV to *ctx+0x10, picks row copier by src alignment
+0x01ffa648 VxMC_Copy8MvDelta  # adds 2 signed exp-Golomb MV deltas to (fp,ip), then as VxMC_Copy8
+0x01ffa684 VxMC_Copy8Aligned  # copies 8-byte luma rows + interleaved chroma rows (h/2), word-aligned source
+0x01ffa6f4 VxMC_Copy8Misaligned1  # 8-wide row copy, source address = 1 mod 4 (byte-shift merge), then chroma
+0x01ffa77c VxMC_Copy8Misaligned2  # 8-wide row copy, source address = 2 mod 4 (halfword merge), then chroma
+0x01ffa80c VxMC_Copy8Misaligned3  # 8-wide row copy, source address = 3 mod 4 (byte+word merge), then chroma
+0x01ffa89c VxMC_Copy8AddDC  # 8-wide: reads MV + luma/U/V offsets, copies ref 0 adding 2*offset clamped 0..255
+0x01ffaa24 VxBilinear_FillChroma4x8  # chroma 4x8 interior: midpoints from corner, then four 2x4 quadrants (func_01ffbf50)
+0x01ffaa80 VxBilinear_PredictChroma4x8  # chroma 4x8 planar: corner = avg(top,left)+2*se at +0x706, then VxBilinear_FillChroma4x8
+0x01ffaaac VxBilinear_FillLuma8x16  # luma 8x16 interior: midpoints from corner +0xF07, then four 4x8 quadrants (func_01ffc004)
+0x01ffab04 VxBilinear_Predict8x16  # planar intra 8x16: coded luma corner +0xF07, fill, then U and V via VxBilinear_PredictChroma4x8
+0x01ffab8c VxBlock8x16_CopyRef0  # 8x16 mode 1: copy from ref frame 0 at predicted MV (VxMC_Copy8, h=16)
+0x01ffab98 VxBlock8x16_CopyRef1  # 8x16 mode 9: copy from ref frame 1 at predicted MV
+0x01ffaba4 VxBlock8x16_CopyRef2  # 8x16 mode 14: copy from ref frame 2 at predicted MV
+0x01ffabbc VxBlock8x16_MvDeltaRef0  # 8x16 mode 4: coded MV delta, copy from ref 0 (VxMC_Copy8MvDelta)
+0x01ffabc8 VxBlock8x16_MvDeltaRef1  # 8x16 mode 5: coded MV delta, copy from ref 1
+0x01ffabd4 VxBlock8x16_MvDeltaRef2  # 8x16 mode 6: coded MV delta, copy from ref 2
+0x01ffabec VxBlock8x16_Bilinear  # 8x16 mode 7: VxBilinear_Predict8x16, clears coded flags
+0x01ffabfc VxBlock8x16_CopyRef0AddDC  # 8x16 mode 3: VxMC_Copy8AddDC h=16
+0x01ffac08 VxBlock8x16_Intra  # 8x16 mode 11: whole-block intra prediction (func_01ff849c, w=8 h=16)
+0x01ffac18 VxBlock8x16_Intra4x4  # 8x16 mode 15: per-4x4 intra modes (func_01ff84f8, w=8 h=16)
+0x01ffac28 VxBlock8x16_CopyRef0Res  # 8x16 mode 12: predicted-MV copy from ref 0, then residual (8x16)
+0x01ffac34 VxBlock8x16_CopyRef1Res  # 8x16 mode 20: predicted-MV copy from ref 1 + residual
+0x01ffac40 VxBlock8x16_CopyRef2Res  # 8x16 mode 21: predicted-MV copy from ref 2 + residual
+0x01ffac64 VxBlock8x16_MvDeltaRef0Res  # 8x16 mode 16: coded-MV copy from ref 0 + residual
+0x01ffac70 VxBlock8x16_MvDeltaRef1Res  # 8x16 mode 17: coded-MV copy from ref 1 + residual
+0x01ffac7c VxBlock8x16_MvDeltaRef2Res  # 8x16 mode 18: coded-MV copy from ref 2 + residual
+0x01ffaca0 VxBlock8x16_BilinearRes  # 8x16 mode 23: planar intra + residual
+0x01ffacb4 VxBlock8x16_CopyRef0AddDCRes  # 8x16 mode 10: MV+offset copy from ref 0 + residual
+0x01ffaccc VxBlock8x16_IntraRes  # 8x16 mode 22: whole-block intra prediction + residual
+0x01fface8 VxBlock8x16_Intra4x4Res  # 8x16 mode 19: per-4x4 intra modes + residual
+0x01ffad04 VxBlock8x16_SplitTopBottom  # 8x16 mode 2: decodes two 8x8 halves (VxBlock8x8_Decode, luma +0x800)
+0x01ffad40 VxBlock8x16_SplitLeftRight  # 8x16 mode 0: decodes two 4x16 halves (func_01ffbf3c, pos +4)
+0x01ffad6c VxBlock8x16_SplitTopBottomRes  # 8x16 mode 13: two 8x8 halves, then residual for the 8x16 block
+0x01ffadb4 VxBlock8x16_SplitLeftRightRes  # 8x16 mode 8: two 4x16 halves, then residual for the 8x16 block
+0x01ffae4c VxBlock8x16_Decode  # reads exp-Golomb block mode, jumps via 24-entry table 0x01FFADEC; from 16x16 splits
+0x01ffae60 VxBilinear_FillChroma4x4  # chroma 4x4 (interleaved, step 2) interior fill by midpoints from corner +0x306
+0x01ffaf64 VxBilinear_PredictChroma4x4  # chroma 4x4 planar: corner = avg(top,left)+2*se at +0x306, then VxBilinear_FillChroma4x4
+0x01ffaf90 VxBilinear_FillLuma8x8  # luma 8x8 interior: midpoints from corner +0x707, then four 4x4 quadrants (func_01ffc25c)
+0x01ffaff0 VxBilinear_Predict8x8  # planar intra 8x8: coded luma corner +0x707, fill, then U and V via VxBilinear_PredictChroma4x4
+0x01ffb064 VxBlock8x8_CopyRef0  # 8x8 mode 1: copy from ref frame 0 at predicted MV (VxMC_Copy8, h=8)
+0x01ffb070 VxBlock8x8_CopyRef1  # 8x8 mode 9: copy from ref frame 1 at predicted MV
+0x01ffb07c VxBlock8x8_CopyRef2  # 8x8 mode 14: copy from ref frame 2 at predicted MV
+0x01ffb094 VxBlock8x8_MvDeltaRef0  # 8x8 mode 4: coded MV delta, copy from ref 0 (VxMC_Copy8MvDelta)
+0x01ffb0a0 VxBlock8x8_MvDeltaRef1  # 8x8 mode 5: coded MV delta, copy from ref 1
+0x01ffb0ac VxBlock8x8_MvDeltaRef2  # 8x8 mode 6: coded MV delta, copy from ref 2
+0x01ffb0c4 VxBlock8x8_Bilinear  # 8x8 mode 7: VxBilinear_Predict8x8, clears coded flags
+0x01ffb0d4 VxBlock8x8_CopyRef0AddDC  # 8x8 mode 3: VxMC_Copy8AddDC h=8
+0x01ffb0e0 VxBlock8x8_Intra  # 8x8 mode 11: whole-block intra prediction (func_01ff849c, w=8 h=8)
+0x01ffb0f0 VxBlock8x8_Intra4x4  # 8x8 mode 15: per-4x4 intra modes (func_01ff84f8, w=8 h=8)
+0x01ffb100 VxBlock8x8_CopyRef0Res  # 8x8 mode 12: predicted-MV copy from ref 0 + residual (8x8)
+0x01ffb10c VxBlock8x8_CopyRef1Res  # 8x8 mode 20: predicted-MV copy from ref 1 + residual
+0x01ffb118 VxBlock8x8_CopyRef2Res  # 8x8 mode 21: predicted-MV copy from ref 2 + residual
+0x01ffb13c VxBlock8x8_MvDeltaRef0Res  # 8x8 mode 16: coded-MV copy from ref 0 + residual
+0x01ffb148 VxBlock8x8_MvDeltaRef1Res  # 8x8 mode 17: coded-MV copy from ref 1 + residual
+0x01ffb154 VxBlock8x8_MvDeltaRef2Res  # 8x8 mode 18: coded-MV copy from ref 2 + residual
+0x01ffb178 VxBlock8x8_BilinearRes  # 8x8 mode 23: planar intra + residual
+0x01ffb18c VxBlock8x8_CopyRef0AddDCRes  # 8x8 mode 10: MV+offset copy from ref 0 + residual
+0x01ffb1a4 VxBlock8x8_IntraRes  # 8x8 mode 22: whole-block intra prediction + residual
+0x01ffb1c0 VxBlock8x8_Intra4x4Res  # 8x8 mode 19: per-4x4 intra modes + residual
+0x01ffb1dc VxBlock8x8_SplitTopBottom  # 8x8 mode 2: decodes two 8x4 halves (func_01ffb5a8, luma +0x400)
+0x01ffb208 VxBlock8x8_SplitLeftRight  # 8x8 mode 0: decodes two 4x8 halves (func_01ffc1e8, pos +4)
+0x01ffb234 VxBlock8x8_SplitTopBottomRes  # 8x8 mode 13: two 8x4 halves, then residual for the 8x8 block
+0x01ffb26c VxBlock8x8_SplitLeftRightRes  # 8x8 mode 8: two 4x8 halves, then residual for the 8x8 block
+0x01ffb304 VxBlock8x8_Decode  # reads exp-Golomb block mode, jumps via 24-entry table 0x01FFB2A4; from 16x8/8x16 splits
+0x01ffb318 VxBilinear_FillChroma4x2  # chroma 4x2 (interleaved) interior fill by midpoints from corner +0x106
+0x01ffb3a0 VxBilinear_PredictChroma4x2  # chroma 4x2 planar: corner = avg(top,left)+2*se at +0x106, then VxBilinear_FillChroma4x2
+0x01ffb3cc VxBilinear_FillLuma8x4  # luma 8x4 interior: midpoints from corner +0x307, then four 4x2 quadrants (func_01ffc52c)
+0x01ffb428 VxBilinear_Predict8x4  # planar intra 8x4: coded luma corner +0x307, fill, then U and V via VxBilinear_PredictChroma4x2
+0x01ffb478 VxBlock8x4_CopyRef0  # 8x4 mode 1 (table 0x01FFB568): copy from ref 0 at predicted MV, h=4
+0x01ffb484 VxBlock8x4_CopyRef1  # 8x4 mode 9: copy from ref frame 1 at predicted MV, h=4
+0x01ffb490 VxBlock8x4_CopyRef2  # 8x4 slot 14: func_01ffa61c (8-wide MC) from ref2 ([r0-0x10]) at predicted MV fp/ip, h=4
+0x01ffb4a8 VxBlock8x4_MvDeltaRef0  # 8x4 slot 4: func_01ffa648 (predicted MV + 2 se deltas) from ref0 ([r0-0x20]), h=4
+0x01ffb4b4 VxBlock8x4_MvDeltaRef1  # 8x4 slot 5: func_01ffa648 (predicted MV + 2 se deltas) from ref1 ([r0-0x18]), h=4
+0x01ffb4c0 VxBlock8x4_MvDeltaRef2  # 8x4 slot 6: func_01ffa648 (predicted MV + 2 se deltas) from ref2 ([r0-0x10]), h=4
+0x01ffb4d8 VxBlock8x4_Bilinear  # 8x4 slot 7: keeps fp/ip (predicted MV), calls func_01ffb428 (bilinear corner prediction)
+0x01ffb4e4 VxBlock8x4_CopyRef0AddDC  # 8x4 slot 3: func_01ffa89c height 4 (ref0, explicit MV + luma/U/V DC offsets)
+0x01ffb4f0 VxBlock8x4_Intra  # 8x4 slot 11: spatial intra prediction func_01ff849c with w=8 h=4
+0x01ffb500 VxBlock8x4_Intra4x4  # 8x4 slot 15: per-4x4 intra modes func_01ff84f8 with w=8 h=4
+0x01ffb510 VxBlock8x4_SplitTopBottom  # 8x4 slot 2: two 8x2 halves via VxBlock8x2_Decode, luma +0x200, chroma +0x100
+0x01ffb53c VxBlock8x4_SplitLeftRight  # 8x4 slot 0: two 4x4 halves via VxBlock4x4_Decode, offsets +4
+0x01ffb5a8 VxBlock8x4_Decode  # reads ue block mode (func_01ff83fc) and jumps via 16-entry table data_01ffb568
+0x01ffb5bc VxBilinear_PredictChroma4x1  # chroma corner +6 = avg(above,left)+2*se, fills 4x1 by halving (interleaved UV, stride 2)
+0x01ffb618 VxBilinear_FillLuma8x2  # fills 8x2 luma by repeated averaging of edges and corner +0x107 (also from func_01ff9fd4)
+0x01ffb740 VxBilinear_Predict8x2  # luma corner (row1,col7) = avg(above,left)+2*se, VxBilinear_FillLuma8x2; U and V 4x1
+0x01ffb790 VxBlock8x2_CopyRef0  # 8x2 slot 1: func_01ffa61c (8-wide MC) from ref0 ([r0-0x20]) at predicted MV fp/ip, h=2
+0x01ffb79c VxBlock8x2_CopyRef1  # 8x2 slot 9: func_01ffa61c (8-wide MC) from ref1 ([r0-0x18]) at predicted MV fp/ip, h=2
+0x01ffb7a8 VxBlock8x2_CopyRef2  # 8x2 slot 14: func_01ffa61c (8-wide MC) from ref2 ([r0-0x10]) at predicted MV fp/ip, h=2
+0x01ffb7c0 VxBlock8x2_MvDeltaRef0  # 8x2 slot 4: func_01ffa648 (predicted MV + 2 se deltas) from ref0 ([r0-0x20]), h=2
+0x01ffb7cc VxBlock8x2_MvDeltaRef1  # 8x2 slot 5: func_01ffa648 (predicted MV + 2 se deltas) from ref1 ([r0-0x18]), h=2
+0x01ffb7d8 VxBlock8x2_MvDeltaRef2  # 8x2 slot 6: func_01ffa648 (predicted MV + 2 se deltas) from ref2 ([r0-0x10]), h=2
+0x01ffb7f0 VxBlock8x2_Bilinear  # 8x2 slot 7: keeps fp/ip (predicted MV), calls VxBilinear_Predict8x2 (bilinear corner prediction)
+0x01ffb7fc VxBlock8x2_CopyRef0AddDC  # 8x2 slot 3: func_01ffa89c height 2 (ref0, explicit MV + luma/U/V DC offsets)
+0x01ffb808 VxBlock8x2_IntraNone  # 8x2 slot 11 (Intra in other sizes): just returns; 8x2 has no intra mode
+0x01ffb80c VxBlock8x2_Intra4x4None  # 8x2 slot 15 (Intra4x4 in other sizes): just returns
+0x01ffb810 VxBlock8x2_SplitLeftRight  # 8x2 slot 0: two 4x2 halves via func_01ffc6f0 (4x2 decode), offsets +4
+0x01ffb87c VxBlock8x2_Decode  # reads ue block mode (func_01ff83fc) and jumps via 16-entry table data_01ffb83c
+0x01ffb8a0 VxMC_Copy4  # 4-wide MC: MV fp/ip -> offset saved at [[r0+0x10]], copies luma + interleaved UV via worker by src&3
+0x01ffb8cc VxMC_Copy4MvDelta  # as VxMC_Copy4 but first adds two se deltas (func_01ff8440) to the predicted MV fp/ip
+0x01ffb908 VxMC_Copy4Aligned  # VxMC_Copy4 worker, src&3==0: word copy of h luma rows and h/2 chroma rows, stride 0x100
+0x01ffb968 VxMC_Copy4Misaligned1  # VxMC_Copy4 worker, src&3==1: luma word from addr-1 >>8 | next byte<<24; chroma words
+0x01ffb9d8 VxMC_Copy4Misaligned2  # VxMC_Copy4 worker, src&3==2: luma and chroma from two halfwords per row
+0x01ffba50 VxMC_Copy4Misaligned3  # VxMC_Copy4 worker, src&3==3: luma byte | word<<8; chroma from halfwords
+0x01ffbac4 VxMC_Copy4AddDC  # 4-wide copy from ref0 ([r0-0x20]) at explicit se MV, adds 2*se to luma, U, V; clamps 0..255
+0x01ffbc14 VxBilinear_FillChroma2x8  # fills one 2x8 chroma plane (stride 2 bytes) from edges and corner +0x702 by averaging
+0x01ffbd38 VxBilinear_PredictChroma2x8  # chroma corner +0x702 = avg(above,left)+2*se, then VxBilinear_FillChroma2x8
+0x01ffbd64 VxBilinear_FillLuma4x16  # midpoints of 4x16 luma from corner +0xF03, then 4 calls func_01ffcdf0 (2x8 quadrants)
+0x01ffbdbc VxBilinear_Predict4x16  # luma corner (row15,col3) = avg(above,left)+2*se, FillLuma4x16; U and V 2x8
+0x01ffbe0c VxBlock4x16_CopyRef0  # 4x16 slot 1: VxMC_Copy4 from ref0 ([r0-0x20]) at predicted MV fp/ip, h=16
+0x01ffbe18 VxBlock4x16_CopyRef1  # 4x16 slot 9: VxMC_Copy4 from ref1 ([r0-0x18]) at predicted MV fp/ip, h=16
+0x01ffbe24 VxBlock4x16_CopyRef2  # 4x16 slot 14: VxMC_Copy4 from ref2 ([r0-0x10]) at predicted MV fp/ip, h=16
+0x01ffbe3c VxBlock4x16_MvDeltaRef0  # 4x16 slot 4: VxMC_Copy4MvDelta (predicted MV + 2 se deltas) from ref0 ([r0-0x20]), h=16
+0x01ffbe48 VxBlock4x16_MvDeltaRef1  # 4x16 slot 5: VxMC_Copy4MvDelta (predicted MV + 2 se deltas) from ref1 ([r0-0x18]), h=16
+0x01ffbe54 VxBlock4x16_MvDeltaRef2  # 4x16 slot 6: VxMC_Copy4MvDelta (predicted MV + 2 se deltas) from ref2 ([r0-0x10]), h=16
+0x01ffbe6c VxBlock4x16_Bilinear  # 4x16 slot 7: keeps fp/ip (predicted MV), calls VxBilinear_Predict4x16 (bilinear corner prediction)
+0x01ffbe78 VxBlock4x16_CopyRef0AddDC  # 4x16 slot 3: VxMC_Copy4AddDC height 16 (ref0, explicit MV + luma/U/V DC offsets)
+0x01ffbe84 VxBlock4x16_Intra  # 4x16 slot 11: spatial intra prediction func_01ff849c with w=4 h=16
+0x01ffbe94 VxBlock4x16_Intra4x4  # 4x16 slot 15: per-4x4 intra modes func_01ff84f8 with w=4 h=16
+0x01ffbea4 VxBlock4x16_SplitTopBottom  # 4x16 slot 2: two 4x8 halves via VxBlock4x8_Decode, luma +0x800, chroma +0x400
+0x01ffbed0 VxBlock4x16_SplitLeftRight  # 4x16 slot 0: two 2x16 halves via func_01ffcd80 (2x16), offsets +2
+0x01ffbf3c VxBlock4x16_Decode  # reads ue block mode (func_01ff83fc) and jumps via 16-entry table data_01ffbefc
+0x01ffbf50 VxBilinear_FillChroma2x4  # fills one 2x4 chroma plane from edges and corner +0x302 (also from func_01ffaa24)
+0x01ffbfd8 VxBilinear_PredictChroma2x4  # chroma corner +0x302 = avg(above,left)+2*se, then VxBilinear_FillChroma2x4
+0x01ffc004 VxBilinear_FillLuma4x8  # midpoints of 4x8 luma from corner +0x703, then 4 calls func_01ffd0a0 (2x4 quadrants)
+0x01ffc068 VxBilinear_Predict4x8  # luma corner (row7,col3) = avg(above,left)+2*se, FillLuma4x8; U and V 2x4
+0x01ffc0b8 VxBlock4x8_CopyRef0  # 4x8 slot 1: VxMC_Copy4 from ref0 ([r0-0x20]) at predicted MV fp/ip, h=8
+0x01ffc0c4 VxBlock4x8_CopyRef1  # 4x8 slot 9: VxMC_Copy4 from ref1 ([r0-0x18]) at predicted MV fp/ip, h=8
+0x01ffc0d0 VxBlock4x8_CopyRef2  # 4x8 slot 14: VxMC_Copy4 from ref2 ([r0-0x10]) at predicted MV fp/ip, h=8
+0x01ffc0e8 VxBlock4x8_MvDeltaRef0  # 4x8 slot 4: VxMC_Copy4MvDelta (predicted MV + 2 se deltas) from ref0 ([r0-0x20]), h=8
+0x01ffc0f4 VxBlock4x8_MvDeltaRef1  # 4x8 slot 5: VxMC_Copy4MvDelta (predicted MV + 2 se deltas) from ref1 ([r0-0x18]), h=8
+0x01ffc100 VxBlock4x8_MvDeltaRef2  # 4x8 slot 6: VxMC_Copy4MvDelta (predicted MV + 2 se deltas) from ref2 ([r0-0x10]), h=8
+0x01ffc118 VxBlock4x8_Bilinear  # 4x8 slot 7: keeps fp/ip (predicted MV), calls VxBilinear_Predict4x8 (bilinear corner prediction)
+0x01ffc124 VxBlock4x8_CopyRef0AddDC  # 4x8 slot 3: VxMC_Copy4AddDC height 8 (ref0, explicit MV + luma/U/V DC offsets)
+0x01ffc130 VxBlock4x8_Intra  # 4x8 slot 11: spatial intra prediction func_01ff849c with w=4 h=8
+0x01ffc140 VxBlock4x8_Intra4x4  # 4x8 slot 15: per-4x4 intra modes func_01ff84f8 with w=4 h=8
+0x01ffc150 VxBlock4x8_SplitTopBottom  # 4x8 slot 2: two 4x4 halves via VxBlock4x4_Decode, luma +0x400, chroma +0x200
+0x01ffc17c VxBlock4x8_SplitLeftRight  # 4x8 slot 0: two 2x8 halves via func_01ffd054 (2x8), offsets +2
+0x01ffc1e8 VxBlock4x8_Decode  # reads ue block mode (func_01ff83fc) and jumps via 16-entry table data_01ffc1a8
+0x01ffc1fc VxBilinear_FillChroma2x2  # fills one 2x2 chroma plane from edges and corner +0x102 by averaging
+0x01ffc230 VxBilinear_PredictChroma2x2  # chroma corner +0x102 = avg(above,left)+2*se, then VxBilinear_FillChroma2x2
+0x01ffc25c VxBilinear_FillLuma4x4  # fills 4x4 luma from edges and corner +0x303 by averaging (also from func_01ffaf90)
+0x01ffc360 VxBilinear_Predict4x4  # luma corner (row3,col3) = avg(above,left)+2*se, FillLuma4x4; U and V 2x2
+0x01ffc3b0 VxBlock4x4_CopyRef0  # 4x4 slot 1: VxMC_Copy4 from ref0 ([r0-0x20]) at predicted MV fp/ip, h=4
+0x01ffc3bc VxBlock4x4_CopyRef1  # 4x4 slot 9: VxMC_Copy4 from ref1 ([r0-0x18]) at predicted MV fp/ip, h=4
+0x01ffc3c8 VxBlock4x4_CopyRef2  # 4x4 slot 14: VxMC_Copy4 from ref2 ([r0-0x10]) at predicted MV fp/ip, h=4
+0x01ffc3e0 VxBlock4x4_MvDeltaRef0  # 4x4 slot 4: VxMC_Copy4MvDelta (predicted MV + 2 se deltas) from ref0 ([r0-0x20]), h=4
+0x01ffc3ec VxBlock4x4_MvDeltaRef1  # 4x4 slot 5: VxMC_Copy4MvDelta (predicted MV + 2 se deltas) from ref1 ([r0-0x18]), h=4
+0x01ffc3f8 VxBlock4x4_MvDeltaRef2  # 4x4 slot 6: VxMC_Copy4MvDelta (predicted MV + 2 se deltas) from ref2 ([r0-0x10]), h=4
+0x01ffc410 VxBlock4x4_Bilinear  # 4x4 slot 7: keeps fp/ip (predicted MV), calls VxBilinear_Predict4x4 (bilinear corner prediction)
+0x01ffc41c VxBlock4x4_CopyRef0AddDC  # 4x4 slot 3: VxMC_Copy4AddDC height 4 (ref0, explicit MV + luma/U/V DC offsets)
+0x01ffc428 VxBlock4x4_Intra  # 4x4 slot 11: spatial intra prediction func_01ff849c with w=4 h=4
+0x01ffc438 VxBlock4x4_Intra4x4  # 4x4 slot 15: per-4x4 intra modes func_01ff84f8 with w=4 h=4
+0x01ffc448 VxBlock4x4_SplitTopBottom  # 4x4 slot 2: two 4x2 halves via func_01ffc6f0 (4x2 decode), luma +0x200, chroma +0x100
+0x01ffc474 VxBlock4x4_SplitLeftRight  # 4x4 slot 0: two 2x4 halves via func_01ffd264 (2x4), offsets +2
+0x01ffc4e0 VxBlock4x4_Decode  # reads ue block mode (func_01ff83fc) and jumps via 16-entry table data_01ffc4a0
+0x01ffc4f4 VxBilinear_PredictChroma2x1  # chroma corner +2 = avg(above,left)+2*se, [r4] = avg(left,corner)
+0x01ffc52c VxBilinear_FillLuma4x2  # fills 4x2 luma from edges and corner +0x103 by averaging (also from func_01ffb3cc)
+0x01ffc5b4 VxBilinear_Predict4x2  # luma corner (row1,col3) = avg(above,left)+2*se, FillLuma4x2; U and V 2x1
+0x01ffc604 VxBlock4x2_CopyRef0  # 4x2 slot 1: VxMC_Copy4 from ref0 ([r0-0x20]) at predicted MV fp/ip, h=2
+0x01ffc610 VxBlock4x2_CopyRef1  # 4x2 slot 9: VxMC_Copy4 from ref1 ([r0-0x18]) at predicted MV fp/ip, h=2
+0x01ffc61c VxBlock4x2_CopyRef2  # 4x2 slot 14: VxMC_Copy4 from ref2 ([r0-0x10]) at predicted MV fp/ip, h=2
+0x01ffc634 VxBlock4x2_MvDeltaRef0  # 4x2 slot 4: VxMC_Copy4MvDelta (predicted MV + 2 se deltas) from ref0 ([r0-0x20]), h=2
+0x01ffc640 VxBlock4x2_MvDeltaRef1  # 4x2 slot 5: VxMC_Copy4MvDelta (predicted MV + 2 se deltas) from ref1 ([r0-0x18]), h=2
+0x01ffc64c VxBlock4x2_MvDeltaRef2  # 4x2 slot 6: VxMC_Copy4MvDelta (predicted MV + 2 se deltas) from ref2 ([r0-0x10]), h=2
+0x01ffc664 VxBlock4x2_Bilinear  # 4x2 slot 7: keeps fp/ip (predicted MV), calls VxBilinear_Predict4x2 (bilinear corner prediction)
+0x01ffc670 VxBlock4x2_CopyRef0AddDC  # 4x2 slot 3: VxMC_Copy4AddDC height 2 (ref0, explicit MV + luma/U/V DC offsets)
+0x01ffc67c VxBlock4x2_IntraNone  # 4x2 slot 11 (Intra in other sizes): just returns; 4x2 has no intra mode
+0x01ffc680 VxBlock4x2_Intra4x4None  # 4x2 slot 15 (Intra4x4 in other sizes): just returns
+0x01ffc684 VxBlock4x2_SplitLeftRight  # 4x2 slot 0: two 2x2 halves via func_01ffd3dc (2x2), offsets +2
+0x01ffc6f0 VxBlock4x2_Decode  # reads ue block mode (VxBits_ReadUE) and jumps via 16-entry table data_01ffc6b0
+0x01ffc704 VxMC_Copy2  # copies 2-wide x r4 luma + interleaved UV from ref (r5/r6) at predicted MV fp/ip, stores MV at [r0+0x10]
+0x01ffc72c VxMC_Copy2MvDelta  # adds 2 se MV deltas to predicted MV fp/ip, then same copy as VxMC_Copy2 (aligned/odd paths)
+0x01ffc84c VxMC_Copy2AddDC  # explicit se MV + se Y/U/V offsets (x2, clamped 0..255) added to a 2-wide copy from ref0 [r0-0x20]
+0x01ffc944 VxBilinear_PredictChroma1x8  # one chroma column: bottom = avg(above,left)+2*se, rows 0-6 interpolated to above
+0x01ffc9e8 VxBilinear_Predict2x16  # luma corner (row15,col1) = avg(above,left)+2*se, inline 2x16 fill; U and V 1x8
+0x01ffcc94 VxBlock2x16_CopyRef0  # 2x16 slot 1: VxMC_Copy2 from ref0 ([r0-0x20]) at predicted MV fp/ip, h=16
+0x01ffcca0 VxBlock2x16_CopyRef1  # 2x16 slot 9: VxMC_Copy2 from ref1 ([r0-0x18]) at predicted MV fp/ip, h=16
+0x01ffccac VxBlock2x16_CopyRef2  # 2x16 slot 14: VxMC_Copy2 from ref2 ([r0-0x10]) at predicted MV fp/ip, h=16
+0x01ffccc4 VxBlock2x16_MvDeltaRef0  # 2x16 slot 4: VxMC_Copy2MvDelta from ref0 ([r0-0x20]), h=16
+0x01ffccd0 VxBlock2x16_MvDeltaRef1  # 2x16 slot 5: VxMC_Copy2MvDelta from ref1 ([r0-0x18]), h=16
+0x01ffccdc VxBlock2x16_MvDeltaRef2  # 2x16 slot 6: VxMC_Copy2MvDelta from ref2 ([r0-0x10]), h=16
+0x01ffccf4 VxBlock2x16_Bilinear  # 2x16 slot 7: keeps fp/ip (predicted MV), calls VxBilinear_Predict2x16
+0x01ffcd00 VxBlock2x16_CopyRef0AddDC  # 2x16 slot 3: VxMC_Copy2AddDC height 16
+0x01ffcd0c VxBlock2x16_IntraNone  # 2x16 slot 11 (Intra in other sizes): just returns
+0x01ffcd10 VxBlock2x16_Intra4x4None  # 2x16 slot 15 (Intra4x4 in other sizes): just returns
+0x01ffcd14 VxBlock2x16_SplitTopBottom  # 2x16 slot 2: two 2x8 halves via VxBlock2x8_Decode, luma +0x800, chroma +0x400
+0x01ffcd80 VxBlock2x16_Decode  # reads ue block mode and jumps via table data_01ffcd40 (slot 0 empty: no left/right split)
+0x01ffcd94 VxBilinear_PredictChroma1x4  # one chroma column: bottom = avg(above,left)+2*se, rows 0-2 interpolated
+0x01ffcdf0 VxBilinear_FillLuma2x8  # fills 2x8 luma from edges and corner +0x701 by averaging (also from func_01ffbd64)
+0x01ffcf18 VxBilinear_Predict2x8  # luma corner (row7,col1) = avg(above,left)+2*se, FillLuma2x8; U and V 1x4
+0x01ffcf68 VxBlock2x8_CopyRef0  # 2x8 slot 1: VxMC_Copy2 from ref0 ([r0-0x20]) at predicted MV fp/ip, h=8
+0x01ffcf74 VxBlock2x8_CopyRef1  # 2x8 slot 9: VxMC_Copy2 from ref1 ([r0-0x18]) at predicted MV fp/ip, h=8
+0x01ffcf80 VxBlock2x8_CopyRef2  # 2x8 slot 14: VxMC_Copy2 from ref2 ([r0-0x10]) at predicted MV fp/ip, h=8
+0x01ffcf98 VxBlock2x8_MvDeltaRef0  # 2x8 slot 4: VxMC_Copy2MvDelta from ref0 ([r0-0x20]), h=8
+0x01ffcfa4 VxBlock2x8_MvDeltaRef1  # 2x8 slot 5: VxMC_Copy2MvDelta from ref1 ([r0-0x18]), h=8
+0x01ffcfb0 VxBlock2x8_MvDeltaRef2  # 2x8 slot 6: VxMC_Copy2MvDelta from ref2 ([r0-0x10]), h=8
+0x01ffcfc8 VxBlock2x8_Bilinear  # 2x8 slot 7: keeps fp/ip (predicted MV), calls VxBilinear_Predict2x8
+0x01ffcfd4 VxBlock2x8_CopyRef0AddDC  # 2x8 slot 3: VxMC_Copy2AddDC height 8
+0x01ffcfe0 VxBlock2x8_IntraNone  # 2x8 slot 11 (Intra in other sizes): just returns
+0x01ffcfe4 VxBlock2x8_Intra4x4None  # 2x8 slot 15 (Intra4x4 in other sizes): just returns
+0x01ffcfe8 VxBlock2x8_SplitTopBottom  # 2x8 slot 2: two 2x4 halves via VxBlock2x4_Decode, luma +0x400, chroma +0x200
+0x01ffd054 VxBlock2x8_Decode  # reads ue block mode and jumps via table data_01ffd014 (slot 0 empty)
+0x01ffd068 VxBilinear_PredictChroma1x2  # one chroma column: bottom = avg(above,left)+2*se, top = avg(above,bottom)
+0x01ffd0a0 VxBilinear_FillLuma2x4  # fills 2x4 luma from edges and corner +0x301 (also 4x from VxBilinear_FillLuma4x8)
+0x01ffd128 VxBilinear_Predict2x4  # luma corner (row3,col1) = avg(above,left)+2*se, FillLuma2x4; U and V 1x2
+0x01ffd178 VxBlock2x4_CopyRef0  # 2x4 slot 1: VxMC_Copy2 from ref0 ([r0-0x20]) at predicted MV fp/ip, h=4
+0x01ffd184 VxBlock2x4_CopyRef1  # 2x4 slot 9: VxMC_Copy2 from ref1 ([r0-0x18]) at predicted MV fp/ip, h=4
+0x01ffd190 VxBlock2x4_CopyRef2  # 2x4 slot 14: VxMC_Copy2 from ref2 ([r0-0x10]) at predicted MV fp/ip, h=4
+0x01ffd1a8 VxBlock2x4_MvDeltaRef0  # 2x4 slot 4: VxMC_Copy2MvDelta from ref0 ([r0-0x20]), h=4
+0x01ffd1b4 VxBlock2x4_MvDeltaRef1  # 2x4 slot 5: VxMC_Copy2MvDelta from ref1 ([r0-0x18]), h=4
+0x01ffd1c0 VxBlock2x4_MvDeltaRef2  # 2x4 slot 6: VxMC_Copy2MvDelta from ref2 ([r0-0x10]), h=4
+0x01ffd1d8 VxBlock2x4_Bilinear  # 2x4 slot 7: keeps fp/ip (predicted MV), calls VxBilinear_Predict2x4
+0x01ffd1e4 VxBlock2x4_CopyRef0AddDC  # 2x4 slot 3: VxMC_Copy2AddDC height 4
+0x01ffd1f0 VxBlock2x4_IntraNone  # 2x4 slot 11 (Intra in other sizes): just returns
+0x01ffd1f4 VxBlock2x4_Intra4x4None  # 2x4 slot 15 (Intra4x4 in other sizes): just returns
+0x01ffd1f8 VxBlock2x4_SplitTopBottom  # 2x4 slot 2: two 2x2 halves via VxBlock2x2_Decode, luma +0x200, chroma +0x100
+0x01ffd264 VxBlock2x4_Decode  # reads ue block mode and jumps via table data_01ffd224 (slot 0 empty)
+0x01ffd278 VxBilinear_PredictChroma1x1  # one chroma sample = avg(above,left)+2*se
+0x01ffd2a0 VxBilinear_Predict2x2  # luma corner (row1,col1) = avg(above,left)+2*se, other 3 averaged; U and V 1x1
+0x01ffd31c VxBlock2x2_CopyRef0  # 2x2 slot 1: VxMC_Copy2 from ref0 ([r0-0x20]) at predicted MV fp/ip, h=2
+0x01ffd328 VxBlock2x2_CopyRef1  # 2x2 slot 9: VxMC_Copy2 from ref1 ([r0-0x18]) at predicted MV fp/ip, h=2
+0x01ffd334 VxBlock2x2_CopyRef2  # 2x2 slot 14: VxMC_Copy2 from ref2 ([r0-0x10]) at predicted MV fp/ip, h=2
+0x01ffd34c VxBlock2x2_MvDeltaRef0  # 2x2 slot 4: VxMC_Copy2MvDelta from ref0 ([r0-0x20]), h=2
+0x01ffd358 VxBlock2x2_MvDeltaRef1  # 2x2 slot 5: VxMC_Copy2MvDelta from ref1 ([r0-0x18]), h=2
+0x01ffd364 VxBlock2x2_MvDeltaRef2  # 2x2 slot 6: VxMC_Copy2MvDelta from ref2 ([r0-0x10]), h=2
+0x01ffd37c VxBlock2x2_Bilinear  # 2x2 slot 7: keeps fp/ip (predicted MV), calls VxBilinear_Predict2x2
+0x01ffd388 VxBlock2x2_CopyRef0AddDC  # 2x2 slot 3: VxMC_Copy2AddDC height 2
+0x01ffd394 VxBlock2x2_IntraNone  # 2x2 slot 11 (Intra in other sizes): just returns
+0x01ffd398 VxBlock2x2_Intra4x4None  # 2x2 slot 15 (Intra4x4 in other sizes): just returns
+0x01ffd3dc VxBlock2x2_Decode  # ue mode -> table data_01ffd39c (no splits); its span also holds the residual loop .L01ffd410
+0x01ffd644 VxResidual_Decode4x4  # CAVLC-style 4x4: nC ctx, coeff token/levels/runs (DTCM tables), dequant, IDCT, add+clamp
+0x01ffdc70 VxVideo_YuvToRgb555  # Y + interleaved UV planes -> RGB555 words via DTCM tables 0x027E0B40, 2 rows/pass, -4 dither
+0x01ffe1d0 VxAudio_ClearExcitation  # zeroes 128 words (0x200 bytes) at r3+0x200
+0x01ffe1f8 VxAudio_BuildPitchExcitation  # 128 samples from history at lag (0x7F-r6), ends ramped 1..7/16, middle /2
+0x01ffe414 VxAudio_DecodeLpcCoefs  # base + 3 codebook vectors (idx +0x70..0x72) -> 8 reflection coefs (+8), step-up to LPC
+0x01ffe584 VxAudio_AddCodebookVector  # adds 8 s16 from [r4] to the 8 coefficient registers r5..ip
+0x01ffe5c8 VxAudio_LpcSynthesis  # 8-tap Q14 all-pole filter over r2 samples, memory at +0x78, output to [+0x74]
+0x01ffe890 VxAudio_InterpolateLpc  # coefficient registers = (regs + 8 words at r2) / 2
+0x01ffe8f8 VxAudio_SynthesizeFrame  # stores coefs in +0x28/+0x48 by parity +0x6C, 4x32-sample subframes with interpolated LPC
+0x01ffe968 VxAudio_ResetDecoder  # gain +0x68 from table, parity +0x6C = 1, clears 8-word filter memory +0x78
+0x01ffe998 VxAudio_DecodeFrame  # header lag 0x7F -> key frame else delta; 128 samples clamped to s16 at [+4]; returns size
+0x01ffea14 VxAudio_DecodeExcitation  # LPC idx (3x6 bits), gain step (table +0x14C0), 2-bit mode, then 2/3-bit pulse decoding
+0x01ffea8c VxAudio_DecodeKeyFrame  # ResetDecoder, ClearExcitation, excitation, LPC from base +0x14D0, one 128-sample synthesis
+0x01ffeacc VxAudio_DecodeDeltaFrame  # copies excitation history, pitch (lag 0x7E = none), LPC relative to +8, 4 subframes
+0x02000bb0 OSi_ReferSymbol  # empty crt0 stub, called with "[SDK+Actimagine:VX]" middleware string (USA 0x02000b60)
+0x02000bb4 NitroStartUp  # empty weak crt0 hook called by _start between _fp_init-like and static-init calls
+0x02000bf0 NitroMain  # _start jumps here: heap, GX/VRAM/OAM setup, SND_Init, loops VxPlayer_PlayVideo, waits for A
+0x02000f0c VxAllocCallback  # the app's VX alloc callback: ldr ip/bx veneer to malloc
+0x02000f18 VxFreeCallback  # the app's VX free callback: ldr ip/bx veneer to free
+0x02000f24 VxPlayer_SoundAlarmCallback  # SND alarm handler: increments 64-bit played-block counter at 0x02240590
+0x02000f48 VxPlayer_StartSound  # clears both PCM buffers, timer 0xFFB0FF/rate, ch0 pan 0 / ch1 pan 0x7F, alarm, starts
+0x020010d0 VxPlayer_StopSound  # SND_StopTimer + SND_UnlockChannel for channels 0-1, flush
+0x02001100 VxPlayer_VBlankIntr  # VBlank IRQ: if frame ready (+0x454 == 0) set it and VxPlayer_SwapBuffers; IRQ check flag
+0x02001140 VxPlayer_GetMainBackBuffer  # 0x06820000 (VRAM B) or 0x06800000 (VRAM A) by display flag +0x450
+0x02001160 VxPlayer_GetSubBackBuffer  # 0x06600000 (sub OBJ VRAM) or G2S_GetBG2ScrPtr() by display flag +0x450
+0x02001184 VxPlayer_SwapBuffers  # main VRAM display A/B (GX_SetGraphicsMode 2/6), sub DISPCNT OBJ/BG2, toggles +0x450
+0x020011f8 VxPlayer_FrameAlarmCallback  # periodic OS alarm: sets frame tick flag [0x02240560] = 1
+0x0200120c VxPlayer_PlayVideo  # opens VX streams 0x02008DE4/0x0216F770, decodes frames to both screens with PCM audio
+0x02001774 GX_SetGraphicsMode  # DISPCNT = mode<<16 | bgMode | bg0_2d3d<<3, saves mode 0x022409BC (USA same name)
+0x020017e8 GX_DispOn  # restores saved display mode into DISPCNT (USA same name)
+0x02001834 GX_DispOff  # saves DISPCNT display mode bits and clears them (USA same name)
+0x020018ac GX_Init  # POWCNT setup, GX_InitGXState, lock ID, DISPSTAT/DISPCNT clear, BG affine = 0x100 (USA same name)
+0x02001a30 GX_InitGXState  # clears VRAM bank state 0x022409C0 and VRAMCNT registers (USA same name)
+0x02001ab0 GX_DisableBankForLCDC  # disableBankForX_(&state.lcdc 0x022409C0) (USA same name)
+0x02001ac4 disableBankForX_  # clears VRAMCNT A-I for set bits of *state, OSi_UnlockVram, returns mask (USA same name)
+0x0200098c INITi_CpuClear32  # crt0 fill loop (value r0, dst r1, bytes r2), called 3x by _start; same body as USA 0x0200093c
+0x02001ba8 GX_ResetBankForSubOBJ  # resetBankForX_(&vramState.subObj 0x022409D4); gx_vramcnt.c
+0x02001bbc GX_ResetBankForSubBG  # resetBankForX_(&vramState.subBg 0x022409D2); gx_vramcnt.c
+0x02001bd0 resetBankForX_  # (u16 *bank): clears it, ORs old banks into lcdc 0x022409C0, GX_VRAMCNT_SetLCDC_; returns old (USA name)
+0x02001c08 GX_SetBankForSubOBJ  # state +0x14; bank D -> VRAMCNT_D 0x84 / bank I -> VRAMCNT_I 0x82; rest back to LCDC
+0x02001c84 GX_SetBankForSubBG  # state +0x12; C -> 0x04000242=0x84, H -> 0x04000248=0x81, H+I -> also 0x04000249=0x81
+0x02001d30 GX_SetBankForLCDC  # lcdc 0x022409C0 |= banks, tail-calls GX_VRAMCNT_SetLCDC_
+0x02001e88 GXS_LoadOAM  # (src, offset, size) to sub OAM 0x07000400: MI_DmaCopy32 if default DMA set and size>0x30, else CPU copy
+0x02001ef0 OS_WaitIrq  # (clear, mask): optional clear of IRQ check flag 0x027E3FF8, OS_SleepThread(queue 0x027E1040) until set
+0x02001ff0 OSi_IrqCallback  # (index): DMA/timer callback table 0x022409DC (12 bytes each), sets check flag, disables irq if one-shot
+0x0200208c OS_IrqDummy  # empty IRQ handler (bx lr), only referenced from the IRQ table
+0x020022a0 OS_UnLockCartridge  # SDK alias: ldr/bx to OS_UnlockCartridge (same as demo/USA arm7 OS_UnLockCartridge)
+0x02002304 OS_ReadOwnerOfLockWord  # returns lock->ownerID (u16 at +4)
+0x0200233c OS_TryLockCartridge  # OSi_DoTryLockByWord(id, 0x027FFFE8, OSi_AllocateCartridgeBus, TRUE)
+0x0200235c OS_UnlockCartridge  # OSi_DoUnlockByWord(id, 0x027FFFE8, OSi_FreeCartridgeBus, TRUE)
+0x020023fc OS_UnlockByWord  # OSi_DoUnlockByWord(id, lock, ctrlFunc, FALSE)
+0x0200240c OSi_DoUnlockByWord  # owner check (-2 if not owner), irq off (or irq+fiq), clears owner, ctrlFunc, clears lock word
+0x0200249c OS_LockByWord  # OSi_DoLockByWord(id, lock, ctrlFunc, FALSE)
+0x020024ac OSi_DoLockByWord  # retries OSi_DoTryLockByWord with SVC_WaitByLoop(0x400) while it returns > 0
+0x020025f0 OS_SetThreadDestructor  # thread->destructor (+0xB4) = r1 (same offset as USA arm9)
+0x02002668 OSi_IdleThreadProc  # OS_EnableInterrupts then OS_Halt forever; entry of the idle thread made by OS_InitThread
+0x02002f88 OS_GetConsoleType  # stores and returns 0x82000001 (NITRO, dev card, 4MB) in 0x02008D98 (same as USA)
+0x02002fa0 OS_IsRunOnEmulator  # returns 0; used by SND IsCommandAvailable
+0x0200309c OS_Init  # OS_InitArena, PXI_Init, OS_InitLock, ..., OS_InitThread, OS_InitReset, CTRDG_Init, CARD_Init, PM_Init
+0x02003200 OS_GetInitArenaHi  # switch on arena id: 0x023E0000, 0x02700000/0, 0x02000000, DTCM stack-0x400, 0x027FF680, 0x037F8000
+0x020034f0 OS_CreateHeap  # (arena, start, end): first descriptor with size < 0 gets a 32-aligned free cell; returns index or -1
+0x02003590 OS_InitAlloc  # (arena, start, end, maxHeaps): heap info at start (table 0x02240CB8), descriptors 12 bytes; returns new lo
+0x0200364c OS_SetCurrentHeap  # (arena, heap): swaps info->currentHeap, returns the old one
+0x02003688 OS_FreeToHeap  # (arena, heap or -1 current, ptr): cell = ptr-0x20, DLExtract from allocated, DLInsert into free
+0x020038f0 DLExtract  # (list, cell): unlinks cell (prev +0, next +4), returns new head
+0x02003918 DLAddFront  # (list, cell): cell->next = list, cell->prev = 0, list->prev = cell; returns cell
+0x02003f1c OS_SetPeriodicAlarm  # (alarm, start64, period64, handler, arg): fills +0x24/+0x1C/+0/+4, OSi_InsertAlarm
+0x020042fc OS_WaitInterrupt  # (clear, mask): IME=1, Halt/enable/disable loop until IRQ check flag 0x027E3FF8 & mask, clears it
+0x02004460 OsCountZeroBits  # clz(r0); os_vramExclusive.c helper used by OSi_UnlockVram (USA name)
+0x02004530 OS_Terminate  # OS_DisableInterrupts + OS_Halt forever
+0x020047cc MIi_CpuClear32  # (value, dst, bytes): stmia word fill loop
+0x02004e38 SND_CountReservedCommand  # counts the reserved command list 0x02240DE0 with interrupts off
+0x02004e78 SND_CountFreeCommand  # counts the free command list 0x02240DD8 (AllocCommand pops it)
+0x0200553c PXI_Init  # ldr/bx veneer to PXI_InitFifo (same shape as USA PXI_Init)
+0x02005e6c PM_SetBackLight  # PM_SetBackLightAsync(.., PMi_DummyCallback, &result) + PMi_WaitBusy; returns result
+0x02005f38 PMi_SetLED  # PMi_SetLEDAsync(.., PMi_DummyCallback, &result) + PMi_WaitBusy
+0x02005fdc PMi_ReadRegister  # PMi_ReadRegisterAsync(.., PMi_DummyCallback, &result) + PMi_WaitBusy
+0x020063c0 PMi_DummyCallback  # *arg = result (str r0, [r1]); sync PM wrappers' callback
+0x02006458 CARD_Enable  # stores the enable flag at 0x022429F0; CARDi_InitCommon calls it with 1 unless boot type 2 (USA same)
+0x02006568 CARDi_GetRomAccessor  # returns &CARDi_ReadCard
+0x02006dfc CTRDGi_CallbackForSetPhi  # PXI tag 0x11 callback set by CTRDG_Init: clears busy flag 0x022432D4
+0x02007364 malloc  # MSL direct malloc: size 0 -> NULL, else __sys_alloc; VX alloc callback 0x02000F0C jumps here
+0x0200737c free  # NULL check, then __sys_free; VX free callback 0x02000F18 jumps here
+0x02007390 memset  # __fill_mem(dst, c, n), returns dst
+0x02007454 __sys_alloc  # OS_AllocFromHeap(arena 0, current heap -1, size)
+0x0200746c __sys_free  # OS_FreeToHeap(arena 0, current heap -1, ptr)
+0x02007a7c _fp_init  # empty; called from _start before NitroStartUp (USA same)
+0x02007a80 operator_delete  # if (p) free(p); used by VxStream_DeletingDtor
+0x02007a94 __call_static_initializers  # calls each pointer of the NULL-terminated table 0x02008D7C; from _start
+0x02007ac0 VxMemStream_Dtor  # vtable 0x02008DA4 slot 0: resets vtable to this class, then to base VxStream 0x02008DC8
+0x02007adc VxMemStream_DeletingDtor  # slot 1: dtor + VxMemStream_FreeVeneer (VX free callback)
+0x02007b08 VxMemStream_Close  # slot 6 (0x18): clears size +4, pos +8, buffer +0xC; called by VxPlayer_Release
+0x02007b1c VxMemStream_Vfunc14  # slot 5 (0x14): empty; called after each seek / frame read (probably sync for file streams)
+0x02007b20 VxMemStream_Vfunc10  # slot 4 (0x10): calls Read (slot 3) and returns 0 = data offset in the buffer
+0x02007b40 VxMemStream_Read  # slot 3 (0xC): (dst, len) clamped to size+4 - pos+8, MIi_CpuCopyFast from buf+0xC, pos += len
+0x02007b8c VxMemStream_Seek  # slot 2 (8): (pos) if pos <= size: pos+8 = pos, return 1; else 0
+0x02007ba4 VxMemStream_Open  # (buf, size): +0xC buffer, +4 size; returns 1
+0x02007bb4 VxMemStream_FreeVeneer  # ldr/bx to the VX free callback 0x02000F18
+0x02007bc0 VxMemStream_AllocVeneer  # ldr/bx to the VX alloc callback 0x02000F0C; Vx_CreateFromMemory allocs the stream with it
+0x02007bcc VxStream_Dtor  # abstract stream vtable 0x02008DC8 slot 0 (slots 2+ pure/0)
+0x02007bdc VxStream_DeletingDtor  # slot 1: sets base vtable, operator_delete
+0x02007bfc Vx_DecodeAudio  # API: NULL check, VxPlayer_DecodeAudioBlock(player, out) == 1; main decodes L then R per block
+0x02007c2c Vx_GetAudioBlockCount  # API: NULL check, VxPlayer_GetAudioBlockCount
+0x02007c50 Vx_SkipFrame  # API: NULL check, VxPlayer_SkipFrame == 1
+0x02007c80 Vx_BlitFrame  # API: (player, dst, stride) VxPlayer_BlitFrame == 1; main passes the two BG buffers, stride 0x100
+0x02007cb0 Vx_DecodeFrame  # API: NULL check, VxPlayer_DecodeFrame == 1
+0x02007ce0 Vx_Rewind  # API: calls 0x02008234 (seek to keyframe 0); main calls it when the frame count is reached
+0x02007d10 Vx_ReadFrame  # API: NULL check, VxPlayer_ReadFrame == 1; main loops while it returns true
+0x02007d40 Vx_GetFrameCount  # API: NULL check, calls 0x020084C8 (player +8 = header frame count)
+0x02007d64 Vx_GetFrameRate  # API: VxPlayer_GetFrameRate (16.16 fps); main derives samples per frame / alarm period
+0x02007d88 Vx_GetAudioSampleRate  # API: VxPlayer_GetAudioSampleRate; main passes it to the sound start (0x02000F48)
+0x02007dac Vx_Destroy  # API: VxPlayer_Dtor + VxPlayer_FreeVeneer
+0x02007dd0 Vx_CreateFromMemory  # (data, size, ringFrames, loop): new VxMemStream (0x10) + 0x130-byte VxPlayer, VxPlayer_Init
+0x02007ec4 VxPlayer_Init  # (player, stream, ringFrames, loop): middleware tag "[SDK+Actimagine:VX]" ref, VxPlayer_InitCore
+0x02007f04 VxPlayer_DecodeAudioBlock  # (player, out): per-channel state +0xB4 (0x14F4 each), func_01FFE998 at data +0x34, +0x100++
+0x02007f9c VxPlayer_GetAudioBlockCount  # returns +0xE8[+0xF0] (audio blocks in the current frame packet, high half of its header)
+0x02007fac VxPlayer_SkipFrame  # drops one decoded frame: +0x114++ if < +0x110, display ring index +0x128 wraps at +0xCC
+0x02007ff0 VxPlayer_BlitFrame  # (dst, stride): YUV planes of ring slot +0x128 -> RGB555 via func_01FFDC70 (w +0xC, h +0x10)
+0x02008090 VxPlayer_DecodeFrame  # rotates ref/ring indices +0x118..+0x124, VxFrame_DecodeMacroblocks, data +0x34 += used
+0x02008244 VxPlayer_SeekToKeyframe  # (index): seek table +0xF4 {frame, offset}, stream Seek, reads 4-byte packet header + packet
+0x02008330 VxPlayer_ReadFrame  # next packet: at frame count +8 rewinds if loop flag +0x12C else 0; double buffer +0xD0, ref ptrs
+0x020084d0 VxPlayer_GetFrameRate  # returns +0x14 (header +0x10, 16.16 fps)
+0x020084d8 VxPlayer_GetAudioSampleRate  # returns +0x1C (header +0x18, 32000)
+0x020084e0 VxPlayer_Release  # stream Close (slot 0x18) + delete, VxDec_FreeBuffers, frees packet buffers, seek table, audio
+0x020085bc VxPlayer_InitCore  # reads 0x30-byte header (magic 'VXDS'), width <= 0x100, VxDec_AllocBuffers, seek table, audio
+0x020088f4 VxPlayer_Dtor  # VxPlayer_Release, returns this
+0x02008908 VxPlayer_Ctor  # zeroes stream +0, buffer pointers +0xB4..+0xD4, seek table +0xF4
+0x02008938 VxPlayer_FreeVeneer  # ldr/bx to the VX free callback 0x02000F18
+0x02008944 VxPlayer_AllocVeneer  # ldr/bx to the VX alloc callback 0x02000F0C; Vx_CreateFromMemory allocs the 0x130 player
+0x02008950 VxDec_FreeBuffers  # (count, lumaArr, chromaArr, p3, p4, p5): frees each frame buffer, the arrays and 3 line buffers
+0x020089ec VxDec_AllocBuffers  # (width, height, x, count, &luma, &chroma, ...): width*256 Y + 0x80-filled chroma per ring frame

@@ -9,7 +9,4 @@
 	.include "asm/proto/arm9/main_02008500.s"
 	.include "asm/proto/arm9/main_0200ce0c.s"
 	.include "asm/proto/arm9/main_02010e84.s"
-	.include "asm/proto/arm9/main_0202e0fe.s"
-	.include "asm/proto/arm9/main_0204fab2.s"
-	.include "asm/proto/arm9/main_0205440a.s"
 

@@ -1,0 +1,2 @@
+# address ranges never decoded as code: <start> <end> [ptr] [# comment]
+0x02012fa8 0x02061994 ptr  # rodata/data after the last function: sin/cos table, car and track scene graphs, palettes, pixels

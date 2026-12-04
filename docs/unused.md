@@ -258,10 +258,10 @@ annotated as they get named. Counts:
 | eur | ov04 | 6 / 359 |
 | eur | ov05 | 42 / 2085 |
 | eur | ov07 | 1 / 95 |
-| demo | arm7 | 10 / 1034 |
-| demo | arm9 | 20 / 716 |
+| demo | arm7 | 9 / 1033 |
+| demo | arm9 | 18 / 714 |
 | proto | arm7 | 0 / 17 |
-| proto | arm9 | 22 / 284 |
+| proto | arm9 | 13 / 271 |
 <!-- unref:end -->
 
 Earlier revisions of this list named two error screens ("Communications

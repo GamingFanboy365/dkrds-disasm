@@ -185,13 +185,13 @@ OS_WaitVBlankIntr: @ 0x020042d4
 	blx SVC_WaitByLoop
 	mov r0, #1
 	mov r1, r0
-	bl func_02001ef0
+	bl OS_WaitIrq
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start func_020042fc
-func_020042fc: @ 0x020042fc
+	arm_func_start OS_WaitInterrupt
+OS_WaitInterrupt: @ 0x020042fc
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -259,7 +259,7 @@ OSi_CommonCallback: @ 0x020043b4
 	addeq sp, sp, #4
 	ldmeq sp!, {lr}
 	bxeq lr
-	bl func_02004530
+	bl OS_Terminate
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -278,7 +278,7 @@ OS_InitReset: @ 0x020043f8
 	bxne lr
 	mov r1, #1
 	strh r1, [r0]
-	bl func_0200553c
+	bl PXI_Init
 	mov r5, #0xc
 	mov r4, #1
 .L0200442c:
@@ -298,8 +298,8 @@ data_02004458: @ 0x02004458
 data_0200445c: @ 0x0200445c
 	.word OSi_CommonCallback
 
-	arm_func_start func_02004460
-func_02004460: @ 0x02004460
+	arm_func_start OsCountZeroBits
+OsCountZeroBits: @ 0x02004460
 	clz r0, r0
 	bx lr
 
@@ -320,7 +320,7 @@ OSi_UnlockVram: @ 0x02004468
 	mov r5, #0
 .L0200449c:
 	mov r0, sb
-	bl func_02004460
+	bl OsCountZeroBits
 	rsbs r2, r0, #0x1f
 	bmi .L020044d4
 	lsl r1, r2, #1
@@ -370,8 +370,8 @@ OS_Halt: @ 0x02004524
 	mcr p15, #0, r0, c7, c0, #4
 	bx lr
 
-	arm_func_start func_02004530
-func_02004530: @ 0x02004530
+	arm_func_start OS_Terminate
+OS_Terminate: @ 0x02004530
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 .L02004538:
@@ -416,7 +416,7 @@ MIi_CheckDma0SourceAddress: @ 0x02004554
 	ldmlo sp!, {lr}
 	bxlo lr
 .L020045b4:
-	bl func_02004530
+	bl OS_Terminate
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -486,7 +486,7 @@ MI_DmaCopy16: @ 0x02004648
 	mov r1, r7
 	mov r2, r6
 	orr r3, r3, #0x80000000
-	bl func_01ff8214
+	bl MIi_DmaSetParams_wait
 .L020046a8:
 	ldr r0, [r4]
 	ands r0, r0, #0x80000000
@@ -523,7 +523,7 @@ MI_DmaCopy32: @ 0x020046c0
 	mov r1, r7
 	mov r2, r6
 	orr r3, r3, #0x84000000
-	bl func_01ff8214
+	bl MIi_DmaSetParams_wait
 .L02004724:
 	ldr r0, [r4]
 	ands r0, r0, #0x80000000
@@ -562,7 +562,7 @@ MI_DmaFill32: @ 0x0200473c
 	add r1, r1, r8, lsl #2
 	orr r3, r3, #0x85000000
 	str r6, [ip, #0xe0]
-	bl func_01ff81b4
+	bl MIi_DmaSetParams_wait_noInt
 	mov r0, r4
 	bl OS_RestoreInterrupts
 .L020047b0:
@@ -576,8 +576,8 @@ data_020047c4: @ 0x020047c4
 data_020047c8: @ 0x020047c8
 	.word 0x040000e0
 
-	arm_func_start func_020047cc
-func_020047cc: @ 0x020047cc
+	arm_func_start MIi_CpuClear32
+MIi_CpuClear32: @ 0x020047cc
 	add ip, r1, r2
 .L020047d0:
 	cmp r1, ip
@@ -965,7 +965,7 @@ data_02004ca4: @ 0x02004ca4
 	arm_func_start IsCommandAvailable
 IsCommandAvailable: @ 0x02004ca8
 	push {r4, lr}
-	bl func_02002fa0
+	bl OS_IsRunOnEmulator
 	cmp r0, #0
 	moveq r0, #1
 	popeq {r4, lr}
@@ -1079,16 +1079,16 @@ PxiFifoCallback: @ 0x02004de8
 	arm_func_start SND_CountWaitingCommand
 SND_CountWaitingCommand: @ 0x02004e18
 	push {r4, lr}
-	bl func_02004e78
+	bl SND_CountFreeCommand
 	mov r4, r0
-	bl func_02004e38
+	bl SND_CountReservedCommand
 	rsb r1, r4, #0x100
 	sub r0, r1, r0
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start func_02004e38
-func_02004e38: @ 0x02004e38
+	arm_func_start SND_CountReservedCommand
+SND_CountReservedCommand: @ 0x02004e38
 	push {r4, lr}
 	bl OS_DisableInterrupts
 	ldr r1, data_02004e74 @ =0x02240de0
@@ -1109,8 +1109,8 @@ func_02004e38: @ 0x02004e38
 data_02004e74: @ 0x02004e74
 	.word 0x02240de0
 
-	arm_func_start func_02004e78
-func_02004e78: @ 0x02004e78
+	arm_func_start SND_CountFreeCommand
+SND_CountFreeCommand: @ 0x02004e78
 	push {r4, lr}
 	bl OS_DisableInterrupts
 	ldr r1, data_02004eb4 @ =0x02240dd8
@@ -1636,8 +1636,8 @@ SNDi_GetFinishedCommandTag: @ 0x02005508
 data_02005538: @ 0x02005538
 	.word 0x02242900
 
-	arm_func_start func_0200553c
-func_0200553c: @ 0x0200553c
+	arm_func_start PXI_Init
+PXI_Init: @ 0x0200553c
 	ldr ip, [pc]
 	bx ip
 	.word PXI_InitFifo
@@ -2010,7 +2010,7 @@ PMi_SetLCDPower: @ 0x020059a8
 	cmp r3, #0
 	beq .L02005a0c
 	mov r0, r1
-	bl func_02005f38
+	bl PMi_SetLED
 	b .L02005a1c
 .L02005a0c:
 	mov r0, r1
@@ -2037,7 +2037,7 @@ PMi_SetLCDPower: @ 0x020059a8
 	cmp r3, #0
 	beq .L02005a6c
 	mov r0, r1
-	bl func_02005f38
+	bl PMi_SetLED
 	b .L02005a7c
 .L02005a6c:
 	mov r0, r1
@@ -2108,7 +2108,7 @@ PM_GoSleepMode: @ 0x02005a98
 	bl PM_GetBackLight
 	mov r0, #2
 	mov r1, #0
-	bl func_02005e6c
+	bl PM_SetBackLight
 	ldr r2, data_02005cc8 @ =0x027ffc3c
 	ldr r0, [r2]
 	str r0, [sp, #0x14]
@@ -2179,7 +2179,7 @@ PM_GoSleepMode: @ 0x02005a98
 	b .L02005c60
 .L02005c58:
 	mov r0, #1
-	bl func_02005f38
+	bl PMi_SetLED
 .L02005c60:
 	mov r1, #0x4000000
 	ldr r0, data_02005cc4 @ =0x04001000
@@ -2247,7 +2247,7 @@ PM_GetBackLight: @ 0x02005d08
 	mov r5, r0
 	add r1, sp, #0
 	mov r0, #0
-	bl func_02005fdc
+	bl PMi_ReadRegister
 	cmp r0, #0
 	addne sp, sp, #4
 	popne {r4, r5, lr}
@@ -2290,7 +2290,7 @@ PM_ForceToPowerOff: @ 0x02005d80
 	ldm sp!, {lr}
 	bx lr
 data_02005db8: @ 0x02005db8
-	.word func_020063c0
+	.word PMi_DummyCallback
 
 	arm_func_start PM_ForceToPowerOffAsync
 PM_ForceToPowerOffAsync: @ 0x02005dbc
@@ -2311,14 +2311,14 @@ PM_ForceToPowerOffAsync: @ 0x02005dbc
 	beq .L02005e04
 	mov r0, #0
 	mov r1, r0
-	bl func_02005e6c
+	bl PM_SetBackLight
 .L02005e04:
 	ldr r0, [sp, #4]
 	cmp r0, #0
 	beq .L02005e1c
 	mov r0, #1
 	mov r1, #0
-	bl func_02005e6c
+	bl PM_SetBackLight
 .L02005e1c:
 	mov r0, #1
 	bl PM_SetLCDPower
@@ -2344,8 +2344,8 @@ PM_ForceToPowerOffAsync: @ 0x02005dbc
 data_02005e68: @ 0x02005e68
 	.word 0x00996a00
 
-	arm_func_start func_02005e6c
-func_02005e6c: @ 0x02005e6c
+	arm_func_start PM_SetBackLight
+PM_SetBackLight: @ 0x02005e6c
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r2, data_02005ea4 @ =0x020063c0
@@ -2361,7 +2361,7 @@ func_02005e6c: @ 0x02005e6c
 	ldm sp!, {lr}
 	bx lr
 data_02005ea4: @ 0x02005ea4
-	.word func_020063c0
+	.word PMi_DummyCallback
 
 	arm_func_start PM_SetBackLightAsync
 PM_SetBackLightAsync: @ 0x02005ea8
@@ -2406,8 +2406,8 @@ PM_SetBackLightAsync: @ 0x02005ea8
 data_02005f34: @ 0x02005f34
 	.word 0x0000ffff
 
-	arm_func_start func_02005f38
-func_02005f38: @ 0x02005f38
+	arm_func_start PMi_SetLED
+PMi_SetLED: @ 0x02005f38
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r1, data_02005f70 @ =0x020063c0
@@ -2423,7 +2423,7 @@ func_02005f38: @ 0x02005f38
 	ldm sp!, {lr}
 	bx lr
 data_02005f70: @ 0x02005f70
-	.word func_020063c0
+	.word PMi_DummyCallback
 
 	arm_func_start PMi_SetLEDAsync
 PMi_SetLEDAsync: @ 0x02005f74
@@ -2460,8 +2460,8 @@ PMi_SetLEDAsync: @ 0x02005f74
 data_02005fd8: @ 0x02005fd8
 	.word 0x0000ffff
 
-	arm_func_start func_02005fdc
-func_02005fdc: @ 0x02005fdc
+	arm_func_start PMi_ReadRegister
+PMi_ReadRegister: @ 0x02005fdc
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r2, data_02006014 @ =0x020063c0
@@ -2477,7 +2477,7 @@ func_02005fdc: @ 0x02005fdc
 	ldm sp!, {lr}
 	bx lr
 data_02006014: @ 0x02006014
-	.word func_020063c0
+	.word PMi_DummyCallback
 
 	arm_func_start PMi_ReadRegisterAsync
 PMi_ReadRegisterAsync: @ 0x02006018
@@ -2546,7 +2546,7 @@ PM_SendUtilityCommandAsync: @ 0x02006090
 data_020060f4: @ 0x020060f4
 	.word 0x022429a0
 data_020060f8: @ 0x020060f8
-	.word func_02006300
+	.word 0x02006300
 data_020060fc: @ 0x020060fc
 	.word 0x0000ffff
 data_02006100: @ 0x02006100
@@ -2694,7 +2694,7 @@ PM_Init: @ 0x020062a8
 	strh r3, [r1]
 	str r2, [r0]
 	str r2, [r0, #4]
-	bl func_0200553c
+	bl PXI_Init
 	mov r5, #8
 	mov r4, #1
 .L020062ec:
@@ -2703,9 +2703,6 @@ PM_Init: @ 0x020062a8
 	bl PXI_IsCallbackReady
 	cmp r0, #0
 	beq .L020062ec
-
-	arm_func_start func_02006300
-func_02006300: @ 0x02006300
 	ldr r1, data_02006358 @ =0x020061bc
 	mov r0, #8
 	bl PXI_SetFifoRecvCallback
@@ -2767,8 +2764,8 @@ PMi_CallCallbackAndUnlock: @ 0x0200636c
 data_020063bc: @ 0x020063bc
 	.word 0x022429a0
 
-	arm_func_start func_020063c0
-func_020063c0: @ 0x020063c0
+	arm_func_start PMi_DummyCallback
+PMi_DummyCallback: @ 0x020063c0
 	str r0, [r1]
 	bx lr
 
@@ -2819,8 +2816,8 @@ PMi_Lock: @ 0x02006408
 data_02006454: @ 0x02006454
 	.word 0x022429a0
 
-	arm_func_start func_02006458
-func_02006458: @ 0x02006458
+	arm_func_start CARD_Enable
+CARD_Enable: @ 0x02006458
 	ldr r1, data_02006464 @ =0x022429f0
 	str r0, [r1]
 	bx lr
@@ -2882,7 +2879,7 @@ CARDi_InitCommon: @ 0x02006468
 	popeq {r4, lr}
 	bxeq lr
 	mov r0, #1
-	bl func_02006458
+	bl CARD_Enable
 	add sp, sp, #8
 	pop {r4, lr}
 	bx lr
@@ -2903,8 +2900,8 @@ data_02006560: @ 0x02006560
 data_02006564: @ 0x02006564
 	.word CARDi_OnFifoRecv
 
-	arm_func_start func_02006568
-func_02006568: @ 0x02006568
+	arm_func_start CARDi_GetRomAccessor
+CARDi_GetRomAccessor: @ 0x02006568
 	ldr r0, [pc]
 	bx lr
 	.word CARDi_ReadCard
@@ -2934,7 +2931,7 @@ CARD_Init: @ 0x02006574
 	str r3, [ip, #0x3c]
 	str r3, [r0]
 	bl CARDi_InitCommon
-	bl func_02006568
+	bl CARDi_GetRomAccessor
 	ldr r1, data_020065f4 @ =0x022430a0
 	str r0, [r1]
 	bl CARD_InitPulledOutCallback
@@ -3234,7 +3231,7 @@ CARD_TerminateForPulledOut: @ 0x02006940
 	mov r1, r0
 	bl CARDi_SendtoPxi
 .L020069a0:
-	bl func_02004530
+	bl OS_Terminate
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
@@ -3273,7 +3270,7 @@ CARDi_PulledOutCallback: @ 0x020069b8
 	ldm sp!, {lr}
 	bx lr
 .L02006a20:
-	bl func_02004530
+	bl OS_Terminate
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -3286,7 +3283,7 @@ data_02006a34: @ 0x02006a34
 CARD_InitPulledOutCallback: @ 0x02006a38
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl func_0200553c
+	bl PXI_Init
 	ldr r1, data_02006a68 @ =0x020069b8
 	mov r0, #0xe
 	bl PXI_SetFifoRecvCallback
@@ -3363,7 +3360,7 @@ CTRDGi_UnlockByProcessor: @ 0x02006b28
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .L02006b40
-	bl func_020022a0
+	bl OS_UnLockCartridge
 .L02006b40:
 	ldr r0, [r4, #4]
 	bl OS_RestoreInterrupts
@@ -3382,7 +3379,7 @@ CTRDGi_LockByProcessor: @ 0x02006b50
 	bl OS_DisableInterrupts
 	str r0, [r6, #4]
 	mov r0, r5
-	bl func_02002304
+	bl OS_ReadOwnerOfLockWord
 	and r0, r0, #0x40
 	str r0, [r6]
 	ldr r0, [r6]
@@ -3391,7 +3388,7 @@ CTRDGi_LockByProcessor: @ 0x02006b50
 	popne {r4, r5, r6, r7, lr}
 	bxne lr
 	mov r0, r7
-	bl func_0200233c
+	bl OS_TryLockCartridge
 	cmp r0, #0
 	addeq sp, sp, #4
 	popeq {r4, r5, r6, r7, lr}
@@ -3576,8 +3573,8 @@ data_02006df4: @ 0x02006df4
 data_02006df8: @ 0x02006df8
 	.word 0x05000001
 
-	arm_func_start func_02006dfc
-func_02006dfc: @ 0x02006dfc
+	arm_func_start CTRDGi_CallbackForSetPhi
+CTRDGi_CallbackForSetPhi: @ 0x02006dfc
 	ldr r0, data_02006e0c @ =0x022432d4
 	mov r1, #0
 	str r1, [r0]
@@ -3591,7 +3588,7 @@ CTRDG_TerminateForPulledOut: @ 0x02006e10
 	sub sp, sp, #4
 	mov r0, #2
 	bl CTRDGi_SendtoPxi
-	bl func_02004530
+	bl OS_Terminate
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -3627,7 +3624,7 @@ CTRDGi_PulledOutCallback: @ 0x02006e30
 	ldm sp!, {lr}
 	bx lr
 .L02006e98:
-	bl func_02004530
+	bl OS_Terminate
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -3648,7 +3645,7 @@ CTRDGi_CallbackForInitModuleInfo: @ 0x02006eb0
 	addeq sp, sp, #4
 	ldmeq sp!, {lr}
 	bxeq lr
-	bl func_02004530
+	bl OS_Terminate
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -3825,7 +3822,7 @@ CTRDG_Init: @ 0x02007104
 	ldr r0, data_020071bc @ =0x022432dc
 	mov r1, #0
 	str r1, [r0]
-	bl func_0200553c
+	bl PXI_Init
 	mov r5, #0xd
 	mov r4, #1
 .L02007148:
@@ -3870,7 +3867,7 @@ data_020071c8: @ 0x020071c8
 data_020071cc: @ 0x020071cc
 	.word 0x022433c0
 data_020071d0: @ 0x020071d0
-	.word func_02006dfc
+	.word CTRDGi_CallbackForSetPhi
 
 	arm_func_start CTRDGi_TaskThread
 CTRDGi_TaskThread: @ 0x020071d4
@@ -3995,25 +3992,25 @@ data_0200735c: @ 0x0200735c
 data_02007360: @ 0x02007360
 	.word 0x022438d0
 
-	arm_func_start func_02007364
-func_02007364: @ 0x02007364
+	arm_func_start malloc
+malloc: @ 0x02007364
 	push {r3, lr}
 	cmp r0, #0
 	moveq r0, #0
 	popeq {r3, pc}
-	bl func_02007454
+	bl __sys_alloc
 	pop {r3, pc}
 
-	arm_func_start func_0200737c
-func_0200737c: @ 0x0200737c
+	arm_func_start free
+free: @ 0x0200737c
 	push {r3, lr}
 	cmp r0, #0
 	popeq {r3, pc}
-	bl func_0200746c
+	bl __sys_free
 	pop {r3, pc}
 
-	arm_func_start func_02007390
-func_02007390: @ 0x02007390
+	arm_func_start memset
+memset: @ 0x02007390
 	push {r4, lr}
 	mov r4, r0
 	bl __fill_mem
@@ -4076,8 +4073,8 @@ __fill_mem: @ 0x020073a4
 	bne .L02007444
 	bx lr
 
-	arm_func_start func_02007454
-func_02007454: @ 0x02007454
+	arm_func_start __sys_alloc
+__sys_alloc: @ 0x02007454
 	ldr ip, data_02007468 @ =0x020036fc
 	mov r2, r0
 	mov r0, #0
@@ -4086,15 +4083,15 @@ func_02007454: @ 0x02007454
 data_02007468: @ 0x02007468
 	.word OS_AllocFromHeap
 
-	arm_func_start func_0200746c
-func_0200746c: @ 0x0200746c
+	arm_func_start __sys_free
+__sys_free: @ 0x0200746c
 	ldr ip, data_02007480 @ =0x02003688
 	mov r2, r0
 	mov r0, #0
 	sub r1, r0, #1
 	bx ip
 data_02007480: @ 0x02007480
-	.word func_02003688
+	.word OS_FreeToHeap
 
 	arm_func_start _ll_mod
 _ll_mod: @ 0x02007484
@@ -4372,20 +4369,20 @@ _u32_div_not_0_f: @ 0x020078a0
 	.word 0x30433001, 0xe0b00000, 0xe0b13083, 0x30433001
 	.word 0xe0b00000, 0xe1a01003, 0xe12fff1e
 
-	arm_func_start func_02007a7c
-func_02007a7c: @ 0x02007a7c
+	arm_func_start _fp_init
+_fp_init: @ 0x02007a7c
 	bx lr
 
-	arm_func_start func_02007a80
-func_02007a80: @ 0x02007a80
+	arm_func_start operator_delete
+operator_delete: @ 0x02007a80
 	push {r3, lr}
 	cmp r0, #0
 	popeq {r3, pc}
-	bl func_0200737c
+	bl free
 	pop {r3, pc}
 
-	arm_func_start func_02007a94
-func_02007a94: @ 0x02007a94
+	arm_func_start __call_static_initializers
+__call_static_initializers: @ 0x02007a94
 	push {r4, lr}
 	ldr r4, data_02007abc @ =0x02008d7c
 	b .L02007aa8
@@ -4401,8 +4398,8 @@ func_02007a94: @ 0x02007a94
 data_02007abc: @ 0x02007abc
 	.word data_02008d7c
 
-	arm_func_start func_02007ac0
-func_02007ac0: @ 0x02007ac0
+	arm_func_start VxMemStream_Dtor
+VxMemStream_Dtor: @ 0x02007ac0
 	ldr r2, data_02007ad4 @ =0x02008da4
 	ldr r1, data_02007ad8 @ =0x02008dc8
 	str r2, [r0]
@@ -4413,15 +4410,15 @@ data_02007ad4: @ 0x02007ad4
 data_02007ad8: @ 0x02007ad8
 	.word data_02008dc8
 
-	arm_func_start func_02007adc
-func_02007adc: @ 0x02007adc
+	arm_func_start VxMemStream_DeletingDtor
+VxMemStream_DeletingDtor: @ 0x02007adc
 	push {r4, lr}
 	ldr r2, data_02007b00 @ =0x02008da4
 	mov r4, r0
 	ldr r1, data_02007b04 @ =0x02008dc8
 	str r2, [r4]
 	str r1, [r4]
-	bl func_02007bb4
+	bl VxMemStream_FreeVeneer
 	mov r0, r4
 	pop {r4, pc}
 data_02007b00: @ 0x02007b00
@@ -4429,20 +4426,20 @@ data_02007b00: @ 0x02007b00
 data_02007b04: @ 0x02007b04
 	.word data_02008dc8
 
-	arm_func_start func_02007b08
-func_02007b08: @ 0x02007b08
+	arm_func_start VxMemStream_Close
+VxMemStream_Close: @ 0x02007b08
 	mov r1, #0
 	str r1, [r0, #4]
 	str r1, [r0, #0xc]
 	str r1, [r0, #8]
 	bx lr
 
-	arm_func_start func_02007b1c
-func_02007b1c: @ 0x02007b1c
+	arm_func_start VxMemStream_Vfunc14
+VxMemStream_Vfunc14: @ 0x02007b1c
 	bx lr
 
-	arm_func_start func_02007b20
-func_02007b20: @ 0x02007b20
+	arm_func_start VxMemStream_Vfunc10
+VxMemStream_Vfunc10: @ 0x02007b20
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r3, [r0]
@@ -4452,8 +4449,8 @@ func_02007b20: @ 0x02007b20
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_02007b40
-func_02007b40: @ 0x02007b40
+	arm_func_start VxMemStream_Read
+VxMemStream_Read: @ 0x02007b40
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -4474,8 +4471,8 @@ func_02007b40: @ 0x02007b40
 	add sp, sp, #4
 	pop {r4, r5, pc}
 
-	arm_func_start func_02007b8c
-func_02007b8c: @ 0x02007b8c
+	arm_func_start VxMemStream_Seek
+VxMemStream_Seek: @ 0x02007b8c
 	ldr r2, [r0, #4]
 	cmp r1, r2
 	movhi r0, #0
@@ -4483,204 +4480,204 @@ func_02007b8c: @ 0x02007b8c
 	movls r0, #1
 	bx lr
 
-	arm_func_start func_02007ba4
-func_02007ba4: @ 0x02007ba4
+	arm_func_start VxMemStream_Open
+VxMemStream_Open: @ 0x02007ba4
 	str r2, [r0, #4]
 	str r1, [r0, #0xc]
 	mov r0, #1
 	bx lr
 
-	arm_func_start func_02007bb4
-func_02007bb4: @ 0x02007bb4
+	arm_func_start VxMemStream_FreeVeneer
+VxMemStream_FreeVeneer: @ 0x02007bb4
 	ldr ip, [pc]
 	bx ip
-	.word func_02000f18
+	.word VxFreeCallback
 
-	arm_func_start func_02007bc0
-func_02007bc0: @ 0x02007bc0
+	arm_func_start VxMemStream_AllocVeneer
+VxMemStream_AllocVeneer: @ 0x02007bc0
 	ldr ip, [pc]
 	bx ip
-	.word func_02000f0c
+	.word VxAllocCallback
 
-	arm_func_start func_02007bcc
-func_02007bcc: @ 0x02007bcc
+	arm_func_start VxStream_Dtor
+VxStream_Dtor: @ 0x02007bcc
 	ldr r1, data_02007bd8 @ =0x02008dc8
 	str r1, [r0]
 	bx lr
 data_02007bd8: @ 0x02007bd8
 	.word data_02008dc8
 
-	arm_func_start func_02007bdc
-func_02007bdc: @ 0x02007bdc
+	arm_func_start VxStream_DeletingDtor
+VxStream_DeletingDtor: @ 0x02007bdc
 	push {r4, lr}
 	ldr r1, data_02007bf8 @ =0x02008dc8
 	mov r4, r0
 	str r1, [r4]
-	bl func_02007a80
+	bl operator_delete
 	mov r0, r4
 	pop {r4, pc}
 data_02007bf8: @ 0x02007bf8
 	.word data_02008dc8
 
-	arm_func_start func_02007bfc
-func_02007bfc: @ 0x02007bfc
+	arm_func_start Vx_DecodeAudio
+Vx_DecodeAudio: @ 0x02007bfc
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
 	ldmeq sp!, {pc}
-	bl func_02007f04
+	bl VxPlayer_DecodeAudioBlock
 	cmp r0, #1
 	moveq r0, #1
 	movne r0, #0
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_02007c2c
-func_02007c2c: @ 0x02007c2c
+	arm_func_start Vx_GetAudioBlockCount
+Vx_GetAudioBlockCount: @ 0x02007c2c
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
 	ldmeq sp!, {pc}
-	bl func_02007f9c
+	bl VxPlayer_GetAudioBlockCount
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_02007c50
-func_02007c50: @ 0x02007c50
+	arm_func_start Vx_SkipFrame
+Vx_SkipFrame: @ 0x02007c50
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
 	ldmeq sp!, {pc}
-	bl func_02007fac
+	bl VxPlayer_SkipFrame
 	cmp r0, #1
 	moveq r0, #1
 	movne r0, #0
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_02007c80
-func_02007c80: @ 0x02007c80
+	arm_func_start Vx_BlitFrame
+Vx_BlitFrame: @ 0x02007c80
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
 	ldmeq sp!, {pc}
-	bl func_02007ff0
+	bl VxPlayer_BlitFrame
 	cmp r0, #1
 	moveq r0, #1
 	movne r0, #0
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_02007cb0
-func_02007cb0: @ 0x02007cb0
+	arm_func_start Vx_DecodeFrame
+Vx_DecodeFrame: @ 0x02007cb0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
 	ldmeq sp!, {pc}
-	bl func_02008090
+	bl VxPlayer_DecodeFrame
 	cmp r0, #1
 	moveq r0, #1
 	movne r0, #0
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_02007ce0
-func_02007ce0: @ 0x02007ce0
+	arm_func_start Vx_Rewind
+Vx_Rewind: @ 0x02007ce0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
 	ldmeq sp!, {pc}
-	bl InitHeapSection
+	bl VxPlayer_Rewind
 	cmp r0, #1
 	moveq r0, #1
 	movne r0, #0
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_02007d10
-func_02007d10: @ 0x02007d10
+	arm_func_start Vx_ReadFrame
+Vx_ReadFrame: @ 0x02007d10
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
 	ldmeq sp!, {pc}
-	bl func_02008330
+	bl VxPlayer_ReadFrame
 	cmp r0, #1
 	moveq r0, #1
 	movne r0, #0
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_02007d40
-func_02007d40: @ 0x02007d40
+	arm_func_start Vx_GetFrameCount
+Vx_GetFrameCount: @ 0x02007d40
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
 	ldmeq sp!, {pc}
-	bl AnimTimer_GetTime
+	bl VxPlayer_GetFrameCount
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_02007d64
-func_02007d64: @ 0x02007d64
+	arm_func_start Vx_GetFrameRate
+Vx_GetFrameRate: @ 0x02007d64
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
 	ldmeq sp!, {pc}
-	bl func_020084d0
+	bl VxPlayer_GetFrameRate
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_02007d88
-func_02007d88: @ 0x02007d88
+	arm_func_start Vx_GetAudioSampleRate
+Vx_GetAudioSampleRate: @ 0x02007d88
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #0
 	addeq sp, sp, #4
 	moveq r0, #0
 	ldmeq sp!, {pc}
-	bl func_020084d8
+	bl VxPlayer_GetAudioSampleRate
 	add sp, sp, #4
 	ldm sp!, {pc}
 
-	arm_func_start func_02007dac
-func_02007dac: @ 0x02007dac
+	arm_func_start Vx_Destroy
+Vx_Destroy: @ 0x02007dac
 	push {r4, lr}
 	movs r4, r0
 	popeq {r4, pc}
 	cmp r4, #0
 	popeq {r4, pc}
-	bl func_020088f4
+	bl VxPlayer_Dtor
 	mov r0, r4
-	bl func_02008938
+	bl VxPlayer_FreeVeneer
 	pop {r4, pc}
 
-	arm_func_start func_02007dd0
-func_02007dd0: @ 0x02007dd0
+	arm_func_start Vx_CreateFromMemory
+Vx_CreateFromMemory: @ 0x02007dd0
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	mov r0, #0x10
 	mov r7, r1
 	mov r6, r2
 	mov r5, r3
-	bl func_02007bc0
+	bl VxMemStream_AllocVeneer
 	movs r4, r0
 	beq .L02007e14
 	ldr r0, data_02007ebc @ =0x02008dc8
@@ -4698,7 +4695,7 @@ func_02007dd0: @ 0x02007dd0
 	mov r0, r4
 	mov r1, r8
 	mov r2, r7
-	bl func_02007ba4
+	bl VxMemStream_Open
 	cmp r0, #0
 	bne .L02007e58
 	cmp r4, #0
@@ -4712,10 +4709,10 @@ func_02007dd0: @ 0x02007dd0
 	pop {r4, r5, r6, r7, r8, pc}
 .L02007e58:
 	mov r0, #0x130
-	bl func_02008944
+	bl VxPlayer_AllocVeneer
 	movs r7, r0
 	beq .L02007e70
-	bl func_02008908
+	bl VxPlayer_Ctor
 	mov r7, r0
 .L02007e70:
 	cmp r5, #0
@@ -4724,15 +4721,15 @@ func_02007dd0: @ 0x02007dd0
 	mov r0, r7
 	mov r1, r4
 	mov r2, r6
-	bl func_02007ec4
+	bl VxPlayer_Init
 	cmp r0, #0
 	bne .L02007eb4
 	cmp r7, #0
 	beq .L02007eac
 	mov r0, r7
-	bl func_020088f4
+	bl VxPlayer_Dtor
 	mov r0, r7
-	bl func_02008938
+	bl VxPlayer_FreeVeneer
 .L02007eac:
 	mov r0, #0
 	pop {r4, r5, r6, r7, r8, pc}
@@ -4744,8 +4741,8 @@ data_02007ebc: @ 0x02007ebc
 data_02007ec0: @ 0x02007ec0
 	.word data_02008da4
 
-	arm_func_start func_02007ec4
-func_02007ec4: @ 0x02007ec4
+	arm_func_start VxPlayer_Init
+VxPlayer_Init: @ 0x02007ec4
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r7, r0
@@ -4753,19 +4750,19 @@ func_02007ec4: @ 0x02007ec4
 	mov r6, r1
 	mov r5, r2
 	mov r4, r3
-	bl func_02000bb0
+	bl OSi_ReferSymbol
 	mov r0, r7
 	mov r1, r6
 	mov r2, r5
 	mov r3, r4
-	bl func_020085bc
+	bl VxPlayer_InitCore
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, pc}
 data_02007f00: @ 0x02007f00
 	.word data_02000bdc
 
-	arm_func_start func_02007f04
-func_02007f04: @ 0x02007f04
+	arm_func_start VxPlayer_DecodeAudioBlock
+VxPlayer_DecodeAudioBlock: @ 0x02007f04
 	push {r4, lr}
 	mov r4, r0
 	ldr r2, [r4, #0x100]
@@ -4786,7 +4783,7 @@ func_02007f04: @ 0x02007f04
 	ldr r2, [r4, #0xb4]
 	ldr r1, [r4, #0x104]
 	mla r0, r1, r0, r2
-	bl func_01ffe998
+	bl VxAudio_DecodeFrame
 	ldr r1, [r4, #0x34]
 	add r0, r1, r0
 	str r0, [r4, #0x34]
@@ -4806,15 +4803,15 @@ func_02007f04: @ 0x02007f04
 data_02007f98: @ 0x02007f98
 	.word 0x000014f4
 
-	arm_func_start func_02007f9c
-func_02007f9c: @ 0x02007f9c
+	arm_func_start VxPlayer_GetAudioBlockCount
+VxPlayer_GetAudioBlockCount: @ 0x02007f9c
 	ldr r1, [r0, #0xf0]
 	add r0, r0, r1, lsl #2
 	ldr r0, [r0, #0xe8]
 	bx lr
 
-	arm_func_start func_02007fac
-func_02007fac: @ 0x02007fac
+	arm_func_start VxPlayer_SkipFrame
+VxPlayer_SkipFrame: @ 0x02007fac
 	ldr r2, [r0, #0x114]
 	ldr r1, [r0, #0x110]
 	cmp r2, r1
@@ -4833,8 +4830,8 @@ func_02007fac: @ 0x02007fac
 	mov r0, #1
 	bx lr
 
-	arm_func_start func_02007ff0
-func_02007ff0: @ 0x02007ff0
+	arm_func_start VxPlayer_BlitFrame
+VxPlayer_BlitFrame: @ 0x02007ff0
 	push {r4, lr}
 	sub sp, sp, #0x18
 	mov r4, r0
@@ -4860,7 +4857,7 @@ func_02007ff0: @ 0x02007ff0
 	str r1, [sp, #0x10]
 	ldr r1, [r4, #0x10]
 	str r1, [sp, #0x14]
-	bl func_01ffdc70
+	bl VxVideo_YuvToRgb555
 	ldr r0, [r4, #0x114]
 	add r0, r0, #1
 	str r0, [r4, #0x114]
@@ -4876,8 +4873,8 @@ func_02007ff0: @ 0x02007ff0
 	add sp, sp, #0x18
 	pop {r4, pc}
 
-	arm_func_start func_02008090
-func_02008090: @ 0x02008090
+	arm_func_start VxPlayer_DecodeFrame
+VxPlayer_DecodeFrame: @ 0x02008090
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x84
 	mov r4, r0
@@ -4974,7 +4971,7 @@ func_02008090: @ 0x02008090
 	str r1, [sp, #0x78]
 	ldr r1, [r4, #0xb0]
 	str r1, [sp, #0x7c]
-	bl func_01ff8290
+	bl VxFrame_DecodeMacroblocks
 	ldr r2, [r4, #0x34]
 	mov r1, #0
 	add r0, r2, r0

@@ -548,7 +548,7 @@ class Disasm:
                     if v is None or not self.in_mod(v & ~1) or v in self.owner:
                         continue
                     t = v & ~1
-                    if t in self.owner or t in self.pool:
+                    if t in self.owner or t in self.pool or t in self.not_funcs:
                         continue
                     if v & 1:
                         cands.append((t, True))
@@ -556,7 +556,7 @@ class Disasm:
                         cands.append((t, False))
             seen = set()
             for a, th in cands:
-                if (a, th) in seen or a in self.owner:
+                if (a, th) in seen or a in self.owner or a in self.not_funcs:
                     continue
                 seen.add((a, th))
                 if self.noisy(a):
@@ -583,6 +583,7 @@ def analyse(mod, extra_seeds=(), raw=(), names=None, data_ranges=(), late_seeds=
     d = Disasm(mod, raw)
     d.names = names or {}
     d.data_ranges = list(data_ranges)
+    d.not_funcs = set(not_funcs)     # also keeps the pointer sweep from starting code there
     seeds = [(a, t) for a, t in list(mod.seeds) + list(extra_seeds) if d.in_mod(a)]
     for a, t in seeds:
         d.funcs.setdefault(a, t)

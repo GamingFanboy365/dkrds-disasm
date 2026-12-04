@@ -1,0 +1,4 @@
+# extra code entry points: <address> arm|thumb
+# <address> label: not a function start
+0x02010000 label  # inside Mtx43_Concat (runs to 0x0201038F)
+0x02010100 label  # inside Mtx43_Concat
