@@ -4633,7 +4633,7 @@ GetExpHeapHeadPtrFromHeapHead 0x0206c2a8 thumb
 func_0206c30c 0x0206c30c thumb
 func_0206c32c 0x0206c32c thumb
 NNS_FndFreeToExpHeap 0x0206c378 thumb
-func_0206c3a8 0x0206c3a8 thumb
+NNS_FndAllocFromExpHeapEx 0x0206c3a8 thumb
 NNS_FndDestroyExpHeap 0x0206c3d4 thumb
 NNS_FndCreateExpHeapEx 0x0206c3dc thumb
 func_0206c408 0x0206c408 thumb

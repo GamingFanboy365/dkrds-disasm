@@ -2969,7 +2969,7 @@ DWCi_HEAPlAlloc: @ 0x0212b38c
 	ldr r0, [r0]
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_0206acb8
+	bl NNS_FndAllocFromExpHeapEx
 	adds r4, r0, #0
 	cmp r4, #0
 	bne .Lov05_0212b3b0

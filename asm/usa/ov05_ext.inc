@@ -85,7 +85,7 @@
 	.thumb_set MATH_MD5Update, 0x0206aa55
 	.thumb_set MATH_MD5Init, 0x0206aa5d
 	.thumb_set NNS_FndFreeToExpHeap, 0x0206ac89
-	.thumb_set func_0206acb8, 0x0206acb9
+	.thumb_set NNS_FndAllocFromExpHeapEx, 0x0206acb9
 	.thumb_set NNS_FndDestroyExpHeap, 0x0206ace5
 	.thumb_set NNS_FndCreateExpHeapEx, 0x0206aced
 	.thumb_set NNS_G2dFontGetCharWidthsFromIndex, 0x0206b395

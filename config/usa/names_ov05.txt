@@ -2026,3 +2026,25 @@
 0x021232d8 scenesetrakucom_procInit
 0x02123300 scenesetrakucom_initGraphics
 0x02123360 DWCi_SceneSetRakuComplete
+# aligned with reference objects of another build (tools/orderalign.py)
+0x021258d0 scenesetusbready1_DWCi_IsFold  # scenesetusbready1.o
+# apc.o (libdwcutil, used by AOSS)
+0x02114158 APC_Init
+0x02114250 APC_Connect
+0x02114300 APC_End
+0x02114368 APC_Disconnect
+0x021143a8 APC_SearchEnd
+0x021143ec APC_SearchStart
+0x02114500 APC_GetAPList
+0x0211454c APCi_MoveIdleState
+0x021145d0 APCi_Notify
+0x02114aa8 ATERMi_ApConfigStart
+# atermset.o private copy of the APC wrappers (static there)
+0x02117f50 atermset_APC_Init
+0x02118048 atermset_APC_Connect
+0x021180f8 atermset_APC_End
+0x02118160 atermset_APC_Disconnect
+0x021181a0 atermset_APC_SearchStart
+0x021182ac atermset_APC_GetAPList
+0x021182f8 atermset_APCi_MoveIdleState
+0x0211837c atermset_APCi_Notify

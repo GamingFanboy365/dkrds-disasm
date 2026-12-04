@@ -6096,8 +6096,8 @@ NNS_FndFreeToExpHeap: @ 0x0206c378
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206c3a8
-func_0206c3a8: @ 0x0206c3a8
+	thumb_func_start NNS_FndAllocFromExpHeapEx
+NNS_FndAllocFromExpHeapEx: @ 0x0206c3a8
 	push {lr}
 	sub sp, #4
 	cmp r1, #0

@@ -2445,3 +2445,5 @@
 # propagated from usa arm9 by fingerprint
 0x0206d908 NNSi_G2dTextCanvasDrawTextRect
 0x0206d984 NNSi_G2dTextCanvasDrawText
+# propagated from usa arm9 by fingerprint
+0x0206c3a8 NNS_FndAllocFromExpHeapEx

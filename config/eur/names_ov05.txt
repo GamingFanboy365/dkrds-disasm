@@ -2015,3 +2015,23 @@
 0x0212df6c DWCi_FNTlDrawRect
 0x0212e054 DWCi_FNTlDeleteBgLcd
 0x0212e6f0 DWCi_HEAPlAllocEx
+# propagated from usa ov05 by fingerprint
+0x021174d8 APC_Init
+0x021175d0 APC_Connect
+0x02117680 APC_End
+0x021176e8 APC_Disconnect
+0x02117728 APC_SearchEnd
+0x0211776c APC_SearchStart
+0x02117880 APC_GetAPList
+0x021178cc APCi_MoveIdleState
+0x02117950 APCi_Notify
+0x02117e28 ATERMi_ApConfigStart
+0x0211b2d0 atermset_APC_Init
+0x0211b3c8 atermset_APC_Connect
+0x0211b478 atermset_APC_End
+0x0211b4e0 atermset_APC_Disconnect
+0x0211b520 atermset_APC_SearchStart
+0x0211b62c atermset_APC_GetAPList
+0x0211b678 atermset_APCi_MoveIdleState
+0x0211b6fc atermset_APCi_Notify
+0x02128c50 scenesetusbready1_DWCi_IsFold

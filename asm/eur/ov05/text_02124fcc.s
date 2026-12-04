@@ -7477,7 +7477,7 @@ scenesetusbready1_input: @ 0x02128ab4
 	add sp, #4
 	pop {pc}
 .Lov05_02128acc:
-	bl ov05_func_02128c50
+	bl scenesetusbready1_DWCi_IsFold
 	cmp r0, #0
 	beq .Lov05_02128ada
 	movs r0, #0
@@ -7665,8 +7665,8 @@ ov05_data_02128c48: @ 0x02128c48
 ov05_data_02128c4c: @ 0x02128c4c
 	.word scenesetusbready1_procInit
 
-	thumb_func_start ov05_func_02128c50
-ov05_func_02128c50: @ 0x02128c50
+	thumb_func_start scenesetusbready1_DWCi_IsFold
+scenesetusbready1_DWCi_IsFold: @ 0x02128c50
 	ldr r0, ov05_data_02128c68 @ =0x027fffa8
 	ldrh r1, [r0]
 	ldr r0, ov05_data_02128c6c @ =0x00008000

@@ -2461,3 +2461,5 @@
 # called where DWCi_FNTlDrawRect / DWCi_FNTlDraw call them in font.o
 0x0206c218 NNSi_G2dTextCanvasDrawTextRect
 0x0206c294 NNSi_G2dTextCanvasDrawText
+# called at the same place as in the reference objects (tools/orderalign.py)
+0x0206acb8 NNS_FndAllocFromExpHeapEx

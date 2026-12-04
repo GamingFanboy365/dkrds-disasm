@@ -4600,7 +4600,7 @@ AOSSi_WLANConnect: @ 0x02113af0
 	ldr r2, [sp, #4]
 	ldr r2, [r2]
 	ldr r3, ov05_data_02113cbc @ =0x0030bffe
-	bl ov05_func_021143ec
+	bl APC_SearchStart
 	cmp r0, #0
 	bne .Lov05_02113b80
 	b .Lov05_02113c8e
@@ -4746,7 +4746,7 @@ AOSSi_WLANGetBSSList: @ 0x02113cd4
 	adds r1, r0, #0
 	adds r2, r0, #0
 	ldr r3, ov05_data_02113e54 @ =0x0030bffe
-	bl ov05_func_021143ec
+	bl APC_SearchStart
 	cmp r0, #0
 	bne .Lov05_02113d2e
 	b .Lov05_02113e34
@@ -4833,7 +4833,7 @@ AOSSi_Disconnect: @ 0x02113e64
 	sub sp, #4
 	movs r0, #0
 	mvns r4, r0
-	bl ov05_func_02114368
+	bl APC_Disconnect
 	cmp r0, #0
 	beq .Lov05_02113e90
 	movs r5, #0
@@ -4878,7 +4878,7 @@ AOSSi_EndLocal: @ 0x02113ea0
 	pop {r3}
 	bx r3
 .Lov05_02113ebc:
-	bl ov05_func_02114300
+	bl APC_End
 	cmp r0, #0
 	bne .Lov05_02113ed0
 	movs r0, #0
@@ -4978,7 +4978,7 @@ AOSSi_InitLocal: @ 0x02113f5c
 .Lov05_02113fb2:
 	ldr r0, ov05_data_02114048 @ =0x02114061
 	ldr r2, ov05_data_02114040 @ =0x00005890
-	bl ov05_func_02114158
+	bl APC_Init
 	cmp r0, #0
 	bne .Lov05_02113fc0
 	movs r4, #0
@@ -5189,8 +5189,8 @@ Set_WLLA_BSS_INFO: @ 0x021140b8
 ov05_data_02114154: @ 0x02114154
 	.word ov05_data_02141988
 
-	thumb_func_start ov05_func_02114158
-ov05_func_02114158: @ 0x02114158
+	thumb_func_start APC_Init
+APC_Init: @ 0x02114158
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -5311,10 +5311,10 @@ ov05_data_02114244: @ 0x02114244
 ov05_data_02114248: @ 0x02114248
 	.word 0x00002300
 ov05_data_0211424c: @ 0x0211424c
-	.word ov05_func_021145d0
+	.word APCi_Notify
 
-	thumb_func_start ov05_func_02114250
-ov05_func_02114250: @ 0x02114250
+	thumb_func_start APC_Connect
+APC_Connect: @ 0x02114250
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r0, #0
@@ -5344,7 +5344,7 @@ ov05_func_02114250: @ 0x02114250
 	ldr r1, [r1]
 	movs r2, #0xc0
 	blx Mem_Copy32
-	bl ov05_func_0211454c
+	bl APCi_MoveIdleState
 	cmp r0, #1
 	bne .Lov05_021142ac
 	movs r1, #8
@@ -5399,8 +5399,8 @@ ov05_data_021142f8: @ 0x021142f8
 ov05_data_021142fc: @ 0x021142fc
 	.word 0x021459b8
 
-	thumb_func_start ov05_func_02114300
-ov05_func_02114300: @ 0x02114300
+	thumb_func_start APC_End
+APC_End: @ 0x02114300
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
@@ -5428,7 +5428,7 @@ ov05_func_02114300: @ 0x02114300
 	pop {r3}
 	bx r3
 .Lov05_0211433a:
-	bl ov05_func_0211454c
+	bl APCi_MoveIdleState
 	cmp r0, #1
 	bne .Lov05_02114356
 	movs r1, #2
@@ -5450,8 +5450,8 @@ ov05_func_02114300: @ 0x02114300
 ov05_data_02114364: @ 0x02114364
 	.word 0x021459b8
 
-	thumb_func_start ov05_func_02114368
-ov05_func_02114368: @ 0x02114368
+	thumb_func_start APC_Disconnect
+APC_Disconnect: @ 0x02114368
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
@@ -5482,8 +5482,8 @@ ov05_func_02114368: @ 0x02114368
 ov05_data_021143a4: @ 0x021143a4
 	.word 0x021459b8
 
-	thumb_func_start ov05_func_021143a8
-ov05_func_021143a8: @ 0x021143a8
+	thumb_func_start APC_SearchEnd
+APC_SearchEnd: @ 0x021143a8
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
@@ -5516,8 +5516,8 @@ ov05_func_021143a8: @ 0x021143a8
 ov05_data_021143e8: @ 0x021143e8
 	.word 0x021459b8
 
-	thumb_func_start ov05_func_021143ec
-ov05_func_021143ec: @ 0x021143ec
+	thumb_func_start APC_SearchStart
+APC_SearchStart: @ 0x021143ec
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -5622,7 +5622,7 @@ ov05_func_021143ec: @ 0x021143ec
 	pop {r3}
 	bx r3
 .Lov05_021144b2:
-	bl ov05_func_0211454c
+	bl APCi_MoveIdleState
 	cmp r0, #1
 	bne .Lov05_021144d0
 	movs r1, #6
@@ -5660,8 +5660,8 @@ ov05_data_021144f8: @ 0x021144f8
 ov05_data_021144fc: @ 0x021144fc
 	.word 0x021459b8
 
-	thumb_func_start ov05_func_02114500
-ov05_func_02114500: @ 0x02114500
+	thumb_func_start APC_GetAPList
+APC_GetAPList: @ 0x02114500
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -5698,8 +5698,8 @@ ov05_func_02114500: @ 0x02114500
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0211454c
-ov05_func_0211454c: @ 0x0211454c
+	thumb_func_start APCi_MoveIdleState
+APCi_MoveIdleState: @ 0x0211454c
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_021145c4 @ =0x021459b8
@@ -5726,10 +5726,10 @@ ov05_func_0211454c: @ 0x0211454c
 	bx r3
 	.word 0xb0012001, 0x4718bc08
 ov05_data_021145c4: @ 0x021145c4
-	.word 0x021459b8, 0x021459a8, ov05_func_021145d0
+	.word 0x021459b8, 0x021459a8, APCi_Notify
 
-	thumb_func_start ov05_func_021145d0
-ov05_func_021145d0: @ 0x021145d0
+	thumb_func_start APCi_Notify
+APCi_Notify: @ 0x021145d0
 	push {lr}
 	sub sp, #4
 	cmp r0, #0
@@ -5983,8 +5983,8 @@ ov05_data_02114aa0: @ 0x02114aa0
 ov05_data_02114aa4: @ 0x02114aa4
 	.word 0x02145a64
 
-	thumb_func_start ov05_func_02114aa8
-ov05_func_02114aa8: @ 0x02114aa8
+	thumb_func_start ATERMi_ApConfigStart
+ATERMi_ApConfigStart: @ 0x02114aa8
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r0, #0

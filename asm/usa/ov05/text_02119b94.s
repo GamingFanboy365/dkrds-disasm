@@ -4820,7 +4820,7 @@ DWCi_RAKUlInit: @ 0x0211c0a8
 	movs r1, #0x40
 	ldr r2, ov05_data_0211c0ec @ =0x0211bfe9
 	ldr r3, ov05_data_0211c0f0 @ =0x0211bfdd
-	bl ov05_func_02114aa8
+	bl ATERMi_ApConfigStart
 	cmp r0, #1
 	beq .Lov05_0211c0d6
 	bl OS_Terminate
