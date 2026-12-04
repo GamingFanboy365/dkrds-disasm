@@ -7,11 +7,11 @@ data_027e0004: @ 0x027e0004
 data_027e0008: @ 0x027e0008
 	.word 0x00007fff
 data_027e000c: @ 0x027e000c
-	.word func_02072218, func_02072218, func_02072218, OSi_IrqTimer0
-	.word OSi_IrqTimer1, OSi_IrqTimer2, OSi_IrqTimer3, func_02072218
+	.word OS_IrqDummy, OS_IrqDummy, OS_IrqDummy, OSi_IrqTimer0
+	.word OSi_IrqTimer1, OSi_IrqTimer2, OSi_IrqTimer3, OS_IrqDummy
 	.word OSi_IrqDma0, OSi_IrqDma1, OSi_IrqDma2, OSi_IrqDma3
-	.word func_02072218, func_02072218, func_02072218, func_02072218
-	.word func_02072218, func_02072218, func_02072218, func_02072218
-	.word func_02072218, func_02072218, 0x00000000, 0x00000000
+	.word OS_IrqDummy, OS_IrqDummy, OS_IrqDummy, OS_IrqDummy
+	.word OS_IrqDummy, OS_IrqDummy, OS_IrqDummy, OS_IrqDummy
+	.word OS_IrqDummy, OS_IrqDummy, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000

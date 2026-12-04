@@ -855,7 +855,7 @@ func_020146fc: @ 0x020146fc
 	ldr r4, [r0]
 	movs r0, #0
 	mvns r0, r0
-	bl func_0206fc78
+	bl GX_SetDefaultDMA
 	ldr r0, [sp, #0x40]
 	cmp r0, #0
 	beq .L020147c8
@@ -875,7 +875,7 @@ func_020146fc: @ 0x020146fc
 	bl GXS_LoadOBJPltt
 .L020147de:
 	adds r0, r4, #0
-	bl func_0206fc78
+	bl GX_SetDefaultDMA
 	add sp, #0x2c
 	pop {r4, r5, r6, r7, pc}
 data_020147e8: @ 0x020147e8
@@ -4566,13 +4566,13 @@ func_02016234: @ 0x02016234
 	push {r4, lr}
 	movs r1, #3
 	adds r4, r0, #0
-	bl func_02070b8c
+	bl G3B_MtxMode
 	ldr r1, data_02016250 @ =0x020adef8
 	adds r0, r4, #0
-	bl func_02070be4
+	bl G3B_LoadMtx44
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_02070bcc
+	bl G3B_StoreMtx
 	pop {r4, pc}
 data_02016250: @ 0x02016250
 	.word 0x020adef8

@@ -1830,7 +1830,7 @@ CutsceneScene_OnVBlank: @ 0x020e30bc
 	ldr r4, [r0]
 	movs r0, #0
 	mvns r0, r0
-	bl func_0206fc78
+	bl GX_SetDefaultDMA
 	ldr r1, [r5, #0x10]
 	movs r0, #1
 	tst r0, r1
@@ -1841,7 +1841,7 @@ CutsceneScene_OnVBlank: @ 0x020e30bc
 	bl func_02014d8c
 .Lov04_020e30e6:
 	adds r0, r4, #0
-	bl func_0206fc78
+	bl GX_SetDefaultDMA
 .Lov04_020e30ec:
 	ldr r0, [r5, #0x34]
 	ldr r1, [r5, #0x10]
@@ -1860,7 +1860,7 @@ CutsceneScene_OnVBlank: @ 0x020e30bc
 	bne .Lov04_020e3116
 	movs r0, #0
 	bl OS_SleepThread
-	bl func_020734bc
+	bl OS_RescheduleThread
 .Lov04_020e3116:
 	pop {r3, r4, r5, pc}
 ov04_data_020e3118: @ 0x020e3118

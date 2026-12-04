@@ -313,7 +313,7 @@
 0x0207340c OS_SleepThread         # (queue): current thread waits on queue, reschedule
 0x02073440 OS_WakeupThread        # (queue): wakes every thread on it
 0x02073488 OS_WakeupThreadDirect
-0x02072ff4 OS_RescheduleThread
+0x02072ff4 OSi_RescheduleThread
 0x020735a8 OS_Sleep               # (ms): alarm at ms * 0x82EA / 64 ticks
 0x0206fa54 FX_Mul32x64c
 0x0206ea88 MTX_MultVec33          # (vec, mtx, out)
@@ -330,11 +330,11 @@
 0x020676dc CPSi_sha1_init              # 0x5C-byte context
 0x02067650 CPSi_sha1_calc
 0x02067718 CPSi_sha1_block
-0x02070d28 G3BS_Direct1           # (dl, op, param)
-0x02070d44 G3BS_Direct2           # (dl, op, p0, p1)
-0x01fff824 G3B_UpdateGXDLInfo     # (dl, nparams): ITCM copy
-0x01ffc6bc G3B_TexCoord           # op 0x22
-0x01ffc5f4 G3B_Vtx                # op 0x23 (VTX_16)
+0x02070d28 G3CS_Direct1           # (dl, op, param)
+0x02070d44 G3CS_Direct2           # (dl, op, p0, p1)
+0x01fff824 G3C_UpdateGXDLInfo     # (dl, nparams): ITCM copy
+0x01ffc6bc G3C_TexCoord           # op 0x22
+0x01ffc5f4 G3C_Vtx                # op 0x23 (VTX_16)
 0x01ffb294 Math_ModHW             # remainder on the hardware divider
 0x01ffb0b8 Object_GetPositionXYZ  # (obj, &x, &y, &z)
 0x01ffb160 Math_Lerp              # (a, b, t): a + (b - a) * t
@@ -484,11 +484,11 @@
 0x0203e164 NitroStartUp
 0x0208ad54 __call_static_initializers
 0x01fff868 OS_IrqHandler          # installed at DTCM + 0x3FFC by crt0
-0x02070d04 G3BS_Direct0
-0x02070f00 G3B_Color              # op 0x20
-0x020710e8 G3B_Begin              # op 0x40
-0x02071100 G3B_End                # op 0x41
-0x02070e4c G3B_PopMtx             # op 0x12
+0x02070d04 G3CS_Direct0
+0x02070f00 G3C_Color              # op 0x20
+0x020710e8 G3C_Begin              # op 0x40
+0x02071100 G3C_End                # op 0x41
+0x02070e4c G3C_PopMtx             # op 0x12
 0x02072410 OS_DisableIrqMask
 0x0206fbf4 GX_SetGraphicsMode
 0x0206f938 FX_Atan2Idx            # (y, x) -> 16-bit angle
@@ -1297,28 +1297,28 @@
 0x020187c4 World_IsBoundsVisible  # any of the bounds' world segments (slot 1) visible
 0x02018d90 World_DrawBoundsList   # slot 0 (Draw) of each entry
 # NitroSDK g3b.c, identified by the geometry command each one writes
-0x02070d68 G3BS_Direct3
-0x02070d9c G3BS_LoadMtx44         # op 0x16 + 16 words
-0x02070dc8 G3BS_LoadMtx43         # op 0x17 + 12 words
-0x02070df4 G3BS_MultMtx43         # op 0x19 + 12 words
-0x02070e20 G3B_MtxMode            # op 0x10
-0x02070e38 G3B_PushMtx            # op 0x11
-0x02070e64 G3B_RestoreMtx         # op 0x14
-0x02070e7c G3B_LoadMtx44
-0x02070e90 G3B_LoadMtx43
-0x02070ea4 G3B_MultMtx43
-0x02070eb8 G3B_Scale              # op 0x1B
-0x02070edc G3B_Translate          # op 0x1C
-0x02070f18 G3B_Normal             # op 0x21
-0x02070f48 G3B_Vtx10              # op 0x24
-0x02070f78 G3B_VtxYZ              # op 0x27
-0x02070f9c G3B_VtxDiff            # op 0x28
-0x02070fc8 G3B_PolygonAttr        # op 0x29
-0x02070ff8 G3B_TexImageParam      # op 0x2A
-0x02071048 G3B_TexPlttBase        # op 0x2B
-0x02071074 G3B_MaterialColorDiffAmb  # op 0x30
-0x020710a0 G3B_MaterialColorSpecEmi  # op 0x31
-0x020710cc G3B_LightColor         # op 0x33
+0x02070d68 G3CS_Direct3
+0x02070d9c G3CS_LoadMtx44         # op 0x16 + 16 words
+0x02070dc8 G3CS_LoadMtx43         # op 0x17 + 12 words
+0x02070df4 G3CS_MultMtx43         # op 0x19 + 12 words
+0x02070e20 G3C_MtxMode            # op 0x10
+0x02070e38 G3C_PushMtx            # op 0x11
+0x02070e64 G3C_RestoreMtx         # op 0x14
+0x02070e7c G3C_LoadMtx44
+0x02070e90 G3C_LoadMtx43
+0x02070ea4 G3C_MultMtx43
+0x02070eb8 G3C_Scale              # op 0x1B
+0x02070edc G3C_Translate          # op 0x1C
+0x02070f18 G3C_Normal             # op 0x21
+0x02070f48 G3C_Vtx10              # op 0x24
+0x02070f78 G3C_VtxYZ              # op 0x27
+0x02070f9c G3C_VtxDiff            # op 0x28
+0x02070fc8 G3C_PolygonAttr        # op 0x29
+0x02070ff8 G3C_TexImageParam      # op 0x2A
+0x02071048 G3C_TexPlttBase        # op 0x2B
+0x02071074 G3C_MaterialColorDiffAmb  # op 0x30
+0x020710a0 G3C_MaterialColorSpecEmi  # op 0x31
+0x020710cc G3C_LightColor         # op 0x33
 0x0206fa74 GX_Init                # DISPSTAT/DISPCNT/POWCNT setup, VRAM bank state reset, lock ID
 0x02071244 G3X_ResetMtxStack      # called by G3X_Init
 0x020712a8 G3X_ResetMtxStack_     # called by G3X_Reset
@@ -1492,7 +1492,7 @@
 0x0207a73c CARDi_SendtoPxi
 # NitroSDK WM (wireless manager): API wrappers by the WM API id each passes to WMi_SendCommand
 0x0207a954 WMi_SendCommand        # (api id, nparams, ...) -> ARM7 through the WM FIFO
-0x0207a908 WMi_GetSystemWork      # the WM work area (0x020DAFE0)
+0x0207a908 WMi_SetCallbackTable      # the WM work area (0x020DAFE0)
 0x0207a76c WM_Init
 0x0207b31c WM_Initialize          # id 0
 0x0207b354 WM_Reset               # id 1
@@ -1943,12 +1943,12 @@
 0x02061590 dhcp_discover_server  # network.c
 0x020615dc dhcp_analyze_response  # network.c
 0x0206259c CPS_SocDatagramMode  # network.c
-0x0206abb8 GetExpHeapHeadPtrFromHeapHead  # expheap.c
+0x0206abb8 NNSi_FndInitHeapHead  # expheap.c
 0x0206afc4 InitExpHeap  # expheap.c
-0x0206b070 IsValidExpHeapHandle  # expheap.c
+0x0206b070 GetRegionOfMBlock  # expheap.c
 0x0206b3f8 NNS_G2dFontInitAuto  # g2d_Font.c
 0x0206b424 GetGlyphIndex  # g2d_Font.c
-0x0206b774 NNS_G2dCharCanvasInitForOBJ2DRect  # g2d_CharCanvas.c
+0x0206b774 NNS_G2dMapScrToCharText  # g2d_CharCanvas.c
 0x0206b888 NNS_G2dCharCanvasInitForBG  # g2d_CharCanvas.c
 0x0206b938 InitCharCanvas  # g2d_CharCanvas.c
 0x0206e820 MTX_ScaleApply33  # fx_mtx33.c
@@ -2100,8 +2100,8 @@
 0x0207ada0 WM_GetConnectedAIDs  # wm_system.c
 0x0207adc8 WMi_GetMPReadyAIDs  # wm_system.c
 0x0207bff4 WmDataSharingSetDataCallback  # wm_ds.c
-0x0207c084 WmDataSharingGetNextIndex  # wm_ds.c
-0x0207c140 WmDataSharingGetPrevIndex  # wm_ds.c
+0x0207c084 WmDataSharingReceiveCallback_Parent  # wm_ds.c
+0x0207c140 WmDataSharingReceiveCallback_Child  # wm_ds.c
 0x0207c1e4 WmDataSharingReceiveData  # wm_ds.c
 0x0207fcf4 CTRDGi_SendtoPxi  # ctrdg.c
 # called at the same place as in the reference objects (tools/orderalign.py)
@@ -2116,9 +2116,9 @@
 0x0206b0e8 NNS_FndAllocFromFrmHeapEx  # frameheap.c
 0x0206b114 NNS_FndDestroyFrmHeap  # frameheap.c
 0x0206b11c NNS_FndCreateFrmHeapEx  # frameheap.c
-0x0206b164 GetHeapHeadPtrFromFrmHeapHead  # frameheap.c
-0x0206b174 GetFrmHeapHeadPtrFromHeapHead  # frameheap.c
-0x0206b1c0 IsValidFrmHeapHandle  # frameheap.c
+0x0206b164 FreeHead  # frameheap.c
+0x0206b174 frameheap_AllocFromTail  # frameheap.c
+0x0206b1c0 frameheap_AllocFromHead  # frameheap.c
 0x0206b208 InitFrameHeap  # frameheap.c
 0x0206c6d8 NNS_SndMain  # main.c
 0x0206c788 NNS_SndFreeAlarm  # resource_mgr.c
@@ -2134,7 +2134,7 @@
 0x0206cbcc InsertPlayerList  # player.c
 0x0206cc10 InitPlayer  # player.c
 0x0206cc58 NNSi_SndPlayerAllocHeap  # player.c
-0x0206cc9c NNSi_SndPlayerStopSeq  # player.c
+0x0206cc9c NNSi_SndPlayerPause  # player.c
 0x0206cd08 NNSi_SndPlayerStartSeq  # player.c
 0x0206cd50 NNSi_SndPlayerFreeSeqPlayer  # player.c
 0x0206cd58 NNSi_SndPlayerAllocSeqPlayer  # player.c
@@ -2142,15 +2142,15 @@
 0x0206cf6c NNS_SndPlayerSetSeqArcNo  # player.c
 0x0206cf88 NNS_SndPlayerSetSeqNo  # player.c
 0x0206cf98 NNS_SndPlayerSetTempoRatio  # player.c
-0x0206cfb0 NNS_SndPlayerSetTrackAllocatableChannel  # player.c
-0x0206cfc8 NNS_SndPlayerSetTrackModSpeed  # player.c
-0x0206cfe0 NNS_SndPlayerSetTrackModDepth  # player.c
+0x0206cfb0 NNS_SndPlayerSetTrackPan  # player.c
+0x0206cfc8 NNS_SndPlayerSetTrackPitch  # player.c
+0x0206cfe0 NNS_SndPlayerSetTrackVolume  # player.c
 0x0206d004 NNS_SndPlayerSetChannelPriority  # player.c
 0x0206d01c NNS_SndPlayerSetPlayerPriority  # player.c
 0x0206d040 NNS_SndPlayerSetInitialVolume  # player.c
 0x0206d04c NNS_SndPlayerSetVolume  # player.c
 0x0206d094 NNS_SndHandleReleaseSeq  # player.c
-0x0206d0ac NNS_SndPlayerStopSeqByPlayerNo  # player.c
+0x0206d0ac NNS_SndPlayerPause  # player.c
 0x0206d0b8 NNS_SndPlayerStopSeq  # player.c
 0x0206d0c4 NNS_SndPlayerCreateHeap  # player.c
 0x0206d130 NNS_SndPlayerSetAllocatableChannel  # player.c
@@ -2214,9 +2214,9 @@
 0x0207502c SND_SetPlayerTempoRatio  # snd_interface.c
 0x0207503c SND_SetPlayerVolume  # snd_interface.c
 0x0207504c SND_SetPlayerChannelPriority  # snd_interface.c
-0x0207505c SND_SetTrackModDepth  # snd_interface.c
-0x0207506c SND_SetTrackModSpeed  # snd_interface.c
-0x0207507c SND_SetTrackAllocatableChannel  # snd_interface.c
+0x0207505c SND_SetTrackVolume  # snd_interface.c
+0x0207506c SND_SetTrackPitch  # snd_interface.c
+0x0207507c SND_SetTrackPan  # snd_interface.c
 0x020750a4 SND_StartTimer  # snd_interface.c
 0x020750c0 SND_StopTimer  # snd_interface.c
 0x02075100 SND_LockChannel  # snd_interface.c
@@ -2229,7 +2229,7 @@
 0x020751f4 SND_SetOutputSelector  # snd_interface.c
 0x02075224 SNDi_SetPlayerParam  # snd_interface.c
 0x02075240 SNDi_SetTrackParam  # snd_interface.c
-0x02075260 SNDi_SetAlarmHandler  # snd_alarm.c
+0x02075260 PushCommand_impl  # snd_alarm.c
 0x02075288 SND_Init  # snd_main.c
 0x020752b0 SNDi_LockMutex  # snd_main.c
 0x020752c0 SNDi_UnlockMutex  # snd_main.c
@@ -2305,8 +2305,8 @@
 0x0206e66c FreePlayer  # sndarc_stream.c
 0x02075160 SND_SetChannelPan  # snd_interface.c
 0x02075210 SND_ReadDriverInfo  # snd_interface.c
-0x02076d70 FS_IsAvailable  # fs_file.c
-0x0207700c CARD_Init  # card_rom.c
+0x02076d70 FS_ConvertPathToFileID  # fs_file.c
+0x0207700c FSi_InitRom  # card_rom.c
 0x02079258 PM_DeletePreSleepCallback  # pm.c
 0x02079268 PM_DeletePostSleepCallback  # pm.c
 0x0207b15c WM_GetOtherElements  # wm_sync.c
@@ -2384,9 +2384,9 @@
 0x0207de38 mystrlen  # mb_gameinfo.c
 0x0207de50 MB_AddGameInfo  # mb_gameinfo.c
 0x0207de80 MB_DeleteGameInfo  # mb_gameinfo.c
-0x0207dea0 MBi_ReadyBeaconSendStatus  # mb_gameinfo.c
-0x0207e81c MBi_IsSendEnabled  # mb_wm_base.c
-0x0207e860 conv_errcode  # mb_wm_base.c
+0x0207dea0 MBi_ClearSendStatus  # mb_gameinfo.c
+0x0207e81c MBi_ChildPortCallback  # mb_wm_base.c
+0x0207e860 MBi_ChildCallback  # mb_wm_base.c
 0x0207f284 MBi_CommEnd  # mb_wm_base.c
 0x0207f2d4 MB_End  # mb_wm_base.c
 0x0207f300 MB_EndToIdle  # mb_wm_base.c
@@ -2462,3 +2462,281 @@
 0x0206c294 NNSi_G2dTextCanvasDrawText
 # called at the same place as in the reference objects (tools/orderalign.py)
 0x0206acb8 NNS_FndAllocFromExpHeapEx
+0x0206ab98 NNS_FndInitList
+0x0206aba4 NNSi_FndFinalizeHeap
+0x0206ac1c FindListContainHeap
+0x0206ac3c FindContainHeap
+0x0206ad18 RecycleRegion
+0x0206adac expheap_AllocFromTail
+0x0206ae34 expheap_AllocFromHead
+0x0206aebc AllocUsedBlockFromFreeBlock
+0x0206b018 InitMBlock
+0x0206b034 InsertMBlock
+0x0206b054 RemoveMBlock
+0x0206b08c NNS_FndGetAllocatableSizeForFrmHeapEx
+0x0206b0bc NNS_FndFreeToFrmHeap
+0x0206b148 FreeTail
+0x0206b72c NNS_G2dMapScrToChar256x16Pltt
+0x0206b954 ClearArea1D
+0x0206ba98 ClearAreaLine
+0x0206bbc4 ClearContinuous
+0x0206bc08 DrawGlyph1D
+0x0206bd58 DrawGlyphLine
+0x0206be94 LetterChar
+0x0206c034 ClearChar
+0x0206c110 OBJSizeToShape
+0x0206c124 GetCharIndex1D
+0x0206c31c NNSi_G2dTextCanvasDrawTextAlign
+0x0206c3c4 NNSi_G2dTextCanvasDrawString
+0x0206c424 NNSi_G2dUnpackNFT
+0x020805ac abs
+0x0206b23c NNS_G2dFindBinaryBlock
+0x0206c5a0 NNSi_G2dBitReaderRead
+0x0206c5e4 NNSi_G2dSplitCharUTF16
+0x0206c76c NNSi_SndInitResourceMgr
+0x0206c87c NNS_SndWaveOutSetSpeed
+0x0206c8d8 NNS_SndWaveOutSetVolume
+0x0206c8f8 NNS_SndWaveOutStop
+0x0206c91c NNS_SndWaveOutStart
+0x0206c9d4 NNS_SndWaveOutFreeChannel
+0x0206c9e4 NNS_SndWaveOutAllocChannel
+0x0206ccc8 NNSi_SndPlayerStopSeq
+0x0206ceec NNSi_SndPlayerInit
+0x0206d058 NNS_SndPlayerCountPlayingSeqByPlayerNo
+0x0206d41c NNSi_SndCaptureInit
+0x0206d430 SymbolDisposeCallback
+0x0206d438 FatDisposeCallback
+0x0206d440 InfoDisposeCallback
+0x0206d918 EraseSync
+0x0206d934 NewSection
+0x0206d96c InitHeap
+0x0206d99c InitHeapSection
+0x0206d9a8 NNS_SndHeapGetFreeSize
+0x0206dab4 NNS_SndHeapCreate
+0x0206e1e4 NNS_SndArcLoadSeqArc
+0x0206e20c NNS_SndArcLoadSeq
+0x0206e930 MTX_Concat33
+0x0206fc78 GX_SetDefaultDMA
+0x0206fca4 GX_InitGXState
+0x02070b64 G3BS_LoadMtx44
+0x02070b78 G3BS_LoadMtx43
+0x02070b8c G3B_MtxMode
+0x02070ba4 G3B_PushMtx
+0x02070bb4 G3B_PopMtx
+0x02070bcc G3B_StoreMtx
+0x02070be4 G3B_LoadMtx44
+0x02070bf8 G3B_LoadMtx43
+0x02070c0c G3B_Color
+0x02070c24 G3B_PolygonAttr
+0x02070c5c G3B_TexImageParam
+0x02070cac G3B_LightColor
+0x02070ccc G3B_Begin
+0x02070ce4 G3B_SwapBuffers
+0x020714c8 G3i_PerspectiveW_
+0x020715e8 G3i_OrthoW_
+0x02072218 OS_IrqDummy
+0x02072708 string_put_char
+0x02072720 string_fill_char
+0x02072750 string_put_string
+0x020734bc OS_RescheduleThread
+0x020736a0 OS_SetThreadDestructor
+0x02073a9c DC_Enable
+0x02073b88 IC_Enable
+0x02073e84 OS_AllocFromArenaHi
+0x02073ef0 OS_EnableITCM
+0x02073f00 OS_EnableDTCM
+0x02073f58 OS_SetProtectionRegion1
+0x02073f60 OS_SetProtectionRegion2
+0x020740cc OSi_DisplayExContext
+0x02074120 OSi_SetTimerReserved
+0x02074134 OSi_UnsetTimerReserved
+0x02074548 OS_InitVAlarm
+0x02074894 MI_SetWramBank
+0x02074a48 MI_StopDma
+0x02074f90 MIi_CardDmaCopy32
+0x02074fc0 MI_Init
+0x0207508c SND_SetTrackAllocatableChannel
+0x02075178 SND_SetupChannelPcm
+0x02075c6c PXIi_HandlerRecvFifoNotEmpty
+0x02075d28 FSi_ReleaseCommand
+0x02075d64 FSi_TranslateCommand
+0x02075e7c FSi_StrNICmp
+0x02075eb0 FSi_ReadTable
+0x02075f38 FSi_SeekDirDirect
+0x02075f58 FSi_ReadFileCommand
+0x02075f70 FSi_WriteFileCommand
+0x02075f88 FSi_SeekDirCommand
+0x02075fec FSi_ReadDirCommand
+0x02076094 FSi_FindPathCommand
+0x020761c4 FSi_GetPathCommand
+0x02076448 FSi_OpenFileFastCommand
+0x0207648c FSi_OpenFileDirectCommand
+0x020764a0 FSi_CloseFileCommand
+0x020764a4 FSi_GetPackedName
+0x020764d8 FSi_ReadMemCallback
+0x020764e8 FSi_WriteMemCallback
+0x020764fc FSi_ReadMemoryCore
+0x0207650c FSi_NextCommand
+0x02076678 FSi_ExecuteAsyncCommand
+0x020766d8 FSi_ExecuteSyncCommand
+0x02076708 FSi_SendCommand
+0x02076840 FS_FindArchive
+0x02076ae4 FS_SuspendArchive
+0x02076b60 FS_ResumeArchive
+0x02076bc0 FS_NotifyArchiveAsyncEnd
+0x02076c50 FSi_FindPath
+0x02076d20 FSi_ReadFileCore
+0x02076d9c FS_OpenFileDirect
+0x02076dc8 FS_OpenFileFast
+0x02076e64 FS_WaitAsync
+0x02076f7c FSi_OnRomReadDone
+0x02076f98 FSi_ReadRomCallback
+0x02076fc4 FSi_WriteDummyCallback
+0x02076fc8 FSi_RomArchiveProc
+0x02077004 FSi_ReadDummyCallback
+0x02077008 FSi_EmptyArchiveProc
+0x020770e8 FS_TryLoadTable
+0x02077138 FS_GetOverlayFileID
+0x02077150 FSi_LoadOverlayInfoCore
+0x020772e8 FSi_CompareDigest
+0x0207a4b0 CARD_Init
+0x02077990 DGT_Hash2CalcHmac
+0x020779e8 DGT_Hash2GetDigest
+0x02077b2c DGT_Hash2SetSource
+0x02077c14 DGT_Hash2Reset
+0x02077c48 HmacCalc
+0x020784dc TP_GetLatestIndexInAuto
+0x02078730 MIC_Init
+0x02078774 MIC_StartAutoSamplingAsync
+0x02078840 MIC_StopAutoSamplingAsync
+0x0207887c MIC_StopAutoSampling
+0x020788a0 MIC_GetLastSamplingAddress
+0x020788ac MicCommonCallback
+0x02078960 MicStartAutoSampling
+0x02078a1c MicStopAutoSampling
+0x02078a38 MicGetResultCallback
+0x02078a44 MicWaitBusy
+0x02078e68 PM_SetAmp
+0x02079104 PM_GetLCDPower
+0x020796ac RtcBCD2HEX
+0x020796f4 RtcGetResultCallback
+0x02079818 RTC_GetDayOfWeek
+0x02079a84 CARDi_TryWaitAsync
+0x02079aa0 CARD_GetResultCode
+0x02079ad4 CARD_LockBackup
+0x02079ae0 CARD_UnlockBackup
+0x02079aec CARDi_IdentifyBackupCore
+0x02079cbc CARDi_RequestStreamCommandCore
+0x02079e28 CARDi_RequestStreamCommand
+0x02079ee0 CARD_GetBackupTotalSize
+0x02079eec CARD_GetBackupSectorSize
+0x02079ef8 CARD_GetBackupPageSize
+0x02079f04 CARD_IdentifyBackup
+0x02079ffc CARD_TryWaitBackupAsync
+0x0207a004 CARDi_ReadFromCache
+0x0207a05c CARDi_SetRomOp
+0x0207a098 CARDi_SetCardDma
+0x0207a0d4 CARDi_OnReadCard
+0x0207a170 CARDi_TryReadCardDma
+0x0207a288 CARDi_ReadCard
+0x0207a33c CARDi_ReadRomIDCore
+0x0207a384 CARDi_ReadRomSyncCore
+0x0207a4f0 CARD_WaitRomAsync
+0x0207a4f8 CARDi_GetRomAccessor
+0x0207a500 CARDi_OnFifoRecv
+0x0207a528 CARDi_TaskThread
+0x0207a56c CARDi_Request
+0x0207a8c0 WM_Finish
+0x0207aa1c WMi_GetSystemWork
+0x0207b8f4 WM_SetMPParameter
+0x0207b93c WM_SetMPFrequency
+0x0207c270 WmDataSharingSendDataSet
+0x0207c368 WM_GetSharedDataAddress
+0x0207c3a4 WmGetSharedDataAddress
+0x0207c5cc FindFirstSetBit16
+0x0207d2e8 MB_ReadMultiBootParentBssDesc
+0x0207dae0 MBi_get_blockinfo
+0x0207dc8c MBi_calc_cksum
+0x0207deb4 MB_SendGameInfoBeacon
+0x0207df10 MBi_ReadyBeaconSendStatus
+0x0207df84 MBi_InitSendFixedBeacon
+0x0207dfc0 MBi_SendFixedBeacon
+0x0207e0c4 MBi_InitSendVolatBeacon
+0x0207e0e8 MBi_SendVolatBeacon
+0x0207e298 changeScanChannel
+0x0207e2e8 MBi_IsSendEnabled
+0x0207e36c MBi_ParentCallback
+0x0207edec MBi_GetBeaconPeriodDispersion
+0x0207f524 MBi_GetGgid
+0x0207f530 MBi_GetTgid
+0x0207f53c MBi_GetAttribute
+0x0207f5cc MBi_InitCache
+0x0207f5d8 MBi_AttachCacheBuffer
+0x0207f61c MBi_ReadFromCache
+0x0207f8fc MBi_SetChildMPMaxSize
+0x0207f918 MBi_SetParentPieceBuffer
+0x0207f930 MBi_ClearParentPieceBuffer
+0x0207ffa4 CTRDGi_CallbackForSetPhi
+0x0207ffb0 VIB_Init
+0x0208000c VIB_StartPulse
+0x020801ac CTRDGi_InitTaskInfo
+0x020801b8 CTRDGi_TaskThread
+0x02080250 MATH_CountLeadingZerosFunc
+0x02080420 STD_CopyLString
+0x0208045c STD_GetStringLength
+0x020804b4 __exit
+0x02080560 nan
+0x02080570 __flush_all
+0x020805d8 __convert_from_newlines
+0x020805dc __prep_buffer
+0x020805f4 __flush_buffer
+0x020807f4 fflush
+0x02080880 mbtowc
+0x02080890 __mbtowc_noconv
+0x020808b8 __wctomb_noconv
+0x020808c8 wctomb
+0x020808d8 mbstowcs
+0x02080930 wcstombs
+0x0208224c qsort
+0x0208237c scanf_parse_format
+0x020826b4 __sformatter
+0x02082f04 __StringRead
+0x02082f4c vsscanf
+0x02082f80 sscanf
+0x02083298 __strtold
+0x02083ddc strtold
+0x02083e68 atof
+0x02084488 wmemcpy
+0x02084494 wmemchr
+0x02085b60 wcschr
+0x02085b84 __ieee754_pow
+0x02086740 copysign
+0x02086760 fabs
+0x02086778 frexp
+0x020867f8 ldexp
+0x02086970 pow
+0x02086978 __must_round
+0x020869c4 __dorounddecup
+0x020869fc __rounddec
+0x02086a20 __ull2dec
+0x02086a94 __timesdec
+0x02086b9c __str2dec
+0x02086bfc __two_exp
+0x02086e38 __equals_dec
+0x02086ecc __less_dec
+0x02086f64 __minus_dec
+0x020870e8 __num2dec_internal
+0x020871e0 __num2dec
+0x02087240 __dec2num
+0x02087624 __msl_generic_count_bits64
+0x02087698 __signbitd
+0x020876a8 __fpclassifyd
+0x020876f8 scalbn
+0x02087714 stricmp
+0x02087760 strcasecmp
+0x02089fc4 sys_writec
+0x02089fd0 sys_readc
+0x02089fe4 __read_console
+0x0208a014 __write_console
+0x0208a030 __close_console
+0x0208b2e4 _ExitProcess

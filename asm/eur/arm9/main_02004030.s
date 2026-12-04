@@ -909,12 +909,12 @@ Segment_Draw: @ 0x0200464c
 	blx Segment_GetUVs
 	mov r8, r0
 	mov r0, r5
-	blx G3B_PushMtx
+	blx G3C_PushMtx
 	mov r1, #0x40000
 	mov r0, r5
 	mov r2, r1
 	mov r3, r1
-	blx G3B_Scale
+	blx G3C_Scale
 	ldr r1, [sp, #0x4c]
 	ldr r2, [sp, #0x4c]
 	ldr r3, [sp, #0x4c]
@@ -922,7 +922,7 @@ Segment_Draw: @ 0x0200464c
 	ldr r2, [r2, #0x34]
 	ldr r3, [r3, #0x38]
 	mov r0, r5
-	blx G3B_Translate
+	blx G3C_Translate
 	ldr r0, [sp, #0x4c]
 	add r0, r0, #0x6c
 	str r0, [sp, #0x44]
@@ -998,7 +998,7 @@ Segment_Draw: @ 0x0200464c
 	cmp r0, r1
 	beq .L020047e4
 	mov r0, r5
-	blx G3B_End
+	blx G3C_End
 .L020047e4:
 	tst r4, #2
 	movne r1, #0x1e
@@ -1011,11 +1011,11 @@ Segment_Draw: @ 0x0200464c
 	ldr r3, [sp, #0x30]
 	mov r0, r5
 	mov r2, r1
-	blx G3B_PolygonAttr
+	blx G3C_PolygonAttr
 	mov r0, r5
 	mov r1, #0
 	str r4, [sp, #0x40]
-	blx G3B_Begin
+	blx G3C_Begin
 .L02004824:
 	ldr r1, [sp, #0x44]
 	ldr r0, [sp, #0x4c]
@@ -1053,13 +1053,13 @@ Segment_Draw: @ 0x0200464c
 	beq .L020048d0
 	mov r0, r5
 	mov r1, #3
-	blx G3B_MtxMode
+	blx G3C_MtxMode
 	ldr r1, [sp, #0x74]
 	mov r0, r5
-	blx G3B_RestoreMtx
+	blx G3C_RestoreMtx
 	mov r0, r5
 	mov r1, #2
-	blx G3B_MtxMode
+	blx G3C_MtxMode
 	mov r2, #1
 .L020048d0:
 	ldr r1, [sp, #0x5c]
@@ -1075,18 +1075,18 @@ Segment_Draw: @ 0x0200464c
 	str r1, [sp, #0x10]
 	ldr r1, [sp, #0x54]
 	ldr r3, [sp, #0x58]
-	blx G3B_TexImageParam
+	blx G3C_TexImageParam
 	ldr r2, [sp, #0x54]
 	cmp r2, #0
 	cmpne r2, #7
 	beq .L02004924
 	mov r0, r5
 	ldr r1, [sp, #0x70]
-	blx G3B_TexPlttBase
+	blx G3C_TexPlttBase
 .L02004924:
 	mov r0, r5
 	mov r1, #0
-	blx G3B_Begin
+	blx G3C_Begin
 	ldr r0, [sp, #0x64]
 	ldr r1, [sp, #0x68]
 	sub r0, r0, #1
@@ -1121,10 +1121,10 @@ Segment_Draw: @ 0x0200464c
 	lsl r2, r2, #0x10
 	mov r1, #0x22
 	orr r2, r2, r6, lsr #16
-	bl G3BS_Direct1
+	bl G3CS_Direct1
 	mov r0, r5
 	mov r1, #1
-	bl G3B_UpdateGXDLInfo
+	bl G3C_UpdateGXDLInfo
 	ldr r0, [sb, #0x10]
 	lsr r0, r0, r4
 	lsl r0, r0, #0x16
@@ -1135,10 +1135,10 @@ Segment_Draw: @ 0x0200464c
 	beq .L02004a00
 	mov r0, r5
 	mov r1, #0x20
-	bl G3BS_Direct1
+	bl G3CS_Direct1
 	mov r0, r5
 	mov r1, #1
-	bl G3B_UpdateGXDLInfo
+	bl G3C_UpdateGXDLInfo
 	ldrh r0, [r7, r6]
 	str r0, [sp, #0x38]
 .L02004a00:
@@ -1193,7 +1193,7 @@ Segment_Draw: @ 0x0200464c
 .L02004ab0:
 	mov r0, r5
 	mov r1, #1
-	blx G3B_PopMtx
+	blx G3C_PopMtx
 	add sp, sp, #0x78
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 data_02004ac4: @ 0x02004ac4

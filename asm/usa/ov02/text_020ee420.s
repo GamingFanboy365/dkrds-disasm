@@ -899,7 +899,7 @@ ov02_func_020eeae0: @ 0x020eeae0
 	pop {r3, r4, r5, pc}
 .Lov02_020eeb10:
 	ldrh r0, [r4, #0x1e]
-	bl func_0207c5cc
+	bl FindFirstSetBit16
 	lsls r0, r0, #2
 	adds r1, r5, r0
 	ldrb r2, [r4, #1]

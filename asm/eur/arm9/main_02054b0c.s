@@ -1341,7 +1341,7 @@ func_02055540: @ 0x02055540
 .L02055550:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl func_0207dcc8
+	bl FindFirstSetBit16
 	ldr r1, data_0205559c @ =0x020d573c
 	movs r2, #1
 	lsls r2, r0

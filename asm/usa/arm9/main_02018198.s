@@ -1183,7 +1183,7 @@ func_02018998: @ 0x02018998
 	ldr r0, [sp, #0x10]
 	ldr r2, data_02018a08 @ =0x00001555
 	ldr r3, data_02018a0c @ =0x00000333
-	bl func_020714c8
+	bl G3i_PerspectiveW_
 	adds r0, r4, #0
 	adds r1, r4, #0
 	ldr r2, [r4, #0x60]
@@ -1356,24 +1356,24 @@ func_02018ab4: @ 0x02018ab4
 	bl func_02016234
 	add r0, sp, #4
 	movs r1, #2
-	bl func_02070b8c
+	bl G3B_MtxMode
 	add r0, sp, #4
 	adds r1, r4, #0
-	bl func_02070bf8
+	bl G3B_LoadMtx43
 	add r0, sp, #4
 	movs r1, #0
-	bl func_02070b8c
+	bl G3B_MtxMode
 	adds r1, r5, #0
 	add r0, sp, #4
 	adds r1, #0xa8
-	bl func_02070be4
+	bl G3B_LoadMtx44
 	add r0, sp, #4
 	movs r1, #2
-	bl func_02070b8c
+	bl G3B_MtxMode
 	ldr r2, data_02018bfc @ =0x00007fff
 	add r0, sp, #4
 	movs r1, #3
-	bl func_02070cac
+	bl G3B_LightColor
 	add r0, sp, #4
 	bl GeomBuffer_EndDL
 	movs r0, #2
@@ -1382,20 +1382,20 @@ func_02018ab4: @ 0x02018ab4
 	bl GeomBuffer_BeginDL
 	add r0, sp, #4
 	movs r1, #2
-	bl func_02070b8c
+	bl G3B_MtxMode
 	add r0, sp, #4
 	adds r1, r4, #0
-	bl func_02070bf8
+	bl G3B_LoadMtx43
 	add r0, sp, #4
 	movs r1, #0
-	bl func_02070b8c
+	bl G3B_MtxMode
 	adds r1, r5, #0
 	add r0, sp, #4
 	adds r1, #0xe8
-	bl func_02070be4
+	bl G3B_LoadMtx44
 	add r0, sp, #4
 	movs r1, #2
-	bl func_02070b8c
+	bl G3B_MtxMode
 	add r0, sp, #4
 	bl GeomBuffer_EndDL
 	adds r0, r5, #0
@@ -1450,7 +1450,7 @@ func_02018ab4: @ 0x02018ab4
 	add r0, sp, #4
 	movs r1, #0
 	movs r2, #1
-	bl func_02070ce4
+	bl G3B_SwapBuffers
 	add r0, sp, #4
 	bl GeomBuffer_EndDL
 	bl func_01ffcb64
@@ -1645,7 +1645,7 @@ func_02018d40: @ 0x02018d40
 	ldr r0, [sp, #0x10]
 	ldr r2, data_02018d8c @ =0x00001555
 	lsrs r3, r3, #1
-	bl func_020714c8
+	bl G3i_PerspectiveW_
 	blx func_01ffce18
 	cmp r0, #0
 	beq .L02018d80
@@ -1745,24 +1745,24 @@ func_02018dc8: @ 0x02018dc8
 	bl func_02016234
 	add r0, sp, #8
 	movs r1, #2
-	bl func_02070b8c
+	bl G3B_MtxMode
 	ldr r1, [sp, #0x30]
 	add r0, sp, #8
-	bl func_02070bf8
+	bl G3B_LoadMtx43
 	add r0, sp, #8
 	movs r1, #0
-	bl func_02070b8c
+	bl G3B_MtxMode
 	adds r1, r5, #0
 	add r0, sp, #8
 	adds r1, #0x60
-	bl func_02070be4
+	bl G3B_LoadMtx44
 	add r0, sp, #8
 	movs r1, #2
-	bl func_02070b8c
+	bl G3B_MtxMode
 	ldr r2, data_02018e98 @ =0x00007fff
 	add r0, sp, #8
 	movs r1, #3
-	bl func_02070cac
+	bl G3B_LightColor
 	add r0, sp, #8
 	bl GeomBuffer_EndDL
 	ldr r2, [sp, #4]
@@ -1776,7 +1776,7 @@ func_02018dc8: @ 0x02018dc8
 	add r0, sp, #8
 	movs r1, #0
 	movs r2, #1
-	bl func_02070ce4
+	bl G3B_SwapBuffers
 	add r0, sp, #8
 	bl GeomBuffer_EndDL
 	bl func_01ffcb64
@@ -1900,7 +1900,7 @@ func_02018f4c: @ 0x02018f4c
 	ldr r1, [r4]
 	ldr r3, [r4, #4]
 	adds r0, r5, #0
-	bl G3B_TexImageParam
+	bl G3C_TexImageParam
 	ldr r2, [r4]
 	cmp r2, #0
 	beq .L02018f8a
@@ -1908,7 +1908,7 @@ func_02018f4c: @ 0x02018f4c
 	beq .L02018f8a
 	ldr r1, [r4, #0x1c]
 	adds r0, r5, #0
-	bl G3B_TexPlttBase
+	bl G3C_TexPlttBase
 .L02018f8a:
 	ldr r0, [r4, #0x10]
 	lsls r6, r0, #0xc
@@ -1918,10 +1918,10 @@ func_02018f4c: @ 0x02018f4c
 	str r0, [sp, #0x1c]
 	lsls r4, r0, #1
 	adds r0, r5, #0
-	bl G3B_PushMtx
+	bl G3C_PushMtx
 	ldr r1, [sp, #0x14]
 	adds r0, r5, #0
-	bl G3B_LoadMtx43
+	bl G3C_LoadMtx43
 	movs r0, #1
 	str r0, [sp]
 	movs r0, #0x1f
@@ -1933,27 +1933,27 @@ func_02018f4c: @ 0x02018f4c
 	adds r0, r5, #0
 	adds r2, r1, #0
 	movs r3, #3
-	bl G3B_PolygonAttr
+	bl G3C_PolygonAttr
 	ldr r1, [sp, #0x18]
 	adds r0, r5, #0
-	bl G3B_Color
+	bl G3C_Color
 	adds r0, r5, #0
 	movs r1, #1
-	bl G3B_Begin
+	bl G3C_Begin
 	ldr r2, [sp, #0x1c]
 	adds r0, r5, #0
 	adds r1, r6, #0
-	blx G3B_TexCoord
+	blx G3C_TexCoord
 	movs r2, #1
 	ldr r1, data_0201903c @ =0xfffff000
 	adds r0, r5, #0
 	lsls r2, r2, #0xc
 	movs r3, #0
-	blx G3B_Vtx
+	blx G3C_Vtx
 	adds r0, r5, #0
 	adds r1, r6, #0
 	adds r2, r4, #0
-	blx G3B_TexCoord
+	blx G3C_TexCoord
 	ldr r1, data_0201903c @ =0xfffff000
 	adds r0, r5, #0
 	adds r2, r1, #0
@@ -1961,7 +1961,7 @@ func_02018f4c: @ 0x02018f4c
 	adds r0, r5, #0
 	adds r1, r7, #0
 	adds r2, r4, #0
-	blx G3B_TexCoord
+	blx G3C_TexCoord
 	movs r1, #1
 	ldr r2, data_0201903c @ =0xfffff000
 	adds r0, r5, #0
@@ -1970,17 +1970,17 @@ func_02018f4c: @ 0x02018f4c
 	ldr r2, [sp, #0x1c]
 	adds r0, r5, #0
 	adds r1, r7, #0
-	blx G3B_TexCoord
+	blx G3C_TexCoord
 	movs r1, #1
 	lsls r1, r1, #0xc
 	adds r0, r5, #0
 	adds r2, r1, #0
 	blx func_01ffc650
 	adds r0, r5, #0
-	bl G3B_End
+	bl G3C_End
 	adds r0, r5, #0
 	movs r1, #1
-	bl G3B_PopMtx
+	bl G3C_PopMtx
 	add sp, #0x20
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -3521,7 +3521,7 @@ func_02019aa4: @ 0x02019aa4
 	beq .L02019ad2
 	bl OS_InitTick
 	bl OS_InitAlarm
-	bl func_0207ffb0
+	bl VIB_Init
 	cmp r0, #0
 	beq .L02019ace
 	bl func_02019b20
@@ -3549,7 +3549,7 @@ func_02019adc: @ 0x02019adc
 	cmp r0, #0
 	bne .L02019af8
 	ldr r0, data_02019b18 @ =0x020d006c
-	bl func_0208000c
+	bl VIB_StartPulse
 .L02019af8:
 	ldr r0, data_02019b14 @ =0x020d0060
 	ldr r1, [r0, #4]
@@ -6588,7 +6588,7 @@ func_0201b208: @ 0x0201b208
 	thumb_func_start func_0201b26c
 func_0201b26c: @ 0x0201b26c
 	push {r3, r4, r5, lr}
-	bl func_02078730
+	bl MIC_Init
 	bl NNS_SndInit
 	bl func_0201b88c
 	bl func_0201b8b0
@@ -6741,7 +6741,7 @@ func_0201b370: @ 0x0201b370
 	cmp r2, r0
 	beq .L0201b386
 	ldr r0, data_0201b38c @ =0x020d0158
-	bl NNS_SndPlayerStopSeqByPlayerNo
+	bl NNS_SndPlayerPause
 .L0201b386:
 	pop {r3, pc}
 data_0201b388: @ 0x0201b388
@@ -6796,7 +6796,7 @@ func_0201b3d8: @ 0x0201b3d8
 	ldr r3, data_0201b3dc @ =0x0206d059
 	bx r3
 data_0201b3dc: @ 0x0201b3dc
-	.word func_0206d058
+	.word NNS_SndPlayerCountPlayingSeqByPlayerNo
 
 	thumb_func_start func_0201b3e0
 func_0201b3e0: @ 0x0201b3e0
@@ -6811,7 +6811,7 @@ func_0201b3e0: @ 0x0201b3e0
 	beq .L0201b3fa
 	ldr r0, data_0201b400 @ =0x020d0158
 	adds r1, r3, #0
-	bl NNS_SndPlayerSetTrackModDepth
+	bl NNS_SndPlayerSetTrackVolume
 .L0201b3fa:
 	pop {r3, pc}
 data_0201b3fc: @ 0x0201b3fc
@@ -7011,7 +7011,7 @@ data_0201b55c: @ 0x0201b55c
 data_0201b560: @ 0x0201b560
 	.word 0x020d015c
 data_0201b564: @ 0x0201b564
-	.word NNS_SndPlayerSetTrackAllocatableChannel
+	.word NNS_SndPlayerSetTrackPan
 data_0201b568: @ 0x0201b568
 	.word 0x0000ffff
 
@@ -7034,7 +7034,7 @@ data_0201b584: @ 0x0201b584
 data_0201b588: @ 0x0201b588
 	.word 0x020d015c
 data_0201b58c: @ 0x0201b58c
-	.word NNS_SndPlayerSetTrackModSpeed
+	.word NNS_SndPlayerSetTrackPitch
 data_0201b590: @ 0x0201b590
 	.word 0x0000ffff
 
@@ -7065,7 +7065,7 @@ func_0201b5ac: @ 0x0201b5ac
 data_0201b5b8: @ 0x0201b5b8
 	.word 0x020d015c
 data_0201b5bc: @ 0x0201b5bc
-	.word NNS_SndPlayerStopSeqByPlayerNo
+	.word NNS_SndPlayerPause
 
 	thumb_func_start func_0201b5c0
 func_0201b5c0: @ 0x0201b5c0
@@ -7098,7 +7098,7 @@ func_0201b5c0: @ 0x0201b5c0
 	pop {r3, r4, r5, r6, r7, pc}
 .L0201b5fa:
 	adds r0, r6, #0
-	bl func_0206c9e4
+	bl NNS_SndWaveOutAllocChannel
 	adds r4, r0, #0
 	bne .L0201b60c
 	movs r0, #0
@@ -7129,11 +7129,11 @@ func_0201b5c0: @ 0x0201b5c0
 	str r0, [sp, #0x14]
 	ldrb r3, [r3, #0x18]
 	adds r0, r4, #0
-	bl func_0206c91c
+	bl NNS_SndWaveOutStart
 	cmp r0, #0
 	bne .L0201b64e
 	adds r0, r4, #0
-	bl func_0206c9d4
+	bl NNS_SndWaveOutFreeChannel
 	movs r0, #0
 	add sp, #0x20
 	mvns r0, r0
@@ -7171,9 +7171,9 @@ func_0201b674: @ 0x0201b674
 	bne .L0201b696
 	ldr r6, data_0201b69c @ =0x020d039c
 	ldr r0, [r6, r5]
-	bl func_0206c8f8
+	bl NNS_SndWaveOutStop
 	ldr r0, [r6, r5]
-	bl func_0206c9d4
+	bl NNS_SndWaveOutFreeChannel
 	movs r0, #0
 	str r0, [r4, r5]
 .L0201b696:
@@ -7194,7 +7194,7 @@ func_0201b6a0: @ 0x0201b6a0
 data_0201b6ac: @ 0x0201b6ac
 	.word 0x020d039c
 data_0201b6b0: @ 0x0201b6b0
-	.word func_0206c8d8
+	.word NNS_SndWaveOutSetVolume
 
 	thumb_func_start func_0201b6b4
 func_0201b6b4: @ 0x0201b6b4
@@ -7235,7 +7235,7 @@ func_0201b6dc: @ 0x0201b6dc
 data_0201b6ec: @ 0x0201b6ec
 	.word 0x020d039c
 data_0201b6f0: @ 0x0201b6f0
-	.word func_0206c87c
+	.word NNS_SndWaveOutSetSpeed
 
 	thumb_func_start func_0201b6f4
 func_0201b6f4: @ 0x0201b6f4
@@ -7317,13 +7317,13 @@ func_0201b70c: @ 0x0201b70c
 	ldr r2, [r2]
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl NNS_SndPlayerSetTrackAllocatableChannel
+	bl NNS_SndPlayerSetTrackPan
 	adds r2, r4, #0
 	adds r2, #0xc4
 	ldr r2, [r2]
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl NNS_SndPlayerSetTrackModSpeed
+	bl NNS_SndPlayerSetTrackPitch
 	b .L0201b79e
 .L0201b796:
 	adds r1, r4, #0
@@ -7354,7 +7354,7 @@ func_0201b70c: @ 0x0201b70c
 	movs r0, #0xba
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
-	bl func_0206c9d4
+	bl NNS_SndWaveOutFreeChannel
 	movs r0, #0xbb
 	lsls r0, r0, #2
 	str r6, [r5, r0]
@@ -7475,7 +7475,7 @@ data_0201b888: @ 0x0201b888
 func_0201b88c: @ 0x0201b88c
 	push {r3, lr}
 	movs r0, #1
-	bl func_02078e68
+	bl PM_SetAmp
 	movs r0, #3
 	bl PM_SetAmpGain
 	movs r0, #0x30
@@ -7493,7 +7493,7 @@ data_0201b8ac: @ 0x0201b8ac
 func_0201b8b0: @ 0x0201b8b0
 	push {r3, lr}
 	movs r0, #0
-	bl func_02078e68
+	bl PM_SetAmp
 	ldr r0, data_0201b8c8 @ =0x020d00ac
 	ldr r0, [r0, #8]
 	bl Heap_Free
@@ -7593,7 +7593,7 @@ func_0201b8cc: @ 0x0201b8cc
 	str r6, [r0, #0x2c]
 	ldr r0, [r1, #8]
 	ldr r1, data_0201b99c @ =0x0201bb71
-	bl func_02078774
+	bl MIC_StartAutoSamplingAsync
 	cmp r0, #0
 .L0201b988:
 	pop {r3, r4, r5, r6, r7, pc}
@@ -7612,7 +7612,7 @@ data_0201b99c: @ 0x0201b99c
 	thumb_func_start func_0201b9a0
 func_0201b9a0: @ 0x0201b9a0
 	push {r3, lr}
-	bl func_0207887c
+	bl MIC_StopAutoSampling
 	ldr r0, data_0201b9e0 @ =0x020d00ac
 	ldr r0, [r0, #8]
 	ldr r0, [r0, #0x28]
@@ -7678,7 +7678,7 @@ func_0201b9e4: @ 0x0201b9e4
 	str r2, [r4, #0x18]
 	ldr r0, [r1, #8]
 	ldr r1, data_0201ba70 @ =0x0201bb75
-	bl func_02078774
+	bl MIC_StartAutoSamplingAsync
 	cmp r0, #0
 	bne .L0201ba60
 	movs r0, #0x10
@@ -7742,8 +7742,8 @@ func_0201ba90: @ 0x0201ba90
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq .L0201bad8
-	bl func_0207887c
-	bl func_020788a0
+	bl MIC_StopAutoSampling
+	bl MIC_GetLastSamplingAddress
 	adds r1, r0, #2
 	ldr r0, data_0201badc @ =0x020d00ac
 	ldr r0, [r0, #8]

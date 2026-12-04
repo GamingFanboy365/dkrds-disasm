@@ -1377,7 +1377,7 @@ handle_public_address: @ 0x02111448
 	ldr r1, ov05_data_021114b8 @ =0x02144514
 	add r2, sp, #4
 	add r3, sp, #0
-	bl func_02084680
+	bl sscanf
 	ldr r2, [sp, #4]
 	ldr r0, [sp]
 	lsls r3, r2, #0x18
@@ -3723,7 +3723,7 @@ RefStringCompare: @ 0x02112558
 	ldr r1, [r1]
 	bx r3
 ov05_data_02112560: @ 0x02112560
-	.word func_02088e60
+	.word strcasecmp
 
 	thumb_func_start RefStringFree
 RefStringFree: @ 0x02112564
@@ -3939,7 +3939,7 @@ SBServerGetFloatValueA: @ 0x021126d8
 	bl SBServerGetStringValueA
 	cmp r0, #0
 	beq .Lov05_021126f0
-	bl func_02085568
+	bl atof
 	adds r5, r0, #0
 	adds r4, r1, #0
 .Lov05_021126f0:
@@ -4345,7 +4345,7 @@ KeyValCompareKey: @ 0x02112998
 	ldr r1, [r1]
 	bx r3
 ov05_data_021129a0: @ 0x021129a0
-	.word func_02088e60
+	.word strcasecmp
 
 	thumb_func_start SBServerGetPing
 SBServerGetPing: @ 0x021129a4
@@ -5181,7 +5181,7 @@ StrNoCaseKeyCompare: @ 0x02112f68
 	bl SBServerGetStringValueA
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_02088e60
+	bl strcasecmp
 	ldr r1, ov05_data_02112fa8 @ =0x02147dec
 	ldr r2, [r1]
 	ldr r1, ov05_data_02112fb4 @ =0x0000049c

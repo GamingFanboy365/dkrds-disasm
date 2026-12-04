@@ -8043,14 +8043,14 @@ ov02_func_020ee1b8: @ 0x020ee1b8
 	pop {r3, r4, r5, pc}
 .Lov02_020ee200:
 	ldrh r0, [r4, #0x1e]
-	bl func_0207c5cc
+	bl FindFirstSetBit16
 	lsls r0, r0, #2
 	adds r1, r5, r0
 	ldrb r2, [r4, #1]
 	ldr r0, ov02_data_020ee230 @ =0x0000493c
 	str r2, [r1, r0]
 	ldrh r0, [r4, #0x1e]
-	bl func_0207c5cc
+	bl FindFirstSetBit16
 	adds r5, #0x44
 	adds r1, r0, #0
 	adds r0, r5, #0

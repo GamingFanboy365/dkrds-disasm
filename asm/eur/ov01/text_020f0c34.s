@@ -6483,7 +6483,7 @@ Obj0B3_Draw: @ 0x020f3ef0
 	add r0, sp, #0x4c
 	adds r2, r1, #0
 	movs r3, #3
-	bl G3B_PolygonAttr
+	bl G3C_PolygonAttr
 	ldr r0, [sp, #0x30]
 	movs r2, #0
 	str r0, [sp]
@@ -6497,16 +6497,16 @@ Obj0B3_Draw: @ 0x020f3ef0
 	ldr r1, [sp, #0x28]
 	ldr r3, [sp, #0x2c]
 	add r0, sp, #0x4c
-	bl G3B_TexImageParam
+	bl G3C_TexImageParam
 	ldr r1, [sp, #0x44]
 	ldr r2, [sp, #0x28]
 	add r0, sp, #0x4c
-	bl G3B_TexPlttBase
+	bl G3C_TexPlttBase
 	add r0, sp, #0x4c
 	movs r1, #1
-	bl G3B_MtxMode
+	bl G3C_MtxMode
 	add r0, sp, #0x4c
-	bl G3B_PushMtx
+	bl G3C_PushMtx
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x14]
 	ldr r3, [sp, #0x14]
@@ -6514,13 +6514,13 @@ Obj0B3_Draw: @ 0x020f3ef0
 	ldr r2, [r2, #0x24]
 	ldr r3, [r3, #0x28]
 	add r0, sp, #0x4c
-	bl G3B_Translate
+	bl G3C_Translate
 	add r0, sp, #0x4c
 	movs r1, #1
-	bl G3B_Begin
+	bl G3C_Begin
 	ldr r1, ov01_data_020f4068 @ =0x00007fff
 	add r0, sp, #0x4c
-	bl G3B_Color
+	bl G3C_Color
 	ldr r0, [sp, #0x38]
 	lsls r0, r0, #0xc
 	str r0, [sp, #0x20]
@@ -6542,18 +6542,18 @@ Obj0B3_Draw: @ 0x020f3ef0
 	adds r0, r6, #0
 	movs r1, #0
 	adds r4, r7, r5
-	blx G3B_TexCoord
+	blx G3C_TexCoord
 	movs r2, #2
 	movs r3, #4
 	ldrsh r1, [r7, r5]
 	ldrsh r2, [r4, r2]
 	ldrsh r3, [r4, r3]
 	adds r0, r6, #0
-	blx G3B_Vtx
+	blx G3C_Vtx
 	movs r1, #0
 	adds r0, r6, #0
 	adds r2, r1, #0
-	blx G3B_TexCoord
+	blx G3C_TexCoord
 	movs r1, #6
 	movs r2, #8
 	movs r3, #0xa
@@ -6561,11 +6561,11 @@ Obj0B3_Draw: @ 0x020f3ef0
 	ldrsh r2, [r4, r2]
 	ldrsh r3, [r4, r3]
 	adds r0, r6, #0
-	blx G3B_Vtx
+	blx G3C_Vtx
 	ldr r1, [sp, #0x20]
 	adds r0, r6, #0
 	movs r2, #0
-	blx G3B_TexCoord
+	blx G3C_TexCoord
 	movs r1, #0xc
 	movs r2, #0xe
 	movs r3, #0x10
@@ -6573,11 +6573,11 @@ Obj0B3_Draw: @ 0x020f3ef0
 	ldrsh r2, [r4, r2]
 	ldrsh r3, [r4, r3]
 	adds r0, r6, #0
-	blx G3B_Vtx
+	blx G3C_Vtx
 	ldr r1, [sp, #0x20]
 	ldr r2, [sp, #0x1c]
 	adds r0, r6, #0
-	blx G3B_TexCoord
+	blx G3C_TexCoord
 	movs r1, #0x12
 	movs r2, #0x14
 	movs r3, #0x16
@@ -6585,7 +6585,7 @@ Obj0B3_Draw: @ 0x020f3ef0
 	ldrsh r2, [r4, r2]
 	ldrsh r3, [r4, r3]
 	adds r0, r6, #0
-	blx G3B_Vtx
+	blx G3C_Vtx
 	ldr r0, [sp, #0x18]
 	adds r5, #0x1c
 	adds r1, r0, #1
@@ -6595,10 +6595,10 @@ Obj0B3_Draw: @ 0x020f3ef0
 	blt .Lov01_020f3fc8
 .Lov01_020f404c:
 	add r0, sp, #0x4c
-	bl G3B_End
+	bl G3C_End
 	add r0, sp, #0x4c
 	movs r1, #1
-	bl G3B_PopMtx
+	bl G3C_PopMtx
 	add r0, sp, #0x4c
 	bl GeomBuffer_EndDL
 .Lov01_020f4060:

@@ -194,7 +194,7 @@ gpiHandleTransferMessage: @ 0x021097a0
 	add r0, sp, #0x10
 	add r2, sp, #4
 	add r3, sp, #8
-	bl func_02082f80
+	bl sscanf
 	cmp r0, #3
 	bne .Lov05_021097dc
 	movs r0, #0
@@ -2693,7 +2693,7 @@ gti2GetResponse: @ 0x0210a9fc
 	ldrb r0, [r5, r0]
 	ldrsb r1, [r1, r3]
 	eors r0, r1
-	bl func_020805ac
+	bl abs
 	movs r1, #0x5d
 	blx _s32_div_f
 	adds r1, #0x21

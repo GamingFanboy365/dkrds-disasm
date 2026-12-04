@@ -185,7 +185,7 @@
 	.type FX_Mul, %function
 	.thumb_set GX_SetGraphicsMode, 0x020712e5
 	.thumb_set GXS_SetGraphicsMode, 0x02071331
-	.thumb_set func_02071368, 0x02071369
+	.thumb_set GX_SetDefaultDMA, 0x02071369
 	.thumb_set G2x_SetBlendAlpha_, 0x020721ad
 	.thumb_set G3X_SetClearColor, 0x02072a41
 	.thumb_set OS_CreateThread, 0x02074845
@@ -193,7 +193,7 @@
 	.thumb_set OS_IsThreadTerminated, 0x02074aed
 	.thumb_set OS_SleepThread, 0x02074afd
 	.thumb_set OS_WakeupThreadDirect, 0x02074b79
-	.thumb_set func_02074bac, 0x02074bad
+	.thumb_set OS_RescheduleThread, 0x02074bad
 	.thumb_set OS_WaitVBlankIntr, 0x02075cb1
 	.set MI_CpuFill8, 0x020762e8
 	.type MI_CpuFill8, %function

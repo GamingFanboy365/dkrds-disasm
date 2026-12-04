@@ -2730,7 +2730,7 @@ func_02051ef0: @ 0x02051ef0
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 .L0205201e:
-	bl func_02079f9c
+	bl MIC_GetLastSamplingAddress
 	movs r1, #0
 	lsrs r2, r0, #0x14
 	lsls r1, r1, #0xc

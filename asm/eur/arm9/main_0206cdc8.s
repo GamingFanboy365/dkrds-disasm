@@ -46,8 +46,8 @@ NNSi_G2dCalcRequiredOBJ: @ 0x0206cdc8
 	pop {r4, r5, r6, r7}
 	bx lr
 
-	thumb_func_start func_0206ce1c
-func_0206ce1c: @ 0x0206ce1c
+	thumb_func_start NNS_G2dMapScrToChar256x16Pltt
+NNS_G2dMapScrToChar256x16Pltt: @ 0x0206ce1c
 	push {r4, r5, r6, r7}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -89,8 +89,8 @@ func_0206ce1c: @ 0x0206ce1c
 	pop {r4, r5, r6, r7}
 	bx lr
 
-	thumb_func_start NNS_G2dCharCanvasInitForOBJ2DRect
-NNS_G2dCharCanvasInitForOBJ2DRect: @ 0x0206ce64
+	thumb_func_start NNS_G2dMapScrToCharText
+NNS_G2dMapScrToCharText: @ 0x0206ce64
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	str r0, [sp, #8]
@@ -112,7 +112,7 @@ NNS_G2dCharCanvasInitForOBJ2DRect: @ 0x0206ce64
 	lsls r4, r0, #1
 	ldr r0, [sp, #8]
 	adds r0, r0, r4
-	bl func_0206ce1c
+	bl NNS_G2dMapScrToChar256x16Pltt
 	add sp, #0x14
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -189,7 +189,7 @@ NNS_G2dCharCanvasInitForOBJ1D: @ 0x0206cefc
 	b .L0206cf1a
 .L0206cf10:
 	adds r0, r5, #0
-	bl func_02081950
+	bl MATH_CountLeadingZerosFunc
 	movs r1, #0x1f
 	subs r6, r1, r0
 .L0206cf1a:
@@ -199,7 +199,7 @@ NNS_G2dCharCanvasInitForOBJ1D: @ 0x0206cefc
 	b .L0206cf2c
 .L0206cf22:
 	adds r0, r4, #0
-	bl func_02081950
+	bl MATH_CountLeadingZerosFunc
 	movs r1, #0x1f
 	subs r0, r1, r0
 .L0206cf2c:
@@ -235,11 +235,11 @@ NNS_G2dCharCanvasInitForOBJ1D: @ 0x0206cefc
 data_0206cf68: @ 0x0206cf68
 	.word data_0208f608
 data_0206cf6c: @ 0x0206cf6c
-	.word func_0206d2f8
+	.word DrawGlyph1D
 data_0206cf70: @ 0x0206cf70
-	.word func_0206d2b4
+	.word ClearContinuous
 data_0206cf74: @ 0x0206cf74
-	.word func_0206d044
+	.word ClearArea1D
 
 	thumb_func_start NNS_G2dCharCanvasInitForBG
 NNS_G2dCharCanvasInitForBG: @ 0x0206cf78
@@ -261,11 +261,11 @@ NNS_G2dCharCanvasInitForBG: @ 0x0206cf78
 	bx r3
 	.byte 0xc0, 0x46
 data_0206cf9c: @ 0x0206cf9c
-	.word func_0206d448
+	.word DrawGlyphLine
 data_0206cfa0: @ 0x0206cfa0
-	.word func_0206d2b4
+	.word ClearContinuous
 data_0206cfa4: @ 0x0206cfa4
-	.word func_0206d188
+	.word ClearAreaLine
 
 	thumb_func_start NNS_G2dCharCanvasDrawChar
 NNS_G2dCharCanvasDrawChar: @ 0x0206cfa8
@@ -351,8 +351,8 @@ InitCharCanvas: @ 0x0206d028
 	str r1, [r0, #0x10]
 	bx lr
 
-	thumb_func_start func_0206d044
-func_0206d044: @ 0x0206d044
+	thumb_func_start ClearArea1D
+ClearArea1D: @ 0x0206d044
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x5c
 	adds r4, r0, #0
@@ -475,7 +475,7 @@ func_0206d044: @ 0x0206d044
 	ldr r1, [sp, #0x1c]
 	ldr r2, [sp, #0x34]
 	ldr r3, [sp, #0x38]
-	bl func_0206d814
+	bl GetCharIndex1D
 	cmp r5, r6
 	bge .L0206d13c
 	subs r1, r6, r5
@@ -501,7 +501,7 @@ func_0206d044: @ 0x0206d044
 	adds r0, r2, r0
 	adds r2, r7, #0
 	subs r3, r3, r1
-	bl func_0206d724
+	bl ClearChar
 	adds3 r4, r4, 1
 	adds r5, #8
 	ldr r0, [sp, #0x2c]
@@ -523,8 +523,8 @@ func_0206d044: @ 0x0206d044
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0206d188
-func_0206d188: @ 0x0206d188
+	thumb_func_start ClearAreaLine
+ClearAreaLine: @ 0x0206d188
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x44
 	adds r4, r0, #0
@@ -659,7 +659,7 @@ func_0206d188: @ 0x0206d188
 	adds r0, r4, #0
 	adds r2, r7, #0
 	subs r3, r3, r1
-	bl func_0206d724
+	bl ClearChar
 	ldr r0, [sp, #0x3c]
 	adds r4, r4, r0
 	adds r5, #8
@@ -684,8 +684,8 @@ func_0206d188: @ 0x0206d188
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206d2b4
-func_0206d2b4: @ 0x0206d2b4
+	thumb_func_start ClearContinuous
+ClearContinuous: @ 0x0206d2b4
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -721,8 +721,8 @@ func_0206d2b4: @ 0x0206d2b4
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206d2f8
-func_0206d2f8: @ 0x0206d2f8
+	thumb_func_start DrawGlyph1D
+DrawGlyph1D: @ 0x0206d2f8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x64
 	adds r4, r0, #0
@@ -875,7 +875,7 @@ func_0206d2f8: @ 0x0206d2f8
 	adds r1, r6, #0
 	ldr r2, [sp, #0x34]
 	ldr r3, [sp, #0x30]
-	bl func_0206d814
+	bl GetCharIndex1D
 	str r5, [sp, #0x44]
 	ldr r1, [sp, #0x20]
 	muls r0, r1, r0
@@ -883,7 +883,7 @@ func_0206d2f8: @ 0x0206d2f8
 	adds r0, r1, r0
 	str r0, [sp, #0x3c]
 	add r0, sp, #0x3c
-	bl func_0206d584
+	bl LetterChar
 	adds3 r4, r4, 1
 	subs r5, #8
 	cmp r5, r7
@@ -903,8 +903,8 @@ func_0206d2f8: @ 0x0206d2f8
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206d448
-func_0206d448: @ 0x0206d448
+	thumb_func_start DrawGlyphLine
+DrawGlyphLine: @ 0x0206d448
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x4c
 	str r0, [sp]
@@ -1053,7 +1053,7 @@ func_0206d448: @ 0x0206d448
 	str r4, [sp, #0x24]
 	str r5, [sp, #0x2c]
 	add r0, sp, #0x24
-	bl func_0206d584
+	bl LetterChar
 	adds r4, r4, r7
 	subs r5, #8
 	cmp r5, r6
@@ -1074,8 +1074,8 @@ func_0206d448: @ 0x0206d448
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206d584
-func_0206d584: @ 0x0206d584
+	thumb_func_start LetterChar
+LetterChar: @ 0x0206d584
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x3c
 	ldr r4, [r0, #8]
@@ -1172,7 +1172,7 @@ func_0206d584: @ 0x0206d584
 	movs r1, #8
 	blx _s32_div_f
 	adds r0, r7, #0
-	bl func_0206dc90
+	bl NNSi_G2dBitReaderRead
 	ldr r5, [sp, #4]
 	movs r1, r5
 	ldr r0, [sp]
@@ -1181,7 +1181,7 @@ func_0206d584: @ 0x0206d584
 .L0206d640:
 	adds r0, r7, #0
 	ldr r1, [sp, #0x24]
-	bl func_0206dc90
+	bl NNSi_G2dBitReaderRead
 	cmp r0, #0
 	beq .L0206d658
 	movs r1, #0xf
@@ -1244,7 +1244,7 @@ func_0206d584: @ 0x0206d584
 	movs r1, #8
 	blx _s32_div_f
 	add r0, sp, #0x30
-	bl func_0206dc90
+	bl NNSi_G2dBitReaderRead
 	ldr r4, [sp, #4]
 	movs r1, r4
 	ldr r0, [sp]
@@ -1253,7 +1253,7 @@ func_0206d584: @ 0x0206d584
 .L0206d6cc:
 	add r0, sp, #0x30
 	ldr r1, [sp, #0x24]
-	bl func_0206dc90
+	bl NNSi_G2dBitReaderRead
 	cmp r0, #0
 	beq .L0206d6fa
 	cmp r4, #0x20
@@ -1299,8 +1299,8 @@ func_0206d584: @ 0x0206d584
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0206d724
-func_0206d724: @ 0x0206d724
+	thumb_func_start ClearChar
+ClearChar: @ 0x0206d724
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -1420,8 +1420,8 @@ func_0206d724: @ 0x0206d724
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206d800
-func_0206d800: @ 0x0206d800
+	thumb_func_start OBJSizeToShape
+OBJSizeToShape: @ 0x0206d800
 	ldrb r1, [r0, #1]
 	lsls r3, r1, #4
 	ldr r2, data_0206d810 @ =0x0208f628
@@ -1433,8 +1433,8 @@ func_0206d800: @ 0x0206d800
 data_0206d810: @ 0x0206d810
 	.word data_0208f628
 
-	thumb_func_start func_0206d814
-func_0206d814: @ 0x0206d814
+	thumb_func_start GetCharIndex1D
+GetCharIndex1D: @ 0x0206d814
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r6, r0, #0
@@ -1531,7 +1531,7 @@ func_0206d814: @ 0x0206d814
 	b .L0206d8d2
 .L0206d8c6:
 	adds r0, r5, #0
-	bl func_02081950
+	bl MATH_CountLeadingZerosFunc
 	movs r1, #0x1f
 	subs r0, r1, r0
 	str r0, [sp, #4]
@@ -1542,7 +1542,7 @@ func_0206d814: @ 0x0206d814
 	b .L0206d8e4
 .L0206d8da:
 	adds r0, r4, #0
-	bl func_02081950
+	bl MATH_CountLeadingZerosFunc
 	movs r1, #0x1f
 	subs r0, r1, r0
 .L0206d8e4:
@@ -1615,7 +1615,7 @@ NNSi_G2dTextCanvasDrawTextRect: @ 0x0206d908
 	ldr r1, [sp, #0xc]
 	adds r2, r4, #0
 	ldr r3, [sp, #0x10]
-	bl func_0206da0c
+	bl NNSi_G2dTextCanvasDrawTextAlign
 	add sp, #0x14
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -1688,15 +1688,15 @@ NNSi_G2dTextCanvasDrawText: @ 0x0206d984
 	adds r1, r5, #0
 	adds r2, r4, #0
 	ldr r3, [sp, #0x10]
-	bl func_0206da0c
+	bl NNSi_G2dTextCanvasDrawTextAlign
 	add sp, #0x1c
 	pop {r4, r5, r6, r7}
 	pop {r3}
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206da0c
-func_0206da0c: @ 0x0206da0c
+	thumb_func_start NNSi_G2dTextCanvasDrawTextAlign
+NNSi_G2dTextCanvasDrawTextAlign: @ 0x0206da0c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r5, r0, #0
@@ -1765,7 +1765,7 @@ func_0206da0c: @ 0x0206da0c
 	adds r0, r5, #0
 	adds r2, r6, #0
 	ldr r3, [sp, #0x30]
-	bl func_0206dab4
+	bl NNSi_G2dTextCanvasDrawString
 	ldr r0, [sp, #0xc]
 	adds r6, r6, r0
 	ldr r0, [sp, #0x18]
@@ -1781,8 +1781,8 @@ data_0206daac: @ 0x0206daac
 data_0206dab0: @ 0x0206dab0
 	.word 0x00000400
 
-	thumb_func_start func_0206dab4
-func_0206dab4: @ 0x0206dab4
+	thumb_func_start NNSi_G2dTextCanvasDrawString
+NNSi_G2dTextCanvasDrawString: @ 0x0206dab4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r5, r0, #0
@@ -1836,8 +1836,8 @@ func_0206dab4: @ 0x0206dab4
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0206db14
-func_0206db14: @ 0x0206db14
+	thumb_func_start NNSi_G2dUnpackNFT
+NNSi_G2dUnpackNFT: @ 0x0206db14
 	push {r4, r5, r6, r7}
 	adds r1, r0, #0
 	movs r6, #0
@@ -2024,10 +2024,10 @@ NNSi_G2dGetUnpackedFont: @ 0x0206dba8
 	bl OS_Terminate
 .L0206dc48:
 	adds r0, r5, #0
-	bl func_0206db14
+	bl NNSi_G2dUnpackNFT
 	adds r0, r5, #0
 	ldr r1, data_0206dc8c @ =0x46494e46
-	bl func_0206c92c
+	bl NNS_G2dFindBinaryBlock
 	cmp r0, #0
 	bne .L0206dc64
 	movs r0, #0
@@ -2060,8 +2060,8 @@ data_0206dc88: @ 0x0206dc88
 data_0206dc8c: @ 0x0206dc8c
 	.word 0x46494e46
 
-	thumb_func_start func_0206dc90
-func_0206dc90: @ 0x0206dc90
+	thumb_func_start NNSi_G2dBitReaderRead
+NNSi_G2dBitReaderRead: @ 0x0206dc90
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r1, #0
@@ -2079,7 +2079,7 @@ func_0206dc90: @ 0x0206dc90
 	strb r2, [r0, #5]
 	movs r2, #8
 	strb r2, [r0, #4]
-	bl func_0206dc90
+	bl NNSi_G2dBitReaderRead
 	orrs r4, r0
 	b .L0206dcc0
 .L0206dcba:
@@ -2098,8 +2098,8 @@ func_0206dc90: @ 0x0206dc90
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0206dcd4
-func_0206dcd4: @ 0x0206dcd4
+	thumb_func_start NNSi_G2dSplitCharUTF16
+NNSi_G2dSplitCharUTF16: @ 0x0206dcd4
 	ldr r1, [r0]
 	ldrh r2, [r1]
 	adds3 r1, r1, 2
@@ -2267,9 +2267,9 @@ NNS_SndInit: @ 0x0206ddf0
 	bl PM_PrependPreSleepCallback
 	ldr r0, data_0206de50 @ =0x020d743c
 	bl PM_AppendPostSleepCallback
-	bl func_0206de5c
-	bl func_0206eb0c
-	bl func_0206e5dc
+	bl NNSi_SndInitResourceMgr
+	bl NNSi_SndCaptureInit
+	bl NNSi_SndPlayerInit
 	movs r0, #0
 	mvns r1, r0
 	ldr r0, data_0206de54 @ =0x020d7420
@@ -2296,8 +2296,8 @@ data_0206de54: @ 0x0206de54
 data_0206de58: @ 0x0206de58
 	.word 0x020d7424
 
-	thumb_func_start func_0206de5c
-func_0206de5c: @ 0x0206de5c
+	thumb_func_start NNSi_SndInitResourceMgr
+NNSi_SndInitResourceMgr: @ 0x0206de5c
 	movs r1, #0
 	ldr r0, data_0206de6c @ =0x020d9828
 	str r1, [r0]
@@ -2456,8 +2456,8 @@ NNS_SndWaveOutSetPan: @ 0x0206df50
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0206df6c
-func_0206df6c: @ 0x0206df6c
+	thumb_func_start NNS_SndWaveOutSetSpeed
+NNS_SndWaveOutSetSpeed: @ 0x0206df6c
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -2505,8 +2505,8 @@ data_0206dfc0: @ 0x0206dfc0
 data_0206dfc4: @ 0x0206dfc4
 	.word 0x0000ffff
 
-	thumb_func_start func_0206dfc8
-func_0206dfc8: @ 0x0206dfc8
+	thumb_func_start NNS_SndWaveOutSetVolume
+NNS_SndWaveOutSetVolume: @ 0x0206dfc8
 	push {lr}
 	sub sp, #4
 	ldr r2, [r0, #8]
@@ -2524,8 +2524,8 @@ func_0206dfc8: @ 0x0206dfc8
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206dfe8
-func_0206dfe8: @ 0x0206dfe8
+	thumb_func_start NNS_SndWaveOutStop
+NNS_SndWaveOutStop: @ 0x0206dfe8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #8]
@@ -2545,8 +2545,8 @@ func_0206dfe8: @ 0x0206dfe8
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0206e00c
-func_0206e00c: @ 0x0206e00c
+	thumb_func_start NNS_SndWaveOutStart
+NNS_SndWaveOutStart: @ 0x0206e00c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	adds r5, r0, #0
@@ -2616,7 +2616,7 @@ func_0206e00c: @ 0x0206e00c
 	ldr r0, [r5]
 	adds r1, r6, #0
 	ldr r2, [sp, #0x18]
-	bl func_02076874
+	bl SND_SetupChannelPcm
 	movs r0, #1
 	ldr r1, [r5]
 	lsls r0, r1
@@ -2642,8 +2642,8 @@ data_0206e0bc: @ 0x0206e0bc
 data_0206e0c0: @ 0x0206e0c0
 	.word 0x0000ffff
 
-	thumb_func_start func_0206e0c4
-func_0206e0c4: @ 0x0206e0c4
+	thumb_func_start NNS_SndWaveOutFreeChannel
+NNS_SndWaveOutFreeChannel: @ 0x0206e0c4
 	movs r1, #1
 	ldr r0, [r0]
 	lsls r1, r0
@@ -2653,8 +2653,8 @@ func_0206e0c4: @ 0x0206e0c4
 data_0206e0d0: @ 0x0206e0d0
 	.word NNS_SndUnlockChannel
 
-	thumb_func_start func_0206e0d4
-func_0206e0d4: @ 0x0206e0d4
+	thumb_func_start NNS_SndWaveOutAllocChannel
+NNS_SndWaveOutAllocChannel: @ 0x0206e0d4
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #1
@@ -3016,8 +3016,8 @@ NNSi_SndPlayerAllocHeap: @ 0x0206e348
 data_0206e388: @ 0x0206e388
 	.word 0x020d9dc4
 
-	thumb_func_start NNSi_SndPlayerStopSeq
-NNSi_SndPlayerStopSeq: @ 0x0206e38c
+	thumb_func_start NNSi_SndPlayerPause
+NNSi_SndPlayerPause: @ 0x0206e38c
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -3041,8 +3041,8 @@ NNSi_SndPlayerStopSeq: @ 0x0206e38c
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206e3b8
-func_0206e3b8: @ 0x0206e3b8
+	thumb_func_start NNSi_SndPlayerStopSeq
+NNSi_SndPlayerStopSeq: @ 0x0206e3b8
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r2, r1, #0
@@ -3091,7 +3091,7 @@ NNSi_SndPlayerStartSeq: @ 0x0206e3f8
 	adds r0, #0x3c
 	ldrb r0, [r0]
 	ldr r1, data_0206e43c @ =0x0000ffff
-	bl func_02076788
+	bl SND_SetTrackAllocatableChannel
 .L0206e41a:
 	adds r0, r5, #0
 	bl InitPlayer
@@ -3324,16 +3324,16 @@ data_0206e5d4: @ 0x0206e5d4
 data_0206e5d8: @ 0x0206e5d8
 	.word 0xfffffd2d
 
-	thumb_func_start func_0206e5dc
-func_0206e5dc: @ 0x0206e5dc
+	thumb_func_start NNSi_SndPlayerInit
+NNSi_SndPlayerInit: @ 0x0206e5dc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r0, data_0206e64c @ =0x020d9978
 	movs r1, #0x14
-	bl func_0206c288
+	bl NNS_FndInitList
 	ldr r0, data_0206e650 @ =0x020d996c
 	movs r1, #0x14
-	bl func_0206c288
+	bl NNS_FndInitList
 	movs r5, #0
 	ldr r4, data_0206e654 @ =0x020d9984
 	adds r6, r5, #0
@@ -3359,11 +3359,11 @@ func_0206e5dc: @ 0x0206e5dc
 .L0206e61c:
 	adds r0, r5, #0
 	movs r1, #0xc
-	bl func_0206c288
+	bl NNS_FndInitList
 	adds r0, r5, #0
 	adds r0, #0xc
 	adds r1, r7, #0
-	bl func_0206c288
+	bl NNS_FndInitList
 	adds r1, r5, #0
 	adds r1, #0x20
 	movs r0, #0x7f
@@ -3433,8 +3433,8 @@ NNS_SndPlayerSetTempoRatio: @ 0x0206e688
 	pop {r3}
 	bx r3
 
-	thumb_func_start NNS_SndPlayerSetTrackAllocatableChannel
-NNS_SndPlayerSetTrackAllocatableChannel: @ 0x0206e6a0
+	thumb_func_start NNS_SndPlayerSetTrackPan
+NNS_SndPlayerSetTrackPan: @ 0x0206e6a0
 	push {lr}
 	sub sp, #4
 	ldr r0, [r0]
@@ -3442,14 +3442,14 @@ NNS_SndPlayerSetTrackAllocatableChannel: @ 0x0206e6a0
 	beq .L0206e6b2
 	adds r0, #0x3c
 	ldrb r0, [r0]
-	bl SND_SetTrackAllocatableChannel
+	bl SND_SetTrackPan
 .L0206e6b2:
 	add sp, #4
 	pop {r3}
 	bx r3
 
-	thumb_func_start NNS_SndPlayerSetTrackModSpeed
-NNS_SndPlayerSetTrackModSpeed: @ 0x0206e6b8
+	thumb_func_start NNS_SndPlayerSetTrackPitch
+NNS_SndPlayerSetTrackPitch: @ 0x0206e6b8
 	push {lr}
 	sub sp, #4
 	ldr r0, [r0]
@@ -3457,14 +3457,14 @@ NNS_SndPlayerSetTrackModSpeed: @ 0x0206e6b8
 	beq .L0206e6ca
 	adds r0, #0x3c
 	ldrb r0, [r0]
-	bl SND_SetTrackModSpeed
+	bl SND_SetTrackPitch
 .L0206e6ca:
 	add sp, #4
 	pop {r3}
 	bx r3
 
-	thumb_func_start NNS_SndPlayerSetTrackModDepth
-NNS_SndPlayerSetTrackModDepth: @ 0x0206e6d0
+	thumb_func_start NNS_SndPlayerSetTrackVolume
+NNS_SndPlayerSetTrackVolume: @ 0x0206e6d0
 	push {lr}
 	sub sp, #4
 	ldr r0, [r0]
@@ -3475,7 +3475,7 @@ NNS_SndPlayerSetTrackModDepth: @ 0x0206e6d0
 	lsls r3, r2, #1
 	ldr r2, data_0206e6f0 @ =0x020939e0
 	ldrsh r2, [r2, r3]
-	bl SND_SetTrackModDepth
+	bl SND_SetTrackVolume
 .L0206e6e8:
 	add sp, #4
 	pop {r3}
@@ -3540,8 +3540,8 @@ NNS_SndPlayerSetVolume: @ 0x0206e73c
 .L0206e746:
 	bx lr
 
-	thumb_func_start func_0206e748
-func_0206e748: @ 0x0206e748
+	thumb_func_start NNS_SndPlayerCountPlayingSeqByPlayerNo
+NNS_SndPlayerCountPlayingSeqByPlayerNo: @ 0x0206e748
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r4, #0
@@ -3593,14 +3593,14 @@ NNS_SndHandleInit: @ 0x0206e794
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start NNS_SndPlayerStopSeqByPlayerNo
-NNS_SndPlayerStopSeqByPlayerNo: @ 0x0206e79c
+	thumb_func_start NNS_SndPlayerPause
+NNS_SndPlayerPause: @ 0x0206e79c
 	ldr r0, [r0]
 	ldr r3, data_0206e7a4 @ =0x0206e38d
 	bx r3
 	.byte 0xc0, 0x46
 data_0206e7a4: @ 0x0206e7a4
-	.word NNSi_SndPlayerStopSeq
+	.word NNSi_SndPlayerPause
 
 	thumb_func_start NNS_SndPlayerStopSeq
 NNS_SndPlayerStopSeq: @ 0x0206e7a8
@@ -3609,7 +3609,7 @@ NNS_SndPlayerStopSeq: @ 0x0206e7a8
 	bx r3
 	.byte 0xc0, 0x46
 data_0206e7b0: @ 0x0206e7b0
-	.word func_0206e3b8
+	.word NNSi_SndPlayerStopSeq
 
 	thumb_func_start NNS_SndPlayerCreateHeap
 NNS_SndPlayerCreateHeap: @ 0x0206e7b4
@@ -3640,7 +3640,7 @@ NNS_SndPlayerCreateHeap: @ 0x0206e7b4
 	adds r0, r4, #0
 	adds r0, #0x14
 	adds r1, r6, #0
-	bl func_0206f1a4
+	bl NNS_SndHeapCreate
 	cmp r0, #0
 	bne .L0206e7fc
 	movs r0, #0
@@ -4063,8 +4063,8 @@ NNSi_SndCaptureMain: @ 0x0206eaac
 data_0206eb08: @ 0x0206eb08
 	.word 0x020da2f4
 
-	thumb_func_start func_0206eb0c
-func_0206eb0c: @ 0x0206eb0c
+	thumb_func_start NNSi_SndCaptureInit
+NNSi_SndCaptureInit: @ 0x0206eb0c
 	movs r1, #0
 	ldr r0, data_0206eb18 @ =0x020da2d0
 	str r1, [r0]
@@ -4076,22 +4076,22 @@ data_0206eb18: @ 0x0206eb18
 data_0206eb1c: @ 0x0206eb1c
 	.word 0x020da2f4
 
-	thumb_func_start func_0206eb20
-func_0206eb20: @ 0x0206eb20
+	thumb_func_start SymbolDisposeCallback
+SymbolDisposeCallback: @ 0x0206eb20
 	movs r0, #0
 	adds r2, #0x88
 	str r0, [r2]
 	bx lr
 
-	thumb_func_start func_0206eb28
-func_0206eb28: @ 0x0206eb28
+	thumb_func_start FatDisposeCallback
+FatDisposeCallback: @ 0x0206eb28
 	movs r0, #0
 	adds r2, #0x84
 	str r0, [r2]
 	bx lr
 
-	thumb_func_start func_0206eb30
-func_0206eb30: @ 0x0206eb30
+	thumb_func_start InfoDisposeCallback
+InfoDisposeCallback: @ 0x0206eb30
 	movs r0, #0
 	adds r2, #0x8c
 	str r0, [r2]
@@ -4739,11 +4739,11 @@ NNS_SndArcSetup: @ 0x0206ee18
 	pop {r3}
 	bx r3
 data_0206ef98: @ 0x0206ef98
-	.word func_0206eb30
+	.word InfoDisposeCallback
 data_0206ef9c: @ 0x0206ef9c
-	.word func_0206eb28
+	.word FatDisposeCallback
 data_0206efa0: @ 0x0206efa0
-	.word func_0206eb20
+	.word SymbolDisposeCallback
 
 	thumb_func_start NNS_SndArcInit
 NNS_SndArcInit: @ 0x0206efa4
@@ -4763,7 +4763,7 @@ NNS_SndArcInit: @ 0x0206efa4
 	str r0, [r2]
 	adds r0, r5, #0
 	adds r0, #0x7c
-	bl FS_IsAvailable
+	bl FS_ConvertPathToFileID
 	cmp r0, #0
 	beq .L0206effc
 	adds r0, r5, #0
@@ -4774,7 +4774,7 @@ NNS_SndArcInit: @ 0x0206efa4
 	adds r3, r5, #0
 	adds r3, #0x7c
 	ldm r3!, {r1, r2}
-	bl func_020784c4
+	bl FS_OpenFileFast
 	cmp r0, #0
 	beq .L0206effc
 	movs r0, #1
@@ -4795,8 +4795,8 @@ NNS_SndArcInit: @ 0x0206efa4
 data_0206f004: @ 0x0206f004
 	.word 0x020da348
 
-	thumb_func_start func_0206f008
-func_0206f008: @ 0x0206f008
+	thumb_func_start EraseSync
+EraseSync: @ 0x0206f008
 	push {r4, lr}
 	bl SND_GetCurrentCommandTag
 	adds r4, r0, #0
@@ -4809,8 +4809,8 @@ func_0206f008: @ 0x0206f008
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206f024
-func_0206f024: @ 0x0206f024
+	thumb_func_start NewSection
+NewSection: @ 0x0206f024
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -4827,7 +4827,7 @@ func_0206f024: @ 0x0206f024
 	pop {r3}
 	bx r3
 .L0206f044:
-	bl func_0206f08c
+	bl InitHeapSection
 	adds r0, r5, #4
 	adds r1, r4, #0
 	bl NNS_FndAppendListObject
@@ -4838,18 +4838,18 @@ func_0206f024: @ 0x0206f024
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206f05c
-func_0206f05c: @ 0x0206f05c
+	thumb_func_start InitHeap
+InitHeap: @ 0x0206f05c
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
 	adds r4, r1, #0
 	adds r0, r5, #4
 	movs r1, #0xc
-	bl func_0206c288
+	bl NNS_FndInitList
 	str r4, [r5]
 	adds r0, r5, #0
-	bl func_0206f024
+	bl NewSection
 	cmp r0, #0
 	beq .L0206f082
 	movs r0, #1
@@ -4864,22 +4864,22 @@ func_0206f05c: @ 0x0206f05c
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0206f08c
-func_0206f08c: @ 0x0206f08c
+	thumb_func_start InitHeapSection
+InitHeapSection: @ 0x0206f08c
 	movs r1, #0
 	ldr r3, data_0206f094 @ =0x0206c289
 	bx r3
 	.byte 0xc0, 0x46
 data_0206f094: @ 0x0206f094
-	.word func_0206c288
+	.word NNS_FndInitList
 
-	thumb_func_start func_0206f098
-func_0206f098: @ 0x0206f098
+	thumb_func_start NNS_SndHeapGetFreeSize
+NNS_SndHeapGetFreeSize: @ 0x0206f098
 	push {lr}
 	sub sp, #4
 	ldr r0, [r0]
 	movs r1, #0x20
-	bl func_0206c77c
+	bl NNS_FndGetAllocatableSizeForFrmHeapEx
 	cmp r0, #0x20
 	bhs .L0206f0b0
 	movs r0, #0
@@ -4990,13 +4990,13 @@ NNS_SndHeapClear: @ 0x0206f110
 	ldr r0, [sp]
 	ldr r0, [r0]
 	movs r1, #3
-	bl func_0206c7ac
+	bl NNS_FndFreeToFrmHeap
 	cmp r7, #0
 	beq .L0206f182
-	bl func_0206f008
+	bl EraseSync
 .L0206f182:
 	ldr r0, [sp]
-	bl func_0206f024
+	bl NewSection
 	add sp, #4
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -5013,8 +5013,8 @@ NNS_SndHeapDestroy: @ 0x0206f190
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0206f1a4
-func_0206f1a4: @ 0x0206f1a4
+	thumb_func_start NNS_SndHeapCreate
+NNS_SndHeapCreate: @ 0x0206f1a4
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r1, r0, r1
@@ -5054,7 +5054,7 @@ func_0206f1a4: @ 0x0206f1a4
 .L0206f1ea:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl func_0206f05c
+	bl InitHeap
 	cmp r0, #0
 	bne .L0206f206
 	adds r0, r5, #0
@@ -5975,8 +5975,8 @@ NNSi_SndArcLoadSeq: @ 0x0206f868
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206f8d4
-func_0206f8d4: @ 0x0206f8d4
+	thumb_func_start NNS_SndArcLoadSeqArc
+NNS_SndArcLoadSeqArc: @ 0x0206f8d4
 	push {lr}
 	sub sp, #4
 	adds r2, r1, #0
@@ -5998,8 +5998,8 @@ func_0206f8d4: @ 0x0206f8d4
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206f8fc
-func_0206f8fc: @ 0x0206f8fc
+	thumb_func_start NNS_SndArcLoadSeq
+NNS_SndArcLoadSeq: @ 0x0206f8fc
 	push {lr}
 	sub sp, #4
 	adds r2, r1, #0
@@ -6918,8 +6918,8 @@ MTX_RotZ33_: @ 0x02070008
 	str r1, [r0, #0xc]
 	bx lr
 
-	arm_func_start func_02070020
-func_02070020: @ 0x02070020
+	arm_func_start MTX_Concat33
+MTX_Concat33: @ 0x02070020
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x18
 	ldr sb, [r1]

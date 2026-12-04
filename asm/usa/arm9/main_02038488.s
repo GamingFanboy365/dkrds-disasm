@@ -4346,7 +4346,7 @@ func_0203a618: @ 0x0203a618
 	ldr r2, [sp]
 	add r0, sp, #4
 	adds r1, r4, r1
-	blx func_0206e930
+	blx MTX_Concat33
 	ldr r0, data_0203a6b4 @ =0x0000058c
 	add r1, sp, #4
 	adds r0, r4, r0
@@ -4385,7 +4385,7 @@ func_0203a618: @ 0x0203a618
 	ldr r2, [sp]
 	add r0, sp, #4
 	adds r1, r4, r1
-	blx func_0206e930
+	blx MTX_Concat33
 	ldr r0, data_0203a6b4 @ =0x0000058c
 	add r1, sp, #4
 	adds r0, r4, r0
@@ -6311,7 +6311,7 @@ func_0203b2d0: @ 0x0203b2d0
 	ldr r2, [sp, #0x1c]
 	add r0, sp, #0x24
 	add r1, sp, #0x48
-	blx func_0206e930
+	blx MTX_Concat33
 	ldr r0, [sp]
 	add r1, sp, #0x24
 	adds r2, r0, #0

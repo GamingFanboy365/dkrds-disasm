@@ -4455,7 +4455,7 @@ func_0205eccc: @ 0x0205eccc
 	lsls r1, r1, #4
 	movs r2, #0x18
 	str r3, [sp]
-	bl func_0207e9e8
+	bl MB_ReadMultiBootParentBssDesc
 	ldr r0, data_0205edf8 @ =0x00004540
 	bl operator_new
 	cmp r0, #0
@@ -5623,7 +5623,7 @@ func_0205f420: @ 0x0205f420
 	bl PM_GoSleepMode
 	b .L0205f524
 .L0205f654:
-	bl func_0207a800
+	bl PM_GetLCDPower
 	cmp r0, #1
 	bne .L0205f65e
 	b .L0205f524

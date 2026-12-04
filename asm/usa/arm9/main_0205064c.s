@@ -1424,7 +1424,7 @@ func_02051030: @ 0x02051030
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 .L02051160:
-	bl func_020788a0
+	bl MIC_GetLastSamplingAddress
 	movs r1, #0
 	lsrs r2, r0, #0x14
 	lsls r1, r1, #0xc
@@ -8206,7 +8206,7 @@ func_02054520: @ 0x02054520
 .L02054530:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl func_0207c5cc
+	bl FindFirstSetBit16
 	ldr r1, data_0205457c @ =0x020d2e10
 	movs r2, #1
 	lsls r2, r0

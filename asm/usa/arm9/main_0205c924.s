@@ -2156,7 +2156,7 @@ func_0205d928: @ 0x0205d928
 	lsls r1, r1, #4
 	movs r2, #0x18
 	str r3, [sp]
-	bl func_0207d2e8
+	bl MB_ReadMultiBootParentBssDesc
 	ldr r0, data_0205da54 @ =0x00004540
 	bl operator_new
 	cmp r0, #0
@@ -7919,7 +7919,7 @@ SOCLi_FreeCommandPipe: @ 0x02060380
 	bne .L020603b0
 .L020603d8:
 	bl OS_EnableScheduler
-	bl func_020734bc
+	bl OS_RescheduleThread
 	ldr r0, [sp]
 	blx OS_RestoreInterrupts
 .L020603e6:

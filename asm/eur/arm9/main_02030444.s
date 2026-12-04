@@ -2012,7 +2012,7 @@ func_020310dc: @ 0x020310dc
 	ldr r2, [sp, #0x2c]
 	add r0, sp, #0x60
 	add r1, sp, #0x54
-	blx func_02070020
+	blx MTX_Concat33
 	movs r2, #0x56
 	lsls r2, r2, #2
 	adds r0, r5, r2

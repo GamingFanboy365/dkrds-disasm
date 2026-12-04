@@ -6861,7 +6861,7 @@ func_02023510: @ 0x02023510
 	adds r0, r4, #0
 	adds r2, r1, #0
 	movs r3, #3
-	bl G3B_PolygonAttr
+	bl G3C_PolygonAttr
 	ldr r0, [r6, #8]
 	movs r2, #0
 	str r0, [sp]
@@ -6876,7 +6876,7 @@ func_02023510: @ 0x02023510
 	ldr r1, [r6]
 	ldr r3, [r6, #4]
 	adds r0, r4, #0
-	bl G3B_TexImageParam
+	bl G3C_TexImageParam
 	ldr r2, [r6]
 	cmp r2, #0
 	beq .L02023568
@@ -6884,23 +6884,23 @@ func_02023510: @ 0x02023510
 	beq .L02023568
 	ldr r1, [r6, #0x1c]
 	adds r0, r4, #0
-	bl G3B_TexPlttBase
+	bl G3C_TexPlttBase
 .L02023568:
 	adds r0, r4, #0
 	movs r1, #1
-	bl G3B_MtxMode
+	bl G3C_MtxMode
 	adds r0, r4, #0
-	bl G3B_PushMtx
+	bl G3C_PushMtx
 	adds r1, r5, #0
 	adds r0, r4, #0
 	adds r1, #0x94
-	bl G3B_MultMtx43
+	bl G3C_MultMtx43
 	adds r0, r4, #0
 	movs r1, #3
-	bl G3B_Begin
+	bl G3C_Begin
 	ldr r1, data_02023720 @ =0x00007fff
 	adds r0, r4, #0
-	bl G3B_Color
+	bl G3C_Color
 	adds r2, r5, #0
 	adds r1, r5, #0
 	adds r2, #0xf0
@@ -6909,7 +6909,7 @@ func_02023510: @ 0x02023510
 	ldr r1, [r1]
 	adds r0, r4, #0
 	lsls r2, r2, #1
-	blx G3B_TexCoord
+	blx G3C_TexCoord
 	adds r1, r5, #0
 	adds r2, r5, #0
 	adds r1, #0xe4
@@ -6923,7 +6923,7 @@ func_02023510: @ 0x02023510
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
 	asrs r3, r3, #0x10
-	blx G3B_Vtx
+	blx G3C_Vtx
 	adds r1, r5, #0
 	adds r2, r5, #0
 	adds r1, #0xf4
@@ -6931,7 +6931,7 @@ func_02023510: @ 0x02023510
 	ldr r1, [r1]
 	ldr r2, [r2]
 	adds r0, r4, #0
-	blx G3B_TexCoord
+	blx G3C_TexCoord
 	adds r2, r5, #0
 	adds r1, r5, #0
 	adds r2, #0xe0
@@ -6946,7 +6946,7 @@ func_02023510: @ 0x02023510
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
 	asrs r3, r3, #0x10
-	blx G3B_Vtx
+	blx G3C_Vtx
 	adds r2, r5, #0
 	adds r1, r5, #0
 	adds r2, #0xf0
@@ -6955,7 +6955,7 @@ func_02023510: @ 0x02023510
 	ldr r1, [r1]
 	adds r0, r4, #0
 	lsls r2, r2, #1
-	blx G3B_TexCoord
+	blx G3C_TexCoord
 	adds r2, r5, #0
 	adds r2, #0xe0
 	ldr r2, [r2]
@@ -6964,7 +6964,7 @@ func_02023510: @ 0x02023510
 	adds r0, r4, #0
 	asrs r2, r2, #0x10
 	adds r3, r1, #0
-	blx G3B_Vtx
+	blx G3C_Vtx
 	adds r1, r5, #0
 	adds r2, r5, #0
 	adds r1, #0xf8
@@ -6972,7 +6972,7 @@ func_02023510: @ 0x02023510
 	ldr r1, [r1]
 	ldr r2, [r2]
 	adds r0, r4, #0
-	blx G3B_TexCoord
+	blx G3C_TexCoord
 	adds r2, r5, #0
 	adds r2, #0xe0
 	ldr r2, [r2]
@@ -6982,7 +6982,7 @@ func_02023510: @ 0x02023510
 	adds r0, r4, #0
 	asrs r2, r2, #0x10
 	adds r3, r1, #0
-	blx G3B_Vtx
+	blx G3C_Vtx
 	adds r2, r5, #0
 	adds r1, r5, #0
 	adds r2, #0xf0
@@ -6991,7 +6991,7 @@ func_02023510: @ 0x02023510
 	ldr r1, [r1]
 	adds r0, r4, #0
 	lsls r2, r2, #1
-	blx G3B_TexCoord
+	blx G3C_TexCoord
 	adds r1, r5, #0
 	adds r2, r5, #0
 	adds r1, #0xe8
@@ -7005,7 +7005,7 @@ func_02023510: @ 0x02023510
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
 	asrs r3, r3, #0x10
-	blx G3B_Vtx
+	blx G3C_Vtx
 	adds r1, r5, #0
 	adds r2, r5, #0
 	adds r1, #0xfc
@@ -7013,7 +7013,7 @@ func_02023510: @ 0x02023510
 	ldr r1, [r1]
 	ldr r2, [r2]
 	adds r0, r4, #0
-	blx G3B_TexCoord
+	blx G3C_TexCoord
 	adds r2, r5, #0
 	adds r1, r5, #0
 	adds r2, #0xe0
@@ -7028,7 +7028,7 @@ func_02023510: @ 0x02023510
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
 	asrs r3, r3, #0x10
-	blx G3B_Vtx
+	blx G3C_Vtx
 	adds r2, r5, #0
 	movs r1, #1
 	adds r2, #0xf0
@@ -7037,7 +7037,7 @@ func_02023510: @ 0x02023510
 	ldr r1, [r5, r1]
 	adds r0, r4, #0
 	lsls r2, r2, #1
-	blx G3B_TexCoord
+	blx G3C_TexCoord
 	adds r1, r5, #0
 	adds r2, r5, #0
 	adds r1, #0xec
@@ -7052,7 +7052,7 @@ func_02023510: @ 0x02023510
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
 	asrs r3, r3, #0x10
-	blx G3B_Vtx
+	blx G3C_Vtx
 	movs r1, #1
 	adds r2, r5, #0
 	lsls r1, r1, #8
@@ -7060,7 +7060,7 @@ func_02023510: @ 0x02023510
 	ldr r1, [r5, r1]
 	ldr r2, [r2]
 	adds r0, r4, #0
-	blx G3B_TexCoord
+	blx G3C_TexCoord
 	adds r1, r5, #0
 	adds r5, #0xe0
 	adds r1, #0xec
@@ -7075,12 +7075,12 @@ func_02023510: @ 0x02023510
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
 	asrs r3, r3, #0x10
-	blx G3B_Vtx
+	blx G3C_Vtx
 	adds r0, r4, #0
-	bl G3B_End
+	bl G3C_End
 	adds r0, r4, #0
 	movs r1, #1
-	bl G3B_PopMtx
+	bl G3C_PopMtx
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 data_02023720: @ 0x02023720

@@ -3022,7 +3022,7 @@ func_020095f4: @ 0x020095f4
 	beq .L0200964a
 	movs r0, #0
 	adds r1, r0, #0
-	bl func_0207b93c
+	bl WM_SetMPFrequency
 .L0200964a:
 	movs r0, #2
 	lsls r0, r0, #0xc
@@ -3095,7 +3095,7 @@ func_02009694: @ 0x02009694
 	beq .L020096d4
 	movs r0, #0
 	movs r1, #1
-	bl func_0207b93c
+	bl WM_SetMPFrequency
 .L020096d4:
 	pop {r4, pc}
 	.byte 0xc0, 0x46

@@ -57,10 +57,10 @@
 	.type Math_SinCos, %function
 	.set Math_Atan2, 0x01ffc350
 	.type Math_Atan2, %function
-	.set G3B_Vtx, 0x01ffc5f4
-	.type G3B_Vtx, %function
-	.set G3B_TexCoord, 0x01ffc6bc
-	.type G3B_TexCoord, %function
+	.set G3C_Vtx, 0x01ffc5f4
+	.type G3C_Vtx, %function
+	.set G3C_TexCoord, 0x01ffc6bc
+	.type G3C_TexCoord, %function
 	.thumb_set GeomBuffer_BeginDL, 0x01ffc7c5
 	.thumb_set GeomBuffer_EndDL, 0x01ffc7fd
 	.thumb_set func_01ffc83c, 0x01ffc83d
@@ -585,16 +585,16 @@
 	.thumb_set G2x_SetBlendAlpha_, 0x02070abd
 	.thumb_set G2x_SetBlendBrightness_, 0x02070ad9
 	.thumb_set G2x_ChangeBlendBrightness_, 0x02070b29
-	.thumb_set G3B_MtxMode, 0x02070e21
-	.thumb_set G3B_PushMtx, 0x02070e39
-	.thumb_set G3B_PopMtx, 0x02070e4d
-	.thumb_set G3B_Translate, 0x02070edd
-	.thumb_set G3B_Color, 0x02070f01
-	.thumb_set G3B_PolygonAttr, 0x02070fc9
-	.thumb_set G3B_TexImageParam, 0x02070ff9
-	.thumb_set G3B_TexPlttBase, 0x02071049
-	.thumb_set G3B_Begin, 0x020710e9
-	.thumb_set G3B_End, 0x02071101
+	.thumb_set G3C_MtxMode, 0x02070e21
+	.thumb_set G3C_PushMtx, 0x02070e39
+	.thumb_set G3C_PopMtx, 0x02070e4d
+	.thumb_set G3C_Translate, 0x02070edd
+	.thumb_set G3C_Color, 0x02070f01
+	.thumb_set G3C_PolygonAttr, 0x02070fc9
+	.thumb_set G3C_TexImageParam, 0x02070ff9
+	.thumb_set G3C_TexPlttBase, 0x02071049
+	.thumb_set G3C_Begin, 0x020710e9
+	.thumb_set G3C_End, 0x02071101
 	.thumb_set G3X_SetClearColor, 0x02071351
 	.thumb_set OS_WaitVBlankIntr, 0x020745b5
 	.set _fdiv, 0x02088b30

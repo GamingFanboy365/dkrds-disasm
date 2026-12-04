@@ -988,7 +988,7 @@ gpiProcessGetInfo: @ 0x02105c04
 	b .Lov05_02105dde
 .Lov05_02105dd2:
 	add r0, sp, #0xf8
-	bl func_02083e68
+	bl atof
 	blx _d2f
 	str r0, [sp, #0x1b0]
 .Lov05_02105dde:
@@ -1004,7 +1004,7 @@ gpiProcessGetInfo: @ 0x02105c04
 	b .Lov05_02105e00
 .Lov05_02105df4:
 	add r0, sp, #0xf8
-	bl func_02083e68
+	bl atof
 	blx _d2f
 	str r0, [sp, #0x1b4]
 .Lov05_02105e00:

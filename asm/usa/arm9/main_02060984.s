@@ -777,7 +777,7 @@ SOC_GetHostByName: @ 0x02060eb4
 	ldr r0, data_02060f20 @ =0x020d2fd8
 	adds r1, r5, #0
 	ldr r2, data_02060f24 @ =0x00000101
-	bl func_02080420
+	bl STD_CopyLString
 	ldr r1, data_02060f20 @ =0x020d2fd8
 	ldr r0, data_02060f28 @ =0x020d2f80
 	str r1, [r0]

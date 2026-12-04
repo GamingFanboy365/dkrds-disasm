@@ -328,8 +328,8 @@ MI_UncompressRL8: @ 0x02074f24
 	pop {r4, r5, r7}
 	bx lr
 
-	thumb_func_start func_02074f90
-func_02074f90: @ 0x02074f90
+	thumb_func_start MIi_CardDmaCopy32
+MIi_CardDmaCopy32: @ 0x02074f90
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	cmp r3, #0
@@ -356,13 +356,13 @@ data_02074fb8: @ 0x02074fb8
 data_02074fbc: @ 0x02074fbc
 	.word 0xaf000001
 
-	thumb_func_start func_02074fc0
-func_02074fc0: @ 0x02074fc0
+	thumb_func_start MI_Init
+MI_Init: @ 0x02074fc0
 	push {r3, lr}
 	movs r0, #3
-	bl func_02074894
+	bl MI_SetWramBank
 	movs r0, #0
-	bl func_02074a48
+	bl MI_StopDma
 	pop {r3, pc}
 
 	thumb_func_start SND_StopSeq
@@ -373,7 +373,7 @@ SND_StopSeq: @ 0x02074fd0
 	movs r0, #1
 	adds r3, r2, #0
 	str r2, [sp]
-	bl SNDi_SetAlarmHandler
+	bl PushCommand_impl
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
@@ -389,7 +389,7 @@ SND_PrepareSeq: @ 0x02074fe4
 	adds r1, r6, #0
 	adds r2, r5, #0
 	adds r3, r4, #0
-	bl SNDi_SetAlarmHandler
+	bl PushCommand_impl
 	add sp, #4
 	pop {r3, r4, r5, r6, pc}
 
@@ -401,7 +401,7 @@ SND_StartPreparedSeq: @ 0x02075000
 	movs r0, #3
 	adds r3, r2, #0
 	str r2, [sp]
-	bl SNDi_SetAlarmHandler
+	bl PushCommand_impl
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
@@ -415,7 +415,7 @@ SND_PauseSeq: @ 0x02075014
 	movs r0, #4
 	adds r1, r4, #0
 	str r3, [sp]
-	bl SNDi_SetAlarmHandler
+	bl PushCommand_impl
 	add sp, #4
 	pop {r3, r4, pc}
 
@@ -449,8 +449,8 @@ SND_SetPlayerChannelPriority: @ 0x0207504c
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start SND_SetTrackModDepth
-SND_SetTrackModDepth: @ 0x0207505c
+	thumb_func_start SND_SetTrackVolume
+SND_SetTrackVolume: @ 0x0207505c
 	push {r3, lr}
 	adds r3, r2, #0
 	movs r2, #2
@@ -459,8 +459,8 @@ SND_SetTrackModDepth: @ 0x0207505c
 	bl SNDi_SetTrackParam
 	pop {r3, pc}
 
-	thumb_func_start SND_SetTrackModSpeed
-SND_SetTrackModSpeed: @ 0x0207506c
+	thumb_func_start SND_SetTrackPitch
+SND_SetTrackPitch: @ 0x0207506c
 	push {r3, lr}
 	adds r3, r2, #0
 	movs r2, #2
@@ -469,8 +469,8 @@ SND_SetTrackModSpeed: @ 0x0207506c
 	bl SNDi_SetTrackParam
 	pop {r3, pc}
 
-	thumb_func_start SND_SetTrackAllocatableChannel
-SND_SetTrackAllocatableChannel: @ 0x0207507c
+	thumb_func_start SND_SetTrackPan
+SND_SetTrackPan: @ 0x0207507c
 	push {r3, lr}
 	adds r3, r2, #0
 	movs r2, #1
@@ -479,8 +479,8 @@ SND_SetTrackAllocatableChannel: @ 0x0207507c
 	bl SNDi_SetTrackParam
 	pop {r3, pc}
 
-	thumb_func_start func_0207508c
-func_0207508c: @ 0x0207508c
+	thumb_func_start SND_SetTrackAllocatableChannel
+SND_SetTrackAllocatableChannel: @ 0x0207508c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -490,7 +490,7 @@ func_0207508c: @ 0x0207508c
 	movs r0, #9
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl SNDi_SetAlarmHandler
+	bl PushCommand_impl
 	pop {r3, r4, r5, pc}
 
 	thumb_func_start SND_StartTimer
@@ -505,7 +505,7 @@ SND_StartTimer: @ 0x020750a4
 	adds r1, r6, #0
 	adds r2, r5, #0
 	adds r3, r4, #0
-	bl SNDi_SetAlarmHandler
+	bl PushCommand_impl
 	add sp, #4
 	pop {r3, r4, r5, r6, pc}
 
@@ -542,7 +542,7 @@ SND_StopTimer: @ 0x020750c0
 	ldr r2, [sp, #8]
 	movs r0, #0xd
 	adds r3, r7, #0
-	bl SNDi_SetAlarmHandler
+	bl PushCommand_impl
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 
@@ -556,7 +556,7 @@ SND_LockChannel: @ 0x02075100
 	movs r0, #0x1a
 	adds r1, r4, #0
 	str r3, [sp]
-	bl SNDi_SetAlarmHandler
+	bl PushCommand_impl
 	add sp, #4
 	pop {r3, r4, pc}
 
@@ -570,7 +570,7 @@ SND_UnlockChannel: @ 0x02075118
 	movs r0, #0x1b
 	adds r1, r4, #0
 	str r3, [sp]
-	bl SNDi_SetAlarmHandler
+	bl PushCommand_impl
 	add sp, #4
 	pop {r3, r4, pc}
 
@@ -584,7 +584,7 @@ SND_SetChannelTimer: @ 0x02075130
 	movs r0, #0x13
 	adds r1, r4, #0
 	str r3, [sp]
-	bl SNDi_SetAlarmHandler
+	bl PushCommand_impl
 	add sp, #4
 	pop {r3, r4, pc}
 
@@ -599,7 +599,7 @@ SND_SetChannelVolume: @ 0x02075148
 	movs r0, #0x14
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl SNDi_SetAlarmHandler
+	bl PushCommand_impl
 	pop {r3, r4, r5, pc}
 
 	thumb_func_start SND_SetChannelPan
@@ -612,12 +612,12 @@ SND_SetChannelPan: @ 0x02075160
 	movs r0, #0x15
 	adds r1, r4, #0
 	str r3, [sp]
-	bl SNDi_SetAlarmHandler
+	bl PushCommand_impl
 	add sp, #4
 	pop {r3, r4, pc}
 
-	thumb_func_start func_02075178
-func_02075178: @ 0x02075178
+	thumb_func_start SND_SetupChannelPcm
+SND_SetupChannelPcm: @ 0x02075178
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [sp, #0x24]
@@ -640,7 +640,7 @@ func_02075178: @ 0x02075178
 	orrs r4, r5
 	movs r0, #0xe
 	orrs r3, r4
-	bl SNDi_SetAlarmHandler
+	bl PushCommand_impl
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
@@ -654,7 +654,7 @@ SND_InvalidateSeqData: @ 0x020751ac
 	movs r0, #0x1e
 	adds r1, r4, #0
 	str r3, [sp]
-	bl SNDi_SetAlarmHandler
+	bl PushCommand_impl
 	add sp, #4
 	pop {r3, r4, pc}
 
@@ -668,7 +668,7 @@ SND_InvalidateBankData: @ 0x020751c4
 	movs r0, #0x1f
 	adds r1, r4, #0
 	str r3, [sp]
-	bl SNDi_SetAlarmHandler
+	bl PushCommand_impl
 	add sp, #4
 	pop {r3, r4, pc}
 
@@ -682,7 +682,7 @@ SND_InvalidateWaveData: @ 0x020751dc
 	movs r0, #0x20
 	adds r1, r4, #0
 	str r3, [sp]
-	bl SNDi_SetAlarmHandler
+	bl PushCommand_impl
 	add sp, #4
 	pop {r3, r4, pc}
 
@@ -698,7 +698,7 @@ SND_SetOutputSelector: @ 0x020751f4
 	adds r1, r6, #0
 	adds r2, r5, #0
 	adds r3, r4, #0
-	bl SNDi_SetAlarmHandler
+	bl PushCommand_impl
 	add sp, #4
 	pop {r3, r4, r5, r6, pc}
 
@@ -710,7 +710,7 @@ SND_ReadDriverInfo: @ 0x02075210
 	movs r0, #0x21
 	adds r3, r2, #0
 	str r2, [sp]
-	bl SNDi_SetAlarmHandler
+	bl PushCommand_impl
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
@@ -726,7 +726,7 @@ SNDi_SetPlayerParam: @ 0x02075224
 	adds r1, r6, #0
 	adds r2, r5, #0
 	adds r3, r4, #0
-	bl SNDi_SetAlarmHandler
+	bl PushCommand_impl
 	add sp, #4
 	pop {r3, r4, r5, r6, pc}
 
@@ -744,12 +744,12 @@ SNDi_SetTrackParam: @ 0x02075240
 	orrs r1, r6
 	adds r2, r5, #0
 	adds r3, r4, #0
-	bl SNDi_SetAlarmHandler
+	bl PushCommand_impl
 	add sp, #4
 	pop {r3, r4, r5, r6, pc}
 
-	thumb_func_start SNDi_SetAlarmHandler
-SNDi_SetAlarmHandler: @ 0x02075260
+	thumb_func_start PushCommand_impl
+PushCommand_impl: @ 0x02075260
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r0, #1
@@ -2022,7 +2022,7 @@ data_02075b78: @ 0x02075b78
 data_02075b7c: @ 0x02075b7c
 	.word 0x04000184
 data_02075b80: @ 0x02075b80
-	.word func_02075c6c
+	.word PXIi_HandlerRecvFifoNotEmpty
 data_02075b84: @ 0x02075b84
 	.word 0x04000180
 
@@ -2149,8 +2149,8 @@ PXI_SendWordByFifo: @ 0x02075bf8
 data_02075c68: @ 0x02075c68
 	.word 0x04000184
 
-	thumb_func_start func_02075c6c
-func_02075c6c: @ 0x02075c6c
+	thumb_func_start PXIi_HandlerRecvFifoNotEmpty
+PXIi_HandlerRecvFifoNotEmpty: @ 0x02075c6c
 	push {r3, r4, r5, r6, r7, lr}
 	movs r6, #0x41
 	ldr r5, data_02075d1c @ =0x04000184
@@ -2248,8 +2248,8 @@ data_02075d20: @ 0x02075d20
 data_02075d24: @ 0x02075d24
 	.word 0x04000188
 
-	thumb_func_start func_02075d28
-func_02075d28: @ 0x02075d28
+	thumb_func_start FSi_ReleaseCommand
+FSi_ReleaseCommand: @ 0x02075d28
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -2280,8 +2280,8 @@ func_02075d28: @ 0x02075d28
 	blx OS_RestoreInterrupts
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_02075d64
-func_02075d64: @ 0x02075d64
+	thumb_func_start FSi_TranslateCommand
+FSi_TranslateCommand: @ 0x02075d64
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -2422,7 +2422,7 @@ func_02075d64: @ 0x02075d64
 	str r0, [r4, #0x1c]
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl func_02075d28
+	bl FSi_ReleaseCommand
 	b .L02075e6a
 .L02075e62:
 	ldr r0, data_02075e78 @ =0xfffffdff
@@ -2440,8 +2440,8 @@ data_02075e74: @ 0x02075e74
 data_02075e78: @ 0x02075e78
 	.word 0xfffffdff
 
-	thumb_func_start func_02075e7c
-func_02075e7c: @ 0x02075e7c
+	thumb_func_start FSi_StrNICmp
+FSi_StrNICmp: @ 0x02075e7c
 	push {r4, r5}
 	movs r3, #0
 	cmp r2, #0
@@ -2474,8 +2474,8 @@ func_02075e7c: @ 0x02075e7c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02075eb0
-func_02075eb0: @ 0x02075eb0
+	thumb_func_start FSi_ReadTable
+FSi_ReadTable: @ 0x02075eb0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -2551,8 +2551,8 @@ func_02075eb0: @ 0x02075eb0
 data_02075f34: @ 0x02075f34
 	.word 0xfffffdff
 
-	thumb_func_start func_02075f38
-func_02075f38: @ 0x02075f38
+	thumb_func_start FSi_SeekDirDirect
+FSi_SeekDirDirect: @ 0x02075f38
 	ldr r3, [r0, #0xc]
 	movs r2, #4
 	orrs r2, r3
@@ -2568,10 +2568,10 @@ func_02075f38: @ 0x02075f38
 	bx r3
 	.byte 0xc0, 0x46
 data_02075f54: @ 0x02075f54
-	.word func_02075d64
+	.word FSi_TranslateCommand
 
-	thumb_func_start func_02075f58
-func_02075f58: @ 0x02075f58
+	thumb_func_start FSi_ReadFileCommand
+FSi_ReadFileCommand: @ 0x02075f58
 	push {r3, r4, r5, lr}
 	ldr r2, [r0, #0x2c]
 	ldr r3, [r0, #0x38]
@@ -2585,8 +2585,8 @@ func_02075f58: @ 0x02075f58
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02075f70
-func_02075f70: @ 0x02075f70
+	thumb_func_start FSi_WriteFileCommand
+FSi_WriteFileCommand: @ 0x02075f70
 	push {r3, r4, r5, lr}
 	ldr r2, [r0, #0x2c]
 	ldr r3, [r0, #0x38]
@@ -2600,8 +2600,8 @@ func_02075f70: @ 0x02075f70
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02075f88
-func_02075f88: @ 0x02075f88
+	thumb_func_start FSi_SeekDirCommand
+FSi_SeekDirCommand: @ 0x02075f88
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -2617,7 +2617,7 @@ func_02075f88: @ 0x02075f88
 	str r0, [sp, #4]
 	add r0, sp, #0
 	add r1, sp, #8
-	bl func_02075eb0
+	bl FSi_ReadTable
 	adds r7, r0, #0
 	bne .L02075fe0
 	adds r3, r4, #0
@@ -2654,8 +2654,8 @@ func_02075f88: @ 0x02075f88
 data_02075fe8: @ 0x02075fe8
 	.word 0x00000fff
 
-	thumb_func_start func_02075fec
-func_02075fec: @ 0x02075fec
+	thumb_func_start FSi_ReadDirCommand
+FSi_ReadDirCommand: @ 0x02075fec
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -2667,7 +2667,7 @@ func_02075fec: @ 0x02075fec
 	movs r2, #1
 	str r0, [sp, #8]
 	add r0, sp, #4
-	bl func_02075eb0
+	bl FSi_ReadTable
 	cmp r0, #0
 	bne .L0207608a
 	add r1, sp, #0
@@ -2692,7 +2692,7 @@ func_02075fec: @ 0x02075fec
 	adds r1, r4, #0
 	add r0, sp, #4
 	adds r1, #0x14
-	bl func_02075eb0
+	bl FSi_ReadTable
 	cmp r0, #0
 	bne .L0207608a
 	ldr r1, [r4, #0x10]
@@ -2712,7 +2712,7 @@ func_02075fec: @ 0x02075fec
 	add r0, sp, #4
 	adds r1, #2
 	movs r2, #2
-	bl func_02075eb0
+	bl FSi_ReadTable
 	cmp r0, #0
 	bne .L0207608a
 	ldr r1, [r5, #8]
@@ -2744,8 +2744,8 @@ func_02075fec: @ 0x02075fec
 data_02076090: @ 0x02076090
 	.word 0x00000fff
 
-	thumb_func_start func_02076094
-func_02076094: @ 0x02076094
+	thumb_func_start FSi_FindPathCommand
+FSi_FindPathCommand: @ 0x02076094
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x98
 	adds r7, r0, #0
@@ -2753,7 +2753,7 @@ func_02076094: @ 0x02076094
 	ldr r6, [r7, #0x3c]
 	str r1, [sp]
 	movs r1, #2
-	bl func_02075d64
+	bl FSi_TranslateCommand
 	ldrb r3, [r6]
 	cmp r3, #0
 	beq .L020761a6
@@ -2820,7 +2820,7 @@ func_02076094: @ 0x02076094
 	beq .L02076116
 	ldr r1, [r7, #0x2c]
 	adds r0, r7, #0
-	bl func_02075f38
+	bl FSi_SeekDirDirect
 .L02076116:
 	adds3 r6, r6, 2
 	b .L02076192
@@ -2838,7 +2838,7 @@ func_02076094: @ 0x02076094
 .L0207612c:
 	adds r0, r7, #0
 	movs r1, #3
-	bl func_02075d64
+	bl FSi_TranslateCommand
 	cmp r0, #0
 	beq .L0207613e
 	add sp, #0x98
@@ -2854,7 +2854,7 @@ func_02076094: @ 0x02076094
 	adds r0, r6, #0
 	add r1, sp, #0x18
 	adds r2, r5, #0
-	bl func_02075e7c
+	bl FSi_StrNICmp
 	cmp r0, #0
 	bne .L0207612c
 	cmp r4, #0
@@ -2869,7 +2869,7 @@ func_02076094: @ 0x02076094
 	str r0, [r2]
 	adds r0, r7, #0
 	adds r6, r6, r5
-	bl func_02075d64
+	bl FSi_TranslateCommand
 	b .L02076192
 .L02076176:
 	ldr r0, [sp]
@@ -2918,8 +2918,8 @@ func_02076094: @ 0x02076094
 	add sp, #0x98
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_020761c4
-func_020761c4: @ 0x020761c4
+	thumb_func_start FSi_GetPathCommand
+FSi_GetPathCommand: @ 0x020761c4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xf4
 	adds r4, r0, #0
@@ -2968,7 +2968,7 @@ func_020761c4: @ 0x020761c4
 .L02076218:
 	ldr r1, [sp, #8]
 	adds r0, r6, #0
-	bl func_02075f38
+	bl FSi_SeekDirDirect
 	ldr r0, [sp, #8]
 	cmp r0, #0
 	bne .L0207622a
@@ -2981,7 +2981,7 @@ func_020761c4: @ 0x020761c4
 	str r0, [sp, #0x4c]
 	adds r0, r6, #0
 	movs r1, #3
-	bl func_02075d64
+	bl FSi_TranslateCommand
 	cmp r0, #0
 	bne .L0207625c
 .L0207623e:
@@ -2997,7 +2997,7 @@ func_020761c4: @ 0x020761c4
 .L02076250:
 	adds r0, r6, #0
 	adds r1, r7, #0
-	bl func_02075d64
+	bl FSi_TranslateCommand
 	cmp r0, #0
 	beq .L0207623e
 .L0207625c:
@@ -3064,19 +3064,19 @@ func_020761c4: @ 0x020761c4
 	beq .L0207631e
 	add r0, sp, #0x18
 	adds r1, r5, #0
-	bl func_02075f38
+	bl FSi_SeekDirDirect
 	add r7, sp, #0x18
 .L020762d4:
 	ldr r1, [sp, #0x44]
 	adds r0, r7, #0
-	bl func_02075f38
+	bl FSi_SeekDirDirect
 	add r0, sp, #0x60
 	str r0, [sp, #0x48]
 	movs r0, #1
 	str r0, [sp, #0x4c]
 	adds r0, r7, #0
 	movs r1, #3
-	bl func_02075d64
+	bl FSi_TranslateCommand
 	cmp r0, #0
 	bne .L02076316
 .L020762f0:
@@ -3096,7 +3096,7 @@ func_020761c4: @ 0x020761c4
 .L0207630a:
 	adds r0, r7, #0
 	movs r1, #3
-	bl func_02075d64
+	bl FSi_TranslateCommand
 	cmp r0, #0
 	beq .L020762f0
 .L02076316:
@@ -3158,7 +3158,7 @@ func_020761c4: @ 0x020761c4
 	blx MI_CpuCopy8
 	add r0, sp, #0x18
 	adds r1, r5, #0
-	bl func_02075f38
+	bl FSi_SeekDirDirect
 	movs r0, #1
 	lsls r0, r0, #0x10
 	cmp r4, r0
@@ -3169,7 +3169,7 @@ func_020761c4: @ 0x020761c4
 	str r0, [sp, #0x4c]
 	add r0, sp, #0x18
 	movs r1, #3
-	bl func_02075d64
+	bl FSi_TranslateCommand
 	cmp r0, #0
 	bne .L020763ba
 	add r7, sp, #0x18
@@ -3183,7 +3183,7 @@ func_020761c4: @ 0x020761c4
 .L020763ae:
 	adds r0, r7, #0
 	movs r1, #3
-	bl func_02075d64
+	bl FSi_TranslateCommand
 	cmp r0, #0
 	beq .L020763a2
 .L020763ba:
@@ -3212,7 +3212,7 @@ func_020761c4: @ 0x020761c4
 .L020763e4:
 	ldr r1, [sp, #0x44]
 	adds r0, r4, #0
-	bl func_02075f38
+	bl FSi_SeekDirDirect
 	movs r0, #0
 	str r0, [sp, #0x4c]
 	ldr r0, [sp]
@@ -3224,7 +3224,7 @@ func_020761c4: @ 0x020761c4
 	adds r0, r4, #0
 	movs r1, #3
 	subs3 r6, r6, 1
-	bl func_02075d64
+	bl FSi_TranslateCommand
 	cmp r0, #0
 	bne .L02076436
 .L0207640a:
@@ -3246,7 +3246,7 @@ func_020761c4: @ 0x020761c4
 .L0207642a:
 	adds r0, r4, #0
 	movs r1, #3
-	bl func_02075d64
+	bl FSi_TranslateCommand
 	cmp r0, #0
 	beq .L0207640a
 .L02076436:
@@ -3261,8 +3261,8 @@ func_020761c4: @ 0x020761c4
 data_02076444: @ 0x02076444
 	.word data_0209da44
 
-	thumb_func_start func_02076448
-func_02076448: @ 0x02076448
+	thumb_func_start FSi_OpenFileFastCommand
+FSi_OpenFileFastCommand: @ 0x02076448
 	push {r3, r4, r5, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -3283,7 +3283,7 @@ func_02076448: @ 0x02076448
 	str r0, [sp, #4]
 	add r0, sp, #0
 	add r1, sp, #8
-	bl func_02075eb0
+	bl FSi_ReadTable
 	cmp r0, #0
 	bne .L02076488
 	ldr r0, [sp, #8]
@@ -3293,13 +3293,13 @@ func_02076448: @ 0x02076448
 	str r0, [r5, #0x34]
 	adds r0, r5, #0
 	str r4, [r5, #0x38]
-	bl func_02075d64
+	bl FSi_TranslateCommand
 .L02076488:
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_0207648c
-func_0207648c: @ 0x0207648c
+	thumb_func_start FSi_OpenFileDirectCommand
+FSi_OpenFileDirectCommand: @ 0x0207648c
 	ldr r1, [r0, #0x30]
 	str r1, [r0, #0x24]
 	ldr r1, [r0, #0x30]
@@ -3311,13 +3311,13 @@ func_0207648c: @ 0x0207648c
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_020764a0
-func_020764a0: @ 0x020764a0
+	thumb_func_start FSi_CloseFileCommand
+FSi_CloseFileCommand: @ 0x020764a0
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_020764a4
-func_020764a4: @ 0x020764a4
+	thumb_func_start FSi_GetPackedName
+FSi_GetPackedName: @ 0x020764a4
 	push {r4, r5}
 	movs r3, #0
 	cmp r1, #3
@@ -3349,8 +3349,8 @@ func_020764a4: @ 0x020764a4
 	pop {r4, r5}
 	bx lr
 
-	thumb_func_start func_020764d8
-func_020764d8: @ 0x020764d8
+	thumb_func_start FSi_ReadMemCallback
+FSi_ReadMemCallback: @ 0x020764d8
 	push {r3, lr}
 	ldr r0, [r0, #0x28]
 	adds r0, r0, r2
@@ -3359,8 +3359,8 @@ func_020764d8: @ 0x020764d8
 	movs r0, #0
 	pop {r3, pc}
 
-	thumb_func_start func_020764e8
-func_020764e8: @ 0x020764e8
+	thumb_func_start FSi_WriteMemCallback
+FSi_WriteMemCallback: @ 0x020764e8
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -3371,8 +3371,8 @@ func_020764e8: @ 0x020764e8
 	movs r0, #0
 	pop {r4, pc}
 
-	thumb_func_start func_020764fc
-func_020764fc: @ 0x020764fc
+	thumb_func_start FSi_ReadMemoryCore
+FSi_ReadMemoryCore: @ 0x020764fc
 	push {r3, lr}
 	adds r0, r2, #0
 	adds r2, r3, #0
@@ -3381,8 +3381,8 @@ func_020764fc: @ 0x020764fc
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207650c
-func_0207650c: @ 0x0207650c
+	thumb_func_start FSi_NextCommand
+FSi_NextCommand: @ 0x0207650c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x4c
 	adds r5, r0, #0
@@ -3426,7 +3426,7 @@ func_0207650c: @ 0x0207650c
 	str r4, [r5, #0x24]
 .L02076556:
 	movs r1, #3
-	bl func_02075d28
+	bl FSi_ReleaseCommand
 	cmp r4, #0
 	bne .L02076562
 	ldr r4, [r5, #0x24]
@@ -3584,8 +3584,8 @@ func_0207650c: @ 0x0207650c
 	add sp, #0x4c
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02076678
-func_02076678: @ 0x02076678
+	thumb_func_start FSi_ExecuteAsyncCommand
+FSi_ExecuteAsyncCommand: @ 0x02076678
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r6, [r5, #8]
@@ -3623,31 +3623,31 @@ func_02076678: @ 0x02076678
 	blx OS_RestoreInterrupts
 	ldr r1, [r5, #0x10]
 	adds r0, r5, #0
-	bl func_02075d64
+	bl FSi_TranslateCommand
 	cmp r0, #6
 	beq .L020766d4
 	adds r0, r6, #0
-	bl func_0207650c
+	bl FSi_NextCommand
 	adds r5, r0, #0
 	bne .L02076682
 .L020766d4:
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020766d8
-func_020766d8: @ 0x020766d8
+	thumb_func_start FSi_ExecuteSyncCommand
+FSi_ExecuteSyncCommand: @ 0x020766d8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x10]
-	bl func_02075d64
+	bl FSi_TranslateCommand
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_02075d28
+	bl FSi_ReleaseCommand
 	ldr r0, [r4, #8]
-	bl func_0207650c
+	bl FSi_NextCommand
 	cmp r0, #0
 	beq .L020766f8
-	bl func_02076678
+	bl FSi_ExecuteAsyncCommand
 .L020766f8:
 	ldr r0, [r4, #0x14]
 	cmp r0, #0
@@ -3659,8 +3659,8 @@ func_020766d8: @ 0x020766d8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02076708
-func_02076708: @ 0x02076708
+	thumb_func_start FSi_SendCommand
+FSi_SendCommand: @ 0x02076708
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r4, [r5, #8]
@@ -3681,7 +3681,7 @@ func_02076708: @ 0x02076708
 	beq .L02076740
 	adds r0, r5, #0
 	movs r1, #3
-	bl func_02075d28
+	bl FSi_ReleaseCommand
 	adds r0, r7, #0
 	blx OS_RestoreInterrupts
 	movs r0, #0
@@ -3774,7 +3774,7 @@ func_02076708: @ 0x02076708
 	bne .L020767e6
 	blx OS_RestoreInterrupts
 	adds r0, r5, #0
-	bl func_02076678
+	bl FSi_ExecuteAsyncCommand
 	movs r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 .L020767e6:
@@ -3810,7 +3810,7 @@ func_02076708: @ 0x02076708
 	blx OS_RestoreInterrupts
 .L02076820:
 	adds r0, r5, #0
-	bl func_020766d8
+	bl FSi_ExecuteSyncCommand
 	pop {r3, r4, r5, r6, r7, pc}
 
 	thumb_func_start FS_InitArchive
@@ -3827,10 +3827,10 @@ FS_InitArchive: @ 0x02076828
 	str r0, [r4, #0x14]
 	pop {r4, pc}
 
-	thumb_func_start func_02076840
-func_02076840: @ 0x02076840
+	thumb_func_start FS_FindArchive
+FS_FindArchive: @ 0x02076840
 	push {r3, r4, r5, lr}
-	bl func_020764a4
+	bl FSi_GetPackedName
 	adds r4, r0, #0
 	blx OS_DisableInterrupts
 	ldr r1, data_02076868 @ =0x020da568
@@ -3863,7 +3863,7 @@ FS_RegisterArchiveName: @ 0x0207686c
 	str r0, [sp]
 	adds r0, r6, #0
 	adds r1, r7, #0
-	bl func_02076840
+	bl FS_FindArchive
 	cmp r0, #0
 	bne .L020768c2
 	ldr r0, data_020768cc @ =0x020da568
@@ -3892,7 +3892,7 @@ FS_RegisterArchiveName: @ 0x0207686c
 .L020768b0:
 	adds r0, r6, #0
 	adds r1, r7, #0
-	bl func_020764a4
+	bl FSi_GetPackedName
 	str r0, [r5]
 	ldr r0, [r5, #0x1c]
 	movs r4, #1
@@ -3986,9 +3986,9 @@ FS_LoadArchive: @ 0x02076920
 	bx lr
 	.byte 0xc0, 0x46
 data_0207695c: @ 0x0207695c
-	.word func_020764d8
+	.word FSi_ReadMemCallback
 data_02076960: @ 0x02076960
-	.word func_020764e8
+	.word FSi_WriteMemCallback
 
 	thumb_func_start FS_UnloadArchive
 FS_UnloadArchive: @ 0x02076964
@@ -4009,7 +4009,7 @@ FS_UnloadArchive: @ 0x02076964
 	beq .L020769ce
 	ldr r0, [r5, #0x1c]
 	adds r0, r5, #0
-	bl func_02076ae4
+	bl FS_SuspendArchive
 	adds r7, r0, #0
 	ldr r1, [r5, #0x1c]
 	movs r0, #0x80
@@ -4022,7 +4022,7 @@ FS_UnloadArchive: @ 0x02076964
 .L0207699a:
 	ldr r4, [r0, #4]
 	adds r1, r6, #0
-	bl func_02075d28
+	bl FSi_ReleaseCommand
 	adds r0, r4, #0
 	cmp r4, #0
 	bne .L0207699a
@@ -4032,7 +4032,7 @@ FS_UnloadArchive: @ 0x02076964
 	cmp r7, #0
 	beq .L020769b6
 	adds r0, r5, #0
-	bl func_02076b60
+	bl FS_ResumeArchive
 .L020769b6:
 	movs r0, #0
 	str r0, [r5, #0x28]
@@ -4080,7 +4080,7 @@ FS_LoadArchiveTables: @ 0x020769d8
 	add r0, sp, #4
 	adds r1, r5, #0
 	adds r3, r2, r3
-	bl func_02076d9c
+	bl FS_OpenFileDirect
 	cmp r0, #0
 	beq .L02076a34
 	ldr r2, [r5, #0x30]
@@ -4108,7 +4108,7 @@ FS_LoadArchiveTables: @ 0x020769d8
 	add r0, sp, #4
 	adds r1, r5, #0
 	adds r3, r2, r3
-	bl func_02076d9c
+	bl FS_OpenFileDirect
 	cmp r0, #0
 	beq .L02076a70
 	ldr r2, [r5, #0x38]
@@ -4139,7 +4139,7 @@ FS_LoadArchiveTables: @ 0x020769d8
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 data_02076a88: @ 0x02076a88
-	.word func_020764fc
+	.word FSi_ReadMemoryCore
 
 	thumb_func_start FS_UnloadArchiveTables
 FS_UnloadArchiveTables: @ 0x02076a8c
@@ -4158,7 +4158,7 @@ FS_UnloadArchiveTables: @ 0x02076a8c
 	cmp r0, #0
 	beq .L02076ae0
 	adds r0, r5, #0
-	bl func_02076ae4
+	bl FS_SuspendArchive
 	ldr r2, [r5, #0x1c]
 	movs r1, #4
 	tst r1, r2
@@ -4187,13 +4187,13 @@ FS_UnloadArchiveTables: @ 0x02076a8c
 	cmp r0, #0
 	beq .L02076ae0
 	adds r0, r5, #0
-	bl func_02076b60
+	bl FS_ResumeArchive
 .L02076ae0:
 	adds r0, r4, #0
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_02076ae4
-func_02076ae4: @ 0x02076ae4
+	thumb_func_start FS_SuspendArchive
+FS_SuspendArchive: @ 0x02076ae4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -4265,8 +4265,8 @@ func_02076ae4: @ 0x02076ae4
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02076b60
-func_02076b60: @ 0x02076b60
+	thumb_func_start FS_ResumeArchive
+FS_ResumeArchive: @ 0x02076b60
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r6, #0
@@ -4295,7 +4295,7 @@ func_02076b60: @ 0x02076b60
 	bics r1, r0
 	adds r0, r5, #0
 	str r1, [r5, #0x1c]
-	bl func_0207650c
+	bl FSi_NextCommand
 	adds r6, r0, #0
 .L02076b98:
 	adds r0, r7, #0
@@ -4303,7 +4303,7 @@ func_02076b60: @ 0x02076b60
 	cmp r6, #0
 	beq .L02076ba8
 	adds r0, r6, #0
-	bl func_02076678
+	bl FSi_ExecuteAsyncCommand
 .L02076ba8:
 	adds r0, r4, #0
 	pop {r3, r4, r5, r6, r7, pc}
@@ -4323,8 +4323,8 @@ FS_SetArchiveProc: @ 0x02076bac
 	str r2, [r0, #0x58]
 	bx lr
 
-	thumb_func_start func_02076bc0
-func_02076bc0: @ 0x02076bc0
+	thumb_func_start FS_NotifyArchiveAsyncEnd
+FS_NotifyArchiveAsyncEnd: @ 0x02076bc0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -4346,12 +4346,12 @@ func_02076bc0: @ 0x02076bc0
 	ands r1, r2
 	str r1, [r5, #0x1c]
 	adds r1, r4, #0
-	bl func_02075d28
+	bl FSi_ReleaseCommand
 	adds r0, r5, #0
-	bl func_0207650c
+	bl FSi_NextCommand
 	cmp r0, #0
 	beq .L02076c1a
-	bl func_02076678
+	bl FSi_ExecuteAsyncCommand
 	pop {r3, r4, r5, r6, r7, pc}
 .L02076bfa:
 	ldr r6, [r5, #0x24]
@@ -4383,7 +4383,7 @@ FS_Init: @ 0x02076c24
 	bne .L02076c36
 	movs r2, #1
 	str r2, [r1]
-	bl CARD_Init
+	bl FSi_InitRom
 .L02076c36:
 	pop {r3, pc}
 data_02076c38: @ 0x02076c38
@@ -4402,8 +4402,8 @@ FS_InitFile: @ 0x02076c3c
 	str r2, [r0, #0xc]
 	bx lr
 
-	thumb_func_start func_02076c50
-func_02076c50: @ 0x02076c50
+	thumb_func_start FSi_FindPath
+FSi_FindPath: @ 0x02076c50
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r5, r1, #0
@@ -4446,7 +4446,7 @@ func_02076c50: @ 0x02076c50
 	bne .L02076ce2
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02076840
+	bl FS_FindArchive
 	cmp r0, #0
 	bne .L02076cac
 	add sp, #0x10
@@ -4513,14 +4513,14 @@ func_02076c50: @ 0x02076c50
 .L02076d10:
 	adds r0, r6, #0
 	movs r1, #4
-	bl func_02076708
+	bl FSi_SendCommand
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 data_02076d1c: @ 0x02076d1c
 	.word 0x020da56c
 
-	thumb_func_start func_02076d20
-func_02076d20: @ 0x02076d20
+	thumb_func_start FSi_ReadFileCore
+FSi_ReadFileCore: @ 0x02076d20
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r7, [r5, #0x2c]
@@ -4548,11 +4548,11 @@ func_02076d20: @ 0x02076d20
 .L02076d4c:
 	adds r0, r5, #0
 	movs r1, #0
-	bl func_02076708
+	bl FSi_SendCommand
 	cmp r6, #0
 	bne .L02076d6c
 	adds r0, r5, #0
-	bl func_02076e64
+	bl FS_WaitAsync
 	cmp r0, #0
 	beq .L02076d68
 	ldr r0, [r5, #0x2c]
@@ -4565,8 +4565,8 @@ func_02076d20: @ 0x02076d20
 	adds r0, r4, #0
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start FS_IsAvailable
-FS_IsAvailable: @ 0x02076d70
+	thumb_func_start FS_ConvertPathToFileID
+FS_ConvertPathToFileID: @ 0x02076d70
 	push {r3, r4, r5, lr}
 	sub sp, #0x48
 	adds r5, r0, #0
@@ -4577,7 +4577,7 @@ FS_IsAvailable: @ 0x02076d70
 	adds r1, r4, #0
 	adds r2, r5, #0
 	movs r3, #0
-	bl func_02076c50
+	bl FSi_FindPath
 	cmp r0, #0
 	beq .L02076d94
 	add sp, #0x48
@@ -4589,8 +4589,8 @@ FS_IsAvailable: @ 0x02076d70
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02076d9c
-func_02076d9c: @ 0x02076d9c
+	thumb_func_start FS_OpenFileDirect
+FS_OpenFileDirect: @ 0x02076d9c
 	push {r4, lr}
 	adds r4, r0, #0
 	str r1, [r4, #8]
@@ -4599,7 +4599,7 @@ func_02076d9c: @ 0x02076d9c
 	str r2, [r4, #0x30]
 	movs r1, #7
 	str r3, [r4, #0x34]
-	bl func_02076708
+	bl FSi_SendCommand
 	cmp r0, #0
 	bne .L02076db8
 	movs r0, #0
@@ -4614,8 +4614,8 @@ func_02076d9c: @ 0x02076d9c
 	movs r0, #1
 	pop {r4, pc}
 
-	thumb_func_start func_02076dc8
-func_02076dc8: @ 0x02076dc8
+	thumb_func_start FS_OpenFileFast
+FS_OpenFileFast: @ 0x02076dc8
 	push {r0, r1, r2, r3}
 	push {r4, lr}
 	ldr r2, [sp, #0xc]
@@ -4633,7 +4633,7 @@ func_02076dc8: @ 0x02076dc8
 	str r2, [r4, #0x30]
 	str r1, [r4, #0x34]
 	movs r1, #6
-	bl func_02076708
+	bl FSi_SendCommand
 	cmp r0, #0
 	bne .L02076dfa
 	movs r0, #0
@@ -4660,13 +4660,13 @@ FS_OpenFile: @ 0x02076e10
 	sub sp, #8
 	adds r4, r0, #0
 	add r0, sp, #0
-	bl FS_IsAvailable
+	bl FS_ConvertPathToFileID
 	cmp r0, #0
 	beq .L02076e34
 	add r3, sp, #0
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_02076dc8
+	bl FS_OpenFileFast
 	cmp r0, #0
 	beq .L02076e34
 	add sp, #8
@@ -4683,7 +4683,7 @@ FS_CloseFile: @ 0x02076e3c
 	push {r4, lr}
 	movs r1, #8
 	adds r4, r0, #0
-	bl func_02076708
+	bl FSi_SendCommand
 	cmp r0, #0
 	bne .L02076e4e
 	movs r0, #0
@@ -4701,8 +4701,8 @@ FS_CloseFile: @ 0x02076e3c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02076e64
-func_02076e64: @ 0x02076e64
+	thumb_func_start FS_WaitAsync
+FS_WaitAsync: @ 0x02076e64
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -4771,7 +4771,7 @@ func_02076e64: @ 0x02076e64
 	cmp r0, #0
 	beq .L02076eea
 	adds r0, r5, #0
-	bl func_020766d8
+	bl FSi_ExecuteSyncCommand
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 .L02076eea:
@@ -4790,7 +4790,7 @@ func_02076e64: @ 0x02076e64
 FS_ReadFile: @ 0x02076efc
 	push {r3, lr}
 	movs r3, #0
-	bl func_02076d20
+	bl FSi_ReadFileCore
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
@@ -4845,7 +4845,7 @@ FS_ChangeDir: @ 0x02076f44
 	adds r1, r4, #0
 	movs r2, #0
 	add r3, sp, #0
-	bl func_02076c50
+	bl FSi_FindPath
 	cmp r0, #0
 	bne .L02076f66
 	add sp, #0x54
@@ -4864,8 +4864,8 @@ FS_ChangeDir: @ 0x02076f44
 data_02076f78: @ 0x02076f78
 	.word 0x020da56c
 
-	thumb_func_start func_02076f7c
-func_02076f7c: @ 0x02076f7c
+	thumb_func_start FSi_OnRomReadDone
+FSi_OnRomReadDone: @ 0x02076f7c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CARD_IsPulledOut
@@ -4877,12 +4877,12 @@ func_02076f7c: @ 0x02076f7c
 	movs r1, #0
 .L02076f8e:
 	adds r0, r4, #0
-	bl func_02076bc0
+	bl FS_NotifyArchiveAsyncEnd
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02076f98
-func_02076f98: @ 0x02076f98
+	thumb_func_start FSi_ReadRomCallback
+FSi_ReadRomCallback: @ 0x02076f98
 	push {r3, r4, lr}
 	sub sp, #0xc
 	adds r4, r1, #0
@@ -4901,17 +4901,17 @@ func_02076f98: @ 0x02076f98
 	pop {r3, r4, pc}
 	.byte 0xc0, 0x46
 data_02076fbc: @ 0x02076fbc
-	.word func_02076f7c
+	.word FSi_OnRomReadDone
 data_02076fc0: @ 0x02076fc0
 	.word 0x020da57c
 
-	thumb_func_start func_02076fc4
-func_02076fc4: @ 0x02076fc4
+	thumb_func_start FSi_WriteDummyCallback
+FSi_WriteDummyCallback: @ 0x02076fc4
 	movs r0, #1
 	bx lr
 
-	thumb_func_start func_02076fc8
-func_02076fc8: @ 0x02076fc8
+	thumb_func_start FSi_RomArchiveProc
+FSi_RomArchiveProc: @ 0x02076fc8
 	push {r3, lr}
 	cmp r1, #1
 	beq .L02076ff8
@@ -4945,18 +4945,18 @@ func_02076fc8: @ 0x02076fc8
 data_02077000: @ 0x02077000
 	.word 0x020da57c
 
-	thumb_func_start func_02077004
-func_02077004: @ 0x02077004
+	thumb_func_start FSi_ReadDummyCallback
+FSi_ReadDummyCallback: @ 0x02077004
 	movs r0, #1
 	bx lr
 
-	thumb_func_start func_02077008
-func_02077008: @ 0x02077008
+	thumb_func_start FSi_EmptyArchiveProc
+FSi_EmptyArchiveProc: @ 0x02077008
 	movs r0, #4
 	bx lr
 
-	thumb_func_start CARD_Init
-CARD_Init: @ 0x0207700c
+	thumb_func_start FSi_InitRom
+FSi_InitRom: @ 0x0207700c
 	push {r3, r4, r5, lr}
 	sub sp, #0x10
 	ldr r1, data_020770bc @ =0x020da57c
@@ -4969,7 +4969,7 @@ CARD_Init: @ 0x0207700c
 	str r0, [r1, #0xc]
 	str r0, [r1, #0x10]
 	str r0, [r1, #0x14]
-	bl func_0207a4b0
+	bl CARD_Init
 	ldr r0, data_020770c0 @ =0x020da594
 	bl FS_InitArchive
 	ldr r0, data_020770c0 @ =0x020da594
@@ -5048,22 +5048,22 @@ data_020770c4: @ 0x020770c4
 data_020770c8: @ 0x020770c8
 	.word 0x027ffc40
 data_020770cc: @ 0x020770cc
-	.word func_02077008
+	.word FSi_EmptyArchiveProc
 data_020770d0: @ 0x020770d0
-	.word func_02077004
+	.word FSi_ReadDummyCallback
 data_020770d4: @ 0x020770d4
-	.word func_02076fc4
+	.word FSi_WriteDummyCallback
 data_020770d8: @ 0x020770d8
 	.word 0x027ffe40
 data_020770dc: @ 0x020770dc
-	.word func_02076fc8
+	.word FSi_RomArchiveProc
 data_020770e0: @ 0x020770e0
 	.word 0x00000602
 data_020770e4: @ 0x020770e4
-	.word func_02076f98
+	.word FSi_ReadRomCallback
 
-	thumb_func_start func_020770e8
-func_020770e8: @ 0x020770e8
+	thumb_func_start FS_TryLoadTable
+FS_TryLoadTable: @ 0x020770e8
 	adds r3, r0, #0
 	adds r2, r1, #0
 	adds r1, r3, #0
@@ -5109,8 +5109,8 @@ FS_ClearOverlayImage: @ 0x02077110
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02077138
-func_02077138: @ 0x02077138
+	thumb_func_start FS_GetOverlayFileID
+FS_GetOverlayFileID: @ 0x02077138
 	sub sp, #8
 	ldr r2, data_0207714c @ =0x020da594
 	ldr r1, [r1, #0x18]
@@ -5124,8 +5124,8 @@ func_02077138: @ 0x02077138
 data_0207714c: @ 0x0207714c
 	.word 0x020da594
 
-	thumb_func_start func_02077150
-func_02077150: @ 0x02077150
+	thumb_func_start FSi_LoadOverlayInfoCore
+FSi_LoadOverlayInfoCore: @ 0x02077150
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x5c
 	adds r5, r0, #0
@@ -5157,7 +5157,7 @@ func_02077150: @ 0x02077150
 	add r0, sp, #0x14
 	adds r2, r6, r2
 	adds r3, r6, r4
-	bl func_02076d9c
+	bl FS_OpenFileDirect
 	cmp r0, #0
 	bne .L02077198
 	add sp, #0x5c
@@ -5180,11 +5180,11 @@ func_02077150: @ 0x02077150
 	add r0, sp, #0xc
 	adds r1, r5, #0
 	str r7, [r5, #0x20]
-	bl func_02077138
+	bl FS_GetOverlayFileID
 	add r3, sp, #0xc
 	ldm r3!, {r1, r2}
 	add r0, sp, #0x14
-	bl func_02076dc8
+	bl FS_OpenFileFast
 	cmp r0, #0
 	bne .L020771d4
 	add sp, #0x5c
@@ -5235,11 +5235,11 @@ FS_LoadOverlayInfo: @ 0x020771ec
 	bl FS_InitFile
 	add r0, sp, #0x10
 	adds r1, r5, #0
-	bl func_02077138
+	bl FS_GetOverlayFileID
 	add r3, sp, #0x10
 	ldm r3!, {r1, r2}
 	add r0, sp, #0x18
-	bl func_02076dc8
+	bl FS_OpenFileFast
 	cmp r0, #0
 	bne .L0207723e
 	add sp, #0x60
@@ -5272,7 +5272,7 @@ FS_LoadOverlayInfo: @ 0x020771ec
 	adds r1, r4, #0
 	str r0, [sp, #0xc]
 	adds r0, r5, #0
-	bl func_02077150
+	bl FSi_LoadOverlayInfoCore
 	add sp, #0x60
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -5294,11 +5294,11 @@ FS_LoadOverlayImage: @ 0x0207728c
 	bl FS_InitFile
 	add r0, sp, #0
 	adds r1, r4, #0
-	bl func_02077138
+	bl FS_GetOverlayFileID
 	add r3, sp, #0
 	ldm r3!, {r1, r2}
 	add r0, sp, #8
-	bl func_02076dc8
+	bl FS_OpenFileFast
 	cmp r0, #0
 	bne .L020772b4
 	add sp, #0x50
@@ -5328,8 +5328,8 @@ FS_LoadOverlayImage: @ 0x0207728c
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020772e8
-func_020772e8: @ 0x020772e8
+	thumb_func_start FSi_CompareDigest
+FSi_CompareDigest: @ 0x020772e8
 	push {r4, r5, r6, lr}
 	sub sp, #0x58
 	adds r5, r0, #0
@@ -5350,7 +5350,7 @@ func_020772e8: @ 0x020772e8
 	str r0, [sp]
 	add r0, sp, #0x44
 	add r3, sp, #4
-	bl func_02077990
+	bl DGT_Hash2CalcHmac
 	movs r2, #0
 	add r3, sp, #0x44
 .L0207731c:
@@ -5405,7 +5405,7 @@ FS_StartOverlay: @ 0x02077340
 	adds r0, r1, r0
 	ldr r1, [r5, #4]
 	adds r2, r6, #0
-	bl func_020772e8
+	bl FSi_CompareDigest
 	adds r7, r0, #0
 .L02077382:
 	cmp r7, #0
@@ -6212,8 +6212,8 @@ data_02077988: @ 0x02077988
 data_0207798c: @ 0x0207798c
 	.word 0x10325476
 
-	thumb_func_start func_02077990
-func_02077990: @ 0x02077990
+	thumb_func_start DGT_Hash2CalcHmac
+DGT_Hash2CalcHmac: @ 0x02077990
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xa4
 	adds r7, r0, #0
@@ -6244,7 +6244,7 @@ func_02077990: @ 0x02077990
 	str r4, [sp, #4]
 	adds r0, r7, #0
 	ldr r1, [sp, #8]
-	bl func_02077c48
+	bl HmacCalc
 	add sp, #0xa4
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -6252,14 +6252,14 @@ func_02077990: @ 0x02077990
 data_020779d8: @ 0x020779d8
 	.word data_0209dc1c
 data_020779dc: @ 0x020779dc
-	.word func_02077c14
+	.word DGT_Hash2Reset
 data_020779e0: @ 0x020779e0
-	.word func_02077b2c
+	.word DGT_Hash2SetSource
 data_020779e4: @ 0x020779e4
-	.word func_020779e8
+	.word DGT_Hash2GetDigest
 
-	thumb_func_start func_020779e8
-func_020779e8: @ 0x020779e8
+	thumb_func_start DGT_Hash2GetDigest
+DGT_Hash2GetDigest: @ 0x020779e8
 	push {r0, r1, r2, r3}
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
@@ -6430,8 +6430,8 @@ func_020779e8: @ 0x020779e8
 data_02077b28: @ 0x02077b28
 	.word data_0209dc18
 
-	thumb_func_start func_02077b2c
-func_02077b2c: @ 0x02077b2c
+	thumb_func_start DGT_Hash2SetSource
+DGT_Hash2SetSource: @ 0x02077b2c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -6551,8 +6551,8 @@ func_02077b2c: @ 0x02077b2c
 data_02077c10: @ 0x02077c10
 	.word data_0209dc18
 
-	thumb_func_start func_02077c14
-func_02077c14: @ 0x02077c14
+	thumb_func_start DGT_Hash2Reset
+DGT_Hash2Reset: @ 0x02077c14
 	ldr r1, data_02077c34 @ =0x67452301
 	str r1, [r0]
 	ldr r1, data_02077c38 @ =0xefcdab89
@@ -6580,8 +6580,8 @@ data_02077c40: @ 0x02077c40
 data_02077c44: @ 0x02077c44
 	.word 0xc3d2e1f0
 
-	thumb_func_start func_02077c48
-func_02077c48: @ 0x02077c48
+	thumb_func_start HmacCalc
+HmacCalc: @ 0x02077c48
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xcc
 	str r0, [sp]
@@ -7564,8 +7564,8 @@ data_020784d4: @ 0x020784d4
 data_020784d8: @ 0x020784d8
 	.word 0x020da5f0
 
-	thumb_func_start func_020784dc
-func_020784dc: @ 0x020784dc
+	thumb_func_start TP_GetLatestIndexInAuto
+TP_GetLatestIndexInAuto: @ 0x020784dc
 	ldr r0, data_020784e4 @ =0x020da5f0
 	ldrh r0, [r0, #0x10]
 	bx lr
@@ -7894,8 +7894,8 @@ TP_CheckError: @ 0x02078724
 data_0207872c: @ 0x0207872c
 	.word 0x020da5f0
 
-	thumb_func_start func_02078730
-func_02078730: @ 0x02078730
+	thumb_func_start MIC_Init
+MIC_Init: @ 0x02078730
 	push {r3, r4, r5, lr}
 	ldr r0, data_02078768 @ =0x020da62c
 	ldrh r1, [r0]
@@ -7928,10 +7928,10 @@ data_02078768: @ 0x02078768
 data_0207876c: @ 0x0207876c
 	.word 0x027fff90
 data_02078770: @ 0x02078770
-	.word func_020788ac
+	.word MicCommonCallback
 
-	thumb_func_start func_02078774
-func_02078774: @ 0x02078774
+	thumb_func_start MIC_StartAutoSamplingAsync
+MIC_StartAutoSamplingAsync: @ 0x02078774
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -8035,7 +8035,7 @@ func_02078774: @ 0x02078774
 	ldr r0, [r4, #4]
 	ldr r1, [r4, #8]
 	ldr r2, [r4, #0xc]
-	bl func_02078960
+	bl MicStartAutoSampling
 	cmp r0, #0
 	beq .L02078836
 	movs r0, #0
@@ -8047,8 +8047,8 @@ func_02078774: @ 0x02078774
 data_0207883c: @ 0x0207883c
 	.word 0x020da62c
 
-	thumb_func_start func_02078840
-func_02078840: @ 0x02078840
+	thumb_func_start MIC_StopAutoSamplingAsync
+MIC_StopAutoSamplingAsync: @ 0x02078840
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -8067,7 +8067,7 @@ func_02078840: @ 0x02078840
 	ldr r0, data_02078878 @ =0x020da62c
 	str r5, [r0, #8]
 	str r4, [r0, #0xc]
-	bl func_02078a1c
+	bl MicStopAutoSampling
 	cmp r0, #0
 	beq .L02078874
 	movs r0, #0
@@ -8078,28 +8078,28 @@ func_02078840: @ 0x02078840
 data_02078878: @ 0x02078878
 	.word 0x020da62c
 
-	thumb_func_start func_0207887c
-func_0207887c: @ 0x0207887c
+	thumb_func_start MIC_StopAutoSampling
+MIC_StopAutoSampling: @ 0x0207887c
 	push {r3, lr}
 	ldr r0, data_02078898 @ =0x02078a39
 	movs r1, #0
-	bl func_02078840
+	bl MIC_StopAutoSamplingAsync
 	ldr r1, data_0207889c @ =0x020da62c
 	cmp r0, #0
 	str r0, [r1, #0x10]
 	bne .L02078892
-	blx func_02078a44
+	blx MicWaitBusy
 .L02078892:
 	ldr r0, data_0207889c @ =0x020da62c
 	ldr r0, [r0, #0x10]
 	pop {r3, pc}
 data_02078898: @ 0x02078898
-	.word func_02078a38
+	.word MicGetResultCallback
 data_0207889c: @ 0x0207889c
 	.word 0x020da62c
 
-	thumb_func_start func_020788a0
-func_020788a0: @ 0x020788a0
+	thumb_func_start MIC_GetLastSamplingAddress
+MIC_GetLastSamplingAddress: @ 0x020788a0
 	ldr r0, data_020788a8 @ =0x027fff90
 	ldr r0, [r0]
 	bx lr
@@ -8107,8 +8107,8 @@ func_020788a0: @ 0x020788a0
 data_020788a8: @ 0x020788a8
 	.word 0x027fff90
 
-	thumb_func_start func_020788ac
-func_020788ac: @ 0x020788ac
+	thumb_func_start MicCommonCallback
+MicCommonCallback: @ 0x020788ac
 	push {r4, lr}
 	adds r4, r1, #0
 	cmp r2, #0
@@ -8213,8 +8213,8 @@ data_02078958: @ 0x02078958
 data_0207895c: @ 0x0207895c
 	.word 0x027fff94
 
-	thumb_func_start func_02078960
-func_02078960: @ 0x02078960
+	thumb_func_start MicStartAutoSampling
+MicStartAutoSampling: @ 0x02078960
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	ldr r1, data_02078a14 @ =0x02004100
@@ -8310,8 +8310,8 @@ data_02078a14: @ 0x02078a14
 data_02078a18: @ 0x02078a18
 	.word 0x01060000
 
-	thumb_func_start func_02078a1c
-func_02078a1c: @ 0x02078a1c
+	thumb_func_start MicStopAutoSampling
+MicStopAutoSampling: @ 0x02078a1c
 	push {r3, lr}
 	ldr r1, data_02078a34 @ =0x03004200
 	movs r0, #9
@@ -8327,8 +8327,8 @@ func_02078a1c: @ 0x02078a1c
 data_02078a34: @ 0x02078a34
 	.word 0x03004200
 
-	thumb_func_start func_02078a38
-func_02078a38: @ 0x02078a38
+	thumb_func_start MicGetResultCallback
+MicGetResultCallback: @ 0x02078a38
 	ldr r1, data_02078a40 @ =0x020da62c
 	str r0, [r1, #0x10]
 	bx lr
@@ -8336,8 +8336,8 @@ func_02078a38: @ 0x02078a38
 data_02078a40: @ 0x02078a40
 	.word 0x020da62c
 
-	arm_func_start func_02078a44
-func_02078a44: @ 0x02078a44
+	arm_func_start MicWaitBusy
+MicWaitBusy: @ 0x02078a44
 	ldr ip, data_02078a58 @ =0x020da630
 .L02078a48:
 	ldr r0, [ip]
@@ -8380,7 +8380,7 @@ PMi_WaitBusy: @ 0x02078a84
 	blx OS_GetProcMode
 	cmp r0, #0x12
 	bne .L02078a9c
-	bl func_02075c6c
+	bl PXIi_HandlerRecvFifoNotEmpty
 .L02078a9c:
 	ldr r0, [r4]
 	cmp r0, #0

@@ -488,7 +488,7 @@ cbReadRom: @ 0x0212d4d0
 	bx r3
 	.byte 0xc0, 0x46
 ov05_data_0212d4d8: @ 0x0212d4d8
-	.word func_020782bc
+	.word FS_NotifyArchiveAsyncEnd
 
 	thumb_func_start cbRead
 cbRead: @ 0x0212d4dc
@@ -2268,7 +2268,7 @@ DWCi_FNTlFormBgEx: @ 0x0212e15c
 	str r1, [sp, #0xc]
 	ldr r1, [sp, #0x10]
 	adds r2, r6, #0
-	bl NNS_G2dCharCanvasInitForOBJ2DRect
+	bl NNS_G2dMapScrToCharText
 	adds r0, r4, #0
 	movs r1, #0
 	bl DWCi_FNTlClear
@@ -3377,7 +3377,7 @@ readTouch: @ 0x0212e9c0
 	movs r5, #0
 .Lov05_0212e9da:
 	movs r6, #0
-	bl func_02079bd8
+	bl TP_GetLatestIndexInAuto
 	ldr r7, ov05_data_0212eae8 @ =0x0214a474
 	ldr r2, [r7]
 	ldrh r1, [r2, #0x28]

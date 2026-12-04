@@ -99,7 +99,7 @@ functions were identified from what they do:
 
 - **Hardware registers** a function touches (`GX_*`, `G2_*`, `G3X_*`,
   `OS_*Irq*`, divider/sqrt, `EXMEMCNT` bus helpers).
-- **Command codes**: `G3B_*` by the geometry command byte each writes
+- **Command codes**: `G3B_*`, `G3C_*` by the geometry command byte each writes
   (`0x10` MtxMode ... `0x41` End); `WM_*` wrappers by the WM API id each
   passes to `WMi_SendCommand` (0 Initialize, 1 Reset, 2 End, 3 Enable,
   ...).

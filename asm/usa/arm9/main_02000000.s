@@ -4635,9 +4635,9 @@ func_02003008: @ 0x02003008
 	adds r4, r0, #0
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
-	bl func_02079ad4
+	bl CARD_LockBackup
 	ldr r0, data_02003130 @ =0x00001202
-	bl func_02079f04
+	bl CARD_IdentifyBackup
 	cmp r0, #0
 	bne .L02003042
 	ldr r0, data_0200312c @ =0x0209e2a0
@@ -4657,10 +4657,10 @@ func_02003008: @ 0x02003008
 .L02003052:
 	cmp r2, #0x34
 	blo .L0200304c
-	bl func_02079ef8
+	bl CARD_GetBackupPageSize
 	ldr r1, data_0200312c @ =0x0209e2a0
 	str r0, [r1]
-	bl func_02079ee0
+	bl CARD_GetBackupTotalSize
 	ldr r1, data_0200312c @ =0x0209e2a0
 	str r0, [r1, #4]
 	movs r0, #0
@@ -4742,7 +4742,7 @@ func_02003008: @ 0x02003008
 .L020030fe:
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
-	bl func_02079ae0
+	bl CARD_UnlockBackup
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
 	blx OS_ReleaseLockID
@@ -4869,7 +4869,7 @@ func_02003140: @ 0x02003140
 	adds r5, r0, #0
 	lsls r0, r5, #0x10
 	lsrs r0, r0, #0x10
-	bl func_02079ad4
+	bl CARD_LockBackup
 	ldr r0, [r7]
 	add r1, sp, #0x10
 	adds r0, #0x10
@@ -4878,7 +4878,7 @@ func_02003140: @ 0x02003140
 	adds r6, r0, #0
 	lsls r0, r5, #0x10
 	lsrs r0, r0, #0x10
-	bl func_02079ae0
+	bl CARD_UnlockBackup
 	lsls r0, r5, #0x10
 	lsrs r0, r0, #0x10
 	blx OS_ReleaseLockID
@@ -5101,7 +5101,7 @@ func_020033a8: @ 0x020033a8
 	ldr r0, [r5, #0x2c]
 	cmp r0, #0
 	beq .L0200340e
-	bl func_02079ffc
+	bl CARD_TryWaitBackupAsync
 	cmp r0, #0
 	bne .L020033c6
 	ldr r1, data_020034d4 @ =0x0209e2a0
@@ -5264,7 +5264,7 @@ func_020034d8: @ 0x020034d8
 	str r0, [r4, #0x38]
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl func_02079ad4
+	bl CARD_LockBackup
 .L020034f6:
 	ldr r0, [r4, #0x30]
 	cmp r0, #0
@@ -5478,7 +5478,7 @@ func_02003660: @ 0x02003660
 	adds r4, r0, #0
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
-	bl func_02079ad4
+	bl CARD_LockBackup
 	adds r0, r6, #0
 	adds r1, r5, #0
 	adds r2, r7, #0
@@ -5491,7 +5491,7 @@ func_02003660: @ 0x02003660
 .L02003692:
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
-	bl func_02079ae0
+	bl CARD_UnlockBackup
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
 	blx OS_ReleaseLockID
@@ -5512,7 +5512,7 @@ func_020036b4: @ 0x020036b4
 	adds r4, r0, #0
 	ldr r0, data_020036d4 @ =0x0209e2a0
 	ldr r0, [r0]
-	bl func_02080250
+	bl MATH_CountLeadingZerosFunc
 	movs r1, #0x1f
 	subs r1, r1, r0
 	ldr r0, [r4, #0x20]
@@ -5920,7 +5920,7 @@ func_0200398c: @ 0x0200398c
 	beq .L020039ae
 	lsls r0, r1, #0x10
 	lsrs r0, r0, #0x10
-	bl func_02079ae0
+	bl CARD_UnlockBackup
 	ldr r0, [r4, #0x38]
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -6152,7 +6152,7 @@ func_02003b28: @ 0x02003b28
 	str r0, [sp, #0x10]
 	adds r0, r1, #0
 	adds r1, r5, #0
-	bl func_02079e28
+	bl CARDi_RequestStreamCommand
 	movs r0, #1
 	str r0, [r4, #0x2c]
 	add sp, #0x14
@@ -6161,7 +6161,7 @@ func_02003b28: @ 0x02003b28
 	thumb_func_start func_02003b54
 func_02003b54: @ 0x02003b54
 	push {r3, lr}
-	bl func_02079aa0
+	bl CARD_GetResultCode
 	cmp r0, #5
 	bhi .L02003b7e
 	adds r0, r0, r0
@@ -6199,7 +6199,7 @@ func_02003b84: @ 0x02003b84
 	movs r4, #1
 	str r4, [sp, #0xc]
 	str r3, [sp, #0x10]
-	bl func_02079e28
+	bl CARDi_RequestStreamCommand
 	add sp, #0x14
 	pop {r3, r4, pc}
 
@@ -6219,7 +6219,7 @@ func_02003ba0: @ 0x02003ba0
 	str r0, [sp, #0x10]
 	adds r0, r1, #0
 	adds r1, r4, #0
-	bl func_02079e28
+	bl CARDi_RequestStreamCommand
 	add sp, #0x14
 	pop {r3, r4, pc}
 
@@ -6234,9 +6234,9 @@ func_02003bc4: @ 0x02003bc4
 	adds r4, r0, #0
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
-	bl func_02079ad4
+	bl CARD_LockBackup
 	ldr r0, data_02003c58 @ =0x00001202
-	bl func_02079f04
+	bl CARD_IdentifyBackup
 	cmp r0, #0
 	bne .L02003bee
 	ldr r0, data_02003c54 @ =0x0209e2a0
@@ -6278,7 +6278,7 @@ func_02003bc4: @ 0x02003bc4
 .L02003c30:
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
-	bl func_02079ae0
+	bl CARD_UnlockBackup
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
 	blx OS_ReleaseLockID

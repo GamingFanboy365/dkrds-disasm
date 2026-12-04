@@ -349,7 +349,7 @@ GX_Init: @ 0x02071164
 	movs r1, #1
 	orrs r1, r2
 	strh r1, [r0]
-	bl func_02071394
+	bl GX_InitGXState
 	ldr r4, data_02071218 @ =0x020dae44
 	ldrh r0, [r4, #2]
 	cmp r0, #0
@@ -620,8 +620,8 @@ GXx_SetMasterBrightness_: @ 0x02071344
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02071368
-func_02071368: @ 0x02071368
+	thumb_func_start GX_SetDefaultDMA
+GX_SetDefaultDMA: @ 0x02071368
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, data_02071390 @ =0x020a0760
@@ -643,8 +643,8 @@ func_02071368: @ 0x02071368
 data_02071390: @ 0x02071390
 	.word data_020a0760
 
-	thumb_func_start func_02071394
-func_02071394: @ 0x02071394
+	thumb_func_start GX_InitGXState
+GX_InitGXState: @ 0x02071394
 	ldr r0, data_020713c0 @ =0x020dae48
 	movs r1, #0
 	strh r1, [r0]
@@ -2649,8 +2649,8 @@ G2x_ChangeBlendBrightness_: @ 0x02072218
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02072254
-func_02072254: @ 0x02072254
+	thumb_func_start G3BS_LoadMtx44
+G3BS_LoadMtx44: @ 0x02072254
 	adds r3, r0, #0
 	ldr r0, [r3]
 	movs r2, #0x16
@@ -2662,8 +2662,8 @@ func_02072254: @ 0x02072254
 data_02072264: @ 0x02072264
 	.word MI_Copy64B
 
-	thumb_func_start func_02072268
-func_02072268: @ 0x02072268
+	thumb_func_start G3BS_LoadMtx43
+G3BS_LoadMtx43: @ 0x02072268
 	adds r3, r0, #0
 	ldr r0, [r3]
 	movs r2, #0x17
@@ -2675,8 +2675,8 @@ func_02072268: @ 0x02072268
 data_02072278: @ 0x02072278
 	.word MI_Copy48B
 
-	thumb_func_start func_0207227c
-func_0207227c: @ 0x0207227c
+	thumb_func_start G3B_MtxMode
+G3B_MtxMode: @ 0x0207227c
 	ldr r2, [r0]
 	movs r3, #0x10
 	str r3, [r2]
@@ -2690,8 +2690,8 @@ func_0207227c: @ 0x0207227c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02072294
-func_02072294: @ 0x02072294
+	thumb_func_start G3B_PushMtx
+G3B_PushMtx: @ 0x02072294
 	ldr r1, [r0]
 	movs r2, #0x11
 	str r2, [r1]
@@ -2701,8 +2701,8 @@ func_02072294: @ 0x02072294
 	str r1, [r0, #4]
 	bx lr
 
-	thumb_func_start func_020722a4
-func_020722a4: @ 0x020722a4
+	thumb_func_start G3B_PopMtx
+G3B_PopMtx: @ 0x020722a4
 	ldr r2, [r0]
 	movs r3, #0x12
 	str r3, [r2]
@@ -2716,8 +2716,8 @@ func_020722a4: @ 0x020722a4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020722bc
-func_020722bc: @ 0x020722bc
+	thumb_func_start G3B_StoreMtx
+G3B_StoreMtx: @ 0x020722bc
 	ldr r2, [r0]
 	movs r3, #0x13
 	str r3, [r2]
@@ -2731,11 +2731,11 @@ func_020722bc: @ 0x020722bc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020722d4
-func_020722d4: @ 0x020722d4
+	thumb_func_start G3B_LoadMtx44
+G3B_LoadMtx44: @ 0x020722d4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02072254
+	bl G3BS_LoadMtx44
 	ldr r0, [r4, #4]
 	adds r0, #0x40
 	str r0, [r4]
@@ -2743,11 +2743,11 @@ func_020722d4: @ 0x020722d4
 	str r0, [r4, #4]
 	pop {r4, pc}
 
-	thumb_func_start func_020722e8
-func_020722e8: @ 0x020722e8
+	thumb_func_start G3B_LoadMtx43
+G3B_LoadMtx43: @ 0x020722e8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02072268
+	bl G3BS_LoadMtx43
 	ldr r0, [r4, #4]
 	adds r0, #0x30
 	str r0, [r4]
@@ -2755,8 +2755,8 @@ func_020722e8: @ 0x020722e8
 	str r0, [r4, #4]
 	pop {r4, pc}
 
-	thumb_func_start func_020722fc
-func_020722fc: @ 0x020722fc
+	thumb_func_start G3B_Color
+G3B_Color: @ 0x020722fc
 	ldr r2, [r0]
 	movs r3, #0x20
 	str r3, [r2]
@@ -2770,8 +2770,8 @@ func_020722fc: @ 0x020722fc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02072314
-func_02072314: @ 0x02072314
+	thumb_func_start G3B_PolygonAttr
+G3B_PolygonAttr: @ 0x02072314
 	push {r3, r4, r5, r6}
 	adds r5, r1, #0
 	adds r4, r2, #0
@@ -2801,8 +2801,8 @@ func_02072314: @ 0x02072314
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207234c
-func_0207234c: @ 0x0207234c
+	thumb_func_start G3B_TexImageParam
+G3B_TexImageParam: @ 0x0207234c
 	push {r3, r4, r5, r6, r7, lr}
 	mov lr, r1
 	adds r6, r2, #0
@@ -2844,8 +2844,8 @@ func_0207234c: @ 0x0207234c
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207239c
-func_0207239c: @ 0x0207239c
+	thumb_func_start G3B_LightColor
+G3B_LightColor: @ 0x0207239c
 	push {r3, r4}
 	ldr r3, [r0]
 	movs r4, #0x33
@@ -2863,8 +2863,8 @@ func_0207239c: @ 0x0207239c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020723bc
-func_020723bc: @ 0x020723bc
+	thumb_func_start G3B_Begin
+G3B_Begin: @ 0x020723bc
 	ldr r2, [r0]
 	movs r3, #0x40
 	str r3, [r2]
@@ -2878,8 +2878,8 @@ func_020723bc: @ 0x020723bc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020723d4
-func_020723d4: @ 0x020723d4
+	thumb_func_start G3B_SwapBuffers
+G3B_SwapBuffers: @ 0x020723d4
 	push {r3, r4}
 	ldr r3, [r0]
 	movs r4, #0x50
@@ -2897,8 +2897,8 @@ func_020723d4: @ 0x020723d4
 	bx lr
 	.byte 0x00, 0x00
 
-	arm_func_start G3BS_Direct0
-G3BS_Direct0: @ 0x020723f4
+	arm_func_start G3CS_Direct0
+G3CS_Direct0: @ 0x020723f4
 	cmp r1, #0
 	beq .L0207240c
 	ldr r2, [r0]
@@ -2910,8 +2910,8 @@ G3BS_Direct0: @ 0x020723f4
 	strb r1, [r0]
 	bx lr
 
-	arm_func_start G3BS_Direct1
-G3BS_Direct1: @ 0x02072418
+	arm_func_start G3CS_Direct1
+G3CS_Direct1: @ 0x02072418
 	mov r3, #0
 	str r3, [r0, #0x10]
 	ldr r3, [r0]
@@ -2920,8 +2920,8 @@ G3BS_Direct1: @ 0x02072418
 	str r2, [r0]
 	bx lr
 
-	arm_func_start G3BS_Direct2
-G3BS_Direct2: @ 0x02072434
+	arm_func_start G3CS_Direct2
+G3CS_Direct2: @ 0x02072434
 	mov ip, #0
 	str ip, [r0, #0x10]
 	ldr ip, [r0]
@@ -2932,8 +2932,8 @@ G3BS_Direct2: @ 0x02072434
 	str r3, [r0, #4]
 	bx lr
 
-	arm_func_start G3BS_Direct3
-G3BS_Direct3: @ 0x02072458
+	arm_func_start G3CS_Direct3
+G3CS_Direct3: @ 0x02072458
 	push {r3, lr}
 	mov ip, #0
 	str ip, [r0, #0x10]
@@ -2948,8 +2948,8 @@ G3BS_Direct3: @ 0x02072458
 	str ip, [r0, #8]
 	pop {r3, pc}
 
-	arm_func_start G3BS_LoadMtx44
-G3BS_LoadMtx44: @ 0x0207248c
+	arm_func_start G3CS_LoadMtx44
+G3CS_LoadMtx44: @ 0x0207248c
 	mov r3, r0
 	mov r0, #0
 	str r0, [r3, #0x10]
@@ -2963,8 +2963,8 @@ G3BS_LoadMtx44: @ 0x0207248c
 data_020724b4: @ 0x020724b4
 	.word MI_Copy64B
 
-	arm_func_start G3BS_LoadMtx43
-G3BS_LoadMtx43: @ 0x020724b8
+	arm_func_start G3CS_LoadMtx43
+G3CS_LoadMtx43: @ 0x020724b8
 	mov r3, r0
 	mov r0, #0
 	str r0, [r3, #0x10]
@@ -2978,8 +2978,8 @@ G3BS_LoadMtx43: @ 0x020724b8
 data_020724e0: @ 0x020724e0
 	.word MI_Copy48B
 
-	arm_func_start G3BS_MultMtx43
-G3BS_MultMtx43: @ 0x020724e4
+	arm_func_start G3CS_MultMtx43
+G3CS_MultMtx43: @ 0x020724e4
 	mov r3, r0
 	mov r0, #0
 	str r0, [r3, #0x10]
@@ -2993,91 +2993,91 @@ G3BS_MultMtx43: @ 0x020724e4
 data_0207250c: @ 0x0207250c
 	.word MI_Copy48B
 
-	thumb_func_start G3B_MtxMode
-G3B_MtxMode: @ 0x02072510
+	thumb_func_start G3C_MtxMode
+G3C_MtxMode: @ 0x02072510
 	push {r4, lr}
 	adds r2, r1, #0
 	adds r4, r0, #0
 	movs r1, #0x10
-	blx G3BS_Direct1
+	blx G3CS_Direct1
 	adds r0, r4, #0
 	movs r1, #1
-	blx G3B_UpdateGXDLInfo
+	blx G3C_UpdateGXDLInfo
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start G3B_PushMtx
-G3B_PushMtx: @ 0x02072528
+	thumb_func_start G3C_PushMtx
+G3C_PushMtx: @ 0x02072528
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x11
-	blx G3BS_Direct0
+	blx G3CS_Direct0
 	adds r0, r4, #0
 	movs r1, #0
-	blx G3B_UpdateGXDLInfo
+	blx G3C_UpdateGXDLInfo
 	pop {r4, pc}
 
-	thumb_func_start G3B_PopMtx
-G3B_PopMtx: @ 0x0207253c
+	thumb_func_start G3C_PopMtx
+G3C_PopMtx: @ 0x0207253c
 	push {r4, lr}
 	adds r2, r1, #0
 	adds r4, r0, #0
 	movs r1, #0x12
-	blx G3BS_Direct1
+	blx G3CS_Direct1
 	adds r0, r4, #0
 	movs r1, #1
-	blx G3B_UpdateGXDLInfo
+	blx G3C_UpdateGXDLInfo
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start G3B_RestoreMtx
-G3B_RestoreMtx: @ 0x02072554
+	thumb_func_start G3C_RestoreMtx
+G3C_RestoreMtx: @ 0x02072554
 	push {r4, lr}
 	adds r2, r1, #0
 	adds r4, r0, #0
 	movs r1, #0x14
-	blx G3BS_Direct1
+	blx G3CS_Direct1
 	adds r0, r4, #0
 	movs r1, #1
-	blx G3B_UpdateGXDLInfo
+	blx G3C_UpdateGXDLInfo
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start G3B_LoadMtx44
-G3B_LoadMtx44: @ 0x0207256c
+	thumb_func_start G3C_LoadMtx44
+G3C_LoadMtx44: @ 0x0207256c
 	push {r4, lr}
 	adds r4, r0, #0
-	blx G3BS_LoadMtx44
+	blx G3CS_LoadMtx44
 	adds r0, r4, #0
 	movs r1, #0x10
-	blx G3B_UpdateGXDLInfo
+	blx G3C_UpdateGXDLInfo
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start G3B_LoadMtx43
-G3B_LoadMtx43: @ 0x02072580
+	thumb_func_start G3C_LoadMtx43
+G3C_LoadMtx43: @ 0x02072580
 	push {r4, lr}
 	adds r4, r0, #0
-	blx G3BS_LoadMtx43
+	blx G3CS_LoadMtx43
 	adds r0, r4, #0
 	movs r1, #0xc
-	blx G3B_UpdateGXDLInfo
+	blx G3C_UpdateGXDLInfo
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start G3B_MultMtx43
-G3B_MultMtx43: @ 0x02072594
+	thumb_func_start G3C_MultMtx43
+G3C_MultMtx43: @ 0x02072594
 	push {r4, lr}
 	adds r4, r0, #0
-	blx G3BS_MultMtx43
+	blx G3CS_MultMtx43
 	adds r0, r4, #0
 	movs r1, #0xc
-	blx G3B_UpdateGXDLInfo
+	blx G3C_UpdateGXDLInfo
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start G3B_Scale
-G3B_Scale: @ 0x020725a8
+	thumb_func_start G3C_Scale
+G3C_Scale: @ 0x020725a8
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r1, #0
@@ -3087,16 +3087,16 @@ G3B_Scale: @ 0x020725a8
 	movs r1, #0x1b
 	adds r2, r6, #0
 	adds r3, r5, #0
-	blx G3BS_Direct3
+	blx G3CS_Direct3
 	adds r0, r4, #0
 	movs r1, #3
-	blx G3B_UpdateGXDLInfo
+	blx G3C_UpdateGXDLInfo
 	add sp, #4
 	pop {r3, r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start G3B_Translate
-G3B_Translate: @ 0x020725cc
+	thumb_func_start G3C_Translate
+G3C_Translate: @ 0x020725cc
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r1, #0
@@ -3106,29 +3106,29 @@ G3B_Translate: @ 0x020725cc
 	movs r1, #0x1c
 	adds r2, r6, #0
 	adds r3, r5, #0
-	blx G3BS_Direct3
+	blx G3CS_Direct3
 	adds r0, r4, #0
 	movs r1, #3
-	blx G3B_UpdateGXDLInfo
+	blx G3C_UpdateGXDLInfo
 	add sp, #4
 	pop {r3, r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start G3B_Color
-G3B_Color: @ 0x020725f0
+	thumb_func_start G3C_Color
+G3C_Color: @ 0x020725f0
 	push {r4, lr}
 	adds r2, r1, #0
 	adds r4, r0, #0
 	movs r1, #0x20
-	blx G3BS_Direct1
+	blx G3CS_Direct1
 	adds r0, r4, #0
 	movs r1, #1
-	blx G3B_UpdateGXDLInfo
+	blx G3C_UpdateGXDLInfo
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start G3B_Normal
-G3B_Normal: @ 0x02072608
+	thumb_func_start G3C_Normal
+G3C_Normal: @ 0x02072608
 	push {r4, r5, r6, lr}
 	asrs r3, r3, #3
 	lsls r3, r3, #0x16
@@ -3144,16 +3144,16 @@ G3B_Normal: @ 0x02072608
 	adds r4, r0, #0
 	movs r1, #0x21
 	orrs r2, r6
-	blx G3BS_Direct1
+	blx G3CS_Direct1
 	adds r0, r4, #0
 	movs r1, #1
-	blx G3B_UpdateGXDLInfo
+	blx G3C_UpdateGXDLInfo
 	pop {r4, r5, r6, pc}
 data_02072634: @ 0x02072634
 	.word 0x000003ff
 
-	thumb_func_start G3B_Vtx10
-G3B_Vtx10: @ 0x02072638
+	thumb_func_start G3C_Vtx10
+G3C_Vtx10: @ 0x02072638
 	push {r4, r5, r6, lr}
 	asrs r3, r3, #6
 	lsls r3, r3, #0x16
@@ -3169,16 +3169,16 @@ G3B_Vtx10: @ 0x02072638
 	adds r4, r0, #0
 	movs r1, #0x24
 	orrs r2, r6
-	blx G3BS_Direct1
+	blx G3CS_Direct1
 	adds r0, r4, #0
 	movs r1, #1
-	blx G3B_UpdateGXDLInfo
+	blx G3C_UpdateGXDLInfo
 	pop {r4, r5, r6, pc}
 data_02072664: @ 0x02072664
 	.word 0x000003ff
 
-	thumb_func_start G3B_VtxYZ
-G3B_VtxYZ: @ 0x02072668
+	thumb_func_start G3C_VtxYZ
+G3C_VtxYZ: @ 0x02072668
 	push {r4, lr}
 	adds r3, r1, #0
 	lsls r2, r2, #0x10
@@ -3189,15 +3189,15 @@ G3B_VtxYZ: @ 0x02072668
 	adds r4, r0, #0
 	movs r1, #0x27
 	orrs r2, r3
-	blx G3BS_Direct1
+	blx G3CS_Direct1
 	adds r0, r4, #0
 	movs r1, #1
-	blx G3B_UpdateGXDLInfo
+	blx G3C_UpdateGXDLInfo
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start G3B_VtxDiff
-G3B_VtxDiff: @ 0x0207268c
+	thumb_func_start G3C_VtxDiff
+G3C_VtxDiff: @ 0x0207268c
 	push {r4, r5, r6, lr}
 	lsls r3, r3, #0x16
 	lsrs r6, r3, #2
@@ -3210,17 +3210,17 @@ G3B_VtxDiff: @ 0x0207268c
 	adds r4, r0, #0
 	movs r1, #0x28
 	orrs r2, r6
-	blx G3BS_Direct1
+	blx G3CS_Direct1
 	adds r0, r4, #0
 	movs r1, #1
-	blx G3B_UpdateGXDLInfo
+	blx G3C_UpdateGXDLInfo
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
 data_020726b4: @ 0x020726b4
 	.word 0x000003ff
 
-	thumb_func_start G3B_PolygonAttr
-G3B_PolygonAttr: @ 0x020726b8
+	thumb_func_start G3C_PolygonAttr
+G3C_PolygonAttr: @ 0x020726b8
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r4, [sp, #0x1c]
 	adds r7, r1, #0
@@ -3237,15 +3237,15 @@ G3B_PolygonAttr: @ 0x020726b8
 	str r0, [sp]
 	movs r1, #0x29
 	orrs r2, r6
-	blx G3BS_Direct1
+	blx G3CS_Direct1
 	ldr r0, [sp]
 	movs r1, #1
-	blx G3B_UpdateGXDLInfo
+	blx G3C_UpdateGXDLInfo
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start G3B_TexImageParam
-G3B_TexImageParam: @ 0x020726e8
+	thumb_func_start G3C_TexImageParam
+G3C_TexImageParam: @ 0x020726e8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r2, #0
@@ -3278,15 +3278,15 @@ G3B_TexImageParam: @ 0x020726e8
 	str r0, [sp]
 	movs r1, #0x2a
 	orrs r2, r4
-	blx G3BS_Direct1
+	blx G3CS_Direct1
 	ldr r0, [sp]
 	movs r1, #1
-	blx G3B_UpdateGXDLInfo
+	blx G3C_UpdateGXDLInfo
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start G3B_TexPlttBase
-G3B_TexPlttBase: @ 0x02072738
+	thumb_func_start G3C_TexPlttBase
+G3C_TexPlttBase: @ 0x02072738
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r3, r1, #0
@@ -3303,15 +3303,15 @@ G3B_TexPlttBase: @ 0x02072738
 	lsrs r2, r5
 	adds r0, r4, #0
 	movs r1, #0x2b
-	blx G3BS_Direct1
+	blx G3CS_Direct1
 	adds r0, r4, #0
 	movs r1, #1
-	blx G3B_UpdateGXDLInfo
+	blx G3C_UpdateGXDLInfo
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start G3B_MaterialColorDiffAmb
-G3B_MaterialColorDiffAmb: @ 0x02072764
+	thumb_func_start G3C_MaterialColorDiffAmb
+G3C_MaterialColorDiffAmb: @ 0x02072764
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -3328,15 +3328,15 @@ G3B_MaterialColorDiffAmb: @ 0x02072764
 	adds r0, r4, #0
 	movs r1, #0x30
 	orrs r2, r3
-	blx G3BS_Direct1
+	blx G3CS_Direct1
 	adds r0, r4, #0
 	movs r1, #1
-	blx G3B_UpdateGXDLInfo
+	blx G3C_UpdateGXDLInfo
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start G3B_MaterialColorSpecEmi
-G3B_MaterialColorSpecEmi: @ 0x02072790
+	thumb_func_start G3C_MaterialColorSpecEmi
+G3C_MaterialColorSpecEmi: @ 0x02072790
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -3353,50 +3353,50 @@ G3B_MaterialColorSpecEmi: @ 0x02072790
 	adds r0, r4, #0
 	movs r1, #0x31
 	orrs r2, r3
-	blx G3BS_Direct1
+	blx G3CS_Direct1
 	adds r0, r4, #0
 	movs r1, #1
-	blx G3B_UpdateGXDLInfo
+	blx G3C_UpdateGXDLInfo
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start G3B_LightColor
-G3B_LightColor: @ 0x020727bc
+	thumb_func_start G3C_LightColor
+G3C_LightColor: @ 0x020727bc
 	push {r4, lr}
 	adds r3, r1, #0
 	lsls r3, r3, #0x1e
 	adds r4, r0, #0
 	movs r1, #0x33
 	orrs r2, r3
-	blx G3BS_Direct1
+	blx G3CS_Direct1
 	adds r0, r4, #0
 	movs r1, #1
-	blx G3B_UpdateGXDLInfo
+	blx G3C_UpdateGXDLInfo
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start G3B_Begin
-G3B_Begin: @ 0x020727d8
+	thumb_func_start G3C_Begin
+G3C_Begin: @ 0x020727d8
 	push {r4, lr}
 	adds r2, r1, #0
 	adds r4, r0, #0
 	movs r1, #0x40
-	blx G3BS_Direct1
+	blx G3CS_Direct1
 	adds r0, r4, #0
 	movs r1, #1
-	blx G3B_UpdateGXDLInfo
+	blx G3C_UpdateGXDLInfo
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start G3B_End
-G3B_End: @ 0x020727f0
+	thumb_func_start G3C_End
+G3C_End: @ 0x020727f0
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x41
-	blx G3BS_Direct0
+	blx G3CS_Direct0
 	adds r0, r4, #0
 	movs r1, #0
-	blx G3B_UpdateGXDLInfo
+	blx G3C_UpdateGXDLInfo
 	pop {r4, pc}
 
 	thumb_func_start G3X_Init
@@ -3878,8 +3878,8 @@ GXi_NopClearFifo128_: @ 0x02072b24
 	stm r0, {r1, r2, r3, ip}
 	bx lr
 
-	thumb_func_start func_02072bb8
-func_02072bb8: @ 0x02072bb8
+	thumb_func_start G3i_PerspectiveW_
+G3i_PerspectiveW_: @ 0x02072bb8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	adds r7, r0, #0
@@ -4025,8 +4025,8 @@ data_02072cd0: @ 0x02072cd0
 data_02072cd4: @ 0x02072cd4
 	.word 0x04000440
 
-	thumb_func_start func_02072cd8
-func_02072cd8: @ 0x02072cd8
+	thumb_func_start G3i_OrthoW_
+G3i_OrthoW_: @ 0x02072cd8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x48
 	str r0, [sp]
@@ -5593,8 +5593,8 @@ data_02073900: @ 0x02073900
 data_02073904: @ 0x02073904
 	.word 0x027e0c68
 
-	thumb_func_start func_02073908
-func_02073908: @ 0x02073908
+	thumb_func_start OS_IrqDummy
+OS_IrqDummy: @ 0x02073908
 	bx lr
 	.byte 0x00, 0x00
 
@@ -6311,8 +6311,8 @@ OS_ReleaseLockID: @ 0x02073dc8
 data_02073df4: @ 0x02073df4
 	.word 0x027fffb0
 
-	thumb_func_start func_02073df8
-func_02073df8: @ 0x02073df8
+	thumb_func_start string_put_char
+string_put_char: @ 0x02073df8
 	ldr r2, [r0]
 	cmp r2, #0
 	beq .L02073e08
@@ -6327,8 +6327,8 @@ func_02073df8: @ 0x02073df8
 	str r1, [r0, #4]
 	bx lr
 
-	thumb_func_start func_02073e10
-func_02073e10: @ 0x02073e10
+	thumb_func_start string_fill_char
+string_fill_char: @ 0x02073e10
 	push {r4, r5}
 	cmp r2, #0
 	ble .L02073e3a
@@ -6358,8 +6358,8 @@ func_02073e10: @ 0x02073e10
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02073e40
-func_02073e40: @ 0x02073e40
+	thumb_func_start string_put_string
+string_put_string: @ 0x02073e40
 	push {r3, r4, r5, r6}
 	cmp r2, #0
 	ble .L02073e6c
@@ -6462,7 +6462,7 @@ OS_VSNPrintf: @ 0x02073ebc
 	bhs .L02073f08
 	add r0, sp, #0x30
 	adds3 r7, r7, 1
-	bl func_02073df8
+	bl string_put_char
 	movs r0, #0
 	ldrsb r1, [r7, r0]
 	cmp r1, #0
@@ -6471,14 +6471,14 @@ OS_VSNPrintf: @ 0x02073ebc
 .L02073efe:
 	add r0, sp, #0x30
 	adds3 r7, r7, 1
-	bl func_02073df8
+	bl string_put_char
 	b .L02074562
 .L02073f08:
 	cmp r1, #0x25
 	beq .L02073f16
 	add r0, sp, #0x30
 	adds3 r7, r7, 1
-	bl func_02073df8
+	bl string_put_char
 	b .L02074562
 .L02073f16:
 	ldr r0, [sp, #0x20]
@@ -6764,12 +6764,12 @@ OS_VSNPrintf: @ 0x02073ebc
 	lsls r1, r4, #0x18
 	add r0, sp, #0x30
 	asrs r1, r1, #0x18
-	bl func_02073df8
+	bl string_put_char
 	ldr r2, [sp, #0x1c]
 	add r0, sp, #0x30
 	movs r1, #0x20
 	subs3 r2, r2, 1
-	bl func_02073e10
+	bl string_fill_char
 	b .L0207413e
 .L02074118:
 	ldr r0, [sp, #0x20]
@@ -6786,11 +6786,11 @@ OS_VSNPrintf: @ 0x02073ebc
 	add r0, sp, #0x30
 	asrs r1, r1, #0x18
 	subs3 r2, r2, 1
-	bl func_02073e10
+	bl string_fill_char
 	lsls r1, r4, #0x18
 	add r0, sp, #0x30
 	asrs r1, r1, #0x18
-	bl func_02073df8
+	bl string_put_char
 .L0207413e:
 	adds3 r7, r7, 1
 	b .L02074562
@@ -6832,11 +6832,11 @@ OS_VSNPrintf: @ 0x02073ebc
 	add r0, sp, #0x30
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02073e40
+	bl string_put_string
 	ldr r2, [sp, #0x1c]
 	add r0, sp, #0x30
 	movs r1, #0x20
-	bl func_02073e10
+	bl string_fill_char
 	b .L020741b8
 .L02074194:
 	ldr r0, [sp, #0x20]
@@ -6852,11 +6852,11 @@ OS_VSNPrintf: @ 0x02073ebc
 	ldr r2, [sp, #0x1c]
 	add r0, sp, #0x30
 	asrs r1, r1, #0x18
-	bl func_02073e10
+	bl string_fill_char
 	add r0, sp, #0x30
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02073e40
+	bl string_put_string
 .L020741b8:
 	adds3 r7, r7, 1
 	b .L02074562
@@ -6911,14 +6911,14 @@ OS_VSNPrintf: @ 0x02073ebc
 	bne .L0207421e
 	add r0, sp, #0x30
 	adds3 r7, r7, 1
-	bl func_02073df8
+	bl string_put_char
 	b .L02074562
 .L0207421e:
 	ldr r1, [sp, #0x14]
 	add r0, sp, #0x30
 	adds r2, r1, #0
 	subs r2, r7, r2
-	bl func_02073e40
+	bl string_put_string
 	b .L02074562
 .L0207422c:
 	movs r0, #0x10
@@ -7315,7 +7315,7 @@ OS_VSNPrintf: @ 0x02073ebc
 	ldr r2, [sp, #0x1c]
 	add r0, sp, #0x30
 	movs r1, #0x20
-	bl func_02073e10
+	bl string_fill_char
 .L0207450a:
 	ldr r0, [sp, #0x24]
 	cmp r0, #0
@@ -7330,7 +7330,7 @@ OS_VSNPrintf: @ 0x02073ebc
 	subs3 r0, r0, 1
 	str r0, [sp, #0x24]
 	add r0, sp, #0x30
-	bl func_02073df8
+	bl string_put_char
 	ldr r0, [sp, #0x24]
 	cmp r0, #0
 	bgt .L02074516
@@ -7338,7 +7338,7 @@ OS_VSNPrintf: @ 0x02073ebc
 	ldr r2, [sp, #0x10]
 	add r0, sp, #0x30
 	movs r1, #0x30
-	bl func_02073e10
+	bl string_fill_char
 	cmp r5, #0
 	ble .L02074550
 	add r0, sp, #0x3c
@@ -7349,7 +7349,7 @@ OS_VSNPrintf: @ 0x02073ebc
 	ldrsb r1, [r4, r6]
 	add r0, sp, #0x30
 	subs3 r5, r5, 1
-	bl func_02073df8
+	bl string_put_char
 	cmp r5, #0
 	bgt .L02074540
 .L02074550:
@@ -7359,7 +7359,7 @@ OS_VSNPrintf: @ 0x02073ebc
 	ldr r2, [sp, #0x1c]
 	add r0, sp, #0x30
 	movs r1, #0x20
-	bl func_02073e10
+	bl string_fill_char
 .L02074560:
 	adds3 r7, r7, 1
 .L02074562:
@@ -7608,8 +7608,8 @@ OSi_RemoveThreadFromList: @ 0x020746b8
 data_020746e0: @ 0x020746e0
 	.word 0x020daf04
 
-	thumb_func_start OS_RescheduleThread
-OS_RescheduleThread: @ 0x020746e4
+	thumb_func_start OSi_RescheduleThread
+OSi_RescheduleThread: @ 0x020746e4
 	push {r4, r5, r6, lr}
 	ldr r0, data_02074750 @ =0x020daf04
 	ldr r1, [r0, #4]
@@ -7870,7 +7870,7 @@ OS_CreateThread: @ 0x02074844
 	adds r0, #0x8c
 	str r1, [r0]
 	adds r0, r5, #0
-	bl func_02074d90
+	bl OS_SetThreadDestructor
 	movs r0, #0
 	adds r1, r5, #0
 	str r0, [r5, #0x78]
@@ -7988,7 +7988,7 @@ OSi_ExitThread_Destroy: @ 0x02074998
 	adds r0, r4, #0
 	bl OS_WakeupThread
 	bl OS_EnableScheduler
-	bl func_02074bac
+	bl OS_RescheduleThread
 	bl OS_Terminate
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -8028,7 +8028,7 @@ OS_DestroyThread: @ 0x020749dc
 	bl OS_EnableScheduler
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts
-	bl func_02074bac
+	bl OS_RescheduleThread
 	pop {r3, r4, r5, pc}
 data_02074a30: @ 0x02074a30
 	.word 0x020daf04
@@ -8088,7 +8088,7 @@ OS_KillThreadWithPriority: @ 0x02074a4c
 	adds r1, r6, #0
 	bl OS_SetThreadPriority
 	bl OS_EnableScheduler
-	bl OS_RescheduleThread
+	bl OSi_RescheduleThread
 	adds r0, r7, #0
 	blx OS_RestoreInterrupts
 	pop {r3, r4, r5, r6, r7, pc}
@@ -8156,7 +8156,7 @@ OS_SleepThread: @ 0x02074afc
 .L02074b1a:
 	movs r0, #0
 	str r0, [r4, #0x64]
-	bl OS_RescheduleThread
+	bl OSi_RescheduleThread
 	adds r0, r6, #0
 	blx OS_RestoreInterrupts
 	pop {r4, r5, r6, pc}
@@ -8195,7 +8195,7 @@ OS_WakeupThread: @ 0x02074b30
 	movs r0, #0
 	str r0, [r5, #4]
 	str r0, [r5]
-	bl OS_RescheduleThread
+	bl OSi_RescheduleThread
 .L02074b6e:
 	adds r0, r7, #0
 	blx OS_RestoreInterrupts
@@ -8210,7 +8210,7 @@ OS_WakeupThreadDirect: @ 0x02074b78
 	adds r4, r0, #0
 	movs r0, #1
 	str r0, [r5, #0x64]
-	bl OS_RescheduleThread
+	bl OSi_RescheduleThread
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts
 	pop {r3, r4, r5, pc}
@@ -8234,12 +8234,12 @@ OS_SelectThread: @ 0x02074b94
 data_02074ba8: @ 0x02074ba8
 	.word 0x020daf04
 
-	thumb_func_start func_02074bac
-func_02074bac: @ 0x02074bac
+	thumb_func_start OS_RescheduleThread
+OS_RescheduleThread: @ 0x02074bac
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
-	bl OS_RescheduleThread
+	bl OSi_RescheduleThread
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts
 	pop {r4, pc}
@@ -8298,7 +8298,7 @@ OS_YieldThread: @ 0x02074bc0
 	ldr r0, [r6, #0x68]
 	str r0, [r5, #0x68]
 	str r5, [r6, #0x68]
-	bl OS_RescheduleThread
+	bl OSi_RescheduleThread
 	ldr r0, [sp]
 	blx OS_RestoreInterrupts
 	pop {r3, r4, r5, r6, r7, pc}
@@ -8352,7 +8352,7 @@ OS_SetThreadPriority: @ 0x02074c2c
 	adds r0, r5, #0
 	str r7, [r5, #0x70]
 	bl OSi_InsertThreadToList
-	bl OS_RescheduleThread
+	bl OSi_RescheduleThread
 .L02074c82:
 	ldr r0, [sp]
 	blx OS_RestoreInterrupts
@@ -8501,8 +8501,8 @@ OS_EnableScheduler: @ 0x02074d6c
 data_02074d8c: @ 0x02074d8c
 	.word 0x020daf04
 
-	thumb_func_start func_02074d90
-func_02074d90: @ 0x02074d90
+	thumb_func_start OS_SetThreadDestructor
+OS_SetThreadDestructor: @ 0x02074d90
 	adds r0, #0xb4
 	str r1, [r0]
 	bx lr

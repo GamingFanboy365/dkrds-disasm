@@ -377,7 +377,7 @@ func_0201c3f0: @ 0x0201c3f0
 	adds r5, r0, #0
 	str r5, [r1, #0x20]
 	ldr r1, [sp, #0x24]
-	bl func_0206dab4
+	bl NNS_SndHeapCreate
 	ldr r1, data_0201c55c @ =0x020d012c
 	ldr r2, [sp, #0x10]
 	str r0, [r1, #0x28]
@@ -392,7 +392,7 @@ func_0201c3f0: @ 0x0201c3f0
 	bl Sound_Init
 	ldr r0, data_0201c55c @ =0x020d012c
 	ldr r0, [r0, #0x28]
-	bl func_0206d9a8
+	bl NNS_SndHeapGetFreeSize
 	ldr r1, [sp, #0x24]
 	subs r0, r1, r0
 	str r0, [sp, #0x24]
@@ -435,7 +435,7 @@ func_0201c3f0: @ 0x0201c3f0
 .L0201c4f2:
 	ldr r1, [sp, #0x24]
 	adds r0, r4, #0
-	bl func_0206dab4
+	bl NNS_SndHeapCreate
 	ldr r1, data_0201c55c @ =0x020d012c
 	movs r2, #0
 	str r0, [r1, #0x28]
@@ -519,7 +519,7 @@ Sound_Init: @ 0x0201c570
 	movs r0, #0
 	ldrsh r0, [r5, r0]
 	adds r1, r6, #0
-	bl func_0206e20c
+	bl NNS_SndArcLoadSeq
 	b .L0201c5b4
 .L0201c5a4:
 	movs r0, #0
@@ -555,7 +555,7 @@ Sound_Init: @ 0x0201c570
 	cmp r0, r1
 	beq .L0201c602
 	adds r1, r6, #0
-	bl func_0206e1e4
+	bl NNS_SndArcLoadSeqArc
 	ldr r0, [sp, #0x28]
 	ldr r1, [sp, #0x20]
 	str r0, [sp]
@@ -798,7 +798,7 @@ func_0201c798: @ 0x0201c798
 	ldr r1, data_0201c7e0 @ =0x020d012c
 	str r0, [r1, #0x20]
 	ldr r1, [r1, #0x24]
-	bl func_0206dab4
+	bl NNS_SndHeapCreate
 	ldr r1, data_0201c7e0 @ =0x020d012c
 	str r0, [r1, #0x28]
 	ldr r0, [r1, #0x20]
@@ -7234,7 +7234,7 @@ func_0201f8c0: @ 0x0201f8c0
 	movs r0, #0
 	adds r2, r5, #0
 	movs r3, #1
-	bl func_02073e84
+	bl OS_AllocFromArenaHi
 	adds r1, r0, #0
 	ldr r0, data_0201f938 @ =0x020d0af0
 	str r1, [r0, #0x14]

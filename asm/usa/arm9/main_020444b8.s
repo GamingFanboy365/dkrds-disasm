@@ -1433,7 +1433,7 @@ MenuScene_OnVBlank: @ 0x02044f84
 	ldr r4, [r0]
 	movs r0, #0
 	mvns r0, r0
-	bl func_0206fc78
+	bl GX_SetDefaultDMA
 	ldr r1, [r5, #0x10]
 	movs r0, #1
 	tst r0, r1
@@ -1444,7 +1444,7 @@ MenuScene_OnVBlank: @ 0x02044f84
 	bl func_02014d8c
 .L02044fc8:
 	adds r0, r4, #0
-	bl func_0206fc78
+	bl GX_SetDefaultDMA
 .L02044fce:
 	ldr r0, [r5, #0x10]
 	adds3 r0, r0, 1

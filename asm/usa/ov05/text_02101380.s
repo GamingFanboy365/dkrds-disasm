@@ -752,7 +752,7 @@ ArraySort: @ 0x021018fc
 	ldr r0, [r2, #0x14]
 	ldr r1, [r2]
 	ldr r2, [r2, #8]
-	bl func_0208224c
+	bl qsort
 	pop {r3, pc}
 	.byte 0x00, 0x00
 

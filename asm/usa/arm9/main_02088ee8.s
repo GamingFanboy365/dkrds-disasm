@@ -1011,24 +1011,24 @@ data_02089fbc: @ 0x02089fbc
 _fp_init: @ 0x02089fc0
 	bx lr
 
-	thumb_func_start func_02089fc4
-func_02089fc4: @ 0x02089fc4
+	thumb_func_start sys_writec
+sys_writec: @ 0x02089fc4
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #3
 	.byte 0xab, 0xdf
 	.word 0x0000bd00
 
-	thumb_func_start func_02089fd0
-func_02089fd0: @ 0x02089fd0
+	thumb_func_start sys_readc
+sys_readc: @ 0x02089fd0
 	push {lr}
 	movs r1, #0
 	movs r0, #7
 	.byte 0xab, 0xdf
 	.word 0x0000bd00, 0x20182100, 0x46f7dfab
 
-	thumb_func_start func_02089fe4
-func_02089fe4: @ 0x02089fe4
+	thumb_func_start __read_console
+__read_console: @ 0x02089fe4
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r2, #0
 	ldr r6, [r7]
@@ -1037,7 +1037,7 @@ func_02089fe4: @ 0x02089fe4
 	cmp r6, #0
 	bls .L0208a00e
 .L02089ff2:
-	bl func_02089fd0
+	bl sys_readc
 	strb r0, [r5, r4]
 	ldrb r0, [r5, r4]
 	cmp r0, #0xd
@@ -1057,8 +1057,8 @@ func_02089fe4: @ 0x02089fe4
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0208a014
-func_0208a014: @ 0x0208a014
+	thumb_func_start __write_console
+__write_console: @ 0x0208a014
 	push {r4, r5, r6, lr}
 	ldr r5, [r2]
 	adds r6, r1, #0
@@ -1067,7 +1067,7 @@ func_0208a014: @ 0x0208a014
 	bls .L0208a02c
 .L0208a020:
 	adds r0, r6, r4
-	bl func_02089fc4
+	bl sys_writec
 	adds3 r4, r4, 1
 	cmp r4, r5
 	blo .L0208a020
@@ -1075,8 +1075,8 @@ func_0208a014: @ 0x0208a014
 	movs r0, #0
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_0208a030
-func_0208a030: @ 0x0208a030
+	thumb_func_start __close_console
+__close_console: @ 0x0208a030
 	movs r0, #0
 	bx lr
 
@@ -3551,8 +3551,8 @@ func_0208b288: @ 0x0208b288
 	.word 0x90179005, 0x90044670, 0x90002000, 0x90029001
 	.word 0xf7ff4668, 0x0000fce3
 
-	thumb_func_start func_0208b2e4
-func_0208b2e4: @ 0x0208b2e4
+	thumb_func_start _ExitProcess
+_ExitProcess: @ 0x0208b2e4
 	ldr r3, data_0208b2e8 @ =0x02089fdd
 	bx r3
 data_0208b2e8: @ 0x0208b2e8
@@ -3606,15 +3606,15 @@ data_0208b3dc: @ 0x0208b3dc
 	.word 0x088d0860
 data_0208b3f0: @ 0x0208b3f0
 	.word abort, 0x00000019, 0x00100080, exit
-	.word 0x0000002d, 0x00100180, func_020804b4, 0x000000ad
-	.word 0x00200380, func_02080560, 0x00000011, 0x00100080
-	.word func_02080570, 0x0000003d, 0x00300f80, __msl_assertion_failed
-	.word 0x00000025, 0x00300780, func_020805f4, 0x0000004f
+	.word 0x0000002d, 0x00100180, __exit, 0x000000ad
+	.word 0x00200380, nan, 0x00000011, 0x00100080
+	.word __flush_all, 0x0000003d, 0x00300f80, __msl_assertion_failed
+	.word 0x00000025, 0x00300780, __flush_buffer, 0x0000004f
 	.word 0x00200780, __fwrite, 0x000001b1, 0x00600f80
-	.word func_020807f4, 0x0000008b, 0x00100180, func_02080880
-	.word 0x00000011, 0x00100080, func_020808c8, 0x00000011
-	.word 0x00100080, func_020808d8, 0x00000057, 0x00300f80
-	.word func_02080930, 0x00000051, 0x00400f80, memset
+	.word fflush, 0x0000008b, 0x00100180, mbtowc
+	.word 0x00000011, 0x00100080, wctomb, 0x00000011
+	.word 0x00100080, mbstowcs, 0x00000057, 0x00300f80
+	.word wcstombs, 0x00000051, 0x00400f80, memset
 	.word 0x0000000d, 0x00100180, printf_long2str, 0x000001ad
 	.word 0x00900fa0, printf_longlong2str, 0x00000215, 0x00a00fa0
 	.word printf_double2hex, 0x00000338, data_0208b2ec, printf_float2str
@@ -3623,34 +3623,34 @@ data_0208b3f0: @ 0x0208b3f0
 	.word __StringWrite, 0x00000027, 0x00200380, printf
 	.word 0x000000b1, 0x003001a0, vsnprintf, 0x0000003d
 	.word 0x00300380, snprintf, 0x0000001b, 0x003001a0
-	.word sprintf, 0x0000001f, 0x003001a0, func_0208224c
-	.word 0x000000fb, 0x00700f80, func_020826b4, 0x0000084e
-	.word data_0208b2fc, func_02082f4c, 0x00000035, 0x00300180
-	.word func_02082f80, 0x0000001b, 0x003000a0, raise
-	.word 0x000000b5, 0x00200380, func_02083298, 0x00000b44
-	.word data_0208b304, func_02083ddc, 0x0000008d, 0x00500f80
-	.word func_02083e68, 0x0000000d, 0x00100080, __strtoul
+	.word sprintf, 0x0000001f, 0x003001a0, qsort
+	.word 0x000000fb, 0x00700f80, __sformatter, 0x0000084e
+	.word data_0208b2fc, vsscanf, 0x00000035, 0x00300180
+	.word sscanf, 0x0000001b, 0x003000a0, raise
+	.word 0x000000b5, 0x00200380, __strtold, 0x00000b44
+	.word data_0208b304, strtold, 0x0000008d, 0x00500f80
+	.word atof, 0x0000000d, 0x00100080, __strtoul
 	.word 0x0000024d, 0x00600f80, __strtoull, 0x00000291
 	.word 0x00900f80, strtoul, 0x0000005d, 0x00600380
 	.word strtol, 0x0000007d, 0x00600380, atoi
-	.word 0x0000000d, 0x00100080, func_02084488, 0x0000000d
+	.word 0x0000000d, 0x00100080, wmemcpy, 0x0000000d
 	.word 0x00100080, wprintf_long2str, 0x000001b1, 0x00900fa0
 	.word wprintf_longlong2str, 0x00000219, 0x00a00fa0, wprintf_double2hex
 	.word 0x0000029c, data_0208b30c, wprintf_float2str, 0x00000484
 	.word data_0208b314, __wpformatter, 0x000006d4, data_0208b31c
 	.word __wStringWrite, 0x00000027, 0x00200380, swprintf
 	.word 0x0000001b, 0x003001a0, vswprintf, 0x00000041
-	.word 0x00300380, func_02085b84, 0x00000bba, data_0208b324
-	.word func_02086778, 0x00000081, 0x004003a0, func_020867f8
-	.word 0x00000179, 0x004003a0, func_02086970, 0x00000009
-	.word 0x00100080, func_020869fc, 0x00000025, 0x00200380
-	.word func_02086a20, 0x00000073, 0x00300f80, func_02086a94
-	.word 0x00000107, 0x00e00f80, func_02086b9c, 0x00000061
-	.word 0x00200780, func_02086bfc, 0x0000023d, 0x00b00380
-	.word func_020870e8, 0x000000f7, 0x00f00f80, func_020871e0
-	.word 0x0000005f, 0x00200380, func_02087240, 0x000003e4
-	.word data_0208b32c, func_020876f8, 0x0000001b, 0x00200180
-	.word func_02089fe4, 0x0000002f, 0x00300f80, func_0208a014
+	.word 0x00300380, __ieee754_pow, 0x00000bba, data_0208b324
+	.word frexp, 0x00000081, 0x004003a0, ldexp
+	.word 0x00000179, 0x004003a0, pow, 0x00000009
+	.word 0x00100080, __rounddec, 0x00000025, 0x00200380
+	.word __ull2dec, 0x00000073, 0x00300f80, __timesdec
+	.word 0x00000107, 0x00e00f80, __str2dec, 0x00000061
+	.word 0x00200780, __two_exp, 0x0000023d, 0x00b00380
+	.word __num2dec_internal, 0x000000f7, 0x00f00f80, __num2dec
+	.word 0x0000005f, 0x00200380, __dec2num, 0x000003e4
+	.word data_0208b32c, scalbn, 0x0000001b, 0x00200180
+	.word __read_console, 0x0000002f, 0x00300f80, __write_console
 	.word 0x0000001d, 0x00200780, func_0208a128, 0x0000008d
 	.word 0x00400f80, func_0208a1cc, 0x00000248, data_0208b334
 	.word func_0208a414, 0x0000060e, data_0208b33c, func_0208aa24
@@ -3668,7 +3668,7 @@ data_0208b3f0: @ 0x0208b3f0
 	.word func_0208b024, 0x00000009, 0x00100080, func_0208b02c
 	.word 0x00000009, 0x00100080, func_0208b034, 0x00000011
 	.word 0x00100080, func_0208b1c4, 0x0000008f, 0x00200780
-	.word func_0208b268, 0x0000001f, 0x00200180, func_0208b2e4
+	.word func_0208b268, 0x0000001f, 0x00200180, _ExitProcess
 	.word 0x00000009, 0x00100080
 
 	thumb_func_start func_0208b7f8
@@ -7011,9 +7011,9 @@ data_02092878: @ 0x02092878
 	.word 0x6a696867, 0x6f6e6d6c, 0x75737271, 0x7a797776
 	.word 0x7f7e7d7c
 data_02092b4c: @ 0x02092b4c
-	.word func_02075f58, func_02075f70, func_02075f88, func_02075fec
-	.word func_02076094, func_020761c4, func_02076448, func_0207648c
-	.word func_020764a0
+	.word FSi_ReadFileCommand, FSi_WriteFileCommand, FSi_SeekDirCommand, FSi_ReadDirCommand
+	.word FSi_FindPathCommand, FSi_GetPathCommand, FSi_OpenFileFastCommand, FSi_OpenFileDirectCommand
+	.word FSi_CloseFileCommand
 data_02092b70: @ 0x02092b70
 	.word 0xdec00621, 0x3fce98ba, 0x9de392a6, 0x01edf246
 	.word 0x08cce376, 0xfa632356, 0xdfecd4ca, 0x3478629a
@@ -10494,19 +10494,19 @@ data_0209dca0: @ 0x0209dca0
 	.word 0x00000000, 0x00000124, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x020e20c4
 	.word 0x00000100, 0x020e20c4, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, func_02089fe4
-	.word func_0208a014, func_0208a030, 0x00000000
+	.word 0x00000000, 0x00000000, 0x00000000, __read_console
+	.word __write_console, __close_console, 0x00000000
 data_0209dcec: @ 0x0209dcec
 	.word 0x00000001, 0x00000128, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x020e1fc4
 	.word 0x00000100, 0x020e1fc4, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, func_02089fe4
-	.word func_0208a014, func_0208a030, 0x00000000, 0x00000002
+	.word 0x00000000, 0x00000000, 0x00000000, __read_console
+	.word __write_console, __close_console, 0x00000000, 0x00000002
 	.word 0x00000108, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x020e1ec4, 0x00000100
 	.word 0x020e1ec4, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, func_02089fe4, func_0208a014
-	.word func_0208a030, 0x00000000
+	.word 0x00000000, 0x00000000, __read_console, __write_console
+	.word __close_console, 0x00000000
 data_0209dd84: @ 0x0209dd84
 	.asciz "Assertion (%s) failed in \"%s\", function \"%s\", line %d\n"
 	.byte 0
@@ -10524,7 +10524,7 @@ data_0209ddd4: @ 0x0209ddd4
 	.asciz "AM|PM"
 	.byte 0, 0
 data_0209dddc: @ 0x0209dddc
-	.word func_02080890, func_020808b8
+	.word __mbtowc_noconv, __wctomb_noconv
 data_0209dde4: @ 0x0209dde4
 	.word 0x00000020, 0x0000006e, 0x00000000, data_0209de14
 data_0209ddf4: @ 0x0209ddf4

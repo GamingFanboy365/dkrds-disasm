@@ -6277,7 +6277,7 @@ Game_Init: @ 0x0203f3e4
 	bl GX_Init
 	bl G3X_Init
 	movs r0, #3
-	bl func_02071368
+	bl GX_SetDefaultDMA
 	ldr r2, data_0203f684 @ =0x2f45d307
 	ldr r0, data_0203f688 @ =0x027e0c10
 	ldr r1, data_0203f68c @ =0x03f1a78b
@@ -6296,10 +6296,10 @@ Game_Init: @ 0x0203f3e4
 	str r1, [r0]
 	str r3, [r0, #4]
 	str r2, [r0, #8]
-	blx func_02075278
-	blx func_0207518c
-	blx func_020755e0
-	blx func_020755f0
+	blx IC_Enable
+	blx DC_Enable
+	blx OS_EnableITCM
+	blx OS_EnableDTCM
 	bl VramPool_ResetAll
 	bl func_0201b58c
 	ldr r1, data_0203f6a4 @ =0x01fff66c
@@ -6520,7 +6520,7 @@ Game_Init: @ 0x0203f3e4
 	bl PM_GoSleepMode
 	b .L0203f672
 .L0203f656:
-	bl func_0207a800
+	bl PM_GetLCDPower
 	cmp r0, #1
 	beq .L0203f672
 	movs r0, #1

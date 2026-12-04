@@ -568,10 +568,10 @@ printf_double2hex: @ 0x02081228
 	strh r3, [r0, #2]
 	add r0, sp, #0x24
 	add r3, sp, #0x28
-	bl func_020871e0
+	bl __num2dec
 	ldr r0, [sp, #0x78]
 	ldr r1, [sp, #0x7c]
-	bl func_02086760
+	bl fabs
 	adds r2, r0, #0
 	movs r0, #0
 	adds r3, r1, #0
@@ -1118,7 +1118,7 @@ printf_float2str: @ 0x02081618
 	adds r1, r4, #0
 	adds r2, r7, #0
 	add r3, sp, #0x18
-	bl func_020871e0
+	bl __num2dec
 	add r3, sp, #0x14
 	add r1, sp, #0x1c
 	ldrb r0, [r3, #8]
@@ -2305,7 +2305,7 @@ __pformatter: @ 0x02081b00
 	movs r2, #2
 	add r0, sp, #0x4c
 	lsls r2, r2, #8
-	bl func_02080930
+	bl wcstombs
 	cmp r0, #0
 	blt .L02081fa8
 	add r5, sp, #0x4c
@@ -2807,8 +2807,8 @@ sprintf: @ 0x0208222c
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0208224c
-func_0208224c: @ 0x0208224c
+	thumb_func_start qsort
+qsort: @ 0x0208224c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	str r0, [sp]
@@ -2978,8 +2978,8 @@ srand: @ 0x02082370
 data_02082378: @ 0x02082378
 	.word data_0209e028
 
-	thumb_func_start func_0208237c
-func_0208237c: @ 0x0208237c
+	thumb_func_start scanf_parse_format
+scanf_parse_format: @ 0x0208237c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x28
 	ldr r3, data_02082600 @ =0x02092dd4
@@ -3452,8 +3452,8 @@ data_02082604: @ 0x02082604
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020826b4
-func_020826b4: @ 0x020826b4
+	thumb_func_start __sformatter
+__sformatter: @ 0x020826b4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x8c
 	adds r5, r0, #0
@@ -3600,7 +3600,7 @@ func_020826b4: @ 0x020826b4
 .L020827b4:
 	ldr r0, [sp, #0xc]
 	add r1, sp, #0x64
-	bl func_0208237c
+	bl scanf_parse_format
 	str r0, [sp, #0xc]
 	add r0, sp, #0x54
 	ldrb r1, [r0, #0x10]
@@ -4059,7 +4059,7 @@ data_020829d0: @ 0x020829d0
 	adds r1, r5, #0
 	adds r2, r6, #0
 	add r3, sp, #0x60
-	bl func_02083298
+	bl __strtold
 	adds r2, r0, #0
 	ldr r0, [sp, #0x60]
 	cmp r0, #0
@@ -4159,7 +4159,7 @@ data_020829d0: @ 0x020829d0
 	bne .L02082b9c
 	adds r0, r4, #0
 	movs r2, #1
-	bl func_02080880
+	bl mbtowc
 	b .L02082ba2
 .L02082b9c:
 	movs r0, #0
@@ -4430,7 +4430,7 @@ data_020829d0: @ 0x020829d0
 	adds r0, r4, #0
 	add r1, sp, #0x54
 	movs r2, #1
-	bl func_02080880
+	bl mbtowc
 	adds3 r4, r4, 2
 	b .L02082d76
 .L02082d72:
@@ -4661,8 +4661,8 @@ data_02082d9c: @ 0x02082d9c
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02082f04
-func_02082f04: @ 0x02082f04
+	thumb_func_start __StringRead
+__StringRead: @ 0x02082f04
 	cmp r2, #0
 	beq .L02082f12
 	cmp r2, #1
@@ -4707,8 +4707,8 @@ func_02082f04: @ 0x02082f04
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_02082f4c
-func_02082f4c: @ 0x02082f4c
+	thumb_func_start vsscanf
+vsscanf: @ 0x02082f4c
 	push {r3, r4, lr}
 	sub sp, #0xc
 	adds r4, r1, #0
@@ -4731,14 +4731,14 @@ func_02082f4c: @ 0x02082f4c
 	ldr r0, data_02082f7c @ =0x02082f05
 	add r1, sp, #4
 	adds r2, r4, #0
-	bl func_020826b4
+	bl __sformatter
 	add sp, #0xc
 	pop {r3, r4, pc}
 data_02082f7c: @ 0x02082f7c
-	.word func_02082f04
+	.word __StringRead
 
-	thumb_func_start func_02082f80
-func_02082f80: @ 0x02082f80
+	thumb_func_start sscanf
+sscanf: @ 0x02082f80
 	push {r0, r1, r2, r3}
 	push {r3, lr}
 	add r3, sp, #0xc
@@ -4746,7 +4746,7 @@ func_02082f80: @ 0x02082f80
 	bics r3, r2
 	ldr r1, [sp, #0xc]
 	adds r2, r3, #4
-	bl func_02082f4c
+	bl vsscanf
 	pop {r3}
 	pop {r3}
 	add sp, #0x10
@@ -5208,8 +5208,8 @@ strstr: @ 0x02083254
 	pop {r3, r4, r5, r6}
 	bx lr
 
-	thumb_func_start func_02083298
-func_02083298: @ 0x02083298
+	thumb_func_start __strtold
+__strtold: @ 0x02083298
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0xe0
 	str r0, [sp]
@@ -5593,7 +5593,7 @@ data_020835b0: @ 0x020835b0
 	ldr r1, [sp, #0x38]
 	cmp r1, #0
 	beq .L020835d6
-	bl func_02080560
+	bl nan
 	adds r2, r0, #0
 	movs r0, #0
 	adds r3, r1, #0
@@ -5601,7 +5601,7 @@ data_020835b0: @ 0x020835b0
 	blx _dsub
 	b .L020835da
 .L020835d6:
-	bl func_02080560
+	bl nan
 .L020835da:
 	ldr r3, [sp, #0x3c]
 	ldr r2, [sp, #0x14]
@@ -6221,7 +6221,7 @@ data_02083c1c: @ 0x02083c1c
 	ldr r1, [sp, #0x30]
 	add r0, sp, #0xb8
 	strh r1, [r0, #2]
-	bl func_02087240
+	bl __dec2num
 	adds r5, r0, #0
 	adds r4, r1, #0
 	movs r0, #0
@@ -6448,8 +6448,8 @@ data_02083dd4: @ 0x02083dd4
 data_02083dd8: @ 0x02083dd8
 	.word 0xfffff800
 
-	thumb_func_start func_02083ddc
-func_02083ddc: @ 0x02083ddc
+	thumb_func_start strtold
+strtold: @ 0x02083ddc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -6463,7 +6463,7 @@ func_02083ddc: @ 0x02083ddc
 	ldr r1, data_02083e5c @ =0x02082f05
 	add r2, sp, #4
 	add r3, sp, #0x10
-	bl func_02083298
+	bl __strtold
 	adds r7, r0, #0
 	adds r6, r1, #0
 	cmp r4, #0
@@ -6474,7 +6474,7 @@ func_02083ddc: @ 0x02083ddc
 .L02083e08:
 	adds r0, r7, #0
 	adds r1, r6, #0
-	bl func_02086760
+	bl fabs
 	adds r5, r0, #0
 	ldr r0, [sp, #0xc]
 	adds r4, r1, #0
@@ -6513,20 +6513,20 @@ func_02083ddc: @ 0x02083ddc
 data_02083e58: @ 0x02083e58
 	.word 0x7fffffff
 data_02083e5c: @ 0x02083e5c
-	.word func_02082f04
+	.word __StringRead
 data_02083e60: @ 0x02083e60
 	.word 0x7fefffff
 data_02083e64: @ 0x02083e64
 	.word 0x020e21c4
 
-	thumb_func_start func_02083e68
-func_02083e68: @ 0x02083e68
+	thumb_func_start atof
+atof: @ 0x02083e68
 	ldr r3, data_02083e70 @ =0x02083ddd
 	movs r1, #0
 	bx r3
 	.byte 0xc0, 0x46
 data_02083e70: @ 0x02083e70
-	.word func_02083ddc
+	.word strtold
 
 	thumb_func_start __strtoul
 __strtoul: @ 0x02083e74
@@ -7106,7 +7106,7 @@ strtoul: @ 0x02084350
 data_020843a0: @ 0x020843a0
 	.word 0x7fffffff
 data_020843a4: @ 0x020843a4
-	.word func_02082f04
+	.word __StringRead
 data_020843a8: @ 0x020843a8
 	.word 0x020e21c4
 
@@ -7177,7 +7177,7 @@ strtol: @ 0x020843ac
 data_0208441c: @ 0x0208441c
 	.word 0x7fffffff
 data_02084420: @ 0x02084420
-	.word func_02082f04
+	.word __StringRead
 data_02084424: @ 0x02084424
 	.word 0x020e21c4
 
@@ -7242,8 +7242,8 @@ fwide: @ 0x02084434
 data_02084484: @ 0x02084484
 	.word 0xfffff3ff
 
-	thumb_func_start func_02084488
-func_02084488: @ 0x02084488
+	thumb_func_start wmemcpy
+wmemcpy: @ 0x02084488
 	ldr r3, data_02084490 @ =0x02080981
 	lsls r2, r2, #1
 	bx r3
@@ -7251,8 +7251,8 @@ func_02084488: @ 0x02084488
 data_02084490: @ 0x02084490
 	.word memcpy
 
-	thumb_func_start func_02084494
-func_02084494: @ 0x02084494
+	thumb_func_start wmemchr
+wmemchr: @ 0x02084494
 	cmp r2, #0
 	beq .L020844a4
 .L02084498:
@@ -8366,10 +8366,10 @@ wprintf_double2hex: @ 0x02084c04
 	strh r3, [r0, #2]
 	add r0, sp, #0x24
 	add r3, sp, #0x28
-	bl func_020871e0
+	bl __num2dec
 	ldr r0, [sp, #0x78]
 	ldr r1, [sp, #0x7c]
-	bl func_02086760
+	bl fabs
 	adds r2, r0, #0
 	movs r0, #0
 	adds r3, r1, #0

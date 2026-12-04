@@ -93,7 +93,7 @@
 	.thumb_set NNS_G2dFontInitAuto, 0x0206b3f9
 	.thumb_set NNS_G2dArrangeOBJ1D, 0x0206b4ad
 	.thumb_set NNSi_G2dCalcRequiredOBJ, 0x0206b6d9
-	.thumb_set NNS_G2dCharCanvasInitForOBJ2DRect, 0x0206b775
+	.thumb_set NNS_G2dMapScrToCharText, 0x0206b775
 	.thumb_set NNS_G2dCharCanvasInitForOBJ1D, 0x0206b80d
 	.thumb_set NNS_G2dCharCanvasInitForBG, 0x0206b889
 	.thumb_set NNS_G2dCharCanvasDrawChar, 0x0206b8b9
@@ -101,7 +101,7 @@
 	.thumb_set NNSi_G2dTextCanvasDrawText, 0x0206c295
 	.thumb_set NNS_SndMain, 0x0206c6d9
 	.thumb_set NNS_SndInit, 0x0206c701
-	.thumb_set NNS_SndPlayerSetTrackModSpeed, 0x0206cfc9
+	.thumb_set NNS_SndPlayerSetTrackPitch, 0x0206cfc9
 	.thumb_set NNS_SndPlayerSetVolume, 0x0206d04d
 	.thumb_set NNS_SndHandleInit, 0x0206d0a5
 	.thumb_set NNS_SndPlayerStopSeq, 0x0206d0b9
@@ -238,7 +238,7 @@
 	.thumb_set FS_LoadArchiveTables, 0x020769d9
 	.thumb_set FS_UnloadArchiveTables, 0x02076a8d
 	.thumb_set FS_SetArchiveProc, 0x02076bad
-	.thumb_set func_02076bc0, 0x02076bc1
+	.thumb_set FS_NotifyArchiveAsyncEnd, 0x02076bc1
 	.thumb_set FS_Init, 0x02076c25
 	.thumb_set FS_InitFile, 0x02076c3d
 	.thumb_set FS_OpenFile, 0x02076e11
@@ -253,7 +253,7 @@
 	.thumb_set TP_SetCalibrateParam, 0x02078281
 	.thumb_set TP_RequestAutoSamplingStartAsync, 0x020783d5
 	.thumb_set TP_RequestAutoSamplingStopAsync, 0x0207847d
-	.thumb_set func_020784dc, 0x020784dd
+	.thumb_set TP_GetLatestIndexInAuto, 0x020784dd
 	.thumb_set TP_GetCalibratedPoint, 0x02078665
 	.thumb_set TP_WaitBusy, 0x02078715
 	.thumb_set TP_CheckError, 0x02078725
@@ -288,7 +288,7 @@
 	.thumb_set WM_EndMP, 0x0207ba39
 	.thumb_set WM_StartDataSharing, 0x0207bba5
 	.thumb_set WM_StepDataSharing, 0x0207bda1
-	.thumb_set func_0207c368, 0x0207c369
+	.thumb_set WM_GetSharedDataAddress, 0x0207c369
 	.thumb_set WM_StartKeySharing, 0x0207c3c5
 	.thumb_set WM_EndKeySharing, 0x0207c3d9
 	.thumb_set WM_SetWEPKey, 0x0207c3e1
@@ -307,7 +307,7 @@
 	.thumb_set MB_DisconnectChild, 0x0207f32d
 	.thumb_set MATHi_CRC16InitTableRev, 0x0208030d
 	.thumb_set MATH_CalcCRC16, 0x020803e1
-	.thumb_set func_020805ac, 0x020805ad
+	.thumb_set abs, 0x020805ad
 	.thumb_set __msl_assertion_failed, 0x020805b5
 	.thumb_set memcpy, 0x02080981
 	.thumb_set memmove, 0x0208099d
@@ -315,10 +315,10 @@
 	.thumb_set memcmp, 0x02080a19
 	.thumb_set snprintf, 0x02082211
 	.thumb_set sprintf, 0x0208222d
-	.thumb_set func_0208224c, 0x0208224d
+	.thumb_set qsort, 0x0208224d
 	.thumb_set rand, 0x02082349
 	.thumb_set srand, 0x02082371
-	.thumb_set func_02082f80, 0x02082f81
+	.thumb_set sscanf, 0x02082f81
 	.thumb_set strlen, 0x02083051
 	.thumb_set strcpy, 0x02083065
 	.thumb_set strncpy, 0x020830e1
@@ -327,13 +327,13 @@
 	.thumb_set strncmp, 0x02083201
 	.thumb_set strchr, 0x02083229
 	.thumb_set strstr, 0x02083255
-	.thumb_set func_02083e68, 0x02083e69
+	.thumb_set atof, 0x02083e69
 	.thumb_set strtoul, 0x02084351
 	.thumb_set strtol, 0x020843ad
 	.thumb_set atoi, 0x02084429
 	.thumb_set swprintf, 0x02085ad9
 	.thumb_set wcslen, 0x02085b35
-	.thumb_set func_02087760, 0x02087761
+	.thumb_set strcasecmp, 0x02087761
 	.set _dadd, 0x02087768
 	.type _dadd, %function
 	.set _d2f, 0x02087a80

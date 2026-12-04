@@ -2073,7 +2073,7 @@ SOCLi_FreeCommandPipe: @ 0x02061a70
 	bne .L02061aa0
 .L02061ac8:
 	bl OS_EnableScheduler
-	bl func_02074bac
+	bl OS_RescheduleThread
 	ldr r0, [sp]
 	blx OS_RestoreInterrupts
 .L02061ad6:
@@ -3610,7 +3610,7 @@ SOC_GetHostByName: @ 0x020625a4
 	ldr r0, data_02062610 @ =0x020d5904
 	adds r1, r5, #0
 	ldr r2, data_02062614 @ =0x00000101
-	bl func_02081b20
+	bl STD_CopyLString
 	ldr r1, data_02062610 @ =0x020d5904
 	ldr r0, data_02062618 @ =0x020d58ac
 	str r1, [r0]

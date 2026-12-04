@@ -1097,7 +1097,7 @@ func_0200c89c: @ 0x0200c89c
 	bl func_0200c994
 	pop {r3, pc}
 .L0200c8e4:
-	bl func_0207bfbc
+	bl WM_Finish
 	ldr r1, data_0200c918 @ =0x020a5a20
 	cmp r0, #0
 	str r0, [r1, #0x4c]
@@ -3505,14 +3505,14 @@ AssetSet_AddManifest: @ 0x0200da78
 	adds r6, r1, #0
 	adds r1, r0, #0
 	adds r4, r2, #0
-	bl func_020787e4
+	bl FS_TryLoadTable
 	adds r7, r0, #0
 	movs r1, #0x20
 	movs r2, #0x37
 	bl Heap_AllocAligned
 	adds r1, r7, #0
 	str r0, [r5, #0x28]
-	bl func_020787e4
+	bl FS_TryLoadTable
 	ldr r0, data_0200dab4 @ =0x02095080
 	bl FS_ChangeDir
 	adds r0, r6, #0
@@ -3830,7 +3830,7 @@ AssetSet_Free: @ 0x0200dcf4
 	bne .L0200dd3c
 	ldr r0, data_0200dd4c @ =0x02095090
 	movs r1, #3
-	bl func_02077f3c
+	bl FS_FindArchive
 	bl FS_UnloadArchiveTables
 	ldr r0, [r4, #0x28]
 	bl Heap_Free
@@ -7112,20 +7112,20 @@ func_0200f2ec: @ 0x0200f2ec
 	bl GeomBuffer_BeginDL
 	add r0, sp, #0xdc
 	movs r1, #2
-	bl func_0207227c
+	bl G3B_MtxMode
 	add r0, sp, #0xdc
-	bl func_02072294
+	bl G3B_PushMtx
 	add r0, sp, #0xdc
 	add r1, sp, #0xac
-	bl func_020722e8
+	bl G3B_LoadMtx43
 	add r0, sp, #0xdc
 	movs r1, #0
-	bl func_0207227c
+	bl G3B_MtxMode
 	add r0, sp, #0xdc
-	bl func_02072294
+	bl G3B_PushMtx
 	add r0, sp, #0xdc
 	add r1, sp, #0x3c
-	bl func_020722d4
+	bl G3B_LoadMtx44
 	add r0, sp, #0xdc
 	bl GeomBuffer_EndDL
 	adds r0, r5, #0
@@ -7137,16 +7137,16 @@ func_0200f2ec: @ 0x0200f2ec
 	bl GeomBuffer_BeginDL
 	add r0, sp, #0xdc
 	movs r1, #0
-	bl func_0207227c
+	bl G3B_MtxMode
 	add r0, sp, #0xdc
 	movs r1, #1
-	bl func_020722a4
+	bl G3B_PopMtx
 	add r0, sp, #0xdc
 	movs r1, #2
-	bl func_0207227c
+	bl G3B_MtxMode
 	add r0, sp, #0xdc
 	movs r1, #1
-	bl func_020722a4
+	bl G3B_PopMtx
 	add r0, sp, #0xdc
 	bl GeomBuffer_EndDL
 	adds r3, r4, #0

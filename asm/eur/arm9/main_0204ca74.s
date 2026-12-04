@@ -6662,25 +6662,25 @@ func_0204fc48: @ 0x0204fc48
 	adds r3, r1, #0
 	adds r2, r0, #0
 	adds r3, #0x40
-	bl func_02072cd8
+	bl G3i_OrthoW_
 	add r0, sp, #0x84
 	bl GeomBuffer_BeginDL
 	add r0, sp, #0x84
 	movs r1, #2
-	bl func_0207227c
+	bl G3B_MtxMode
 	add r0, sp, #0x84
-	bl func_02072294
+	bl G3B_PushMtx
 	add r0, sp, #0x84
 	add r1, sp, #0x54
-	bl func_020722e8
+	bl G3B_LoadMtx43
 	add r0, sp, #0x84
 	movs r1, #0
-	bl func_0207227c
+	bl G3B_MtxMode
 	add r0, sp, #0x84
-	bl func_02072294
+	bl G3B_PushMtx
 	add r0, sp, #0x84
 	add r1, sp, #0x14
-	bl func_020722d4
+	bl G3B_LoadMtx44
 	movs r1, #0
 	str r1, [sp]
 	movs r0, #2
@@ -6690,13 +6690,13 @@ func_0204fc48: @ 0x0204fc48
 	add r0, sp, #0x84
 	adds r2, r1, #0
 	movs r3, #3
-	bl func_02072314
+	bl G3B_PolygonAttr
 	ldr r1, data_0204fd34 @ =0x00007fff
 	add r0, sp, #0x84
-	bl func_020722fc
+	bl G3B_Color
 	add r0, sp, #0x84
 	movs r1, #0
-	bl func_020723bc
+	bl G3B_Begin
 	movs r1, #0
 	str r1, [sp]
 	str r1, [sp, #4]
@@ -6707,7 +6707,7 @@ func_0204fc48: @ 0x0204fc48
 	adds r2, r1, #0
 	adds r3, r1, #0
 	str r1, [sp, #0x10]
-	bl func_0207234c
+	bl G3B_TexImageParam
 	ldr r5, data_0204fd38 @ =0x020d4f1c
 	movs r4, #0
 	add r6, sp, #0x84
@@ -6721,16 +6721,16 @@ func_0204fc48: @ 0x0204fc48
 	blt .L0204fcf4
 	add r0, sp, #0x84
 	movs r1, #0
-	bl func_0207227c
+	bl G3B_MtxMode
 	add r0, sp, #0x84
 	movs r1, #1
-	bl func_020722a4
+	bl G3B_PopMtx
 	add r0, sp, #0x84
 	movs r1, #2
-	bl func_0207227c
+	bl G3B_MtxMode
 	add r0, sp, #0x84
 	movs r1, #1
-	bl func_020722a4
+	bl G3B_PopMtx
 	add r0, sp, #0x84
 	bl GeomBuffer_EndDL
 .L0204fd2a:

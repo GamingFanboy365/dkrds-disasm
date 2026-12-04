@@ -2018,7 +2018,7 @@ DWCi_SNDlSetPitch: @ 0x02126b30
 ov05_data_02126b40: @ 0x02126b40
 	.word 0x02147094
 ov05_data_02126b44: @ 0x02126b44
-	.word NNS_SndPlayerSetTrackModSpeed
+	.word NNS_SndPlayerSetTrackPitch
 
 	thumb_func_start DWCi_SNDlSetVolume
 DWCi_SNDlSetVolume: @ 0x02126b48
@@ -6064,7 +6064,7 @@ ov05_data_021289f8: @ 0x021289f8
 ov05_data_021289fc: @ 0x021289fc
 	.word 0x00001c00
 ov05_data_02128a00: @ 0x02128a00
-	.word func_0207c368
+	.word WM_GetSharedDataAddress
 
 	thumb_func_start DWCi_MOV_WH_SetJudgeAcceptFunc
 DWCi_MOV_WH_SetJudgeAcceptFunc: @ 0x02128a04

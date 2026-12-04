@@ -322,9 +322,9 @@ func_01ffc508: @ 0x01ffc508
 	bl MTX_Concat43
 	mov r0, r8
 	mov r1, r6
-	blx G3B_LoadMtx43
+	blx G3C_LoadMtx43
 	mov r0, r8
-	blx G3B_PushMtx
+	blx G3C_PushMtx
 	add r4, r4, #1
 	cmp r4, r7
 	add r5, r5, #0x30
@@ -351,9 +351,9 @@ func_01ffc508: @ 0x01ffc508
 	bl func_01ffb38c
 	mov r0, r8
 	mov r1, r4
-	blx G3B_LoadMtx43
+	blx G3C_LoadMtx43
 	mov r0, r8
-	blx G3B_PushMtx
+	blx G3C_PushMtx
 	add r6, r6, #0x30
 	add r5, r5, #1
 	cmp r5, r7
@@ -361,18 +361,18 @@ func_01ffc508: @ 0x01ffc508
 	add sp, sp, #0x60
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start G3B_Vtx
-G3B_Vtx: @ 0x01ffc5f4
+	arm_func_start G3C_Vtx
+G3C_Vtx: @ 0x01ffc5f4
 	push {r0, lr}
 	mvn lr, #0
 	and r1, r1, lr, lsr #16
 	orr r2, r1, r2, lsl #16
 	and r3, r3, lr, lsr #16
 	mov r1, #0x23
-	bl G3BS_Direct2
+	bl G3CS_Direct2
 	pop {r0, lr}
 	mov r1, #2
-	b G3B_UpdateGXDLInfo
+	b G3C_UpdateGXDLInfo
 
 	arm_func_start func_01ffc61c
 func_01ffc61c: @ 0x01ffc61c
@@ -398,10 +398,10 @@ func_01ffc650: @ 0x01ffc650
 	and r1, r1, lr, lsr #16
 	orr r2, r1, r2, lsl #16
 	mov r1, #0x25
-	bl G3BS_Direct1
+	bl G3CS_Direct1
 	pop {r0, lr}
 	mov r1, #1
-	b G3B_UpdateGXDLInfo
+	b G3C_UpdateGXDLInfo
 
 	arm_func_start func_01ffc674
 func_01ffc674: @ 0x01ffc674
@@ -422,13 +422,13 @@ func_01ffc698: @ 0x01ffc698
 	and r1, r1, lr, lsr #16
 	orr r2, r1, r2, lsl #16
 	mov r1, #0x26
-	bl G3BS_Direct1
+	bl G3CS_Direct1
 	pop {r0, lr}
 	mov r1, #1
-	b G3B_UpdateGXDLInfo
+	b G3C_UpdateGXDLInfo
 
-	arm_func_start G3B_TexCoord
-G3B_TexCoord: @ 0x01ffc6bc
+	arm_func_start G3C_TexCoord
+G3C_TexCoord: @ 0x01ffc6bc
 	push {r0, lr}
 	asr r1, r1, #8
 	lsl r1, r1, #0x10
@@ -436,10 +436,10 @@ G3B_TexCoord: @ 0x01ffc6bc
 	lsr r2, r2, #8
 	orr r2, r1, r2, lsl #16
 	mov r1, #0x22
-	bl G3BS_Direct1
+	bl G3CS_Direct1
 	pop {r0, lr}
 	mov r1, #1
-	b G3B_UpdateGXDLInfo
+	b G3C_UpdateGXDLInfo
 
 	thumb_func_start func_01ffc6e8
 func_01ffc6e8: @ 0x01ffc6e8
@@ -465,7 +465,7 @@ func_01ffc6e8: @ 0x01ffc6e8
 	ldr r0, [r0]
 	str r0, [sp]
 	movs r0, #2
-	bl func_02071368
+	bl GX_SetDefaultDMA
 	ldr r1, data_01ffc7b0 @ =0x020b064c
 	movs r0, #0
 	ldrsh r5, [r1, r0]
@@ -508,7 +508,7 @@ func_01ffc6e8: @ 0x01ffc6e8
 	bne .L01ffc72e
 .L01ffc768:
 	ldr r0, [sp]
-	bl func_02071368
+	bl GX_SetDefaultDMA
 	bl GX_EndLoadTex
 	bl GX_EndLoadTexPltt
 	ldr r0, data_01ffc7b0 @ =0x020b064c
@@ -1203,11 +1203,11 @@ func_01ffcd74: @ 0x01ffcd74
 	tsteq r2, #0x3f
 	tsteq r3, #0x3f
 	beq .L01ffcd88
-	b G3B_Vtx
+	b G3C_Vtx
 .L01ffcd88:
 	ldr ip, [pc]
 	bx ip
-	.word G3B_Vtx10
+	.word G3C_Vtx10
 
 	arm_func_start func_01ffcd94
 func_01ffcd94: @ 0x01ffcd94
@@ -1234,11 +1234,11 @@ func_01ffcd94: @ 0x01ffcd94
 	sub r1, r1, r4
 	sub r2, r2, r5
 	sub r3, r3, r6
-	blx G3B_VtxDiff
+	blx G3C_VtxDiff
 	pop {r4, r5, r6, lr}
 	bx lr
 .L01ffcdfc:
-	bl G3B_Vtx
+	bl G3C_Vtx
 	pop {r4, r5, r6, lr}
 	bx lr
 
@@ -1366,7 +1366,7 @@ func_01ffceac: @ 0x01ffceac
 	mov r0, r4
 	mov r2, r1
 	str r8, [sp, #8]
-	blx G3B_PolygonAttr
+	blx G3C_PolygonAttr
 	and r0, r7, #3
 	cmp r0, #1
 	mov r2, #0
@@ -1393,35 +1393,35 @@ func_01ffceac: @ 0x01ffceac
 	str r1, [sp, #0x10]
 	mov r2, #0
 	ldm r5, {r1, r3}
-	blx G3B_TexImageParam
+	blx G3C_TexImageParam
 	ldr r2, [r5]
 	cmp r2, #0
 	cmpne r2, #7
 	beq .L01ffd008
 	ldr r1, [r5, #0x1c]
 	mov r0, r4
-	blx G3B_TexPlttBase
+	blx G3C_TexPlttBase
 .L01ffd008:
 	mov r0, r4
 	mov r1, #1
-	blx G3B_MtxMode
+	blx G3C_MtxMode
 	mov r0, r4
-	blx G3B_PushMtx
+	blx G3C_PushMtx
 	add r1, sp, #0x38
 	mov r0, r4
-	blx G3B_LoadMtx43
+	blx G3C_LoadMtx43
 	ldr r2, [sp, #0x98]
 	mov r1, r6
 	mov r0, r4
 	mov r3, #0x1000
-	blx G3B_Scale
+	blx G3C_Scale
 	mov r0, r4
 	mov r1, #1
-	blx G3B_Begin
+	blx G3C_Begin
 	ldr r1, data_01ffd154 @ =0x027e0008
 	mov r0, r4
 	ldrh r1, [r1]
-	blx G3B_Color
+	blx G3C_Color
 	tst r7, #0x10
 	ldr r0, [r5, #0x14]
 	ldr r1, [r5, #0x10]
@@ -1441,18 +1441,18 @@ func_01ffceac: @ 0x01ffceac
 	mov r2, r6
 	lsl sb, r5, #1
 	lsl sl, r6, #1
-	bl G3B_TexCoord
+	bl G3C_TexCoord
 	lsl r2, r7, #0x10
 	mov r1, #0x800
 	mov r0, r4
 	asr r2, r2, #0x10
 	rsb r1, r1, #0
 	mov r3, #0
-	bl G3B_Vtx
+	bl G3C_Vtx
 	mov r1, r5
 	mov r0, r4
 	mov r2, sl
-	bl G3B_TexCoord
+	bl G3C_TexCoord
 	mov r0, r4
 	mov r1, #0x800
 	rsb r1, r1, #0
@@ -1462,7 +1462,7 @@ func_01ffceac: @ 0x01ffceac
 	mov r2, sl
 	mov r0, r4
 	mov r1, sb
-	bl G3B_TexCoord
+	bl G3C_TexCoord
 	lsl r0, r8, #0x10
 	asr r2, r0, #0x10
 	mov r0, r4
@@ -1471,17 +1471,17 @@ func_01ffceac: @ 0x01ffceac
 	mov r1, sb
 	mov r2, r6
 	mov r0, r4
-	bl G3B_TexCoord
+	bl G3C_TexCoord
 	lsl r0, r7, #0x10
 	asr r2, r0, #0x10
 	mov r0, r4
 	mov r1, #0x800
 	bl func_01ffc650
 	mov r0, r4
-	blx G3B_End
+	blx G3C_End
 	mov r0, r4
 	mov r1, #1
-	blx G3B_PopMtx
+	blx G3C_PopMtx
 	add sp, sp, #0x74
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, pc}
 data_01ffd14c: @ 0x01ffd14c
@@ -1539,23 +1539,23 @@ func_01ffd158: @ 0x01ffd158
 	mov r0, sl
 	str r1, [sp, #0x10]
 	ldm r5, {r1, r3}
-	blx G3B_TexImageParam
+	blx G3C_TexImageParam
 	ldr r2, [r5]
 	cmp r2, #0
 	cmpne r2, #7
 	beq .L01ffd22c
 	mov r0, sl
 	ldr r1, [r5, #0x1c]
-	blx G3B_TexPlttBase
+	blx G3C_TexPlttBase
 .L01ffd22c:
 	mov r0, sl
 	mov r1, #1
-	blx G3B_MtxMode
+	blx G3C_MtxMode
 	mov r0, sl
-	blx G3B_PushMtx
+	blx G3C_PushMtx
 	ldrh r1, [sp, #0xd0]
 	mov r0, sl
-	blx G3B_Color
+	blx G3C_Color
 	lsl r0, r6, #0xf
 	asr r0, r0, #0x10
 	str r0, [sp, #0x1c]
@@ -1591,7 +1591,7 @@ func_01ffd158: @ 0x01ffd158
 	lsl r2, r7, #1
 	ldrh r1, [r1, r2]
 	mov r0, sl
-	blx G3B_Color
+	blx G3C_Color
 .L01ffd2d8:
 	ldr r0, [sp, #0x18]
 	add r1, sp, #0x78
@@ -1644,7 +1644,7 @@ func_01ffd158: @ 0x01ffd158
 .L01ffd390:
 	mov r0, sl
 	add r1, sp, #0x78
-	blx G3B_LoadMtx43
+	blx G3C_LoadMtx43
 	cmp fp, #0
 	ldrbne r6, [fp, r7]
 	ldreq r6, [sp, #0x38]
@@ -1656,10 +1656,10 @@ func_01ffd158: @ 0x01ffd158
 	mov r0, sl
 	mov r2, r1
 	mov r3, #3
-	blx G3B_PolygonAttr
+	blx G3C_PolygonAttr
 	mov r0, sl
 	mov r1, #1
-	blx G3B_Begin
+	blx G3C_Begin
 	ldr r0, [sp, #0xd8]
 	cmp r0, #0
 	ldreq r8, [sp, #0x1c]
@@ -1680,7 +1680,7 @@ func_01ffd158: @ 0x01ffd158
 	ldr r1, [sp, #0x34]
 	ldr r2, [sp, #0x30]
 	mov r0, sl
-	bl G3B_TexCoord
+	bl G3C_TexCoord
 	rsb r6, r8, #0
 	lsl r1, r6, #0x10
 	lsl r2, r8, #0x10
@@ -1688,11 +1688,11 @@ func_01ffd158: @ 0x01ffd158
 	asr r1, r1, #0x10
 	asr r2, r2, #0x10
 	mov r3, #0
-	bl G3B_Vtx
+	bl G3C_Vtx
 	ldr r1, [sp, #0x34]
 	ldr r2, [sp, #0x28]
 	mov r0, sl
-	bl G3B_TexCoord
+	bl G3C_TexCoord
 	lsl r1, r6, #0x10
 	asr r1, r1, #0x10
 	mov r0, sl
@@ -1701,7 +1701,7 @@ func_01ffd158: @ 0x01ffd158
 	ldr r1, [sp, #0x2c]
 	ldr r2, [sp, #0x28]
 	mov r0, sl
-	bl G3B_TexCoord
+	bl G3C_TexCoord
 	lsl r0, r6, #0x10
 	lsl r1, r8, #0x10
 	asr r2, r0, #0x10
@@ -1711,14 +1711,14 @@ func_01ffd158: @ 0x01ffd158
 	ldr r1, [sp, #0x2c]
 	ldr r2, [sp, #0x30]
 	mov r0, sl
-	bl G3B_TexCoord
+	bl G3C_TexCoord
 	lsl r0, r8, #0x10
 	asr r1, r0, #0x10
 	mov r0, sl
 	mov r2, r1
 	bl func_01ffc650
 	mov r0, sl
-	blx G3B_End
+	blx G3C_End
 	ldr r0, [sp, #0xec]
 	add r7, r7, #1
 	add r4, r4, #0xc
@@ -1728,7 +1728,7 @@ func_01ffd158: @ 0x01ffd158
 .L01ffd4d8:
 	mov r0, sl
 	mov r1, #1
-	blx G3B_PopMtx
+	blx G3C_PopMtx
 	add sp, sp, #0xa8
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
@@ -1765,23 +1765,23 @@ func_01ffd4ec: @ 0x01ffd4ec
 	mov r0, sl
 	str r1, [sp, #0x10]
 	ldm r4, {r1, r3}
-	blx G3B_TexImageParam
+	blx G3C_TexImageParam
 	ldr r2, [r4]
 	cmp r2, #0
 	cmpne r2, #7
 	beq .L01ffd588
 	ldr r1, [r4, #0x1c]
 	mov r0, sl
-	blx G3B_TexPlttBase
+	blx G3C_TexPlttBase
 .L01ffd588:
 	mov r0, sl
 	mov r1, #1
-	blx G3B_MtxMode
+	blx G3C_MtxMode
 	mov r0, sl
-	blx G3B_PushMtx
+	blx G3C_PushMtx
 	add r1, sp, #0x2c
 	mov r0, sl
-	blx G3B_LoadMtx43
+	blx G3C_LoadMtx43
 	ldr r0, [sp, #0xa0]
 	mov r1, #0
 	tst r0, #2
@@ -1795,13 +1795,13 @@ func_01ffd4ec: @ 0x01ffd4ec
 	mov r2, r1
 	mov r3, #3
 	str r6, [sp, #8]
-	blx G3B_PolygonAttr
+	blx G3C_PolygonAttr
 	mov r0, sl
 	mov r1, #1
-	blx G3B_Begin
+	blx G3C_Begin
 	ldrh r1, [sp, #0x90]
 	mov r0, sl
-	blx G3B_Color
+	blx G3C_Color
 	ldr r0, [r4, #0x10]
 	ldr r1, [r4, #0x14]
 	lsl r0, r0, #0xc
@@ -1858,18 +1858,18 @@ func_01ffd4ec: @ 0x01ffd4ec
 	ldr r1, [sp, #0x28]
 	ldr r2, [sp, #0x24]
 	mov r0, sl
-	bl G3B_TexCoord
+	bl G3C_TexCoord
 	lsl r1, r4, #0x10
 	lsl r2, r6, #0x10
 	ldrsh r3, [r8, #4]
 	mov r0, sl
 	asr r1, r1, #0x10
 	asr r2, r2, #0x10
-	bl G3B_Vtx
+	bl G3C_Vtx
 	ldr r1, [sp, #0x28]
 	ldr r2, [sp, #0x1c]
 	mov r0, sl
-	bl G3B_TexCoord
+	bl G3C_TexCoord
 	lsl r0, r4, #0x10
 	lsl r2, r7, #0x10
 	asr r1, r0, #0x10
@@ -1879,7 +1879,7 @@ func_01ffd4ec: @ 0x01ffd4ec
 	ldr r1, [sp, #0x20]
 	ldr r2, [sp, #0x1c]
 	mov r0, sl
-	bl G3B_TexCoord
+	bl G3C_TexCoord
 	lsl r0, r7, #0x10
 	lsl r1, r5, #0x10
 	asr r2, r0, #0x10
@@ -1889,7 +1889,7 @@ func_01ffd4ec: @ 0x01ffd4ec
 	ldr r1, [sp, #0x20]
 	ldr r2, [sp, #0x24]
 	mov r0, sl
-	bl G3B_TexCoord
+	bl G3C_TexCoord
 	lsl r0, r5, #0x10
 	asr r1, r0, #0x10
 	lsl r0, r6, #0x10
@@ -1903,10 +1903,10 @@ func_01ffd4ec: @ 0x01ffd4ec
 	blt .L01ffd64c
 .L01ffd778:
 	mov r0, sl
-	blx G3B_End
+	blx G3C_End
 	mov r0, sl
 	mov r1, #1
-	blx G3B_PopMtx
+	blx G3C_PopMtx
 	add sp, sp, #0x68
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
@@ -1990,7 +1990,7 @@ func_01ffd84c: @ 0x01ffd84c
 	bl VEC_Scale
 	mov r0, sl
 	mov r1, #2
-	blx G3B_MtxMode
+	blx G3C_MtxMode
 	ldr r0, [r4, #8]
 	mov r2, #0
 	stm sp, {r0, r2}
@@ -2001,14 +2001,14 @@ func_01ffd84c: @ 0x01ffd84c
 	mov r0, sl
 	str r1, [sp, #0x10]
 	ldm r4, {r1, r3}
-	blx G3B_TexImageParam
+	blx G3C_TexImageParam
 	ldr r2, [r4]
 	cmp r2, #0
 	cmpne r2, #7
 	beq .L01ffd900
 	ldr r1, [r4, #0x1c]
 	mov r0, sl
-	blx G3B_TexPlttBase
+	blx G3C_TexPlttBase
 .L01ffd900:
 	ldr r0, data_01ffdb08 @ =0x027e0b54
 	mov r1, #0
@@ -2024,13 +2024,13 @@ func_01ffd84c: @ 0x01ffd84c
 	moveq r3, #2
 	mov r0, sl
 	str r5, [sp, #8]
-	blx G3B_PolygonAttr
+	blx G3C_PolygonAttr
 	mov r0, sl
 	mov r1, #0
-	blx G3B_Begin
+	blx G3C_Begin
 	ldr r1, data_01ffdb0c @ =0x00007fff
 	mov r0, sl
-	blx G3B_Color
+	blx G3C_Color
 	blx FX_GetDivResult
 	mov r2, r0
 	ldr r0, [sp, #0xcc]
@@ -2059,7 +2059,7 @@ func_01ffd84c: @ 0x01ffd84c
 	beq .L01ffd9c4
 	mov r0, sl
 	mov r1, #1
-	blx G3B_PopMtx
+	blx G3C_PopMtx
 .L01ffd9c4:
 	ldr r0, [sp, #0x14]
 	ldr r1, [sp, #0x28]
@@ -2079,17 +2079,17 @@ func_01ffd84c: @ 0x01ffd84c
 	str r3, [sp, #0x34]
 	str r2, [sp, #0x38]
 	str r1, [sp, #0x3c]
-	blx G3B_PushMtx
+	blx G3C_PushMtx
 	mov r1, #0x40000
 	mov r0, sl
 	mov r2, r1
 	mov r3, r1
-	blx G3B_Scale
+	blx G3C_Scale
 	mov r1, r4
 	mov r2, r5
 	mov r3, r7
 	mov r0, sl
-	blx G3B_Translate
+	blx G3C_Translate
 	add r0, sp, #0x70
 	add r1, sp, #0x40
 	add r2, sp, #0x34
@@ -2119,12 +2119,12 @@ func_01ffd84c: @ 0x01ffd84c
 	ldr r1, [sp, #0x1c]
 	ldr r2, [sp, #0x20]
 	mov r0, sl
-	bl G3B_TexCoord
+	bl G3C_TexCoord
 	ldrsh r1, [r7, r5]
 	ldrsh r2, [r8, #2]
 	ldrsh r3, [r8, #4]
 	mov r0, sl
-	bl G3B_Vtx
+	bl G3C_Vtx
 	add sb, sb, #0xa
 	cmp sb, #0x1e
 	blt .L01ffda58
@@ -2140,9 +2140,9 @@ func_01ffd84c: @ 0x01ffd84c
 .L01ffdaec:
 	mov r0, sl
 	mov r1, #1
-	blx G3B_PopMtx
+	blx G3C_PopMtx
 	mov r0, sl
-	blx G3B_End
+	blx G3C_End
 	add sp, sp, #0xa0
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 data_01ffdb08: @ 0x01ffdb08
@@ -4255,8 +4255,8 @@ func_01fff80c: @ 0x01fff80c
 data_01fff820: @ 0x01fff820
 	.word 0x000d0100
 
-	arm_func_start G3B_UpdateGXDLInfo
-G3B_UpdateGXDLInfo: @ 0x01fff824
+	arm_func_start G3C_UpdateGXDLInfo
+G3C_UpdateGXDLInfo: @ 0x01fff824
 	ldr r2, [r0, #4]
 	ldr r3, [r0]
 	add r2, r2, r1, lsl #2

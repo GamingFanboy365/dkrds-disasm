@@ -6319,7 +6319,7 @@ func_02027278: @ 0x02027278
 	adds r2, r1, #0
 	adds r3, r1, #0
 	str r1, [sp, #0x10]
-	bl G3B_TexImageParam
+	bl G3C_TexImageParam
 	movs r0, #1
 	str r0, [sp]
 	add r0, sp, #0x70
@@ -6332,12 +6332,12 @@ func_02027278: @ 0x02027278
 	str r0, [sp, #8]
 	adds r0, r5, #0
 	movs r3, #3
-	bl G3B_PolygonAttr
+	bl G3C_PolygonAttr
 	adds r0, r5, #0
 	movs r1, #1
-	bl G3B_MtxMode
+	bl G3C_MtxMode
 	adds r0, r5, #0
-	bl G3B_PushMtx
+	bl G3C_PushMtx
 	movs r0, #0
 	str r0, [sp, #0x24]
 	ldr r0, [sp, #0x94]
@@ -6359,21 +6359,21 @@ func_02027278: @ 0x02027278
 	blx func_02010b98
 	adds r0, r5, #0
 	add r1, sp, #0x38
-	bl G3B_LoadMtx43
+	bl G3C_LoadMtx43
 	adds r0, r5, #0
 	movs r1, #0
-	bl G3B_Begin
+	bl G3C_Begin
 	ldrh r1, [r6]
 	adds r0, r5, #0
-	bl G3B_Color
+	bl G3C_Color
 	movs r1, #0
 	adds r0, r5, #0
 	adds r2, r1, #0
 	adds r3, r1, #0
-	blx G3B_Vtx
+	blx G3C_Vtx
 	ldr r1, [sp, #0x1c]
 	adds r0, r5, #0
-	bl G3B_Color
+	bl G3C_Color
 	movs r1, #0
 	ldrsh r1, [r4, r1]
 	ldr r3, [sp, #0x18]
@@ -6399,17 +6399,17 @@ func_02027278: @ 0x02027278
 	subs r3, r7, r3
 	lsls r3, r3, #0x10
 	asrs r3, r3, #0x10
-	blx G3B_Vtx
+	blx G3C_Vtx
 	ldrh r1, [r6]
 	adds r0, r5, #0
-	bl G3B_Color
+	bl G3C_Color
 	movs r1, #0
 	ldr r2, [sp, #0x28]
 	adds r0, r5, #0
 	adds r3, r1, #0
-	blx G3B_Vtx
+	blx G3C_Vtx
 	adds r0, r5, #0
-	bl G3B_End
+	bl G3C_End
 	ldr r0, [sp, #0x20]
 	adds3 r6, r6, 2
 	adds r0, #0xc
@@ -6424,7 +6424,7 @@ func_02027278: @ 0x02027278
 .L02027392:
 	adds r0, r5, #0
 	movs r1, #1
-	bl G3B_PopMtx
+	bl G3C_PopMtx
 	add sp, #0x68
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
@@ -6612,15 +6612,15 @@ func_0202748c: @ 0x0202748c
 	adds r0, r5, #0
 	adds r3, r1, #0
 	str r1, [sp, #0x10]
-	bl G3B_TexImageParam
+	bl G3C_TexImageParam
 	adds r0, r5, #0
-	bl G3B_PushMtx
+	bl G3C_PushMtx
 	movs r1, #1
 	lsls r1, r1, #0x12
 	adds r0, r5, #0
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl G3B_Scale
+	bl G3C_Scale
 	blx func_01ffcd44
 	str r0, [sp, #0x18]
 	movs r0, #0
@@ -6689,13 +6689,13 @@ func_0202748c: @ 0x0202748c
 	adds r0, r5, #0
 	adds r2, r1, #0
 	str r1, [sp, #8]
-	bl G3B_PolygonAttr
+	bl G3C_PolygonAttr
 	adds r0, r5, #0
 	movs r1, #1
-	bl G3B_Begin
+	bl G3C_Begin
 	ldrh r1, [r7, #0x10]
 	adds r0, r5, #0
-	bl G3B_Color
+	bl G3C_Color
 	movs r1, #0
 	movs r2, #2
 	movs r3, #4
@@ -6703,7 +6703,7 @@ func_0202748c: @ 0x0202748c
 	ldrsh r2, [r7, r2]
 	ldrsh r3, [r7, r3]
 	adds r0, r5, #0
-	blx G3B_Vtx
+	blx G3C_Vtx
 	movs r1, #6
 	movs r2, #8
 	movs r3, #0xa
@@ -6711,10 +6711,10 @@ func_0202748c: @ 0x0202748c
 	ldrsh r2, [r7, r2]
 	ldrsh r3, [r7, r3]
 	adds r0, r5, #0
-	blx G3B_Vtx
+	blx G3C_Vtx
 	ldrh r1, [r6, #0x10]
 	adds r0, r5, #0
-	bl G3B_Color
+	bl G3C_Color
 	movs r1, #6
 	movs r2, #8
 	movs r3, #0xa
@@ -6722,7 +6722,7 @@ func_0202748c: @ 0x0202748c
 	ldrsh r2, [r6, r2]
 	ldrsh r3, [r6, r3]
 	adds r0, r5, #0
-	blx G3B_Vtx
+	blx G3C_Vtx
 	movs r1, #0
 	movs r2, #2
 	movs r3, #4
@@ -6730,9 +6730,9 @@ func_0202748c: @ 0x0202748c
 	ldrsh r2, [r6, r2]
 	ldrsh r3, [r6, r3]
 	adds r0, r5, #0
-	blx G3B_Vtx
+	blx G3C_Vtx
 	adds r0, r5, #0
-	bl G3B_End
+	bl G3C_End
 .L020275d4:
 	ldr r0, [sp, #0x20]
 	adds r1, r0, #1
@@ -6743,7 +6743,7 @@ func_0202748c: @ 0x0202748c
 .L020275e0:
 	adds r0, r5, #0
 	movs r1, #1
-	bl G3B_PopMtx
+	bl G3C_PopMtx
 .L020275e8:
 	add sp, #0x28
 	pop {r3, r4, r5, r6, r7, pc}
