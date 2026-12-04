@@ -239,7 +239,7 @@
 0x020e937c Obj0DE_State3
 0x020eef14 thunk_Obj094_Vfunc14_2
 #
-0x020e4d20 Obj0DEBase_Ctor  # vtable 0x020EF910: base class of types 0xDE, 0xDF, 0xE2-0xE5 (the out-of-line constructor is not called)
+0x020e4d20 Obj0DEBase_Ctor  # vtable 0x020EF910: base class of types 0xDE, 0xDF, 0xE2-0xE5
 0x020e4ddc Obj0DEBase_Init
 0x020e4f40 Obj0DEBase_Update
 0x020e4d54 Obj0DEBase_Dtor

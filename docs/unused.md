@@ -273,6 +273,18 @@ had been split in two. The current lists are regenerated after each
 decoder fix, so treat them as candidates until a function is checked by
 hand.
 
+### Classes nothing constructs
+
+Found while naming the vtables (USA addresses):
+
+- `Obj0EEB` (vtable `0x0209A18C`): a subclass of object type 0xEE that
+  keeps its `Init` and `Update` and only has destructors of its own
+  (`0x0205229C`, `0x020522B8`). No constructor stores this vtable and the
+  object factory has no case for it.
+- `WifiNameEntryState` (overlay 2, vtable `0x02100858`): a Wi-Fi menu
+  state whose vtable no code refers to; the friend-name and user-name
+  entry screens use their own state classes.
+
 ## Prototype-only content
 
 See [`versions.md`](versions.md#may-2004-prototype-nitrodefaultbin): the

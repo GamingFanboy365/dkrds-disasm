@@ -77,6 +77,29 @@ them, every override can be named from its vtable:
   additionally: `+0x20` `SetupDisplay` (VRAM banks, graphics modes) and
   `+0x24` `Load` (called by `MenuScene_Start`; overrides call
   `MenuScene_Load` first).
+  The full menu-scene vtable is `Dtor`, `DeletingDtor`, `Start`,
+  `Update`, `Shutdown`, `OnVBlank`, `OnVCount`, `OnHBlank`,
+  `SetupDisplay`, `Load`, `StateFadeIn`, `StateSlideIn`, `StateMain`,
+  `PreUpdate`, `StateSlideOut`, `StateFadeOut`; `PagedMenuScene` adds
+  `EnterPage`, `StatePageFadeIn`, `StatePageFadeOut` (page id at
+  `+0x3CC`).
+- **Scene descriptors**: every scene has a small static descriptor
+  object; its functions are `<Scene>_DescriptorCtor`,
+  `<Scene>_DescriptorDtor`, `<Scene>_Create` (allocates and constructs
+  the scene) and `<Scene>_StaticInit` (the static initializer that
+  registers it).
+- **Multiplayer menu pages** (`FrontEndPage`, overlay 2 and the pages in
+  the main binary): `Dtor`, `DeletingDtor`, `Start(page, scene)`,
+  `Update`, `Shutdown`, `SetupDisplay`; `page+4` is the next page type,
+  `page+8` the next scene id. `MultiplayerMenuScene_CreatePage` types:
+  1 `MpMenuPage`, 2 `MpHostPage`, 3 `MpJoinPage`, 4 `MpCharacterPage`,
+  5 `MpTrackPage`, 6 `MpVehiclePage`, 7 `WifiPage`.
+- **Wi-Fi menu states** (`WifiState`, run by `WifiPage`): `Dtor`,
+  `DeletingDtor`, `Enter(state, previous)`, `Update`, `Leave`,
+  `IsStatic` (1 for the static state objects, 0 for heap ones, which the
+  page deletes). `WifiPage` keeps the current state at `+0x4908`, the
+  next state at `+0x490C`, next scene `+0x4910`, next page `+0x4914` and
+  the transition type at `+0x4918`.
 - **Objects**: slot 0 `Init` (called by `ObjectManager_SpawnInternal`
   after position, scale and rotation are set, before the object joins the
   manager), slot 1 `Update`, slots 2/3 `Dtor`/`DeletingDtor`. The class's
