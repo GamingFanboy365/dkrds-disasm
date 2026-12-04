@@ -457,7 +457,7 @@
 0x020fe144 FrontEndScene_StopSound
 0x020fe16c FrontEndScene_SpawnHelpLabel
 # thunks and address-taken handlers (tools/classnames.py)
-0x020e3c44 FrontEndScene_State1
+0x020e3c44 FrontEndScene_DataShareScanFilter
 0x020e6918 thunk_TrackSelectScene_OnTrackChosen
 0x020e8d8c ResultsScene_State1
 0x020e90ec ResultsScene_State2
@@ -572,3 +572,108 @@
 0x020fe958 CornerCursor_Hide  # Sprite_SetFlags 0x40 on the 4 corners
 0x020fe974 CornerCursor_Show  # Sprite_ClearFlags 0x40 on the 4 corners
 0x020fe990 CornerCursor_Update  # (cursor, x, y, w, h): corners around the rect, bounce u16 +0 cycles 0-3 every other frame
+0x020e2ca8 FrontEndScene_OptionsChangeValue  # (this, delta) by row +0x5D0: toggle rumble/plane ctrl bytes 0x020D1070+3/+2, music/SFX volume 0..5
+0x020e2d88 FrontEndScene_VolumeToLevel  # (this, volume): round(volume / 25.4) -> level 0..5 (inverse of func_0201C3D8)
+0x020e3084 FrontEndScene_DataShareSetStep  # +0x63C and +0x644 = step: switches the DataShare step at once (no slide)
+0x020e3094 FrontEndScene_DataShareGoToStep  # +0x644 = step: DataShareUpdate slides out, rebuilds labels, slides in
+0x020e39dc FrontEndScene_DataShareClearPlayers  # deletes the 3 SharePlayerEntry objects +0x62C..+0x634 (vfunc 4), count +0x638 = 0
+0x020e3ce8 HostEntry_DeletingDtor  # vtable 0x020FF444: base of SharePlayerEntry/MpJoinEntry (WMBssDesc copy at +4)
+0x020e3cf4 HostEntry_Dtor  # empty; vtable 0x020FF444 slot 0 (base of SharePlayerEntry and MpJoinEntry)
+0x020e3d70 FrontEndScene_SaveDataLoadSlots  # slot mask func_02040A7C -> +0x6B8; loads each present slot's summary (3 slots)
+0x020e44e8 FrontEndScene_SaveDataSlideLabels  # MenuWidget_SetSlide + VEC_Set(+0xAC) on labels +0x1040/+0x1034/+0x1038 or +0x1054
+0x020e47a0 FrontEndScene_SaveDataHitTestIcon  # (this, x, y): index of the wheel icon (MenuWheel_CalcPos) within 32 px, else -1
+0x020e4dc0 FrontEndScene_SaveDataHitTestLabel  # (this, label, x, y): point inside TextLabel width/height around its position
+0x020e5238 SaveDir_LoadRecordCopy  # (dir, id): SaveDir_FindById + read, copies data to a new heap block, frees the original
+0x020e5280 TrackRecords_LoadSavedDefault  # TrackRecords_LoadSaved with 5th argument 0 (TrackSelectScene_InfoPageShowRecords)
+0x020e5290 TrackRecords_LoadSaved  # (dir, track, vehicle or 3=all, out[3][2], map): 2 saved records per vehicle, ids from 0x020D15D4
+0x020e6aa0 ResultsOptionList_Dtor  # unlinks every node (ResultsOptionList_Remove on the head); lists +0x6A0/+0x6AC
+0x020e6ab8 ResultsMarkerList_Dtor  # unlinks every node (ResultsMarkerList_Remove on the head); list +0x694
+0x020e7c64 ResultsScene_CreateTrackSprites  # finds TrackTable entry with scene == 0x020D19FC, two sprites (+8/+0xA ids) -> +0x6DC/+0x6E0
+0x020e7e1c ResultsScene_InitHighlights  # flags +0x674..+0x679 from player ids 0x020986A4/A8/AC (-1 = none); probably new records
+0x020e7eb0 ResultsScene_DrawMarkers  # each node of list +0x694: Sprite_DrawAt(+0x68C or +0x690 by node +0x10, node x/y)
+0x020e7eec ResultsScene_DeleteMarkers  # removes and deletes every node of the marker list +0x694
+0x020e7f14 ResultsScene_BlinkHighlights  # Sprite_Blink(3,2) on the sprites flagged by +0x674..+0x679 (ResultsScene_InitHighlights)
+0x020e7fec ResultsScene_SortRacers  # (this, mode): order +0x4B8[8], count +0x4DC; mode 2 by slot, else ascending 0x020D0CBC/0x020D0C7C
+0x020e825c Display_SetSwap  # (on): POWCNT1 0x04000304 bit 15 (LCD swap); ResultsScene_SetupDisplay(0)/Shutdown
+0x020e91c0 ResultsScene_FadeOutSound  # handle +0x70C: Sound_SetVolume(+0x710) and +0x710 -= 0x21 until <= 0, then Sound_Stop
+0x020e9204 ResultsScene_UpdateSignalIcon  # when linked: sprite +0x6EC (0x832 or 0xD5A) frame 3 - Net_GetLinkLevel
+0x020e9284 ResultsScene_StartCountdown  # (this, seconds): +0x720 = seconds*30, +0x724 = -1, +0x728 = 0
+0x020e92a0 ResultsScene_UpdateCountdown  # decrements +0x720, number sprite +0x728 (value /30) at bottom right (239,178)
+0x020e9354 ResultsScene_HideAll  # Bounds_SetHidden(1) on objects +0x6F4/+0x6F8, SpriteList_SetFlagsAll(list +0x28, 0)
+0x020e938c ResultsScene_ShowAll  # Bounds_SetHidden(0) on objects +0x6F4/+0x6F8, SpriteList_ClearFlagsAll(list +0x28, 0)
+0x020e93c4 ResultsScene_AnimateRowsPop  # 8 rows (0x24 each, timer +0x4E0): 10-frame sine scale on Sprite_SetAffine; 1 when all done
+0x020e9464 ResultsScene_ResetRows  # 8 rows of 0x24 at +0x4E0: timer -1, the other fields 0
+0x020e94a4 ResultsScene_AddPlaceLabel  # (this, place, x, y, ...): SpriteList_AddNumberAt + suffix sprite 0x8F8-0x8FB (st/nd/rd/th)
+0x020e9b6c ResultsScene_UpdateTrophyProgress  # trophy race: 0x11111/0x22222 nibble levels, Progress_SetNibble00, message +0x67C/+0x680
+0x020e9d48 ResultsScene_AddOption  # (this, list, index, ...): new ResultsOption (0x24 bytes) appended to the list, positioned
+0x020e9e64 ResultsScene_CreateOptionArrows  # recreates the two cursor sprites +0x6E4/+0x6E8 (0xD0C/0xD0A)
+0x020e9ef4 ResultsScene_SlideOptions  # option column x +0x6B8 slides to 0x80 (0xB8 in trophy races) or to -0x80 when +0x6BC set
+0x020e9fa0 ResultsScene_UpdateOptions  # (this, list, tx, ty): positions options, touch: chosen id -> +0x6C0, Sound_PlayFail if disabled
+0x020ea0ac ResultsScene_DeleteOptions  # (this, list): removes, destroys and deletes every ResultsOption; selected +0x6F0 = 0
+0x020ea0e0 ResultsScene_SelectOption  # (this, option): +0x6F0 = option, arrows +0x6E4/+0x6E8 placed left/right of it
+0x020ea13c ResultsScene_SaveTrack  # option "Save Track": copies 0x24 bytes 0x020D1A2C to the heap +0x72C, func_0204099C(5, ..); +0x730 = 1
+0x020ea184 ResultsOption_Ctor  # (this, index): links 0, label from text table 0x020FFC0C (CONTINUE, Race again, ...), +8 = index
+0x020ea1b4 ResultsOption_Dtor  # destroys text sprite +0x10 and frame sprite +0xC
+0x020ea1dc ResultsOption_SetPosition  # (this, x, y): +0x14/+0x18, moves text +0x10 and frame +0xC
+0x020ea210 ResultsOption_Disable  # Sprite_SetFlags(4) on frame +0xC and text +0x10, +0x21 = 1 (taps play Sound_PlayFail)
+0x020ea22c ResultsOption_SetText  # (this, text id): text sprite +0x10, frame sprite by width (func_020440DC) +0xC, width +0x1C
+0x020ea36c ResultsOptionList_Remove  # (list, node): unlink (+0 prev, +4 next), head/tail, count +8 --
+0x020ea3b0 ResultsMarkerList_Remove  # (list, node): unlink (+0 prev, +4 next), head/tail, count +8 --
+0x020ea47c ResultsOptionList_Ctor  # head, tail, count = 0 (ResultsScene_Create: lists +0x6A0, +0x6AC)
+0x020ea4e4 Obj12C_SlideIn  # target x +0x4C = 130 (Obj12C_Update lerps x toward it); FrontEndScene_UpdateFade
+0x020ea4ec Obj12C_SlideOut  # target x +0x4C = -72 (off screen); FrontEndScene_UpdateFade
+0x020ea788 Obj142_SetModel  # (this, asset): ModelInstance_InitFromAsset(+0x78); ResultsScene_CreateRows (model id +0x67C)
+0x020ea794 Obj142_SetRelativeScale  # (this, fx): Object_SetScale(FX_Mul(fx, base scale +0x2C)) on all axes
+0x020ea958 Obj0C0_SetIntro  # (this, play): mode +0x188 = 1 (intro anim 0x601, then 2) or 2, then Update; FrontEndScene_Load
+0x020eabdc Obj0C0_Nop  # empty; FrontEndScene_Load passes Obj0C0 +0x534 and a byte of table 0x020FEBDC
+0x020eabe0 Obj0C0_IsIntroDone  # mode +0x188 == 2 or AnimPlayer +0x9C finished; FrontEndScene_MainUpdate
+0x020eae10 Obj13BBase_UpdateMessageBox  # outside state 0x020FFE84 with +0x190 set: spawns Obj0EE box +0x188, text +0x18C
+0x020eaf24 Obj13BBase_SetMessageEnabled  # (this, on): +0x190 = on; off destroys the Obj0EE message box +0x188
+0x020eb4c8 Obj13C_LoadTextures  # asset 0x501 into textures +0x2A0/+0x2AC/+0x2B8/+0x2C4, 4 attach points (table 0x020FEA34)
+0x020eb608 Obj13C_DtorBase  # unreferenced copy of Obj13C_Dtor (frees the 4 textures, Obj13CBase_DtorBase)
+0x020eb678 Obj13C_DrawBillboards  # 4 Billboard3D_Draw at the attach points +0x2D0.., sizes 0x51F/0x452, angle from camera
+0x020eb814 Obj13D_LoadTexture  # +0x2A0 = asset 0x1108/0x1109/0x110A for +0x290 = 5/6/7, else 0xD62
+0x020eb894 Obj13D_FreeTexture  # Texture_FreeVram(+0x2A0)
+0x020eb8a4 Obj13D_DrawBillboard  # camera-facing quad (PartBillboard) at attach point 6, texture +0x2A0
+0x020eb9a4 Obj13D_DtorBase  # unreferenced copy of Obj13D_Dtor (Obj13D_FreeTexture, Obj13CBase_DtorBase)
+0x020eb9f4 Obj13E_LoadTextures  # +0x2A0 = asset 0xDF4, +0x2AC/+0x2B8 = asset 0x501
+0x020eba90 Obj13E_DrawBillboard  # camera-facing quad at attach point 2, texture +0x2A0 frame +0x2C4
+0x020ebb34 Obj13E_DrawSideBillboards  # 2 camera-facing quads (textures +0x2AC/+0x2B8) at attach points from 0x020FEA24
+0x020ebc88 Obj13E_DtorBase  # unreferenced copy of Obj13E_Dtor (frees textures, Obj13CBase_DtorBase)
+0x020ecbbc RaceOptions_Copy  # (dst, src): copies 4 bytes; the race options 0x020D19EC from a host/link message
+0x020ecbd0 NetMsg_SetHeader  # (pkt, type, flag): byte 0 = type | 0x40 | (flag ? 0x80 : 0)
+0x020ecbe8 MpJoinPage_UpdateCursor  # skips empty host slots +0x4920, cursor icon +0x4934 at row +0x490C (37 px rows)
+0x020eccb0 MpJoinPage_RefreshHostList  # drops entries no longer found, adds new found hosts as MpJoinEntry (0x104 bytes)
+0x020ece0c MpJoinPage_IsHostStillFound  # (this, entry): 1 if one of Net_GetFoundHost matches entry +4
+0x020ece44 MpJoinPage_IsHostNew  # (this, host): 0 if one of the 4 entries +0x4920 already holds that host
+0x020ed00c BssDesc_Copy  # (dst, src): copies the 0xC0-byte found-host descriptor (WMBssDesc) field by field
+0x020ed08c MpJoinEntry_Init  # (this, host, slot): vtable 0x021000F8, host copy +4, name text, slot number, icon sprites
+0x020ed1f8 MpJoinEntry_Dtor  # vtable 0x021000F8: removes sprites +0xC8..+0xD8, Touch_RemoveTapArea(+0xDC)
+0x020ed240 MpJoinEntry_DeletingDtor
+0x020ed290 MpJoinEntry_Update  # player count text "N/max" +0xD0 when changed; sprite +0xD4 shown when Net_IsHostJoinable
+0x020ed348 HostEntry_IsSameHost  # (entry, host): !Net_IsDifferentHost(host, entry +4)
+0x020ed360 HostEntry_SetHost  # (entry, host): BssDesc_Copy(entry +4, host)
+0x020ed3a8 TrackTable_GetSceneId  # (mode, index): entry +0x1C when 0x020D1A00 == 4, else +0x14
+0x020edfe4 MpTrackPage_ShowTrack  # track +0x4930 changed: Sound_PlayPress, preview sprites +0x491C/+0x4920, name label
+0x020eea68 MpVehiclePage_UpdateVehicleSprite  # sprite +0x4918 from table 0x02100140 for vehicle 0x027E0BD0 (recreated on change)
+0x020ef084 TrackSelectScene_InfoPageCreateButtons  # 3 sprites +0x7A0..+0x7A8 from table 0x02100194; the third hidden
+0x020ef120 TrackSelectScene_InfoPageAnimateToggle  # Sprite_AdvanceFrameClamped(+0x7A0, +1 or -1 by option byte 0x027E0B90)
+0x020ef150 TrackSelectScene_InfoPageUpdateVehicleSprite  # sprite +0x7B0 from table 0x02100188 for vehicle 0x027E0BD0
+0x020efb68 OptionsMsg_Init  # (pkt, mode, options): type 0x20, +1 = 4 option bytes, +8 = 0, +0xC = mode; unreferenced
+0x020f0000 LobbyPlayerList_Destroy  # LobbyPlayerList_ReleaseModel then LobbyPlayerList_Clear; both destructors
+0x020f0010 LobbyPlayerList_ReleaseModel  # Obj12D_RequestLeave on the object with handle +0x30 (drives out)
+0x020f0124 LobbyPlayerList_DestroyModel  # Object_Destroy of the object with handle +0x30, handle = -1
+0x020f0148 LobbyPlayerList_SetIcon  # (this, id): +0x44 = id (sprite pair table 0x0208CB28); deletes old sprite +0x34 on change
+0x020f0168 LobbyPlayerList_SetChosen  # (this, on): +0x4D = 1, +0x4C = on (check sprite 0xDD3 +0x38 frame), redraw on change
+0x020f018c LobbyPlayerList_SetOffsetY  # (this, y): +0x50 = y (added to the row y), then LobbyPlayerList_Clear
+0x020f024c LobbySync_CreatePlayerList  # (this, a, player): new LobbyPlayerList (0x58) at +4+player*4 with y offset +0x28
+0x020f04fc LobbySync_HasAllPlayerInfo  # 1 when every other connected player has +0x44[i] set (info received)
+0x020f0664 LobbySync_EnableModels  # +0x24 = 1 (LobbySync_Send spawns the players' models)
+0x020f066c LobbySync_DisableModels  # +0x24 = 0
+0x020f0674 LobbySync_SetKeepPlayers  # +0x25 = 1 (LobbySync_Send keeps entries of disconnected players)
+0x020f067c LobbySync_ClearKeepPlayers  # +0x25 = 0
+0x020f0684 LobbySync_SetPlayerIcon  # (this, player, id): LobbyPlayerList_SetIcon on entry +4+player*4
+0x020f0698 LobbySync_SetPlayerChosen  # (this, player, on): LobbyPlayerList_SetChosen on entry +4+player*4
+0x020f06ac LobbySync_SetOffsetY  # (this, y): +0x28 = y, LobbyPlayerList_SetOffsetY on the 8 entries
+0x020f118c FrontEndPage_SetBackgroundPanels  # (page, a, b, c, d): BG panels (index*0xC0 scroll), DISPCNT BGs, lobby list y 0/0x10/0x28
+0x020f13a8 FrontEndPage_IsLinkLost  # host without players (0x020D0C40 = 4), client without host or idle (= 3) -> 1

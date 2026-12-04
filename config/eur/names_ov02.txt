@@ -449,7 +449,7 @@
 0x020e5af4 FrontEndScene_DataShareEnter  # page 0x11: "SEND DATA TO YOUR FRIENDS" / single-card play
 0x020e5b84 FrontEndScene_DataShareUpdate
 0x020e6318 FrontEndScene_DataShareCreateLabels
-0x020e6734 FrontEndScene_State1
+0x020e6734 FrontEndScene_DataShareScanFilter
 0x020e6744 FrontEndScene_DataShareLeave
 0x020e67e8 FrontEndScene_SaveDataEnter  # page 0x10: erase a save game / restore factory defaults
 0x020e68b4 FrontEndScene_SaveDataUpdate
