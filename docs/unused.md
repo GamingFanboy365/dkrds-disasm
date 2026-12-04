@@ -179,7 +179,27 @@ later replaced.
   types.
 - **Font 3 apostrophe**: font `0x0F02` maps `'` to cell 38, but the USA
   sheet has 37 cells; the apostrophe artwork in cell 36 is never used
-  (latent bug; the EUR sheet has 62 cells).
+  (the EUR sheet has 62 cells). The overread never happens in practice:
+  font 3 only draws track names, and none has an apostrophe (tentative:
+  font IDs taken from data tables were not traced).
+
+### Other dead data in asset formats (see `formats.md`)
+
+- **Ghost "not good enough" flag**: ghost record `+0x30` makes
+  `DataBrowser_Update` refuse a received ghost with text `0x1235` ("Time
+  trial ghost not good enough to save!"), but no code ever writes a non-zero
+  value there, so the message cannot appear this way.
+- **Vehicle look `+0x0C`/`+0x10`**: zeroed and copied through ghosts, lobby
+  sync and previews, but never set or read.
+- **Wish Race point table stored twice**: world `0x0851`, the only world
+  with a point table (`World_GetPoint`), holds its 114 points twice, byte
+  for byte; the second copy is unreachable, and points 111 and 113 are not
+  used by any track piece.
+- **Wave simulation `0x02D0`** (tentative): its vertical scale `+0x30` is
+  15.0 and `+0x2C` 1.0, which looks like the two values were swapped;
+  several other wave-simulation fields have no reader.
+- **Asset header bit 15**: a build-tool flag the game never reads; it
+  differs between USA and EUR on 128 assets whose bytes are identical.
 
 ### Object placements (see `formats.md`)
 

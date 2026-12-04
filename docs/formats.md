@@ -123,7 +123,7 @@ Each stored entry normally starts with an 8-byte header:
 
 | offset | type | meaning |
 |---|---|---|
-| 0x00 | u16 | flags: bits 0-3 = compression (0 none, 1 Huffman, 2 LZ77, 4 RLE -- the DS BIOS formats, so the payload starts with the usual `0x24/0x28`, `0x10`, `0x30` header); bit 15 = unknown flag |
+| 0x00 | u16 | flags: bits 0-3 = compression (0 none, 1 Huffman, 2 LZ77, 4 RLE -- the DS BIOS formats, so the payload starts with the usual `0x24/0x28`, `0x10`, `0x30` header); bit 15 = a build-tool flag that the game never reads (set in 1,324 of the 2,245 USA entries; it differs between USA and EUR on 128 entries whose payloads are byte-identical, so it says nothing about the content) |
 | 0x02 | u16 | asset type (below) |
 | 0x04 | u32 | unpacked size including this header, rounded up to 4 |
 
@@ -139,7 +139,7 @@ Asset types (USA counts; usage from the level manifests):
 | `0x00` | 1480 | generic (graphics, palettes, tables ...); most assets |
 | `0x0C` | 26 | used by race, battle, boss and hub levels (3-15 each) |
 | `0x17` | 46 | **no live level uses this type**; data padded with `0xCC` bytes (looks like uninitialised memory from a debug-built converter); 4 are listed by `ROBTESTLEVEL` |
-| `0x18` | 374 | used by races, hubs, cutscenes and menus (character/object models?) |
+| `0x18` | 374 | **3D models** (363 in the current layout, 11 unused in an older 0x2C-byte-header layout; see "Type `0x18`" below); used by races, hubs, cutscenes and menus |
 | `0x2E` | 275 | ~170 per race, battle, boss and hub level (1 for a Balloon Touch Challenge); payload always starts with `u32 2` |
 | `0x63` | 1 | a single asset loaded by every race, battle, boss and hub level |
 | `0x9A` | 44 | **level world geometry**: exactly one per playable level; the scene record's `+0x10` u16 is this ID (Ancient Lake -> `0x0216`) |
@@ -249,9 +249,9 @@ The boss scenes `0x84`-`0x89` use `+0x1C`/`+0x1E` for something else
 | `+0x14` | u32 | control scheme (PlayerInfo `+0x28`, default 3); 3 in all 72. Playback re-applies it so the packed bits mean the same buttons |
 | `+0x18` | u16[11] | racer name (UTF-16, `WStr_Copy` from the 0x16-byte player name table `0x020D0EE0`); `"TT"` in all 72 |
 | `+0x2E` | u16 | padding (0) |
-| `+0x30` | u32 | zeroed by `GhostRecord_Save`; tested by `GhostRecord_IsField30Zero` from the Data Browser (meaning unknown); 0 in all 72 |
+| `+0x30` | u32 | "reject" flag for received ghosts: `DataBrowser_Update` (`0x0204B608`) only looks for a slot (`GhostRecord_PickSaveSlot`) when it is 0 (`GhostRecord_IsField30Zero` `0x020553C4`); a non-zero value takes the "no slot" path and shows text `0x1235` "Time trial ghost not good enough to save!". `GhostRecord_Save` clears it; no code sets it. 0 in all 72 |
 | `+0x34` | u32 | unknown (no writer found); 0 in all 72 |
-| `+0x38` | 0x14 bytes | vehicle look (PlayerInfo `+0x34`, `VehicleLook`): three s16 colour factors (`0x1000` = 1.0), u16 pad, u32 body-part index `+0x08` (`Racer_ApplyVehicleLook`), two u32 unknown. All 72: `1.0, 1.0, 1.0`, part 0, zeros |
+| `+0x38` | 0x14 bytes | vehicle look (PlayerInfo `+0x34`, `VehicleLook`): three s16 colour factors (`0x1000` = 1.0), u16 pad, u32 body-part index `+0x08` (`Racer_ApplyVehicleLook`), two u32 `+0x0C`/`+0x10` that are always 0 and unused: `VehicleLook_Reset` zeroes them, whole-look copies carry them along (`Racer_FillGhostHeader`, `LobbySync_FillLocal`, `PreviewVehicle_SetVehicleLook`), and no code sets or interprets them. All 72: `1.0, 1.0, 1.0`, part 0, zeros |
 | `+0x4C` | 0x4B0 bytes | input stream (below), zero-padded |
 
 **Input stream.** Each racer update produces one byte, held keys packed
@@ -738,7 +738,8 @@ Unused / odd:
   layout models (364 type `0x18`/`0x63` + these 47): `+0x00` is not always 1
   -- it is 1 exactly when the model has a skeleton (410 of 411; `0x12F0` has 1
   with 0 nodes); `+0x08` (u16) is the texture count of the embedded bundle
-  (all 411; the u16 at `+0x0A` is non-zero in 4 models, meaning unknown).
+  (all 411; the u16 at `+0x0A` is the number of attach points in the `+0x28`
+table, non-zero in 4 models -- see "Type `0x18`").
 
 `classify()` can drop the separate "gfx-block" class and accept type `0x00`
 in the model test (`+0x1C == 0x30` plus a plausible mesh count), so the
@@ -795,10 +796,14 @@ Odd entries:
 
 - **Font 3 (`0x0F02`) maps the apostrophe to cell 38, but the sheet has only
   37 cells**; its apostrophe is cell 36, which no code references. A `'`
-  drawn in this font would read 288 bytes from beyond the end of the sheet
-  (tentative: whether any string is ever drawn with font 3 and an apostrophe
-  is not checked). Font 4 has the same layout with `'` at 40, so the table
-  looks copied from it.
+  drawn in this font would read 288 bytes from beyond the end of the sheet.
+  In practice this does not happen: the only call sites that pass font 3 as a
+  constant (`TrackPicker_ShowInfo` ov02 `0x020E5D5A`, `MpTrackPage_ShowTrack`
+  `0x020EDFE4`, `MpVehiclePage_Start`) draw track names from the track tables
+  (ov02 `0x020FF4B0`: 24 + 4 + 6 entries, name ID at `+0x10`) or a blank
+  `" "`, and none of those names has an apostrophe in any of the five USA
+  text tables (font IDs held in data tables were not traced). Font 4 has the
+  same layout with `'` at 40, so the table looks copied from it.
 - Font 4 maps the space to cell 42, one past its 42 cells -- harmless,
   because spaces are never drawn.
 - The code tables of fonts 0/1 (three entries) and 2 and 5 (one each) end
@@ -861,9 +866,9 @@ palette (`Palette_Register`); code then selects textures by name hash
 ```
 u16 ntex, u16 npal
 ntex x { u32 name_hash; u32 palette_hash; u16 format; u16 flags;
-         u16 unknown; u16 size16; u16 width; u16 height; }
+         u16 zero; u16 size16; u16 width; u16 height; }
        followed by size16*16 bytes of texels unless flags & 0x4000, 4-aligned
-npal x { u32 hash; u16 size; u16 unknown; } followed by size bytes of
+npal x { u32 hash; u16 size; u16 scope; } followed by size bytes of
        colours (BGR555, bit 15 unused), 4-aligned
 ```
 
@@ -1077,7 +1082,7 @@ up by `BgTable_Find`, loaded by `BgScreen_Load`): 0x44-byte records
 |---|---|---|
 | `+0x00` | u16 | screen ID |
 | `+0x02` | s16 | palette asset (512 bytes: 16 sub-palettes, or 256 colours) |
-| `+0x04` | 4 x 16 bytes | BG0..BG3: `u8 flags, u8 ?, s16 metatile set, s16 tile set, s16 tilemap, u32 (often 0x1000), s16, s16` |
+| `+0x04` | 4 x 16 bytes | BG0..BG3: `u8 flags, u8 priority, s16 metatile set, s16 tile set, s16 tilemap, u32 (often 0x1000), s16, s16`; the priority (0-3) goes to the low two bits of BGxCNT |
 
 Layer flags: bit 0 = used, `0x20` = 8bpp tiles (64-byte tiles, one
 256-colour palette), `0x80` = no assets (a layer the code draws at run
@@ -1109,12 +1114,13 @@ logos, the Scratch and Win card...). Parser `sprite_cells()` in
 | offset | type | meaning |
 |---|---|---|
 | `+0x00` | u16 | 0 |
-| `+0x02` | u8 | 1 |
+| `+0x02` | u8 | number of animations: always 1 (`Sprite_GetVramSize` loops over it) |
 | `+0x03` | u8 | colour depth: 0 = 4bpp (16 colours), 1 = 8bpp (256); `Sprite_SetAsset` sets sprite flag `0x20` for 1 |
 | `+0x04` | u32 | VRAM to reserve, in 32-byte units (the largest cell) |
-| `+0x08` | u32 | `0x0C` |
-| `+0x0C` | u16, u16 | cell count, ? |
-| `+0x10` | 8 bytes x count | per cell: `u16 data offset, u16 OBJ list offset, u16 OBJ count, u16 data size` (offsets from `+0x0C`) |
+| `+0x08` | u32[n] | offset of each animation (`SpriteData_GetAnim` `0x02015564`: `data + [data + 8 + 4i]`); always one entry, `0x0C` |
+| `+0x0C` | u8, u8 | animation: frame (cell) count (read as a byte by `Sprite_GetAnimFrameCount`, `Sprite_AdvanceFrame*`), then 0 |
+| `+0x0E` | u16 | total pixel data of all frames in 32-byte units (594 of 595 sets; `0x0EFF` says 4 for 8 units); no reader found |
+| `+0x10` | 8 bytes x count | per frame (`SpriteAnim_GetFrame` `0x02015570`: anim `+ 4 + 8i`): `u16 data offset, u16 OBJ list offset, u16 OBJ count, u16 data size` (offsets from the animation start `+0x0C`) |
 
 OBJ entry (8 bytes): `s16 dx, s16 dy, u8 size in 32-byte units, u8 shape << 2
 | size` (the hardware OAM shape/size codes: square 8..64, wide 16x8..64x32,
@@ -1147,12 +1153,12 @@ model code: `Model_GetMeshes` etc. in `config/usa/names_arm9.txt`; parser
 | `+0x02` | u16 | skeleton node count (0 = rigid model) |
 | `+0x04` | u16 | mesh count |
 | `+0x08` | u16 | texture count |
-| `+0x0A` | u16 | unknown |
+| `+0x0A` | u16 | number of attach points (6-byte entries at `+0x28`); non-zero only in the kart `0x0513` (9), plane `0x056E` (16), hovercraft `0x056F` (7) and front-end kart `0x05FB` (2) |
 | `+0x0C` | u16 | animated-texture count (entries at `+0x2C`) |
 | `+0x1C` | u32 | offset of the mesh records (always `0x30`) |
 | `+0x20` | u32 | offset of the embedded texture bundle (same layout as type `0x0C`) |
 | `+0x24` | u32 | offset of a table that starts with the model's texture name hashes |
-| `+0x28` | u32 | offset of a table of 6-byte entries (unknown) |
+| `+0x28` | u32 | offset of the **attach points**: `+0x0A` entries of `s16 x, y, z` in model units (`Model_GetEntry28` `0x02012C00`, `ModelInstance_GetAttachPoint`/`...World` `0x02011FA4`/`0x02011FC4`). The table sits just before `+0x24` (padded to 4); with no attach points `+0x28 == +0x24` |
 | `+0x2C` | u32 | offset of the animated-texture table (see below) |
 
 Mesh record (16 bytes, `mesh count` of them back to back at `+0x1C`):
@@ -1199,10 +1205,10 @@ parser `world()` in `tools/assets.py`, `tools/assets.py <ver> worlds`):
 ```
 +0x00 u32 segment count             +0x1C u32 offset of a texture bundle
 +0x04 u32 0x38 (segment table)      +0x20 u32 offset of the segment split tree
-+0x08 u32 offset of texture flags   +0x24 u32 count (usually 0)
-+0x0C u32 0xCCCCCCCC (unused field) +0x28 u32 offset (end / extra data)
-+0x10 u32 offset of visibility masks +0x2C s32, +0x30 u32: coordinates
-+0x14 u32 1                          +0x34 u32 offset (end)
++0x08 u32 offset of texture flags   +0x24 u32 point count (0 except 0x0851)
++0x0C u32 0xCCCCCCCC (unused field) +0x28 u32 offset of the point table
++0x10 u32 offset of visibility masks +0x2C s32 lowest y, +0x30 s32 highest y
++0x14 u32 1 (2 in 0x0218/0x0219/0x0320) +0x34 u32 offset of the end of the data
 +0x18 u32 texture count
 +0x38 u32 segment_offset[count]   (relative to 0x38), then the segments
 ```
@@ -1217,9 +1223,19 @@ parser `world()` in `tools/assets.py`, `tools/assets.py <ver> worlds`):
 - **Split tree** (`+0x20`): used to find the segments around a point or
   along a line (`World_FindSegmentsInTree`, `0x01FFA128`): nodes hold an
   s16 axis, an s32 split coordinate and an s16 skip to the far child; a
-  negative count marks a leaf listing segment indices. (Layout from the
-  code; not yet checked against the data.)
-- **Segment** header: `u16 ?, u16 ?, u16 range_count, u16 vertex_count,
+  negative count marks a leaf listing segment indices. Inner node (8 bytes):
+  `s16 axis` (0 = x, otherwise z), the split as **high half first**
+  (`s16 hi` at `+2`, `u16 lo` at `+4`), `s16 skip` (+6, in halfwords). The
+  near child follows at `+8` and holds `point < split`; the far child is at
+  `+8 + 2*skip` (`World_FindSegmentsAtPoint` `0x01FF9FDC`). Leaf:
+  `s16 -n`, then `n` s16 segment indices. Checked on all 44 USA worlds:
+  every tree is a full binary tree (leaves = inner nodes + 1, depth 0-6);
+  every leaf index is a valid segment; every segment is in some leaf; each
+  leaf segment's box overlaps the leaf's XZ region; the tree is the last
+  block before `+0x28`.
+- **Segment** header: `u32 flags` (the OR of all its face-range flags, so
+  the low half holds range bits 0-15 and the high half bits 16-31),
+  `u16 range_count, u16 vertex_count,
   u16 uv_count, u16 colour_count`, then five u32 block offsets (relative
   to the segment), `-1`, padding, a bounding box at `+0x3C`
   (`s32 xmin, ymin, zmin, xsize, ysize, zsize`, in units of 1/64 of a
@@ -1443,7 +1459,7 @@ Spawn groups the scenes ask for:
 | 5 | `RaceScene_Ctor` | game mode `0x020D0C2C` = 0 or 2 (Adventure) and offline | 357 bananas `0x92` (12-30 per track) plus one `0xA1`-`0xA4` key in four tracks |
 | 6 | `RaceScene_Ctor` | byte `0x020D0C05` = 1 (the flag that also picks the alternate scene in `TrackPicker_GetSceneId`) | exactly 8 `0x68` (`Banana` class, other model) on each of the 24 tracks: probably the silver coins |
 | 101, 103 | `TokenTussleScene_Ctor` | 101: scene byte `+0x7A8`; 103: race-options byte or scenes `0x81`/`0x82` | 101: 17 weapon balloons in Fossil Canyon, Jungle Falls, Ancient Lake (10 `0x75` tokens in Whale Bay also carry 101 but have mode 1, so the group is moot) |
-| 104 / 105 / 106 | `BossScene_Ctor` | scene `+0x70`: 0 -> 106; 1 -> 106 + 104; 2 -> 104 + 105 (tentative: the boss attempt/variant) | Tricky trees `0x8D`; Bluey `0x47`, `0xE1`, `0xC2`, `0x8F`, `0xAC`, `0xB5`, balloons |
+| 104 / 105 / 106 | `BossScene_Ctor` | boss race mode `+0x70`: 0 (first race) -> 106; 1 (rematch) -> 106 + 104; 2 (third race) -> 104 + 105. The mode comes from word `0x020D0C24`: 0 -> mode 0, or 1 when the boss's first-race beaten flag (`BossScene_GetBeatenFlagForMode(0)`) is already set; 1/2/3 -> mode 0/1/2. The boss AI reads the same mode (`BossRacer_SetRaceMode`), and mode 2 has its own beaten bit in progress flags110 (`BossScene_GetBeatenFlag110`, bosses `0x84`-`0x87`) | Tricky trees `0x8D`; Bluey `0x47`, `0xE1`, `0xC2`, `0x8F`, `0xAC`, `0xB5`, balloons |
 | 555 | nobody | - | one `ActivationZone` (`0x47`) in Spaceport Alpha: never spawned |
 
 #### Per-type fields
@@ -1477,19 +1493,33 @@ no fields beyond the header.
 | `0x65` | 28 | 41 | hub warp/door zone (`HubScene_SetupPlacements`, `HubScene_AddWarpZone`, `HubDoor_CreateZones`); next links to the autopilot node `0x6D`, the exit `0xC1` and the door object | `+0x14` track-table index (`TrackTable_GetSceneAt`); `+0x18` fx32 trigger radius |
 | `0x5B` | 28 | 41 | `BlowOutTorch` | `+0x14` fx32 scale; `+0x18` yaw |
 | `0x66` | 24 | 39 | hub door zone, prev link of the door object (`HubDoor_Init`) | `+0x14` fx32 zone radius (`HubDoor_CreateZones`) |
-| `0x43` | 56 | 31 | water wave simulation (`WaveSimList_Init` / `WaveSim_Ctor` `0x0201F0B4`) | `+0x14`, `+0x16`, `+0x18` s16 wave coefficients (fx); `+0x1A`/`+0x1B` u8 grid width/depth in 4-cell units; `+0x24`/`+0x28` fx32 extent x/z of the water rectangle around the position (`WaveSimList_IsSegmentInRecord`); `+0x37` u8 texture frame period; `+0x20` fx32 (the rect test halves it and then discards the result), `+0x1C`, `+0x2C`, `+0x30`, `+0x34`-`+0x36` unknown |
+| `0x43` | 56 | 31 | water wave simulation (`WaveSimList_Init` / `WaveSim_Ctor` `0x0201F0B4`) | `+0x14`, `+0x16`, `+0x18` s16 wave coefficients (fx); `+0x1A`/`+0x1B` u8 grid width/depth in 4-cell units; `+0x24`/`+0x28` fx32 extent x/z of the water rectangle around the position (`WaveSimList_IsSegmentInRecord`); `+0x37` u8 texture frame period (1 or 5); `+0x30` fx32 vertical scale of the water surface (`WaterPatch_Draw` `0x01FFA748` scales by (64.0, `+0x30`, 64.0), `WaterPatch_SampleHeight` multiplies the sampled height by it, `WaterPatch_ScaleBaseHeight` divides the base height by it; 1.0 x23, 0.4 x6, 0.8, 15.0); `+0x20` fx32 (the rect test halves it and then discards the result), `+0x1C` (0.2/0.3/1.0), `+0x2C` (1/10/15/20), `+0x34`-`+0x36` (`04 00 0C` in all 31) have no reader |
 | `0x47` | 24 | 30 | `ActivationZone`; next links = the objects it wakes | `+0x14` fx32 radius |
 | `0xD8` | 28 | 30 | `FloatingLog` | `+0x14` yaw; `+0x18` fx32 scale |
 | `0x64` | 28 | 26 | music zone (`MusicZone_CreateFromPlacements` `0x0201D178`) | `+0x14` track mask; `+0x18` fx32 radius |
-| `0xB8` | 36 | 25 | `FishSchool` (`FishSchool_Init` `0x02022E94`) | `+0x14` fx32 (object `+0x4C`, unknown); `+0x18` fx32 radius (`+0x48`, squared into `+0x50`); `+0x1C` fish texture (0 = alternate); `+0x20` number of `JumpingFish` (0xBA) spawned |
+| `0xB8` | 36 | 25 | `FishSchool` (`FishSchool_Init` `0x02022E94`) | `+0x14` fx32 height (object `+0x4C`): each `JumpingFish` starts at the school's y + `+0x14`/2 (`JumpingFish_PlaceAroundSpawner` `0x02023034`; 1.0 in 20 records, 0.5 in 5); `+0x18` fx32 radius (`+0x48`, squared into `+0x50`); `+0x1C` fish texture (0 = alternate); `+0x20` number of `JumpingFish` (0xBA) spawned |
 | `0xCE` | 28 | 20 | Balloon Touch Challenge gate (`BalloonChallengeScene_SetupLevel`) | `+0x14` angle; `+0x18` fx32 width (end points at +/- width/2) |
 | `0xE6` | 32 | 18 | `ElectricHazard` | `+0x14` yaw; `+0x18` fx32 scale; `+0x1C` flag |
-| `0x59` | 40 | 15 | `AmbientSoundEmitter` | `+0x14` u16 at object `+0x58` (60-70, probably a sound ID); `+0x18` fx32 radius; `+0x1C`, `+0x20` u16 parameters (unknown); `+0x24` flag |
-| `0x69` | 24 | 8 | Token Tussle team base (`TokenTussleScene_CollectBases`); its index is the `+0x14` of the linked `0xC1` | `+0x14` fx32 (3.1/3.5; unknown) |
+| `0x59` | 40 | 15 | `AmbientSoundEmitter` (`AmbientSoundEmitter_Init` `0x02026384`, `_Update` `0x02026428`) | `+0x14` sound-effect ID (object `+0x58`, passed to `Sound_PlaySEEx`; 60-70); `+0x18` fx32 radius (squared into `+0x50`, falloff `+0x54`, `Sound_AttenuateByDistance`); `+0x1C` random wait: while idle the sound starts with chance 1/N per update (object `+0x5C`; 0 = at once; 150, 90, 200 or 0); `+0x20` pitch spread: a random pitch offset in -N..N-1 (object `+0x5A`; 600, 800, 200 or 0); `+0x24` continuous flag (object `+0x5E`): 1 = restart whenever it stops, no wait, the volume follows the distance and the sound is stopped when too faint (5 records, all with `+0x1C` = `+0x20` = 0) |
+| `0x69` | 24 | 8 | Token Tussle team base (`TokenTussleScene_CollectBases`); its index is the `+0x14` of the linked `0xC1` | `+0x14` fx32 radius of the base (3.1 in Whale Bay's list `0x0312`, 3.5 in `0x031B`): `TokenTussleScene_StatePlay` and `BattleEgg_StateFall` compare its square with the XZ distance from the base position |
 
 Hub doors (`0x29`, `0x62`, `0x63`, `0xAE`, `0xCF`-`0xD4`, `0xD6`, `0xD7`,
-all `HubDoor`, ov01) read `+0x14`-`+0x20` in `HubDoor_Init`
-(`0x020E3DF4`), with a meaning that depends on the door type (not decoded).
+all `HubDoor`, ov01; `HubDoor_Init` `0x020E3DF4`). Every type has `+0x14`
+yaw (object `+0x3C`) and `+0x18` fx32 scale (object `+0x2C`/`+0x30`/`+0x34`;
+1.0-1.4, 0.56 for three Central Hub doors). Records are 28 bytes for `0x29`,
+`0x62`, `0x63`, `0xCF`, `0xD3`, `0xD4` (nothing more), 32 for `0xAE`, `0xD0`-`0xD2`,
+36 for `0xD6`/`0xD7`. The extra fields:
+- `0xD6`/`0xD7` (track doors, 20): `+0x1C` balloons needed to enter the race, `+0x20`
+  balloons needed when the door leads to the balloon challenge (stored in
+  `+0x25C` for `HubDoor_SetupBalloonCountDigits`, only while that event is
+  not yet won); e.g. Dino Domain 1/6, 2/7, 3/8, 5/10.
+- `0xAE`/`0xD0` (Central Hub, 4 each): `+0x1C` balloons needed (1, 2, 10, 16)
+  -> `+0x25C`; with 1 the message is `0x12F7` ("at least one balloon"), else
+  `0x127F` ("You need XXXXX Balloons").
+- `0xD1` (Future Fun Land, 2) and `0xD2` (one pair in each of four world hubs): `+0x1C` 0/1 tells the two doors of a pair
+  apart. For `0xD1` it shifts the progress counts at which the model
+  changes (`0x4DB`/`0x4DC`/`0x4DD`). For `0xD2`, 1 means no message and door
+  state 2 (tentative: the second half of the door).
 
 #### Placements that spawn nothing
 
@@ -1799,10 +1829,10 @@ records are at `0x0204F86C` (count `0x0201C208` = 21).
 | offset | type | meaning |
 |---|---|---|
 | `+0x00` | s8 | exporter format 0-5 -> GX format 2-7 (`TexFormat_ToGx`): 0 4-colour, 1 16-colour, 2 256-colour, 3 4x4-compressed, 4 A5I3, 5 direct |
-| `+0x01` | u8 | 0 (unknown / padding) |
+| `+0x01` | u8 | padding: 0 in all 34, never read |
 | `+0x02` | s16 | width (8-512 -> TEXIMAGE_PARAM size S) |
 | `+0x04` | s16 | height (size T) |
-| `+0x06` | u16 | 0 (padding?) |
+| `+0x06` | u16 | padding: 0 in all 34, never read |
 | `+0x08` | ptr | texel data |
 | `+0x0C` | u32 | texel size in bytes (VRAM cursor step) |
 | `+0x10` | ptr | 4x4 palette-index data: uploaded to slot-1 VRAM at `vram/2 + 0x20000` for format 3 only. All 0 |
