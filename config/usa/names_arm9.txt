@@ -2945,8 +2945,8 @@
 0x02059524 Minimap_RemoveRacerMarker
 0x0205955c Minimap_DeleteMarkers
 0x0205969c Minimap_Reset
-0x0205972c MinimapMarker_New
-0x0205977c MinimapMarker_Delete
+0x0205972c MinimapIcon_New
+0x0205977c MinimapIcon_Delete
 0x020597a0 Minimap_SweepMarkers  # removes the sprite of every object marker not touched this frame
 0x020597cc Minimap_RemoveSprites
 0x02059854 Minimap_SetFlag178
@@ -2958,7 +2958,7 @@
 0x02059944 Minimap_RemoveObjectType5
 0x02059964 Minimap_Get
 0x02059970 Minimap_ResetCurrent
-0x020599c0 MinimapList_Append
+0x020599c0 MinimapIconList_Append
 0x02059a80 MinimapList_Remove
 0x0200100c MpMenuPage_Start  # page type 1 of the multiplayer menu (vtable in ov02)
 0x020010bc MpMenuPage_Update
@@ -4184,3 +4184,63 @@
 0x02053a5c YesNoPrompt_SetOkOnly  # +0x49 = 1: both buttons replaced by one label 0x14F3
 0x02053af0 YesNoPrompt_Close  # next step +0x28 = 3 (slide out), done +0x48 = 1, Input_RemoveHandler
 0x02053b0c RaceScene_DescriptorDtor  # static scene descriptor (Scene_Dtor) next to the RaceScene_Create entry 0x0209A3D8
+0x020583f8 HudTimer_DeletingDtor  # vtable 0x0209BB84 slot 0x14: DestroySprites (slot 0xC), base dtor func_020554d4, delete
+0x0205841c HudTimer_DestroySprites  # slot 0xC: deletes +0x80 via its vfunc 0x10, clears +0x80 and built flag +0x57
+0x0205843c HudTimer_Reset  # slot 0x18: +0x80 = 0, part +0xA0 = -1, clears 0x14-byte string +0x84, SetTime(0)
+0x02058464 HudTimer_SetDef  # slot 0x20: base SetDef, kind-1 part -> +0xA0, Font_Get(part+4) glyph w/h -> +0x98/+0x9C
+0x020584a4 HudTimer_Refresh  # slot 4: flags 8/0x10/1 redraw the +0x84 string digit by digit (func_02055ef0, widths 0x0208D9D8)
+0x0205853c HudTimer_HandleMessage  # slot 8: message 0 -> HudTimer_SetTime(value), dirty flag +0x54; RaceTimer_GetElapsed sent to id 0xA
+0x02058554 HudTimer_SetTime  # (this, frames): Time_Format into the +0x84 string
+0x02058564 HudTimer_UpdateSize  # slot 0: +0x5C/+0x60 from +0x80's cell size if set, else 8 x glyph width (+0x98) / height (+0x9C)
+0x020585d0 HudWeaponIcon_Dtor  # vtable 0x0209BBB4 (HUD type 7, id 0xE; ov00 sends Racer_GetWeaponId): DestroySprites + base dtor
+0x020585ec HudWeaponIcon_DeletingDtor
+0x02058610 HudWeaponIcon_DestroySprites  # slot 0xC: deletes sprite +0x80 via vfunc 0x10, clears +0x80 and +0x57
+0x02058630 HudWeaponIcon_Reset  # slot 0x18: +0x80 = 0, shown ids +0x84/+0x88 and wanted ids +0x8C/+0x90 = -1, +0x64 = 2
+0x0205865c HudWeaponIcon_SetDef  # slot 0x20: base SetDef, shown sprite/palette ids +0x84/+0x88 = -1
+0x02058674 HudWeaponIcon_Vfunc24  # slot 0x24: base func_02055504 with mode 2 and last argument 1
+0x02058684 HudWeaponIcon_Refresh  # slot 4: flags 8/0x10 recreate sprite +0x80 when wanted ids differ (0 = none); 1 move, 2/4 affine
+0x02058788 HudWeaponIcon_HandleMessage  # slot 8: message 0 -> sprite/palette pair [value] of table 0x0209BBDC into +0x8C/+0x90, Hide
+0x020587b4 HudWeaponIcon_UpdateSize  # slot 0: 0x20 x 0x20
+0x0205894c Minimap_MapToWorld  # (map, x, y, vec out): inverse of Minimap_WorldToMap for the current layer (+0x158); y = 0
+0x02058fb4 Minimap_InsertMarkerByDepth  # (map, marker, list 0 objects/1 racers): before the first node with smaller +0x10, else at end
+0x02058ff0 Minimap_SortMarkers  # (map, list 0/1): reorders the list by descending +0x10 (draw depth); from RaceScene_UpdateRace
+0x020595a4 Minimap_SetFollowObject  # (map, obj, smooth): +0xC0 = obj's marker (old in +0xC4); 0 snaps view +0xC8..+0xDC to it
+0x02059634 Minimap_CenterLayerOn  # (map, layer, world pos): map position +0xC8/+0xCC, layer scroll = pos - (0x80, 0x60), min 0
+0x02059700 Minimap_DeleteAllMarkerEntries  # frees every MinimapMarker of list +0xB8, unlinks them, SpriteList_RemoveAll(this, 1)
+0x020597ec Minimap_FindObjectAt  # (map, x, y, radius): object of the first on-screen marker (+0x20/+0x24) within radius; Obj152
+0x02059984 Minimap_WorldToScreen  # static (pos, out xy): global map's Minimap_WorldToMap minus Minimap_GetOffset
+0x020599d0 MinimapList_Unlink  # (list, node): singly linked list (next at +0), pair of MinimapIconList_Append; no delete
+0x02059a20 MinimapList_UnlinkAll  # MinimapList_Unlink of the head until empty
+0x02059a38 MinimapList_PushBack  # doubly linked marker list (node +0 prev, +4 next), count s16 +8
+0x02059a54 MinimapList_InsertBefore  # (list, node, at): PushFront if at is NULL or the head
+0x02059ac4 MinimapList_RemoveAll  # MinimapList_Remove of the head until empty
+0x02059adc MinimapList_PushFront  # doubly linked marker list, count +8
+0x02059af8 TrackLayout_GetPieceType  # (entry side, exit side): s8 table 0x0208D9E4 [6x6], -1 on the diagonal
+0x02059b08 HexGrid_OppositeDir  # 0<->3, 1<->2, 4<->5 (see HexGrid_Step), -1 if > 5
+0x02059b44 TrackPiece_IsGroupA  # true for piece types 2-5, 0xE, 0xF, 0x16, 0x17, 0x1A, 0x1B (straights + two bends); ov02 check
+0x02059b8c TrackLayout_IsEven1Eto34  # true for even values 0x1E..0x34; ov00 passes 2*n, sets flag 0x800000 in +0x70
+0x02059bd4 HexGrid_PointToCell  # (x, y, sticky, cur cell, .., out): 16x10 px cells, edge mask 0x0208DA08; keeps cur cell if near
+0x02059d60 HexGrid_GetDirection  # (cell a, cell b): direction 0-5 from a to b by centre position, -1 if equal
+0x02059e20 HexGrid_Step  # (cell, dir, out): neighbour; 4/5 = row -/+2, 0-3 = row -/+1 with column shift on odd/even rows
+0x02059eac HexGrid_IsAdjacent  # (cell a, cell b): same column 2 rows apart, or one row apart with the odd-row column rule
+0x02059f10 HexGrid_CellCenter  # (col, row, &x, &y) fixed point: x = col + 0.5 (+0.75 on odd rows), y = row/2 + 0.5
+0x02059f34 TrackLayout_DecodePieceTypes  # (data, out): count byte (max 0x55), 3-bit dirs from +4 -> GetPieceType per cell
+0x02059fa8 TrackLayout_DecodeCells  # (data, out): start cell bytes +2/+3, HexGrid_Step along the 3-bit dirs from +4
+0x0205a008 TrackCanvas_Init  # (this, buf, pitch, height, area w, area h, x0, y0): row colours from asset 0xFA1, cell art 0xFB5 -> +0x1C
+0x0205a038 TrackCanvas_FillRowColors  # (this, colour): fills the 0x100 u16 row colours at +0x20
+0x0205a04c TrackCanvas_LoadRowColors  # copies 0x200 bytes of asset 0xFA1 into +0x20
+0x0205a068 TrackCanvas_CellToPixel  # (this, col, row, &x, &y): x = col*16 (+8 odd rows) + +0x14 - 9, y = row*5 + +0x18 - 6
+0x0205a09c TrackCanvas_ClipCell  # (this, x, y, out x0, x1, y0, y1): 16x10 cell box clipped to the canvas area
+0x0205a0dc TrackCanvas_DrawCell  # ARM (this, col, row, art, alpha): pixels 0x83FF of cell art -> row colour (blended if alpha < 1)
+0x0205a268 TrackCanvas_EraseCell  # ARM (this, col, row): zeroes the cell's pixels where mask 0x0208DA08 is 0 or has bit 0x40
+0x0205a360 TrackCanvas_Clear  # (this, colour): MIi_CpuClearFast of the width*height u16 buffer
+0x0205a390 TrackCanvas_ConvertToTiles  # forwards buffer/width/height to func_0201ad60 (probably bitmap -> 8x8 tile data)
+0x0205a3b4 TrackCanvas_Resample  # (this, dst, w, h): nearest-neighbour scale of the canvas into dst
+0x0205a440 TrackCanvas_MakeThumbnail  # 64x64 TrackCanvas_Resample on the stack, then func_0201b044 with key colour 0x7C1F
+0x0205a4ac TrackEditor_GetActivePlayer  # s16 0x0209BC48 (-1 = none); net player cycled with Net_IsPlayerConnected in ov02
+0x0205a4b8 TrackEditor_IsActivePlayer  # (id): id == 0x0209BC48; called with Net_GetLocalPlayerId
+0x0205a4cc TrackEditor_SetActivePlayer  # s16 0x0209BC48
+0x0205a4d8 TrackEditor_ResetRaceCycle  # clears the two s16 at 0x020D2EE8 (count, index)
+0x0205a4e8 TrackEditor_NextRaceScene  # returns Wish Race scene 0x8B/0x8D/0x8C/0x8E (0x0208DAA8) by index, index wraps 0-3, count+1
+0x0205a518 TrackEditor_GetRaceCount  # s16 at 0x020D2EE8
+0x0205d6ec Obj152Base_Vfunc24  # returns 0; only reference is offset 0x24 of the Obj152Base vtable 0x0209D584
