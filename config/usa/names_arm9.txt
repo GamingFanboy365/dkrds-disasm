@@ -406,7 +406,7 @@
 0x020153d4 Sprite_RemoveAndClear  # (Sprite **p): vfunc 4 (Sprite_Remove), *p = NULL
 0x0201537c Sprite_SetCenter       # (spr, x, y) in pixels, minus half of width (+0x54) / height (+0x5C); subclass vtable 0x02093AB8
 # batch: by string references
-0x0201c570 Sound_Init             # NNS_SndArcInit("sound_data.sdat"), player/heap setup
+0x0201c570 Sound_Init             # NNS_SndArcInit("sound_data.sdat"), loads the listed tunes, the SE archive and the reduced bank
 0x0206d8b4 NNS_SndArcInit         # (arc, path, heap, load symbols)
 0x0203f6d4 Error_CardRemoved      # "The Game Card has been removed..."
 0x0205d8a0 Error_Communication    # "Communications Error / Please power off your DS"; called by the wireless session code (0x0200BE80)
@@ -4335,7 +4335,7 @@
 0x02027bbc Obj102_UpdateSpin  # touch quadrant advancing in order within 7 frames: power +0xB8 += 0x2EE (< 3 frames) or 0x177
 0x02027c8c Obj102_GetTouchQuadrant  # (this, x, y): 0-3 by side of the centre of sprite +0xE4 (+0x30, +0x34)
 0x02027d4c Obj103_RemoveSprites  # vtable slot 0x28: Obj101Base_RemoveSprites, +0xE4 = 0
-0x02027e1c Mic_GetSpectrumCentroid  # (start bin): sum(i * v[i]) / sum(v[i]) over the mic analysis buffer (func_0201bb04)
+0x02027e1c Mic_GetMeanLevel  # (start bin): sum(i * v[i]) / sum(v[i]) over the |sample| histogram from Mic_OnLevelBufferFull = mean loudness
 0x02027e68 Obj103_UpdateBlow  # mic centroid from bin 50: > 0x6E and rising -> power +0xB8 += 0.15 * c * 32; power *= 0.96
 0x02027eb8 Obj103_UpdateMeter  # vtable slot 0x24: Obj101Base_UpdateMeter, then moves the 18 meter sprites to (0x24, 0xA9)
 0x02027f1c Obj03BBase_InitEmitter  # ParticleSystem_AllocBuffers(0x86), emit timer +0xD0 = 0, lifetime +0xD2 = 200, bounds
@@ -5168,3 +5168,83 @@
 0x02018424 Render_ResetGeometry  # GeomBuffer_BeginFrame on both geometry buffers, 0x020D001C+0x26 = -1, frees all 0x6E DLCache slots
 0x020184a4 Render_SetField68  # 0x027E0AE8+0x68 = arg; called by Render_ResetGeometry and the world draw setup
 0x020184b0 DLCache_FreeAllAndWait  # frees all 0x6E DLCache slots, then waits two vblanks
+0x0201b2ac Sound_ResetLoadedState  # 0x020D042C: BGM seq +0x3C, SE seqarc +0x40, bank +0x44 = -1, loaded-seq count +0x3A = 0
+0x0201b2c4 Sound_Update  # thunk to SeSlot_UpdateAll; called by the scene Update functions
+0x0201b2cc Sound_RunDriver  # NNS_SndMain + NNS_SndUpdateDriverInfo, once per frame from the scenes
+0x0201b2d8 SoundSlots_ClearAll  # clears the active flag of the 16 SE slots (0x020D0168) and 16 wave slots (0x020D03A0)
+0x0201b300 Bgm_Play  # (seq): only if seq is in the loaded list 0x020D045C; +0x3C = seq, StartSeq on handle 0x020D0158, prio 0x7F
+0x0201b350 Bgm_Stop  # (fade frames): NNS_SndPlayerStopSeq on the BGM handle if a BGM was started (+0x3C != -1)
+0x0201b370 Bgm_Pause  # (flag): NNS_SndPlayerPause on the BGM handle
+0x0201b390 Bgm_SetTempoRatio  # (ratio): NNS_SndPlayerSetTempoRatio(BGM handle, ratio >> 4)
+0x0201b3b4 Bgm_SetPlayerPriority  # NNS_SndPlayerSetPlayerPriority on the BGM handle
+0x0201b3d8 Sound_CountPlayingSeqByPlayer  # thunk to NNS_SndPlayerCountPlayingSeqByPlayerNo
+0x0201b3e0 Bgm_SetTrackVolume  # (track mask, volume): NNS_SndPlayerSetTrackVolume on the BGM handle
+0x0201b404 SeSlot_Play  # (se, volume, priority, loop) -> slot: free slot, StartSeqArcEx(player slot+16); fills the 0x24-byte slot
+0x0201b4d0 SeSlot_Stop  # (slot): NNS_SndPlayerStopSeq if active (+0xC), clears it
+0x0201b4f8 SeSlot_SetVolume  # (slot, vol): stores +0xA, NNS_SndPlayerSetVolume
+0x0201b514 SeSlot_SetTempoRatio  # (slot, ratio): stores +0x20, NNS_SndPlayerSetTempoRatio
+0x0201b530 SeSlot_StopAll  # SeSlot_Stop on all 16 slots
+0x0201b544 SeSlot_SetPan  # (slot, pan): stores +0x18, NNS_SndPlayerSetTrackPan(all tracks)
+0x0201b56c SeSlot_SetPitch  # (slot, pitch): stores +0x1C, NNS_SndPlayerSetTrackPitch(all tracks)
+0x0201b5ac SeSlot_Pause  # (slot, flag): NNS_SndPlayerPause on the slot's handle
+0x0201b5c0 WaveSlot_Play  # (data, format, samples, rate, vol, prio, loop, pan, speed) -> slot: WaveOut channel, 16 x 0xC slots 0x020D039C
+0x0201b674 WaveSlot_Stop  # (slot): NNS_SndWaveOutStop + FreeChannel if active (+4), clears it
+0x0201b6a0 WaveSlot_SetVolume  # NNS_SndWaveOutSetVolume on the slot's channel
+0x0201b6b4 WaveSlot_StopAll  # WaveSlot_Stop on all 16 slots
+0x0201b6c8 WaveSlot_SetPan  # NNS_SndWaveOutSetPan on the slot's channel
+0x0201b6dc WaveSlot_SetSpeed  # NNS_SndWaveOutSetSpeed(channel, value >> 1)
+0x0201b6f4 WaveSlot_IsActive  # (slot): active flag 0x020D03A0 != 0; used by Sound_IsPlaying
+0x0201b70c SeSlot_UpdateAll  # ended SE slots: restart if loop flag +0x10 (vol/pan/pitch reapplied), else free; frees finished wave channels
+0x0201b7f4 SeSlot_FindFree  # first of 16 SE slots with active flag clear, else -1
+0x0201b814 SeSlot_FindLowerPriority  # (prio): meant to pick a slot of lower priority; compares against the index, so always -1
+0x0201b840 WaveSlot_FindFree  # first of 16 wave slots with active flag clear, else -1
+0x0201b860 WaveSlot_FindLowerPriority  # same pattern as SeSlot_FindLowerPriority over wave-slot priority +8 (always -1)
+0x0201b88c Mic_Open  # PM_SetAmp(on), gain 3, allocates the 0x30-byte mic state (0x020D00AC+8)
+0x0201b8b0 Mic_Close  # PM_SetAmp(off), frees the mic state
+0x0201b8cc Mic_StartLevelMonitor  # (rate): looping signed 8-bit sampling, 1/30 s buffer, full callback builds the level histogram
+0x0201b9a0 Mic_StopLevelMonitor  # MIC_StopAutoSampling, frees histogram +0x28, buffer +0x1C, clip +0x24, clears sampling flag +0x20
+0x0201b9e4 Mic_StartRecording  # (rate, size): one-shot signed 8-bit sampling into +0x1C, buffer-full -> Mic_OnRecordBufferFull
+0x0201ba74 Mic_GetRecordingBuffer  # sample buffer +0x1C while sampling (+0x20), else 0
+0x0201ba90 Mic_StopRecording  # stops sampling, size from MIC_GetLastSamplingAddress, Mic_FinishRecording; Obj0F3_Vfunc20
+0x0201bae0 Mic_TakeRecording  # if not sampling: returns the clip +0x24 and clears it and the done flag +0x21
+0x0201bb04 Mic_GetLevelHistogram  # (&buf, &count): histogram +0x28 (|sample| counts) and its size +0x2C
+0x0201bb18 SoundClip_Clone  # (clip, data, free): new 0x10-byte header + data copy (data offset +0xD = 0x10); optionally frees both sources
+0x0201bb70 Mic_OnLevelMonitorStarted  # empty; MIC_StartAutoSamplingAsync callback of Mic_StartLevelMonitor
+0x0201bb74 Mic_OnRecordingStarted  # empty; MIC_StartAutoSamplingAsync callback of Mic_StartRecording
+0x0201bb78 Mic_OnRecordBufferFull  # thunk to Mic_FinishRecording (sampling full callback of Mic_StartRecording)
+0x0201bb80 Mic_FinishRecording  # done flag +0x21, clip copy, trim silence, normalize gain, pack to 6 bits -> clip +0x24
+0x0201bbe0 SoundClip_Play  # (clip, volume, speed, pan, loop): WaveSlot_Play with PCM8/PCM16, clip rate +4, priority 0x7FFF
+0x0201bc1c Mic_IsSampleType16Bit  # MIC sampling type 0/2 (8-bit) -> 0, 1/3/4/5 (12-bit, 16-bit storage) -> 1
+0x0201bc40 SoundClip_TrimSilence  # SoundClip_TrimSilenceDir from the start (1), then from the end (-1)
+0x0201bc58 SoundClip_TrimSilenceDir  # (clip, dir): thresholds 0x50/0x10/0xC00/0x1800 (scaled for 8-bit), Trim8 or Trim16
+0x0201bcb0 SoundClip_TrimSilence8  # (clip, params, dir): finds the first loud window, copies the rest into a new clip; frees the old one
+0x0201bdf0 SoundClip_TrimSilence16  # 16-bit version of SoundClip_TrimSilence8
+0x0201bf3c Samples8_CountLoud  # (ptr, stride, n, threshold, &loud, &quiet): counts s8 |sample| >= threshold
+0x0201bf84 Samples16_CountLoud  # (ptr, stride, n, threshold, &loud, &quiet): s16 version
+0x0201bfd0 Mic_OnLevelBufferFull  # sampling full callback of Mic_StartLevelMonitor: histogram of |sample| into +0x28
+0x0201c030 SoundClip_ComputeNormalizeGain  # level histogram; level reached by the loudest ~2% (5/256) of samples -> gain 0x8000/level
+0x0201c0f8 SoundClip_ApplyGain  # (clip, gain): ApplyGain8 or ApplyGain16 by the sample type
+0x0201c120 SoundClip_ApplyGain8  # s8 samples * gain >> 8, clamped to -127..127
+0x0201c15c SoundClip_ApplyGain16  # s16 samples * gain >> 8, clamped to -0x7FFF..0x7FFF
+0x0201c1a0 SoundClip_GetTotalSize  # data size +8 plus the 0x10-byte header
+0x0201c1a8 SoundClip_Pack  # (clip, bits): keeps the top N bits of each sample, bit-packs with BitWriter_Write; +0xC = bits
+0x0201c2cc SoundClip_Unpack  # inverse of SoundClip_Pack: unpacks +0xC bits per sample and shifts back, +0xC = -1
+0x0201c380 Mic_IsRecordingDone  # byte +0x21 of the mic state (set by Mic_FinishRecording)
+0x0201c390 Sound_UnloadScene  # Game_ChangeScene: frees mic state, NNS_SndHeapDestroy, frees the sound heap block, Sound_ResetLoadedState
+0x0201c3d8 Sound_LevelToVolume  # (level) -> (level * 0x19666 + 0x800) >> 12 as u8 (25.4 per step, 5 -> 127); options menu
+0x0201c3f0 Sound_LoadScene  # loads the SE list file (filtered by AssetDeps), Sound_Init twice to size the heap exactly
+0x0201c61c Sound_SetHeap  # stores the heap used for the sound heap block (0x020D00AC+0); RootScene_Create
+0x0201c628 SoundTransfer_OnReceived  # RootScene table: stage 4 restores the sound state snapshot, stage 5 relocates the sound heap
+0x0201c798 SoundTransfer_AllocBuffer  # RootScene table: stage 4 allocates 0x2348-byte state buffer, stage 5 a sound heap block
+0x0201c7e4 SoundTransfer_Send  # stage 4: snapshot of sound globals into the 0x2348 buffer, stage 5: the sound heap, via func_02009728
+0x0201c8e4 SoundReloc_Build  # (table, heap, size, pass): pass 0 records words pointing into the heap, pass 1 keeps those that moved
+0x0201c998 SoundReloc_Apply  # (globals, table): adds new-old heap base to the archive pointers and each recorded word
+0x0201ca00 Sound_LoadSeArcReducedBank  # marks the scene's SEs loaded, scans their programs, builds a bank with only those instruments
+0x0201cc58 Seq_WriteVarLenPadded  # (dst, value, len): writes value as a sequence variable-length number padded with 0x80 bytes
+0x0201ccdc Seq_ScanPrograms  # (data, offset, ctx): walks seq commands (follows jump/call/open track); collects or remaps 0x81 programs
+0x0201ce80 Sound_OnReducedBankFreed  # SndHeap dispose callback: clears the bank file address, SND_InvalidateBankData, SND_DestroyBank
+0x0201cecc SeLoaded_IsSet  # (se): bit se of the 512-bit loaded-SE set 0x020D0474; checked before playing an SE
+0x0201ceec SeLoaded_Save  # (dst): copies the 0x40-byte loaded-SE set out
+0x0201cf00 SeLoaded_Restore  # (src): copies 0x40 bytes into the loaded-SE set
+0x0201cf10 SeLoaded_Set  # (se): sets bit se of the loaded-SE set
+0x0201cf34 SeLoaded_ClearAll  # clears the 16 words of the loaded-SE set

@@ -3937,7 +3937,7 @@
 0x02027ee8 Obj102_UpdateSpin
 0x02027fb8 Obj102_GetTouchQuadrant
 0x02028078 Obj103_RemoveSprites
-0x02028148 Mic_GetSpectrumCentroid
+0x02028148 Mic_GetMeanLevel
 0x02028194 Obj103_UpdateBlow
 0x020281e4 Obj103_UpdateMeter
 0x02028248 Obj03BBase_InitEmitter
