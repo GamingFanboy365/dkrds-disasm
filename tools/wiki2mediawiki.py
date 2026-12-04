@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convert the Markdown wiki (docs/wiki/*.md) to MediaWiki articles.
+"""Convert the Markdown wiki (wiki/*.md) to MediaWiki articles.
 
 usage: tools/wiki2mediawiki.py [out_dir]      (default build/wiki_mediawiki)
 
@@ -7,7 +7,7 @@ Needs pandoc. One <Page_Name>.wiki per page, ready to paste into a MediaWiki
 site whose page titles are the file names with spaces ("Walrus Cove"):
   - the page's own "# Title" heading is dropped (MediaWiki shows the title);
   - links to other wiki pages become [[Page Name|text]] ([[Page Name]] when the
-    text is the title); links into the repo's docs/ become links to GitHub;
+    text is the title); links into the repo (../docs/...) become links to GitHub;
   - the two-column summary table at the top becomes a floating infobox;
   - each page gets [[Category:Diddy Kong Racing DS]] plus a category from its
     "Type" row.
@@ -18,8 +18,8 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WIKI = os.path.join(ROOT, "docs", "wiki")
-REPO_URL = "https://github.com/GamingFanboy365/dkrds-disasm/blob/main/docs/"
+WIKI = os.path.join(ROOT, "wiki")
+REPO_URL = "https://github.com/GamingFanboy365/dkrds-disasm/blob/main/"
 
 
 def title_of(name):
