@@ -39,7 +39,6 @@ ov00 0x020ec29c AutopilotEffect_SetStateShowBar
 ov00 0x020f16e4 TokenTussleScene_ScheduleSpectatorCam
 ov00 0x020f2030 TokenTussleScene_DestroyIntroObjects
 ov00 0x020f3f44 BalloonChallengeScene_SetNextScene
-ov00 0x020f3f48 BalloonChallengeScene_SetNextSceneTail
 ov00 0x020f3f50 BalloonChallengeScene_SetStateExit
 ov00 0x020f4b04 TouchBalloon_Ctor
 ov00 0x020f4f34 Obj058_Ctor

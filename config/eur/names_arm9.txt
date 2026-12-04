@@ -5890,7 +5890,6 @@
 0x0200c1b8 NetSession_NextMeasureChannel  # advances 0x020A2C28 to the next allowed channel; 1 when none left
 0x0200c3c8 NetSession_UpdateScan  # state 4: 20 scans per allowed channel, WM_StartScan each, then WM_EndScan
 0x0200d4a4 LinkManager_OnPacketReceived  # net callback (src id, data, size): splits by msg-type size table 0x020937C8 into +0xC queue
-0x02010080 Math_SolveQuadraticTail  # not a real entry: split label inside Math_SolveQuadratic (two-root path), no references
 0x02012848 ModelInstance_DrawRigid  # no skeleton (node count 0): G3C_Scale, per-mesh PolygonAttr/Begin, faces to dl
 0x020149ac Oam_Init  # (capture mode): OAM buffers, char upload queues, VRAM pools 4/5, OBJ mapping; mode 1 = sub bitmap OBJs
 0x02014c54 Oam_QueueCharsMain  # (src, VRAM offset, size, flag): 12-byte entry in the main OBJ char upload queue 0x027E00C8
@@ -5962,7 +5961,6 @@
 0x02050038 PauseMenu_SetEnabled  # USA counterpart (same position between the named neighbours)
 0x02050634 PauseMenu_RequestPage  # USA counterpart (same position between the named neighbours)
 0x020509b8 PauseMenu_Open  # USA counterpart (same position between the named neighbours)
-0x02002000 MpHostPage_Callback1Tail  # not a real function: last 0x24 bytes of MpHostPage_Callback1 (same 0xA0 size as USA), split by a stray data word
 0x02015074 TextSprite_SetIcon  # USA counterpart (called by TextSprite_DrawIcon); EUR appends icon #(+0xA6)++ to the 0x18-byte array +0xA0
 0x0201511c TextSprite_AllocIcons  # EUR only: counts icon chars 0xF001-0xF00C in text +0x48 -> +0xA4, new[] 0x18 each -> +0xA0; from SetText
 0x020155d0 TextSprite_SetIconsFlag40  # EUR only: (ts, on) Sprite_SetFlags/ClearFlags 0x40 on every icon sprite of +0xA0 (count +0xA6)

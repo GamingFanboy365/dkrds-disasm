@@ -10,15 +10,15 @@
  "arm9": {
   "bytes": 692152,
   "code_bytes": 556624,
-  "functions": 5892,
-  "named": 5892,
+  "functions": 5891,
+  "named": 5891,
   "raw_insns": 0
  },
  "ov00": {
   "bytes": 95552,
   "code_bytes": 77832,
-  "functions": 490,
-  "named": 490,
+  "functions": 489,
+  "named": 489,
   "raw_insns": 0
  },
  "ov01": {

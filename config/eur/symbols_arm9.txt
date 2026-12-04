@@ -989,7 +989,6 @@ Math_SnapToEnds 0x0200ff10 arm
 Math_GetSqrtResult64 0x0200ff2c arm
 Fx64c_Mul 0x0200ff60 arm
 Math_SolveQuadratic 0x0200ff9c arm
-Math_SolveQuadraticTail 0x02010080 arm
 Color_Blend555 0x020100b4 arm
 Math_SegmentHitSphere 0x0201010c thumb
 Math_SweepSphereVsPlane 0x020101b4 thumb

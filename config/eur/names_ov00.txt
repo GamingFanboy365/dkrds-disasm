@@ -528,5 +528,4 @@
 0x020ebbac AutopilotEffect_CreateSprites  # EUR only: bar 0xDCE/0xDCF, 0x1185, text 0x14A9 (split out of USA AutopilotEffect_Start), frame by +0x30
 0x020ebcbc AutopilotEffect_DeleteSprites  # EUR only: vfunc 0x10 (remove) on sprites +0x2C, +0x28, +0x24, +0x20 and clears them; from Finish
 0x020f3f44 BalloonChallengeScene_SetNextScene  # USA counterpart: +0x6A8 = r1 (ARM9 caller sym_020f3f44)
-0x020f3f48 BalloonChallengeScene_SetNextSceneTail  # not a real function: the bx lr of SetNextScene, split by ARM9 calls to ov02 0x020F3F48
 0x020f3f50 BalloonChallengeScene_SetStateExit  # USA counterpart: SetState(0x020FB56C = BalloonChallengeScene_StateExit)

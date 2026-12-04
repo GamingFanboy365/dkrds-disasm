@@ -36,3 +36,6 @@
 0x0205ef04 arm
 0x0205ef14 arm
 0x0205ef2c arm
+# not function starts: a data word that equals the address (0x02010080), a split inside MpHostPage_Callback1 (0x02002000)
+0x02010080 label
+0x02002000 label

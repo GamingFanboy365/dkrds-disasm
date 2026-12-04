@@ -250,8 +250,8 @@ annotated as they get named. Counts:
 | usa | ov05 | 42 / 2085 |
 | usa | ov07 | 1 / 94 |
 | eur | arm7 | 8 / 1123 |
-| eur | arm9 | 20 / 5892 |
-| eur | ov00 | 24 / 490 |
+| eur | arm9 | 20 / 5891 |
+| eur | ov00 | 23 / 489 |
 | eur | ov01 | 5 / 531 |
 | eur | ov02 | 6 / 661 |
 | eur | ov03 | 9 / 507 |

@@ -330,7 +330,6 @@ BalloonChallengeScene_StateResults 0x020f3c48 thumb
 BalloonChallengeScene_StateExit 0x020f3eac thumb
 BalloonChallengeScene_SetState 0x020f3f2c thumb
 BalloonChallengeScene_SetNextScene 0x020f3f44 thumb
-BalloonChallengeScene_SetNextSceneTail 0x020f3f48 thumb
 BalloonChallengeScene_SetStateExit 0x020f3f50 thumb
 BalloonChallengeScene_OnVBlank 0x020f3f60 thumb
 BalloonChallengeScene_Dtor 0x020f3f84 thumb

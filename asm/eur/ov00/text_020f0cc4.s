@@ -6428,9 +6428,6 @@ ov00_data_020f3f40: @ 0x020f3f40
 BalloonChallengeScene_SetNextScene: @ 0x020f3f44
 	ldr r2, ov00_data_020f3f4c @ =0x000006a8
 	str r1, [r0, r2]
-
-	thumb_func_start BalloonChallengeScene_SetNextSceneTail
-BalloonChallengeScene_SetNextSceneTail: @ 0x020f3f48
 	bx lr
 	.byte 0xc0, 0x46
 ov00_data_020f3f4c: @ 0x020f3f4c

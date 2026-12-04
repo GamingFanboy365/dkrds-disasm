@@ -8800,9 +8800,6 @@ Math_SolveQuadratic: @ 0x0200ff9c
 	mov r3, sb
 	sbc r1, r7, sl
 	bl Fx64c_Mul
-
-	arm_func_start Math_SolveQuadraticTail
-Math_SolveQuadraticTail: @ 0x02010080
 	stm r4, {r0, r1}
 .L02010084:
 	ldr r0, [sp, #0x20]
