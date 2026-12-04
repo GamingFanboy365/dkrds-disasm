@@ -23,8 +23,8 @@ gaps leave it out. Each character drives it a little differently, and you can tu
 - Hold **A** to accelerate and **B** to brake. **R** makes a small hop, and holding it through a corner starts a
   power slide.
 - The car is happiest on the road. Grass, sand and other rough ground slow it down, and water slows it a lot.
-- It is the middle vehicle for speed: on paper it is quicker than the hovercraft, and the plane sits between them
-  depending on the character.
+- On paper it has the highest top speed of the three vehicles: above the hovercraft for everyone, and at or above
+  the plane.
 - Heavy racers (Krunch, Drumstick, Taj, Wizpig) get the highest top speed. Light racers (Tiptup, Pipsy) are slower
   but turn and accelerate better. See each character's page for the details.
 

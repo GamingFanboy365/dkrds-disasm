@@ -110,6 +110,8 @@ For ROM hackers and the curious (USA addresses):
 - **EUR:** the exit door pair (`0xCF`, `0x63`) is moved by about 0.8 units and turned slightly, and the Trophy
   Race entrance faces a different angle (`+0x14` -94,618 -> -67,284). The hub world differs in 4 of its 29
   textures; geometry is the same.
+- **Japanese name list** (EUR-only text table `0x030F`, see `../unused.md`): the three world-name entries
+  are all "パパパパパ", the table's usual filler.
 
 ## See also
 
